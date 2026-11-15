@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESd performance history</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #0b0d11; color: #ddd; font: 13px system-ui, sans-serif; }
+  h1 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+  select, button { font: 12px system-ui, sans-serif; background: #1c2029; color: #ddd; border: 1px solid #3a3f4b; border-radius: 4px; padding: 2px 6px; }
+  button { cursor: pointer; }
+  .card { background: #111318; padding: 12px; border-radius: 8px; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; color: #ccc; }
+  .hint { color: #777; }
+  #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .panel { background: #181b22; border-radius: 4px; padding: 4px; cursor: pointer; border: 1px solid transparent; }
+  .panel:hover { border-color: #3a3f4b; }
+  .panel-head { font-size: 10px; color: #bbb; display: flex; justify-content: space-between; gap: 4px; }
+  .panel-head span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .worse { color: #f56c6c; }
+  .flat { color: #888; }
+  #detail { display: none; margin-top: 14px; border: 1px solid #333; }
+  .detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  #legend { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { padding: 2px 8px; border: 1px solid; border-radius: 10px; font-size: 12px; }
+  .chip-x { cursor: pointer; color: #888; margin-left: 4px; }
+  #close { cursor: pointer; color: #888; }
+  #big circle { cursor: pointer; }
+  #tip { font: 12px ui-monospace, monospace; color: #ddd; min-height: 16px; margin-top: 4px; white-space: pre-wrap; }
+  #empty { display: none; padding: 40px; text-align: center; color: #999; font-size: 15px; }
+  #empty code { color: #ddd; }
+</style>
+</head>
+<body>
+<h1>NESd performance history</h1>
+
+<div id="empty" class="card">No results yet. Run <code>bin/perf/benchmark_commit.sh</code></div>
+
+<div id="main">
+  <div class="card">
+    <div class="controls">
+      <label>machine <select id="g-machine"></select></label>
+      <label>metric <select id="g-metric">
+        <option value="frame_us_median">frame_us_median</option>
+        <option value="frame_us_p90">frame_us_p90</option>
+        <option value="fps_flatout">fps_flatout</option>
+      </select></label>
+      <span class="hint" id="g-hint"></span>
+    </div>
+    <div id="grid"></div>
+  </div>
+
+  <div id="detail" class="card">
+    <div class="detail-head">
+      <div id="legend"></div>
+      <span id="close">✕ close</span>
+    </div>
+    <div class="controls">
+      <span class="hint">+ Add series:</span>
+      <select id="a-rom"></select>
+      <select id="a-machine"></select>
+      <button id="add">Add</button>
+      <label style="margin-left:12px"><input type="checkbox" id="norm"> show as % of first point</label>
+    </div>
+    <svg id="big" viewBox="0 0 900 340" width="100%" style="display:block"></svg>
+    <div id="tip">hover over a point · click to open the commit</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DATA = /*__DATA__*/;
+  const COMMIT_URL = 'https://github.com/jpjonte/nesd/commit/';
+  const PALETTE = ['#74b9ff', '#e6a23c', '#67c23a', '#e84393', '#a29bfe', '#00cec9', '#fdcb6e', '#ff7675'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const median = xs => {
+    if (!xs || !xs.length) return null;
+    const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  };
+
+  const commits = DATA.commits;
+  const releases = DATA.releases;
+  const suite = DATA.series.filter(s => s.params.bench === 'suite');
+
+  if (!commits.length || !suite.length) {
+    $('main').style.display = 'none';
+    if (!suite.length && DATA.offAxis > 0) {
+      $('empty').textContent = `${DATA.offAxis} results, none on ${DATA.ref}'s history yet`;
+    }
+    $('empty').style.display = 'block';
+    return;
+  }
+
+  const UNSPLIT = new Set(['bench', 'rom', 'machine']);
+  const paramSet = params => Object.fromEntries(Object.keys(params).filter(k => !UNSPLIT.has(k)).sort().map(k => [k, params[k]]));
+  const runs = new Map();
+  const machineLabels = new Map();
+
+  for (const s of suite) {
+    const {machine, rom, os} = s.params;
+    const key = machine + '\u0000' + rom;
+    const params = paramSet(s.params);
+    const setKey = JSON.stringify(params);
+    const firstI = Math.min(...s.points.map(p => p.i));
+    machineLabels.set(machine, os ? `${machine} (${os})` : machine);
+
+    if (!runs.has(key)) runs.set(key, []);
+
+    for (const p of s.points) runs.get(key).push({setKey, params, firstI, p});
+  }
+
+  const machines = [...machineLabels.keys()].sort();
+  const allRoms = [...new Set(suite.map(s => s.params.rom))].sort();
+  const romsOn = m => allRoms.filter(r => runs.has(m + '\u0000' + r));
+
+  const indices = suite.flatMap(s => s.points.map(p => p.i));
+  const xHi = commits.length - 1;
+  const xLo = Math.max(0, Math.min(Math.min(...indices), xHi - 1));
+  const span = Math.max(xHi - xLo, 1);
+  const visibleReleases = releases.filter(r => r.i >= xLo && r.i <= xHi);
+
+  const metricSel = $('g-metric');
+  const higherIsWorse = () => metricSel.value.includes('_us');
+  const isMedian = () => metricSel.value === 'frame_us_median';
+
+  function segments(machine, rom) {
+    const rows = runs.get(machine + '\u0000' + rom) || [];
+    const metric = metricSel.value;
+    const pts = rows
+      .map(({setKey, params, firstI, p}) => ({
+        i: p.i,
+        setKey,
+        params,
+        firstI,
+        v: median(p[metric]),
+        p90: median(p.frame_us_p90),
+        med: median(p.frame_us_median),
+        fps: median(p.fps_flatout),
+        n: (p[metric] || []).length,
+      }))
+      .filter(p => p.v != null)
+      .sort((a, b) => a.i - b.i || a.firstI - b.firstI || (a.setKey < b.setKey ? -1 : a.setKey > b.setKey ? 1 : 0));
+
+    const segs = [];
+
+    for (const p of pts) {
+      const last = segs[segs.length - 1];
+
+      if (last && last.setKey === p.setKey) {
+        last.pts.push(p);
+        continue;
+      }
+
+      segs.push({setKey: p.setKey, params: p.params, pts: [p]});
+    }
+
+    return segs;
+  }
+
+  const paramDiff = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].sort()
+    .filter(k => a[k] !== b[k])
+    .map(k => `${k} ${a[k] ?? '–'}→${b[k] ?? '–'}`)
+    .join(', ');
+
+  const breaks = segs => segs.slice(1).map((seg, k) => {
+    const prev = segs[k];
+    return {
+      i: (prev.pts[prev.pts.length - 1].i + seg.pts[0].i) / 2,
+      label: paramDiff(prev.params, seg.params),
+    };
+  });
+
+  const paramText = params => Object.entries(params).map(([k, v]) => `${k} ${v}`).join(', ');
+
+  const fill = (el, opts) => el.innerHTML = opts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
+  const gMachine = $('g-machine');
+  fill(gMachine, machines.map(m => [m, machineLabels.get(m)]));
+  const pointCount = m => suite.filter(s => s.params.machine === m).reduce((n, s) => n + s.points.length, 0);
+  gMachine.value = machines.reduce((a, b) => pointCount(b) > pointCount(a) ? b : a);
+  fill($('a-machine'), machines.map(m => [m, machineLabels.get(m)]));
+  fill($('a-rom'), allRoms.map(r => [r, r]));
+
+  function hint() {
+    $('g-hint').textContent = '· one panel per ROM · line = median of launches' +
+      (isMedian() ? ', band = median→p90' : '') + ' · grey dashed line = params changed · click a panel';
+  }
+
+  const hasBand = pts => isMedian() && pts.every(p => p.p90 != null);
+
+  function segmentSvg(seg, sx, sy, col, width, dot) {
+    let svg = '';
+
+    if (hasBand(seg.pts)) {
+      const pts = seg.pts.map(p => `${sx(p.i)},${sy(p.p90)}`).concat(seg.pts.slice().reverse().map(p => `${sx(p.i)},${sy(p.v)}`));
+      svg += `<polygon points="${pts.join(' ')}" fill="${col}" opacity="0.18"/>`;
+    }
+
+    svg += `<polyline points="${seg.pts.map(p => `${sx(p.i)},${sy(p.v)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${width}"/>`;
+
+    if (dot && seg.pts.length === 1) {
+      svg += `<circle cx="${sx(seg.pts[0].i)}" cy="${sy(seg.pts[0].v)}" r="${dot}" fill="${col}"/>`;
+    }
+
+    return svg;
+  }
+
+  function latestChange(segs) {
+    const newest = segs[segs.length - 1].pts;
+
+    if (newest.length < 2) {
+      return `<span class="flat" title="no earlier commit with the same params">new</span>`;
+    }
+
+    const last = newest[newest.length - 1].v, prev = newest[newest.length - 2].v;
+    const pct = (last - prev) / prev * 100;
+    const worse = higherIsWorse() ? pct > 5 : pct < -5;
+
+    return `<span class="${worse ? 'worse' : 'flat'}" title="latest vs previous benched commit with the same params">${pct > 0 ? '+' : ''}${pct.toFixed(1)}%</span>`;
+  }
+
+  function drawGrid() {
+    hint();
+    const grid = $('grid');
+    grid.innerHTML = '';
+    const w = 120, h = 60;
+    const sx = i => ((i - xLo) / span) * w;
+
+    for (const rom of romsOn(gMachine.value)) {
+      const segs = segments(gMachine.value, rom);
+      if (!segs.length) continue;
+
+      const all = segs.flatMap(s => s.pts);
+      const top = all.map(p => hasBand(all) ? Math.max(p.v, p.p90) : p.v);
+      let lo = Math.min(...all.map(p => p.v)), hi = Math.max(...top);
+      if (hi === lo) { lo *= 0.95; hi = hi * 1.05 || 1; }
+      const pad = (hi - lo) * 0.08;
+      lo -= pad; hi += pad;
+      const sy = v => h - ((v - lo) / (hi - lo)) * h;
+
+      let svg = visibleReleases.map(r =>
+        `<line x1="${sx(r.i)}" x2="${sx(r.i)}" y1="0" y2="${h}" stroke="#e6a23c" stroke-width="0.6" opacity="0.45"/>`).join('');
+
+      for (const b of breaks(segs)) {
+        svg += `<line class="break" x1="${sx(b.i)}" x2="${sx(b.i)}" y1="0" y2="${h}" stroke="#aaa" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.7"><title>${esc(b.label)}</title></line>`;
+      }
+
+      for (const seg of segs) svg += segmentSvg(seg, sx, sy, '#74b9ff', 1.2, 1.8);
+
+      const d = document.createElement('div');
+      d.className = 'panel';
+      d.innerHTML = `<div class="panel-head"><span title="${esc(rom)}">${esc(rom)}</span>${latestChange(segs)}</div>
+        <svg viewBox="0 0 ${w} ${h}" width="100%" preserveAspectRatio="none" style="display:block;height:60px">${svg}</svg>`;
+      d.onclick = () => openDetail(gMachine.value, rom);
+      grid.appendChild(d);
+    }
+  }
+
+  let series = [];
+  let tips = [];
+
+  function openDetail(machine, rom) {
+    series = [{machine, rom}];
+    $('a-rom').value = rom;
+    $('a-machine').value = machine;
+    $('detail').style.display = 'block';
+    drawBig();
+    $('detail').scrollIntoView({behavior: 'smooth'});
+  }
+
+  $('close').onclick = () => $('detail').style.display = 'none';
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('detail').style.display = 'none'; });
+
+  $('add').onclick = () => {
+    const machine = $('a-machine').value, rom = $('a-rom').value;
+    if (!series.some(s => s.machine === machine && s.rom === rom)) series.push({machine, rom});
+    drawBig();
+  };
+
+  $('norm').onchange = drawBig;
+
+  const fmt = (v, norm) => {
+    if (norm) return v.toFixed(0) + '%';
+    if (Math.abs(v) >= 10000) return (v / 1000).toFixed(0) + 'k';
+    if (Math.abs(v) >= 1000) return (v / 1000).toFixed(1) + 'k';
+    return v.toFixed(0);
+  };
+
+  const short = sha => sha.slice(0, 7);
+
+  function drawBig() {
+    const norm = $('norm').checked;
+    const W = 900, H = 340, L = 52, R = 10, B = 24, T = 20;
+    const lines = series.map(s => {
+      const segs = segments(s.machine, s.rom);
+      const base = segs.length ? segs[0].pts[0].v : 1;
+      const val = v => norm ? v / base * 100 : v;
+      return {...s, segs, val};
+    });
+
+    const all = lines.flatMap(l => l.segs.flatMap(seg => seg.pts.flatMap(p =>
+      [l.val(p.v)].concat(hasBand(seg.pts) ? [l.val(p.p90)] : []))));
+    let lo = all.length ? Math.min(...all) : 0, hi = all.length ? Math.max(...all) : 1;
+    if (hi === lo) { lo *= 0.95; hi = hi * 1.05 || 1; }
+    const pad = (hi - lo) * 0.06;
+    lo -= pad; hi += pad;
+
+    const x = i => L + ((i - xLo) / span) * (W - L - R);
+    const y = v => (H - B) - ((v - lo) / (hi - lo)) * (H - B - T);
+    let out = '';
+
+    for (let k = 0; k <= 5; k++) {
+      const t = lo + (hi - lo) * k / 5;
+      out += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#2a2d35"/><text x="${L - 6}" y="${y(t) + 4}" fill="#888" font-size="11" text-anchor="end">${fmt(t, norm)}</text>`;
+    }
+
+    for (const r of visibleReleases) {
+      out += `<line x1="${x(r.i)}" x2="${x(r.i)}" y1="${T - 4}" y2="${H - B}" stroke="#e6a23c" stroke-dasharray="4 3" opacity="0.7"/>`;
+      out += `<text x="${x(r.i) + 3}" y="${T - 6}" fill="#e6a23c" font-size="11">${esc(r.tag)}</text>`;
+    }
+
+    lines.forEach((l, n) => {
+      const col = PALETTE[n % PALETTE.length];
+
+      for (const b of breaks(l.segs)) {
+        const bx = x(b.i), right = bx > W / 2;
+        out += `<line class="break" x1="${bx}" x2="${bx}" y1="${T}" y2="${H - B}" stroke="${col}" stroke-dasharray="2 3" opacity="0.6"/>`;
+        out += `<text class="break-label" x="${right ? bx - 4 : bx + 4}" y="${T + 14 + n * 13}" fill="${col}" font-size="11" text-anchor="${right ? 'end' : 'start'}">${esc(b.label)}</text>`;
+      }
+    });
+
+    const first = commits[xLo], last = commits[xHi];
+    out += `<text x="${L}" y="${H - 6}" fill="#888" font-size="11">← ${short(first.sha)} ${first.time.slice(0, 10)}</text>`;
+    out += `<text x="${W - R}" y="${H - 6}" fill="#888" font-size="11" text-anchor="end">${short(last.sha)} ${last.time.slice(0, 10)} · main →</text>`;
+
+    tips = [];
+
+    lines.forEach((l, n) => {
+      const col = PALETTE[n % PALETTE.length];
+      const sy = v => y(l.val(v));
+
+      for (const seg of l.segs) {
+        out += segmentSvg(seg, x, sy, col, 1.5, 0);
+
+        for (const p of seg.pts) {
+          const k = tips.length;
+          const c = commits[p.i];
+          const med = p.med != null ? `median ${Math.round(p.med)} µs` : '';
+          const p90 = p.p90 != null ? `p90 ${Math.round(p.p90)} µs` : '';
+          const fps = p.fps != null ? `${p.fps.toFixed(1)} fps` : '';
+          tips.push({
+            sha: c.sha,
+            text: `${short(c.sha)}  ${c.subject}\n${l.rom} @ ${machineLabels.get(l.machine)}  ${[med, p90, fps].filter(Boolean).join('  ')}  (${p.n} launches)\n${paramText(seg.params)}`,
+          });
+          out += `<circle cx="${x(p.i)}" cy="${sy(p.v)}" r="3.5" fill="#111318" stroke="${col}" data-k="${k}"/>`;
+        }
+      }
+    });
+
+    const big = $('big');
+    big.innerHTML = out;
+    big.onmouseover = e => {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (k != null) $('tip').textContent = tips[+k].text;
+    };
+    big.onclick = e => {
+      const k = e.target.dataset && e.target.dataset.k;
+      if (k != null) window.open(COMMIT_URL + tips[+k].sha, '_blank', 'noopener');
+    };
+
+    $('legend').innerHTML = series.map((s, n) =>
+      `<span class="chip" style="border-color:${PALETTE[n % PALETTE.length]}">${esc(s.rom)} · ${esc(machineLabels.get(s.machine))}${series.length > 1 ? `<span class="chip-x" data-n="${n}" title="remove">✕</span>` : ''}</span>`).join('');
+    document.querySelectorAll('#legend [data-n]').forEach(el => el.onclick = () => { series.splice(+el.dataset.n, 1); drawBig(); });
+  }
+
+  gMachine.onchange = drawGrid;
+  metricSel.onchange = () => {
+    drawGrid();
+    if ($('detail').style.display === 'block') drawBig();
+  };
+
+  drawGrid();
+})();
+</script>
+</body>
+</html>
