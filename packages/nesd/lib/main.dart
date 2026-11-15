@@ -43,10 +43,16 @@ void main(List<String> arguments) async {
 
   if (!kIsWeb) {
     // Headless benchmark mode
-    final benchResult = await maybeRunBench();
+    final benchMarker = await readBenchmarkConfig();
 
-    if (benchResult != null) {
-      log.telemetry.emit(benchResult.logLine);
+    if (benchMarker != null) {
+      final results = runBenchmarks(benchMarker);
+
+      for (final result in results) {
+        log.telemetry.emit(result.logLine);
+      }
+
+      log.telemetry.emit('$benchDoneLine count=${results.length}');
 
       exit(0);
     }
