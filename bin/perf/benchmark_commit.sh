@@ -36,7 +36,7 @@ if [ -z "$rev" ]; then
   rev="origin/main"
 fi
 
-machine="${NESD_PERF_MACHINE:-bud-mbp}"
+machine="${NESD_PERF_MACHINE:-machine}"
 timeout_seconds="${NESD_PERF_TIMEOUT:-900}"
 runs="${NESD_PERF_RUNS:-$(suite_runs)}"
 root="$(git rev-parse --show-toplevel)"
