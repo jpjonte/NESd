@@ -1,13 +1,11 @@
-// Perf suite runner under flutter_test to ensure dart:ui availability.
-//
 // Suite mode (runs bin/perf/suite.json):
 //   fvm flutter test bin/perf/bench_test.dart
 //
-// Single-ROM mode (skips suite.json, benches one ROM):
+// Single-ROM mode:
 //   NESD_BENCH_ROM=roms/test/scanline/scanline.nes \
 //     fvm flutter test bin/perf/bench_test.dart
 //
-// Single-ROM env vars: NESD_BENCH_ROM (required to enable this mode),
+// Single-ROM env vars:
 // NESD_BENCH_FRAMES (default 240), NESD_BENCH_WARMUP (default 60),
 // NESD_BENCH_RUNS (default 6), NESD_BENCH_LABEL (default ROM filename).
 
@@ -83,16 +81,15 @@ Future<void> _appendResults(List<Map<String, dynamic>> results) async {
 
   await Directory(_workspacePath('bin/perf/results')).create(recursive: true);
 
-  // append runs to JSONL only (one consolidated artifact)
   File(
-    _workspacePath('bin/perf/results/results.jsonl'),
+    _workspacePath('bin/perf/results/jit.jsonl'),
   ).writeAsStringSync('${results.map(jsonEncode).join('\n')}\n', mode: .append);
 
   final median = _median(results.map((r) => r['fps'] as num).toList());
 
   // ignore: avoid_print
   print(
-    'Appended ${results.length} runs to bin/perf/results/results.jsonl; '
+    'Appended ${results.length} runs to bin/perf/results/jit.jsonl - '
     'median fps=$median',
   );
 }
