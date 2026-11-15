@@ -10,9 +10,6 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-/// `NesDatabase`'s default constructor loads an asset bundle XML; the
-/// bench never needs database entries (standard iNES headers suffice),
-/// so this stub keeps the measurement path free of asset IO.
 class const _BenchDatabase() implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => null;
@@ -21,7 +18,40 @@ class const _BenchDatabase() implements NesDatabase {
   Future<void> get ready => .value();
 }
 
+const benchDoneLine = 'NESD_BENCH_DONE';
+
+class const BenchmarkConfig({
+  required final List<({String label, String romPath})> entries,
+  required final int frames,
+  required final int warmupFrames,
+}) {
+  factory fromJson(Map<String, dynamic> json, {required String benchDir}) {
+    final entries = switch (json['suite']) {
+      final List<dynamic> suite => [
+        for (final entry in suite.cast<Map<String, dynamic>>())
+          (
+            label: entry['label'] as String,
+            romPath: p.join(benchDir, entry['rom'] as String),
+          ),
+      ],
+      _ => [
+        (
+          label: p.basenameWithoutExtension(json['rom'] as String),
+          romPath: p.join(benchDir, json['rom'] as String),
+        ),
+      ],
+    };
+
+    return BenchmarkConfig(
+      entries: entries,
+      frames: (json['frames'] as num?)?.toInt() ?? 3000,
+      warmupFrames: (json['warmup'] as num?)?.toInt() ?? 60,
+    );
+  }
+}
+
 class const BenchResult({
+  required final String label,
   required final String rom,
   required final int frames,
   required final int medianUs,
@@ -29,25 +59,28 @@ class const BenchResult({
   required final double flatoutFps,
 }) {
   String get logLine =>
-      'NESD_BENCH rom=$rom frames=$frames median_us=$medianUs '
-      'p90_us=$p90Us flatout_fps=${flatoutFps.toStringAsFixed(1)}';
+      'NESD_BENCH label=$label rom=$rom frames=$frames '
+      'median_us=$medianUs p90_us=$p90Us '
+      'flatout_fps=${flatoutFps.toStringAsFixed(1)}';
 }
 
-Future<BenchResult?> maybeRunBench() async {
+Future<BenchmarkConfig?> readBenchmarkConfig({Directory? baseDirectory}) async {
   final Directory base;
 
-  try {
-    base = Platform.isAndroid
-        ? (await getExternalStorageDirectory())!
-        : await getApplicationSupportDirectory();
-  } on Object {
-    return null;
+  if (baseDirectory case final directory?) {
+    base = directory;
+  } else {
+    try {
+      base = Platform.isAndroid
+          ? (await getExternalStorageDirectory())!
+          : await getApplicationSupportDirectory();
+    } on Object {
+      return null;
+    }
   }
 
-  /// Marker file (JSON: {"rom": "`<name in bench dir>`", "frames": N})
-  /// pushed via adb into the app's external files dir under bench/.
-  /// Deleted before the run so a crash cannot loop the bench.
-  final marker = File(p.join(base.path, 'bench', 'bench.json'));
+  final benchDir = p.join(base.path, 'bench');
+  final marker = File(p.join(benchDir, 'bench.json'));
 
   if (!marker.existsSync()) {
     return null;
@@ -57,24 +90,28 @@ Future<BenchResult?> maybeRunBench() async {
 
   marker.deleteSync();
 
-  final Map<String, dynamic> config;
-
   try {
-    config = jsonDecode(content) as Map<String, dynamic>;
+    return BenchmarkConfig.fromJson(
+      jsonDecode(content) as Map<String, dynamic>,
+      benchDir: benchDir,
+    );
   } on Object {
     return null;
   }
-
-  final romName = config['rom'] as String;
-  final frames = (config['frames'] as num?)?.toInt() ?? 3000;
-  final romPath = p.join(base.path, 'bench', romName);
-
-  return runBench(romPath: romPath, frames: frames, warmupFrames: 60);
 }
 
-/// Steps a directly-constructed NES synchronously (no isolate, no audio device,
-/// no pacing, rewind off, no cheats) and times each frame.
-BenchResult runBench({
+List<BenchResult> runBenchmarks(BenchmarkConfig marker) => [
+  for (final entry in marker.entries)
+    runBenchmark(
+      label: entry.label,
+      romPath: entry.romPath,
+      frames: marker.frames,
+      warmupFrames: marker.warmupFrames,
+    ),
+];
+
+BenchResult runBenchmark({
+  required String label,
   required String romPath,
   required int frames,
   required int warmupFrames,
@@ -119,6 +156,7 @@ BenchResult runBench({
   frameTimesUs.sort();
 
   return BenchResult(
+    label: label,
     rom: p.basename(romPath),
     frames: frames,
     medianUs: frameTimesUs[frames ~/ 2],
