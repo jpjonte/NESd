@@ -2,7 +2,11 @@ import 'package:binarize/binarize.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/apu/channel/dmc_channel_state.dart';
 
-DMCChannelState buildState({int rate = 428, int timer = 428}) {
+DMCChannelState buildState({
+  int rate = 428,
+  int timer = 428,
+  int? reloadPeriod,
+}) {
   return DMCChannelState(
     enabled: true,
     irqEnabled: true,
@@ -14,6 +18,7 @@ DMCChannelState buildState({int rate = 428, int timer = 428}) {
     bitsRemaining: 5,
     shiftRegister: 0x6c,
     timer: timer,
+    reloadPeriod: reloadPeriod ?? rate,
     level: 0x45,
     sampleAddress: 0xffc0,
     sampleLength: 4081,
@@ -35,6 +40,7 @@ void expectStatesEqual(DMCChannelState actual, DMCChannelState expected) {
   expect(actual.bitsRemaining, expected.bitsRemaining);
   expect(actual.shiftRegister, expected.shiftRegister);
   expect(actual.timer, expected.timer);
+  expect(actual.reloadPeriod, expected.reloadPeriod);
   expect(actual.level, expected.level);
   expect(actual.sampleAddress, expected.sampleAddress);
   expect(actual.sampleLength, expected.sampleLength);
@@ -45,14 +51,14 @@ void expectStatesEqual(DMCChannelState actual, DMCChannelState expected) {
 }
 
 void main() {
-  test('serialize writes version 1 and round-trips slow DMC rates', () {
-    final original = buildState();
+  test('serialize writes version 2 and round-trips the reload period', () {
+    final original = buildState(reloadPeriod: 54);
 
     final writer = Payload.write();
     original.serialize(writer);
     final bytes = binarize(writer);
 
-    expect(bytes[0], 1, reason: 'DMCChannelState version');
+    expect(bytes[0], 2, reason: 'DMCChannelState version');
 
     final decoded = DMCChannelState.deserialize(Payload.read(bytes));
 
@@ -87,4 +93,37 @@ void main() {
 
     expectStatesEqual(decoded, original);
   });
+
+  test(
+    'reads version 1 payloads with the reload period taken from the rate',
+    () {
+      final original = buildState(rate: 54, timer: 30);
+
+      final writer = Payload.write()
+        ..set(uint8, 1)
+        ..set(boolean, original.enabled)
+        ..set(boolean, original.irqEnabled)
+        ..set(boolean, original.interrupt)
+        ..set(boolean, original.loop)
+        ..set(boolean, original.silence)
+        ..set(uint8, original.buffer)
+        ..set(uint16, original.rate)
+        ..set(uint8, original.bitsRemaining)
+        ..set(uint8, original.shiftRegister)
+        ..set(uint16, original.timer)
+        ..set(uint8, original.level)
+        ..set(uint16, original.sampleAddress)
+        ..set(uint16, original.sampleLength)
+        ..set(uint16, original.address)
+        ..set(uint16, original.currentLength)
+        ..set(boolean, original.sampleLoaded)
+        ..set(boolean, original.startDma);
+
+      final decoded = DMCChannelState.deserialize(
+        Payload.read(binarize(writer)),
+      );
+
+      expectStatesEqual(decoded, original);
+    },
+  );
 }
