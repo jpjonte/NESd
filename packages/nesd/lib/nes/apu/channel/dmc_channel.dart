@@ -37,6 +37,8 @@ class DMCChannel {
 
   int timer = 0;
 
+  int reloadPeriod = 0;
+
   int level = 0;
 
   int sampleAddress = 0;
@@ -60,6 +62,7 @@ class DMCChannel {
     bitsRemaining: bitsRemaining,
     shiftRegister: shiftRegister,
     timer: timer,
+    reloadPeriod: reloadPeriod,
     level: level,
     sampleAddress: sampleAddress,
     sampleLength: sampleLength,
@@ -80,6 +83,7 @@ class DMCChannel {
     bitsRemaining = value.bitsRemaining;
     shiftRegister = value.shiftRegister;
     timer = value.timer;
+    reloadPeriod = value.reloadPeriod;
     level = value.level;
     sampleAddress = value.sampleAddress;
     sampleLength = value.sampleLength;
@@ -99,6 +103,7 @@ class DMCChannel {
     rate = dmcTable[0];
     level = 0;
     timer = 0;
+    reloadPeriod = rate;
     buffer = 0;
     bitsRemaining = 8;
     shiftRegister = 0;
@@ -115,6 +120,7 @@ class DMCChannel {
     } else {
       // reload one short so a tick lands exactly every [rate] CPU cycles
       timer = rate - 1;
+      reloadPeriod = rate;
 
       if (!silence) {
         final diff = shiftRegister.bit(0) == 1 ? 2 : -2;
@@ -180,6 +186,8 @@ class DMCChannel {
     loop = value.bit(6) == 1;
     rate = dmcTable[value & 0x0f];
 
+    _applyLateReload();
+
     if (!irqEnabled) {
       interrupt = false;
     }
@@ -224,6 +232,17 @@ class DMCChannel {
     }
 
     bus.stopDmcDma(reloadScheduledIn: _reloadIn);
+  }
+
+  void _applyLateReload() {
+    final elapsed = reloadPeriod - 1 - timer;
+
+    if (elapsed < 0 || elapsed > 1) {
+      return;
+    }
+
+    reloadPeriod = rate;
+    timer = rate - 1 - elapsed;
   }
 
   int get _reloadIn => bitsRemaining == 1 && sampleLoaded ? timer + 1 : 0;

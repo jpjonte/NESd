@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Fixed colors in vertically flipped 8x16 sprites
 - DMA reads now handle bus conflicts like real hardware
 - Improved DMC DMA accuracy
+- DMC sample rate changes take effect at the same moment as on real hardware
 - Improved PPU read/write timing
 - Improved sprite rendering accuracy
 
