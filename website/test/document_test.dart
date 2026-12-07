@@ -97,7 +97,7 @@ void main() {
     final content = SiteContent(
       release: _content.release,
       privacyMarkdown:
-          '# NESd Privacy Policy\n\n## The website (nesd.jpj.dev)\n\nText.\n',
+          '# NESd Privacy Policy\n\n## The website (nesd.app)\n\nText.\n',
     );
     final html = await renderHtml(
       App(content: content),
@@ -105,6 +105,6 @@ void main() {
       fullDocument: true,
     );
 
-    expect(html, contains('The website (nesd.jpj.dev)</h2>'));
+    expect(html, contains('The website (nesd.app)</h2>'));
   });
 }

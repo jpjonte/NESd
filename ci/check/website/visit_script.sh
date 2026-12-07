@@ -66,7 +66,7 @@ assert(run('nesd.example.org', '/', memoryStorage()).length === 0,
 
 // The first load of a page counts exactly once, via GoatCounter.
 const storage = memoryStorage();
-const added = run('nesd.jpj.dev', '/', storage);
+const added = run('nesd.app', '/', storage);
 
 assert(added.length === 1, 'the first load must count once');
 assert(added[0].tag === 'script', 'must append a script element');
@@ -77,17 +77,17 @@ assert(added[0].attrs['data-goatcounter'] === 'https://stats.jpj.dev/count',
   'must post to stats.jpj.dev/count');
 
 // A reload in the same tab does not count again.
-assert(run('nesd.jpj.dev', '/', storage).length === 0,
+assert(run('nesd.app', '/', storage).length === 0,
   'a reload must not count');
 
 // Another page in the same tab counts once.
-assert(run('nesd.jpj.dev', '/play/', storage).length === 1,
+assert(run('nesd.app', '/play/', storage).length === 1,
   'a new path must count');
-assert(run('nesd.jpj.dev', '/play/', storage).length === 0,
+assert(run('nesd.app', '/play/', storage).length === 0,
   'reloading the new path must not count');
 
 // Unavailable storage means no count at all.
-assert(run('nesd.jpj.dev', '/', throwingStorage).length === 0,
+assert(run('nesd.app', '/', throwingStorage).length === 0,
   'a storage failure must fail closed');
 
 console.log('visit_script check: ok');

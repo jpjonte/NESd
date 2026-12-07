@@ -37,7 +37,7 @@ directory.
 
 On the web version, imported ROM files, SRAM saves, save states, and
 thumbnails are stored in your browser's site storage (IndexedDB) for the
-site you're playing on (nesd.jpj.dev, or a self-hosted instance), on
+site you're playing on (nesd.app, or a self-hosted instance), on
 your own device. They are never uploaded anywhere. Clearing your
 browser's site data for that site removes all of it.
 
@@ -47,7 +47,7 @@ The web version is delivered over the network.
 Beyond that, NESd does not require network access, and your
 ROMs, saves, and other game data never leave your browser.
 
-## The website (nesd.jpj.dev)
+## The website (nesd.app)
 
 The website counts page views so I can see how many people visit it and
 how many open the in-browser version. The counter is

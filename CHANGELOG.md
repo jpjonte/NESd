@@ -21,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Settings export and import
 - Added support for CNROM with CHR-ROM copy protection (Mapper 185)
 
+### Changed
+- The website moved to https://nesd.app, and the web app to https://nesd.app/play/
+
 ### Fixed
 - Opening an invalid ROM while a game is running no longer ends that game without saving
 - Fixed battery save RAM for Namco 163

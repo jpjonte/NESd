@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:meta/meta.dart';
 import 'package:nesd_website/release.dart';
 
-const siteUrl = 'https://nesd.jpj.dev';
+const siteUrl = 'https://nesd.app';
 const siteTitle = 'NESd: A cycle-accurate NES emulator';
 const siteDescription =
     'NESd is a free and open-source NES emulator for macOS, Windows, Linux, '

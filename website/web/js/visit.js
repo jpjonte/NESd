@@ -1,5 +1,5 @@
 (function () {
-  if (location.hostname !== 'nesd.jpj.dev') {
+  if (location.hostname !== 'nesd.app') {
     return;
   }
 

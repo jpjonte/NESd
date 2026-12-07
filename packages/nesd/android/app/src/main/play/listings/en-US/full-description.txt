@@ -24,7 +24,7 @@ FEATURES
 • Built-in debugging tools: debugger, execution log and debug overlay
 
 NESd also runs on macOS, Windows, Linux and in your browser:
-https://nesd.jpj.dev
+https://nesd.app
 
 NESd is free and open source.
 Source, issues and releases: https://github.com/jpjonte/NESd
