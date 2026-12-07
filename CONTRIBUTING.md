@@ -149,7 +149,7 @@ inert worker.
 
 ## Website
 
-`website/` is a standalone Dart package that builds https://nesd.jpj.dev with [jaspr](https://jaspr.site) in static mode.
+`website/` is a standalone Dart package that builds https://nesd.app with [jaspr](https://jaspr.site) in static mode.
 CI builds and deploys it to GitHub Pages on every push to `main` and after each release.
 All commands run from `website/`:
 
@@ -157,7 +157,7 @@ All commands run from `website/`:
 fvm dart pub get
 tool/fetch_release.sh              # latest release → build/release.json (needs gh CLI)
 fvm dart run jaspr_cli:jaspr serve # check http://localhost:8080
-fvm dart run jaspr_cli:jaspr build --sitemap-domain https://nesd.jpj.dev
+fvm dart run jaspr_cli:jaspr build --sitemap-domain https://nesd.app
                                    # -> build/jaspr/, then tool/stage.sh → build/site/
 fvm dart test
 ```

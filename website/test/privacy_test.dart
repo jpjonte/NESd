@@ -17,7 +17,7 @@ void main() {
   });
 
   test('describes the website counter and its limits', () {
-    expect(policy, contains('## The website (nesd.jpj.dev)'));
+    expect(policy, contains('## The website (nesd.app)'));
     expect(policy, contains('GoatCounter'));
     expect(policy, contains('It does not record your IP address'));
     expect(policy, contains('Each page is counted once per browser tab'));

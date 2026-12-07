@@ -23,7 +23,7 @@ final _nestest = File('../../roms/test/nestest/nestest.nes').readAsBytesSync();
 final _romUrl = Uri.parse('https://example.com/roms/nestest.nes');
 
 Uri _page([String extra = '']) => Uri.parse(
-  'https://nesd.jpj.dev/play/'
+  'https://nesd.app/play/'
   '?rom=${Uri.encodeQueryComponent(_romUrl.toString())}$extra',
 );
 
@@ -152,7 +152,7 @@ void main() {
   testWidgets('an invalid link reports why without fetching', (tester) async {
     final h = await _start(
       tester,
-      page: Uri.parse('https://nesd.jpj.dev/play/?rom=file:///game.nes'),
+      page: Uri.parse('https://nesd.app/play/?rom=file:///game.nes'),
     );
 
     await h.r.waitUntil(() => h.toasts.isNotEmpty);

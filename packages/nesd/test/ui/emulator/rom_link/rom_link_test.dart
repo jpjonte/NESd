@@ -3,7 +3,7 @@ import 'package:nesd/exception/invalid_rom_link.dart';
 import 'package:nesd/ui/emulator/rom_link/rom_link.dart';
 
 void main() {
-  final page = Uri.parse('https://nesd.jpj.dev/play/');
+  final page = Uri.parse('https://nesd.app/play/');
 
   RomLink parse(String query) =>
       RomLink.fromPage(page.replace(query: query.isEmpty ? null : query));
@@ -20,13 +20,13 @@ void main() {
     test('resolves a relative path against the page', () {
       final link = parse('rom=library/game.nes');
 
-      expect(link.url, Uri.parse('https://nesd.jpj.dev/play/library/game.nes'));
+      expect(link.url, Uri.parse('https://nesd.app/play/library/game.nes'));
     });
 
     test('resolves a root-relative path against the origin', () {
       final link = parse('rom=/library/game.nes');
 
-      expect(link.url, Uri.parse('https://nesd.jpj.dev/library/game.nes'));
+      expect(link.url, Uri.parse('https://nesd.app/library/game.nes'));
     });
 
     test('decodes an encoded URL', () {
@@ -59,7 +59,7 @@ void main() {
     test('rejects schemes other than http and https', () {
       for (final rom in [
         'data:application/octet-stream;base64,AAAA',
-        'blob:https://nesd.jpj.dev/1234',
+        'blob:https://nesd.app/1234',
         'file:///roms/game.nes',
         'javascript:alert(1)',
       ]) {

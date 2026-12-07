@@ -1,5 +1,5 @@
 name: nesd_website
-description: The NESd website at nesd.jpj.dev, a static jaspr site.
+description: The NESd website at nesd.app, a static jaspr site.
 publish_to: none
 
 environment:

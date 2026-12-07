@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/jpjonte/NESd/actions/workflows/ci.yaml"><img src="https://img.shields.io/github/actions/workflow/status/jpjonte/NESd/ci.yaml" alt="CI status" /></a>
-<a href="https://nesd.jpj.dev/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fnesd.jpj.dev%2Fcoverage%2Fmain.json" alt="Coverage" /></a>
+<a href="https://nesd.app/"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fnesd.app%2Fcoverage%2Fmain.json" alt="Coverage" /></a>
 <a href="https://github.com/jpjonte/NESd/releases/latest"><img src="https://img.shields.io/github/v/release/jpjonte/NESd" alt="Release" /></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/jpjonte/NESd" alt="License" /></a>
 </p>
@@ -12,7 +12,7 @@
 A cycle-accurate NES emulator written in Dart and Flutter.
 Runs on macOS, Windows, Linux, Android, and on the web.
 
-**[▶ Play it in your browser](https://nesd.jpj.dev/play/)**, [Download a build](#installation) or visit [nesd.jpj.dev](https://nesd.jpj.dev).
+**[▶ Play it in your browser](https://nesd.app/play/)**, [Download a build](#installation) or visit [nesd.app](https://nesd.app).
 
 <p align="center">
     <a href="https://play.google.com/store/apps/details?id=dev.jpj.nesd"><img src="docs/google-play-badge.svg" alt="Get it on Google Play" height="60" /></a>
@@ -45,7 +45,7 @@ Nightly builds of `main` live in the
 
 ### Web
 
-Play at [https://nesd.jpj.dev/play/](https://nesd.jpj.dev/play/). It can be installed to the
+Play at [https://nesd.app/play/](https://nesd.app/play/). It can be installed to the
 home screen and works offline after the first visit. A self-hostable Docker image is
 also available (see [Self-hosting](#self-hosting) below).
 
@@ -277,7 +277,7 @@ Serve `index.html`, `flutter_bootstrap.js` and `sw.js` uncached.
 
 ### Link to a ROM
 
-Add a `rom` parameter to start with a ROM: `https://nesd.jpj.dev/play/?rom=https://example.com/game.nes`.
+Add a `rom` parameter to start with a ROM: `https://nesd.app/play/?rom=https://example.com/game.nes`.
 
 You can load `.nes`, `.zip` and `.7z` files up to 16 MB.
 
