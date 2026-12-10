@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cheat/cheat.dart';

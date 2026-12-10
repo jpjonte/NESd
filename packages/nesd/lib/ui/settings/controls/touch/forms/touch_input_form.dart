@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/dividers.dart';
 import 'package:nesd/ui/common/dropdown.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';

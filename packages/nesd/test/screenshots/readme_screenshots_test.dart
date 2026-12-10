@@ -13,8 +13,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';

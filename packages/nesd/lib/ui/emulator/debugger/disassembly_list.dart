@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide Accumulator;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' hide Accumulator;
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/nes/cpu/address_mode.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';

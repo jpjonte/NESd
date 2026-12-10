@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart' hide AboutDialog;
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart' hide AboutDialog;
 import 'package:nesd/ui/about/about_dialog.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/settings/navigation/settings_navigation.dart';

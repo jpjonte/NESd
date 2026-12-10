@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 import 'package:nesd/nes/debugger/debugger.dart';

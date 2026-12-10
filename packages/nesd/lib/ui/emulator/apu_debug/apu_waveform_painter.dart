@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Index to start drawing from: the first rising edge across the
 /// midpoint of [samples]' value range, searched within the first

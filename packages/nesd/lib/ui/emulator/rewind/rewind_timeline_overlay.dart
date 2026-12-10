@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/common/hints/input_hint_bar.dart';
 import 'package:nesd/ui/emulator/display_geometry.dart';

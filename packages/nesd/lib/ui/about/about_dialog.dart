@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart' as material show AboutDialog;
-import 'package:flutter/material.dart' hide AboutDialog;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' as material show AboutDialog;
+import 'package:material_ui/material_ui.dart' hide AboutDialog;
 import 'package:nesd/build_id.dart';
 import 'package:nesd/ui/about/package_info.dart';
 import 'package:nesd/ui/common/logo.dart';

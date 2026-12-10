@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 
 class const SegmentedSettingsTile<T>({

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/touch_input_form.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 

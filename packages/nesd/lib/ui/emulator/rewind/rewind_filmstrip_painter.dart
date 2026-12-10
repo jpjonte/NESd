@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 
 const rewindFilmstripRulerHeight = 24.0;

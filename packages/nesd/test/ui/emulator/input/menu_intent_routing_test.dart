@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart' hide Router;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' hide Router;
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';

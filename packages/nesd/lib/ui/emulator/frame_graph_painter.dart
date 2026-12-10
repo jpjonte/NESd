@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/frame_graph_history.dart';
 import 'package:nesd/ui/theme/base.dart';
 

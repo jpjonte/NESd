@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/outline_text.dart';
 import 'package:nesd/ui/theme/base.dart';
 import 'package:nesd/ui/toast/toaster.dart';

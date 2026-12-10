@@ -1,9 +1,9 @@
 // raw strings are used to avoid escaping backslashes in regexes
 // ignore_for_file: unnecessary_raw_strings
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 
 class const AddressDialog({
   required final String title,
