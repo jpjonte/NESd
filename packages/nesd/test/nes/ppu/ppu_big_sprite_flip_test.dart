@@ -38,7 +38,7 @@ void main() {
       }
 
       nes.ppu.oam.fillRange(0, 256, 0xff);
-      nes.ppu.oam.setAll(0, [9, 0, flipV ? 0x80 : 0x00, 64]);
+      nes.ppu.oam.setAll(0, [9, 0, if (flipV) 0x80 else 0x00, 64]);
 
       nes.bus
         ..cpuWrite(0x2000, 0x20) // 8x16 sprites

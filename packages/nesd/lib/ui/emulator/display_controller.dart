@@ -225,7 +225,6 @@ class DisplayFrameController({
     notifyListeners();
   }
 
-  // ignore: avoid_positional_boolean_parameters
   void setRunning(bool running) {
     if (running) {
       _startPresenting();

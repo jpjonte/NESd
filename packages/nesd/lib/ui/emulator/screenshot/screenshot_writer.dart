@@ -82,11 +82,7 @@ class const AndroidScreenshotWriter() {
 
 class const WebScreenshotWriter() {
   Future<String> write(String fileName, Uint8List png) async {
-    await FilePicker.saveFile(
-      bytes: png,
-      fileName: fileName,
-      type: FileType.image,
-    );
+    await FilePicker.saveFile(bytes: png, fileName: fileName);
 
     return 'Downloads';
   }

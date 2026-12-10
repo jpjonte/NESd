@@ -8,7 +8,6 @@ class const SettingsBackupActions() {
       FilePicker.saveFile(
         bytes: utf8.encode(contents),
         fileName: fileName,
-        type: FileType.custom,
         allowedExtensions: ['json'],
       );
 

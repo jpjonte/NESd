@@ -34,8 +34,6 @@ class ExecutionLogBackend({
     _subscription.cancel();
   }
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setEnabled(bool enabled) {
     _enabled = enabled;
     nes.cpu.executionLogEnabled = enabled;

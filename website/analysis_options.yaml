@@ -43,7 +43,6 @@ linter:
     no_adjacent_strings_in_list: true
     non_constant_identifier_names: true
     omit_local_variable_types: true
-    one_member_abstracts: true
     only_throw_errors: true
     overridden_fields: true
     parameter_assignments: true

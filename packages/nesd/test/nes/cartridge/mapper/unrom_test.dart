@@ -67,8 +67,9 @@ void main() {
 
       addTearDown(() => nes.on = false);
 
-      cartridge.reset();
-      cartridge.cpuWrite(0x8000, 5);
+      cartridge
+        ..reset()
+        ..cpuWrite(0x8000, 5);
 
       nes.softReset();
 

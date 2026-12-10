@@ -47,7 +47,6 @@ class const LogActions() {
       formatRecordsForExport(records, includeContext: includeContext),
     ),
     fileName: logExportFileName(DateTime.now()),
-    type: FileType.custom,
     allowedExtensions: ['log', 'txt'],
   );
 }

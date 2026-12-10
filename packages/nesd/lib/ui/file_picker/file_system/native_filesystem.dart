@@ -49,17 +49,19 @@ class NativeFilesystem extends Filesystem {
 
   @override
   Future<FilesystemFile?> chooseDirectory(String initialDirectory) async {
-    final result = await FilePicker.getDirectoryPath(
+    final uri = await FilePicker.pickDirectory(
       initialDirectory: initialDirectory,
     );
 
-    if (result == null) {
+    if (uri == null) {
       return null;
     }
 
+    final path = p.normalize(uri.toFilePath());
+
     return FilesystemFile(
-      path: result,
-      name: result,
+      path: path,
+      name: path,
       type: FilesystemFileType.directory,
     );
   }

@@ -229,18 +229,12 @@ class RemoteNes({
   void removeBreakpoint(int address) =>
       _send(RemoveBreakpointCommand(address: address));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setDebuggerActive(bool active) =>
       _send(SetDebuggerActiveCommand(active: active));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setExecutionLogEnabled(bool enabled) =>
       _send(SetExecutionLogEnabledCommand(enabled: enabled));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setApuDebugEnabled(bool enabled) =>
       _send(SetApuDebugEnabledCommand(enabled: enabled));
 

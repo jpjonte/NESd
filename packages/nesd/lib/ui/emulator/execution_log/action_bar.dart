@@ -44,7 +44,6 @@ class const WriteToFileButton({super.key}) extends ConsumerWidget {
         await FilePicker.saveFile(
           bytes: log.dumpAsBytes(),
           fileName: 'nesd.log',
-          type: FileType.custom,
           allowedExtensions: ['log', 'txt'],
         );
       },
