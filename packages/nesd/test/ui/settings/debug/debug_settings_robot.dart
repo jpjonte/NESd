@@ -6,9 +6,7 @@ import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../base_robot.dart';
 
-class DebugSettingsRobot extends BaseRobot {
-  DebugSettingsRobot(super.tester);
-
+class DebugSettingsRobot(super.tester) extends BaseRobot {
   void expectDebugSettingsFound() {
     expectOne(
       find.byWidgetPredicate(

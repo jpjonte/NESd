@@ -15,7 +15,7 @@ import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/gamepad_input.dart';
 import 'package:nesd/ui/settings/controls/input_combination.dart';
 
-class _MockInputMapper extends Mock implements GamepadInputMapper {}
+class _MockInputMapper extends Mock implements GamepadInputMapper;
 
 GamepadSlotRegistry _emptyRegistry() => GamepadSlotRegistry(
   directory: GamepadDeviceDirectory(lookup: () async => {}),

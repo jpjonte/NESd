@@ -6,11 +6,8 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class PixelAspectRatioDropdown extends HookConsumerWidget {
-  const PixelAspectRatioDropdown({this.expand = false, super.key});
-
-  final bool expand;
-
+class const PixelAspectRatioDropdown({final bool expand = false, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

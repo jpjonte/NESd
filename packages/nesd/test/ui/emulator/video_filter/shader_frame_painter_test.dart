@@ -115,9 +115,8 @@ Future<Uint8List> _paintFilterMode(
 
   final recorder = ui.PictureRecorder();
 
-  ui.Canvas(
-    recorder,
-  ).drawRect(ui.Offset.zero & outputSize, ui.Paint()..shader = shader);
+  ui.Canvas(recorder)
+      .drawRect(ui.Offset.zero & outputSize, ui.Paint()..shader = shader);
 
   final output = await recorder.endRecording().toImage(
     outputSize.width.toInt(),

@@ -5,7 +5,7 @@ import 'package:nesd/ui/emulator/frame_graph_history.dart';
 import 'package:nesd/ui/emulator/frame_graph_painter.dart';
 import 'package:nesd/ui/theme/base.dart';
 
-class _MockCanvas extends Mock implements Canvas {}
+class _MockCanvas extends Mock implements Canvas;
 
 const _height = 100.0;
 

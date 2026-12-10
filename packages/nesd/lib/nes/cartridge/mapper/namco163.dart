@@ -5,8 +5,8 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/namco163_state.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 
-class Namco163 extends Mapper {
-  Namco163(int subMapperId) : super(19, subMapperId);
+class Namco163(int subMapperId) extends Mapper {
+  this : super(19, subMapperId);
 
   @override
   String name = 'Namco 163';

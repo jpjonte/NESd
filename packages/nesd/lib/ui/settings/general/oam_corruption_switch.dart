@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class OamCorruptionSwitch extends ConsumerWidget {
-  const OamCorruptionSwitch({super.key});
-
+class const OamCorruptionSwitch({super.key}) extends ConsumerWidget {
   static const subtitle =
       'Glitches sprites when a game turns rendering off mid-frame, like the '
       'console does';

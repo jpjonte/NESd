@@ -8,11 +8,11 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
 const _file = FilesystemFile(
   path: '/roms/game.nes',
@@ -127,9 +127,8 @@ void main() {
       type: FilesystemFileType.file,
     );
 
-    when(
-      () => nes.identifyRom(archive),
-    ).thenThrow(TooManyRoms('/roms/pack.zip'));
+    when(() => nes.identifyRom(archive))
+        .thenThrow(TooManyRoms('/roms/pack.zip'));
 
     await toggler.toggle(archive);
 

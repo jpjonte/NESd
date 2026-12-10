@@ -1,18 +1,13 @@
 part of '../input_action.dart';
 
-class ControllerPress extends InputAction {
-  const ControllerPress(
-    this.controller,
-    this.button, {
-    required super.title,
-    required super.code,
-    this.turbo = false,
-  }) : super(toggleable: true);
-
-  final int controller;
-  final NesButton button;
-
-  final bool turbo;
+class const ControllerPress(
+  final int controller,
+  final NesButton button, {
+  required super.title,
+  required super.code,
+  final bool turbo = false,
+}) extends InputAction {
+  this : super(toggleable: true);
 }
 
 const controller1Up = ControllerPress(

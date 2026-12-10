@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class BorderSwitch extends ConsumerWidget {
-  const BorderSwitch({super.key});
-
+class const BorderSwitch({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

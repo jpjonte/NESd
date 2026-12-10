@@ -18,11 +18,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 /// Minimal battery-backed NROM with an idle loop and vectors at $c000.
 Uint8List _batteryRom() {
@@ -136,9 +136,8 @@ void main() {
       verify(() => toaster.send(captureAny())).captured.whereType<Toast>();
 
   test('stop() with a failing save still tears the emulator down', () async {
-    when(
-      () => romManager.save(any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.save(any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.stop();
 
@@ -153,9 +152,8 @@ void main() {
   });
 
   test('saveState surfaces storage failures as a toast', () async {
-    when(
-      () => romManager.saveState(any(), any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.saveState(1);
 
@@ -170,9 +168,8 @@ void main() {
   });
 
   test('loadState surfaces storage failures as a toast', () async {
-    when(
-      () => romManager.loadState(any(), any()),
-    ).thenThrow(NesdException('backend gone'));
+    when(() => romManager.loadState(any(), any()))
+        .thenThrow(NesdException('backend gone'));
 
     await controller.loadState(1);
 

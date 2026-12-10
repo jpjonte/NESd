@@ -8,8 +8,8 @@ import 'package:nesd/nes/cartridge/mapper/fme7_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 
-class FME7 extends Mapper {
-  FME7() : super(69);
+class FME7() extends Mapper {
+  this : super(69);
 
   @override
   String name = 'Sunsoft FME-7';

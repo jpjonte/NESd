@@ -91,10 +91,8 @@ const _gamepads = {
 
 Overscan _overscanFor(String rom) => _overscan[rom] ?? const Overscan();
 
-class _PinnedTimeStorage implements StorageFilesystem {
-  _PinnedTimeStorage(this._inner);
-
-  final StorageFilesystem _inner;
+class _PinnedTimeStorage(final StorageFilesystem _inner)
+    implements StorageFilesystem {
   final _modified = <String, DateTime>{};
 
   static final _start = DateTime(2026, 9, 6, 12);

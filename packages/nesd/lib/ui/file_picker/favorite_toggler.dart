@@ -29,17 +29,11 @@ FavoriteToggler favoriteToggler(Ref ref) => FavoriteToggler(
   toaster: ref.watch(toasterProvider),
 );
 
-class FavoriteToggler {
-  FavoriteToggler({
-    required this.nesController,
-    required this.settingsController,
-    required this.toaster,
-  });
-
-  final NesController nesController;
-  final SettingsController settingsController;
-  final Toaster toaster;
-
+class FavoriteToggler({
+  required final NesController nesController,
+  required final SettingsController settingsController,
+  required final Toaster toaster,
+}) {
   Future<void> toggle(FilesystemFile file) async {
     final existing = _favoriteAt(settingsController.favoriteRoms, file.path);
 

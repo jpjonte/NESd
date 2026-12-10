@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class UpscalingFilterSwitch extends StatelessWidget {
-  const UpscalingFilterSwitch({super.key});
-
+class const UpscalingFilterSwitch({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _VideoFilterSwitch(
@@ -17,9 +15,7 @@ class UpscalingFilterSwitch extends StatelessWidget {
   }
 }
 
-class SmoothingFilterSwitch extends StatelessWidget {
-  const SmoothingFilterSwitch({super.key});
-
+class const SmoothingFilterSwitch({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _VideoFilterSwitch(
@@ -29,9 +25,7 @@ class SmoothingFilterSwitch extends StatelessWidget {
   }
 }
 
-class CrtFilterSwitch extends StatelessWidget {
-  const CrtFilterSwitch({super.key});
-
+class const CrtFilterSwitch({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const _VideoFilterSwitch(
@@ -41,12 +35,10 @@ class CrtFilterSwitch extends StatelessWidget {
   }
 }
 
-class _VideoFilterSwitch extends ConsumerWidget {
-  const _VideoFilterSwitch({required this.filter, required this.title});
-
-  final VideoFilter filter;
-  final String title;
-
+class const _VideoFilterSwitch({
+  required final VideoFilter filter,
+  required final String title,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final enabled = ref.watch(

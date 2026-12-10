@@ -14,19 +14,12 @@ import 'package:nesd/ui/settings/search/settings_search.dart';
 import 'package:nesd/ui/settings/search/settings_search_field.dart';
 import 'package:nesd/ui/settings/search/settings_search_results.dart';
 
-class SettingsCategoryList extends HookConsumerWidget {
-  const SettingsCategoryList({
-    required this.initialFocus,
-    required this.onSelectCategory,
-    required this.onSelectEntry,
-    super.key,
-  });
-
-  final SettingsCategory initialFocus;
-
-  final ValueChanged<SettingsCategory> onSelectCategory;
-  final ValueChanged<SettingsEntryLocation> onSelectEntry;
-
+class const SettingsCategoryList({
+  required final SettingsCategory initialFocus,
+  required final ValueChanged<SettingsCategory> onSelectCategory,
+  required final ValueChanged<SettingsEntryLocation> onSelectEntry,
+  super.key,
+}) extends HookConsumerWidget {
   static Key rowKey(SettingsCategory category) =>
       Key('settings-row-${category.name}');
 
@@ -141,18 +134,12 @@ class SettingsCategoryList extends HookConsumerWidget {
   }
 }
 
-class _CategoryRow extends HookWidget {
-  const _CategoryRow({
-    required this.category,
-    required this.focusNode,
-    required this.onTap,
-    super.key,
-  });
-
-  final SettingsCategory category;
-  final FocusNode focusNode;
-  final VoidCallback onTap;
-
+class const _CategoryRow({
+  required final SettingsCategory category,
+  required final FocusNode focusNode,
+  required final VoidCallback onTap,
+  super.key,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final focused = useState(false);

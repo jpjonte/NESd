@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/emulator_painters.dart';
 
-class _MockCanvas extends Mock implements Canvas {}
+class _MockCanvas extends Mock implements Canvas;
 
 EmulatorOverlayPainter _painter({
   bool paused = true,

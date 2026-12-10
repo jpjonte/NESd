@@ -2,24 +2,22 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class VRC24State extends MapperState {
-  const VRC24State({
-    required super.id,
-    required this.prgBanks,
-    required this.chrBanks,
-    required this.mirroring,
-    required this.swapMode,
-    required this.workRamEnabled,
-    required this.latch,
-    required this.irqLatch,
-    required this.irqCounter,
-    required this.irqPrescaler,
-    required this.irqEnabled,
-    required this.irqEnableAfterAck,
-    required this.irqCycleMode,
-  });
-
-  factory VRC24State.deserialize(PayloadReader reader, int id) {
+class const VRC24State({
+  required super.id,
+  required final List<int> prgBanks,
+  required final List<int> chrBanks,
+  required final int mirroring,
+  required final bool swapMode,
+  required final bool workRamEnabled,
+  required final int latch,
+  required final int irqLatch,
+  required final int irqCounter,
+  required final int irqPrescaler,
+  required final bool irqEnabled,
+  required final bool irqEnableAfterAck,
+  required final bool irqCycleMode,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader, int id) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -28,7 +26,7 @@ class VRC24State extends MapperState {
     };
   }
 
-  factory VRC24State._version0(PayloadReader reader, int id) {
+  factory _version0(PayloadReader reader, int id) {
     return VRC24State(
       id: id,
       prgBanks: [for (var i = 0; i < 2; i++) reader.get(uint8)],
@@ -45,26 +43,6 @@ class VRC24State extends MapperState {
       irqCycleMode: reader.get(boolean),
     );
   }
-
-  final List<int> prgBanks;
-
-  final List<int> chrBanks;
-
-  final int mirroring;
-
-  final bool swapMode;
-
-  final bool workRamEnabled;
-
-  final int latch;
-
-  final int irqLatch;
-  final int irqCounter;
-  final int irqPrescaler;
-
-  final bool irqEnabled;
-  final bool irqEnableAfterAck;
-  final bool irqCycleMode;
 
   @override
   void serialize(PayloadWriter writer) {

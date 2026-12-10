@@ -19,31 +19,23 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockFilesystem extends Mock implements Filesystem {}
+class _MockFilesystem extends Mock implements Filesystem;
 
-class _SpySink extends LogSink {
-  _SpySink({this.emitsAtOriginOnly = false});
-
-  @override
-  final bool emitsAtOriginOnly;
-
+class _SpySink({@override final bool emitsAtOriginOnly = false})
+    extends LogSink {
   final List<LogRecord> received = [];
 
   @override
   void add(LogRecord record) => received.add(record);
 }
 
-class _Harness {
-  _Harness._({required this.handle});
-
-  final FakeNesIsolateHandle handle;
-
+class _Harness._({required final FakeNesIsolateHandle handle}) {
   static Future<_Harness> load() async {
     final container = ProviderContainer();
     addTearDown(container.dispose);

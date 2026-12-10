@@ -14,8 +14,9 @@ import 'package:nesd/ui/emulator/nes_palette_provider.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-typedef RepaintFrame =
-    Future<RepaintFrameResponse?> Function(Uint32List palette);
+typedef RepaintFrame = Future<RepaintFrameResponse?> Function(
+  Uint32List palette,
+);
 
 final paletteRepaintProvider = Provider<RepaintFrame?>((ref) {
   final nes = ref.watch(nesStateProvider);
@@ -116,9 +117,7 @@ class PaletteFrameRenderer extends ChangeNotifier {
   }
 }
 
-class PaletteFramePreview extends HookConsumerWidget {
-  const PaletteFramePreview({super.key});
-
+class const PaletteFramePreview({super.key}) extends HookConsumerWidget {
   static const imageKey = Key('paletteFramePreviewImage');
 
   static const previewKey = Key('paletteFramePreview');

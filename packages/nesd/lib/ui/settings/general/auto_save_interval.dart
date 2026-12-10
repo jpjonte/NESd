@@ -6,9 +6,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class AutoSaveInterval extends HookConsumerWidget {
-  const AutoSaveInterval({super.key});
-
+class const AutoSaveInterval({super.key}) extends HookConsumerWidget {
   static const subtitle = 'Minutes between auto saves';
 
   @override

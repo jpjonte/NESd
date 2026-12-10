@@ -4,9 +4,9 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'nesd_texture_method_channel.dart';
 
-abstract class NesdTexturePlatform extends PlatformInterface {
+abstract class NesdTexturePlatform() extends PlatformInterface {
   /// Constructs a NesdTexturePlatform.
-  NesdTexturePlatform() : super(token: _token);
+  this : super(token: _token);
 
   static final Object _token = Object();
 

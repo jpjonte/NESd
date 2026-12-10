@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class SwapDutyCyclesSwitch extends ConsumerWidget {
-  const SwapDutyCyclesSwitch({super.key});
-
+class const SwapDutyCyclesSwitch({super.key}) extends ConsumerWidget {
   static const subtitle =
       'Swaps the pulse channels’ duty cycles, like on many Famiclones';
 

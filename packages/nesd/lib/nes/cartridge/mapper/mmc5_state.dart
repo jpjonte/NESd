@@ -4,49 +4,47 @@ import 'package:nesd/nes/apu/expansion/mmc5_audio_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc5.dart';
 
-class MMC5State extends MapperState {
-  const MMC5State({
-    required this.prgBankMode,
-    required this.prgRamProtect1,
-    required this.prgRamProtect2,
-    required this.prgRegisters,
-    required this.chrBankMode,
-    required this.chrRegisters,
-    required this.exram,
-    required this.filledNametable,
-    required this.lastChrAddress,
-    required this.chrPageHigh,
-    required this.nametables,
-    required this.fillModeTile,
-    required this.fillModeColor,
-    required this.lastPpuAddress,
-    required this.ppuIdleCountdown,
-    required this.ppuInFrame,
-    required this.ppuNtReadCount,
-    required this.scanline,
-    required this.irqTargetScanline,
-    required this.irqEnabled,
-    required this.irqPending,
-    required this.multiplicand,
-    required this.multiplier,
-    required this.tileCounter,
-    required this.lastExtraChr,
-    required this.splitEnabled,
-    required this.splitActive,
-    required this.splitSide,
-    required this.splitTile,
-    required this.splitTileAddress,
-    required this.splitScroll,
-    required this.splitBank,
-    required this.extendedRamMode,
-    required this.extendedAttributeOffset,
-    required this.extendedAttributeFetchCountdown,
-    required this.extendedAttributeChrBank,
-    required this.audioState,
-    super.id = 5,
-  });
-
-  factory MMC5State.deserialize(PayloadReader reader) {
+class const MMC5State({
+  required final int prgBankMode,
+  required final int prgRamProtect1,
+  required final int prgRamProtect2,
+  required final List<int> prgRegisters,
+  required final int chrBankMode,
+  required final List<int> chrRegisters,
+  required final Uint8List exram,
+  required final Uint8List filledNametable,
+  required final int lastChrAddress,
+  required final int chrPageHigh,
+  required final int nametables,
+  required final int fillModeTile,
+  required final int fillModeColor,
+  required final int lastPpuAddress,
+  required final int ppuIdleCountdown,
+  required final bool ppuInFrame,
+  required final int ppuNtReadCount,
+  required final int scanline,
+  required final int irqTargetScanline,
+  required final bool irqEnabled,
+  required final bool irqPending,
+  required final int multiplicand,
+  required final int multiplier,
+  required final int tileCounter,
+  required final bool lastExtraChr,
+  required final bool splitEnabled,
+  required final bool splitActive,
+  required final SplitSide splitSide,
+  required final int splitTile,
+  required final int splitTileAddress,
+  required final int splitScroll,
+  required final int splitBank,
+  required final int extendedRamMode,
+  required final int extendedAttributeOffset,
+  required final int extendedAttributeFetchCountdown,
+  required final int extendedAttributeChrBank,
+  required final Mmc5AudioState audioState,
+  super.id = 5,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -57,7 +55,7 @@ class MMC5State extends MapperState {
     };
   }
 
-  factory MMC5State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return MMC5State(
       prgBankMode: reader.get(uint8),
       prgRamProtect1: reader.get(uint8),
@@ -99,7 +97,7 @@ class MMC5State extends MapperState {
     );
   }
 
-  factory MMC5State._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return MMC5State(
       prgBankMode: reader.get(uint8),
       prgRamProtect1: reader.get(uint8),
@@ -141,7 +139,7 @@ class MMC5State extends MapperState {
     );
   }
 
-  factory MMC5State._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return MMC5State(
       prgBankMode: reader.get(uint8),
       prgRamProtect1: reader.get(uint8),
@@ -182,63 +180,6 @@ class MMC5State extends MapperState {
       audioState: Mmc5AudioState.deserialize(reader),
     );
   }
-
-  final int prgBankMode;
-
-  final int prgRamProtect1;
-  final int prgRamProtect2;
-
-  final List<int> prgRegisters;
-
-  final int chrBankMode;
-
-  final List<int> chrRegisters;
-
-  final Uint8List exram;
-
-  final Uint8List filledNametable;
-
-  final int lastChrAddress;
-
-  final int chrPageHigh;
-
-  final int nametables;
-
-  final int fillModeTile;
-  final int fillModeColor;
-
-  final int lastPpuAddress;
-
-  final int ppuIdleCountdown;
-  final bool ppuInFrame;
-  final int ppuNtReadCount;
-  final int scanline;
-
-  final int irqTargetScanline;
-  final bool irqEnabled;
-  final bool irqPending;
-
-  final int multiplicand;
-  final int multiplier;
-
-  final int tileCounter;
-
-  final bool lastExtraChr;
-
-  final bool splitEnabled;
-  final bool splitActive;
-  final SplitSide splitSide;
-  final int splitTile;
-  final int splitTileAddress;
-  final int splitScroll;
-  final int splitBank;
-
-  final int extendedRamMode;
-  final int extendedAttributeOffset;
-  final int extendedAttributeFetchCountdown;
-  final int extendedAttributeChrBank;
-
-  final Mmc5AudioState audioState;
 
   @override
   void serialize(PayloadWriter writer) {

@@ -17,28 +17,23 @@ import 'package:nesd/nes/nes.dart';
 /// Reacts to the same [NesEvent]s but emits state via the [onState] and
 /// [onBreakpoints] callbacks instead of a Riverpod notifier, so it can run
 /// inside an isolate without a `WidgetRef`.
-class DebuggerBackend {
-  DebuggerBackend({
-    required this.nes,
-    required this.eventBus,
-    required this.disassembler,
-    required this.onState,
-    required this.onBreakpoints,
-    required List<Breakpoint> initialBreakpoints,
-  }) {
+class DebuggerBackend({
+  required final NES nes,
+  required final EventBus eventBus,
+  required final DisassemblerInterface disassembler,
+  required final void Function(DebuggerState state, Uint8List cpuMemory)
+  onState,
+  required final void Function(String romHash, List<Breakpoint> breakpoints)
+  onBreakpoints,
+  required List<Breakpoint> initialBreakpoints,
+}) {
+  this {
     nes.breakpoints = initialBreakpoints;
 
     _state = DebuggerState(breakpoints: initialBreakpoints);
 
     _subscription = eventBus.stream.listen(_handleEvent);
   }
-
-  final NES nes;
-  final EventBus eventBus;
-  final DisassemblerInterface disassembler;
-  final void Function(DebuggerState state, Uint8List cpuMemory) onState;
-  final void Function(String romHash, List<Breakpoint> breakpoints)
-  onBreakpoints;
 
   late final StreamSubscription<NesEvent> _subscription;
 

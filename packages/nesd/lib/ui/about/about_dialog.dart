@@ -7,9 +7,7 @@ import 'package:nesd/ui/common/logo.dart';
 import 'package:nesd/ui/theme/base.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class AboutDialog extends ConsumerWidget {
-  const AboutDialog({super.key});
-
+class const AboutDialog({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final packageInfo = ref.watch(packageInfoProvider);

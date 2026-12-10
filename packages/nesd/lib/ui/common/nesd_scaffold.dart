@@ -6,24 +6,14 @@ import 'package:nesd/ui/emulator/emulator_active.dart';
 import 'package:nesd/ui/emulator/input/keyboard/keyboard_input_handler.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 
-class NesdScaffold extends ConsumerWidget {
-  const NesdScaffold({
-    this.appBar,
-    this.backgroundColor,
-    this.body,
-    this.hints = const [],
-    this.hintColor,
-    super.key,
-  });
-
-  final PreferredSizeWidget? appBar;
-  final Color? backgroundColor;
-  final Widget? body;
-
-  final List<InputHint> hints;
-
-  final Color? hintColor;
-
+class const NesdScaffold({
+  final PreferredSizeWidget? appBar,
+  final Color? backgroundColor,
+  final Widget? body,
+  final List<InputHint> hints = const [],
+  final Color? hintColor,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final keyboardInputHandler = ref.watch(keyboardInputHandlerProvider);

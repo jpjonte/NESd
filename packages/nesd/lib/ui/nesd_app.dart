@@ -20,9 +20,7 @@ import 'package:nesd/ui/toast/toaster.dart';
 final startupWarningProvider = Provider<String?>((ref) => null);
 
 /// Holds the long-lived services alive for the whole app lifetime.
-class NesdApp extends ConsumerStatefulWidget {
-  const NesdApp({super.key});
-
+class const NesdApp({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<NesdApp> createState() => _NesdAppState();
 }
@@ -57,9 +55,7 @@ class _NesdAppState extends ConsumerState<NesdApp> {
   }
 }
 
-class _NesdMaterialApp extends ConsumerWidget {
-  const _NesdMaterialApp();
-
+class const _NesdMaterialApp() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final observer = ref.watch(nesdRouterObserverProvider);

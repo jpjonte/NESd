@@ -1,9 +1,5 @@
-class NesdException implements Exception {
-  NesdException(this.message, {this.previous});
-
-  final String message;
-  final Exception? previous;
-
+class NesdException(final String message, {final Exception? previous})
+    implements Exception {
   @override
   String toString() => message;
 }

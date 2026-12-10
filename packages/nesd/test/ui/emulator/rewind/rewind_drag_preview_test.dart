@@ -19,7 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../robot.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 Future<ui.Image> _solidImage() {
   final completer = Completer<ui.Image>();

@@ -5,11 +5,7 @@ import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02_state.dart';
 
 /// Drives the EEPROM's I2C inputs like the CPU would through the mapper's
 /// serial port register.
-class _I2CMaster {
-  _I2CMaster(this.eeprom);
-
-  final Eeprom24C02 eeprom;
-
+class _I2CMaster(final Eeprom24C02 eeprom) {
   void start() {
     eeprom
       ..input(0, 1)

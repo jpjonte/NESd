@@ -34,16 +34,13 @@ FilesystemFile? archiveParent(String path) {
 }
 
 @immutable
-class ArchiveEntryInfo {
-  const ArchiveEntryInfo({required this.name, required this.isDirectory});
+class const ArchiveEntryInfo({
+  required final String name,
+  required final bool isDirectory,
+});
 
-  final String name;
-  final bool isDirectory;
-}
-
-abstract class ArchiveFilesystem extends Filesystem {
-  ArchiveFilesystem({required this.path});
-
+abstract class ArchiveFilesystem({required final String path})
+    extends Filesystem {
   static Future<ArchiveFilesystem> open({
     required String path,
     required Uint8List data,
@@ -58,8 +55,6 @@ abstract class ArchiveFilesystem extends Filesystem {
 
     throw UnsupportedFileType(fileExtension(path));
   }
-
-  final String path;
 
   List<ArchiveEntryInfo> get entries;
 

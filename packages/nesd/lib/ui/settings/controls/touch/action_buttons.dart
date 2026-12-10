@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class ActionButtons extends ConsumerWidget {
-  const ActionButtons({required this.orientation, super.key});
-
-  final Orientation orientation;
-
+class const ActionButtons({required final Orientation orientation, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(touchEditorStateProvider.notifier);

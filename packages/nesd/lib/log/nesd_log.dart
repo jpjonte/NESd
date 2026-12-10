@@ -3,23 +3,17 @@ import 'package:nesd/log/log_level.dart';
 import 'package:nesd/log/log_record.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class NesdLog {
-  NesdLog({
-    List<LogSink> sinks = const [],
-    this.minimumLevel = LogLevel.info,
-    this.isolate,
-  }) : _sinks = [...sinks];
-
+class NesdLog({
+  List<LogSink> sinks = const [],
+  var LogLevel minimumLevel = LogLevel.info,
+  final String? isolate,
+}) {
   static NesdLog instance = NesdLog();
 
   // ignore: use_setters_to_change_properties
   static void install(NesdLog log) => instance = log;
 
-  final List<LogSink> _sinks;
-
-  LogLevel minimumLevel;
-
-  final String? isolate;
+  final List<LogSink> _sinks = [...sinks];
 
   late final ChannelLog app = ChannelLog(this, LogChannel.app);
   late final ChannelLog rom = ChannelLog(this, LogChannel.rom);
@@ -80,12 +74,7 @@ class NesdLog {
   }
 }
 
-class ChannelLog {
-  const ChannelLog(this._log, this.channel);
-
-  final NesdLog _log;
-  final LogChannel channel;
-
+class const ChannelLog(final NesdLog _log, final LogChannel channel) {
   void debug(
     String message, {
     Map<String, Object?>? context,
@@ -140,11 +129,7 @@ class ChannelLog {
   }
 }
 
-class TelemetryLog {
-  const TelemetryLog(this._log);
-
-  final NesdLog _log;
-
+class const TelemetryLog(final NesdLog _log) {
   void emit(String line) => _log.add(
     LogRecord(
       time: DateTime.now(),

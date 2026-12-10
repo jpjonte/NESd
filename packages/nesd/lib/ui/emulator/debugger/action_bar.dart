@@ -12,11 +12,10 @@ import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/theme/base.dart';
 
-class ActionBar extends StatelessWidget {
-  const ActionBar({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const ActionBar({
+  required final ScrollController scrollController,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -43,9 +42,7 @@ class ActionBar extends StatelessWidget {
   }
 }
 
-class ResumeButton extends ConsumerWidget {
-  const ResumeButton({super.key});
-
+class const ResumeButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.read(nesControllerProvider);
@@ -59,9 +56,7 @@ class ResumeButton extends ConsumerWidget {
   }
 }
 
-class PauseButton extends ConsumerWidget {
-  const PauseButton({super.key});
-
+class const PauseButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.read(nesControllerProvider);
@@ -75,9 +70,7 @@ class PauseButton extends ConsumerWidget {
   }
 }
 
-class StepIntoButton extends ConsumerWidget {
-  const StepIntoButton({super.key});
-
+class const StepIntoButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.read(nesControllerProvider);
@@ -91,9 +84,7 @@ class StepIntoButton extends ConsumerWidget {
   }
 }
 
-class StepOverButton extends ConsumerWidget {
-  const StepOverButton({super.key});
-
+class const StepOverButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.read(nesControllerProvider);
@@ -107,9 +98,7 @@ class StepOverButton extends ConsumerWidget {
   }
 }
 
-class StepOutButton extends ConsumerWidget {
-  const StepOutButton({super.key});
-
+class const StepOutButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.read(nesControllerProvider);
@@ -125,9 +114,7 @@ class StepOutButton extends ConsumerWidget {
   }
 }
 
-class RunToAddressButton extends ConsumerWidget {
-  const RunToAddressButton({super.key});
-
+class const RunToAddressButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -153,11 +140,10 @@ class RunToAddressButton extends ConsumerWidget {
   }
 }
 
-class GoToPcButton extends ConsumerWidget {
-  const GoToPcButton({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const GoToPcButton({
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.read(debuggerProvider);
@@ -179,11 +165,10 @@ class GoToPcButton extends ConsumerWidget {
   }
 }
 
-class GoToAddressButton extends ConsumerWidget {
-  const GoToAddressButton({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const GoToAddressButton({
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.read(debuggerProvider);
@@ -209,11 +194,10 @@ class GoToAddressButton extends ConsumerWidget {
   }
 }
 
-class BreakpointListButton extends StatelessWidget {
-  const BreakpointListButton({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const BreakpointListButton({
+  required final ScrollController scrollController,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
@@ -229,9 +213,7 @@ class BreakpointListButton extends StatelessWidget {
   }
 }
 
-class OpenExecutionLogButton extends ConsumerWidget {
-  const OpenExecutionLogButton({super.key});
-
+class const OpenExecutionLogButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final open = ref.watch(

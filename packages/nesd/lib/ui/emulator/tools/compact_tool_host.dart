@@ -12,9 +12,7 @@ import 'package:nesd/ui/emulator/tools/tool_host_hints.dart';
 import 'package:nesd/ui/emulator/tools/tool_widgets.dart';
 import 'package:nesd/ui/theme/dark.dart';
 
-class CompactToolHost extends HookConsumerWidget {
-  const CompactToolHost({super.key});
-
+class const CompactToolHost({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final openTools = ref.watch(emulatorToolsControllerProvider);

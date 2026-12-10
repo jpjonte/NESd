@@ -12,11 +12,10 @@ import 'package:nesd/nes/debugger/debugger.dart';
 import 'package:nesd/nes/debugger/debugger_state.dart';
 import 'package:nesd/ui/emulator/debugger/debugger_widget.dart';
 
-class BreakpointDialog extends ConsumerWidget {
-  const BreakpointDialog({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const BreakpointDialog({
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debuggerState = ref.watch(debuggerStateProvider);
@@ -60,16 +59,11 @@ class BreakpointDialog extends ConsumerWidget {
   }
 }
 
-class BreakpointRow extends ConsumerWidget {
-  const BreakpointRow({
-    required this.breakpoint,
-    required this.scrollController,
-    super.key,
-  });
-
-  final Breakpoint breakpoint;
-  final ScrollController scrollController;
-
+class const BreakpointRow({
+  required final Breakpoint breakpoint,
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -151,9 +145,7 @@ class BreakpointRow extends ConsumerWidget {
   }
 }
 
-class AddBreakpointWidget extends HookConsumerWidget {
-  const AddBreakpointWidget({super.key});
-
+class const AddBreakpointWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);

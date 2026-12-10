@@ -17,9 +17,7 @@ part 'palette_import_button.g.dart';
 @riverpod
 PickFile palettePicker(Ref ref) => FilePicker.pickFile;
 
-class PaletteImportButton extends ConsumerWidget {
-  const PaletteImportButton({super.key});
-
+class const PaletteImportButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(

@@ -4,9 +4,9 @@ import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/input/zapper.dart';
 import 'package:nesd/nes/ppu/ppu.dart';
 
-class MockBus extends Mock implements Bus {}
+class MockBus extends Mock implements Bus;
 
-class MockPPU extends Mock implements PPU {}
+class MockPPU extends Mock implements PPU;
 
 void main() {
   group('Zapper', () {

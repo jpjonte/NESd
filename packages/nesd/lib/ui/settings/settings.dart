@@ -137,7 +137,7 @@ Map<String, dynamic> gamepadSlotsToJson(Map<int, GamepadDeviceKey> slots) => {
 
 @freezed
 sealed class Settings with _$Settings {
-  factory Settings({
+  factory({
     @Default(1.0) double volume,
     @Default(false) bool lowPassFilter,
     @Default(false) bool swapDutyCycles,
@@ -204,8 +204,7 @@ sealed class Settings with _$Settings {
     @Default(ScreenshotMode.raw) ScreenshotMode screenshotMode,
   }) = _Settings;
 
-  factory Settings.fromJson(Map<String, dynamic> json) =>
-      _$SettingsFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$SettingsFromJson(json);
 }
 
 extension SettingsPaletteSelection on Settings {

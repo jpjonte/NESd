@@ -3,16 +3,8 @@ import 'dart:typed_data';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper185_state.dart';
 
-class Mapper185 extends Mapper {
-  Mapper185(int subMapperId)
-    : _enablingChipSelect = switch (subMapperId) {
-        4 => 0,
-        5 => 1,
-        6 => 2,
-        7 => 3,
-        _ => null,
-      },
-      super(185, subMapperId);
+class Mapper185(int subMapperId) extends Mapper {
+  this : super(185, subMapperId);
 
   static final _unmapped = Uint8List(0);
 
@@ -20,7 +12,13 @@ class Mapper185 extends Mapper {
 
   static const _openBus = 0xff;
 
-  final int? _enablingChipSelect;
+  final int? _enablingChipSelect = switch (subMapperId) {
+    4 => 0,
+    5 => 1,
+    6 => 2,
+    7 => 3,
+    _ => null,
+  };
 
   int _latch = 0;
   int _disabledReads = 0;

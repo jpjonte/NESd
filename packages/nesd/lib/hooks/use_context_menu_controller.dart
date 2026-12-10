@@ -8,11 +8,10 @@ ContextMenuController useContextMenuController({
   return use(_ContextMenuControllerHook(onRemove: onRemove, keys: keys));
 }
 
-class _ContextMenuControllerHook extends Hook<ContextMenuController> {
-  const _ContextMenuControllerHook({required this.onRemove, super.keys});
-
-  final VoidCallback? onRemove;
-
+class const _ContextMenuControllerHook({
+  required final VoidCallback? onRemove,
+  super.keys,
+}) extends Hook<ContextMenuController> {
   @override
   HookState<ContextMenuController, Hook<ContextMenuController>> createState() =>
       _ContextMenuControllerHookState();

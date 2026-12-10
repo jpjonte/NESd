@@ -108,17 +108,15 @@ class NesdAudioProcessor extends AudioWorkletProcessor {
 registerProcessor('nesd-audio', NesdAudioProcessor);
 ''';
 
-class NesdAudio implements NesdAudioBackend {
-  NesdAudio._({required int capacity, required this._nullDevice})
-    : _queue = WebAudioQueue(capacity: capacity);
-
+class NesdAudio._({required int capacity, required final bool _nullDevice})
+    implements NesdAudioBackend {
   /// Opens a playback stream of f32 samples: an AudioWorklet where the
   /// browser provides one (secure contexts only), scheduled buffers
   /// everywhere else.
   ///
   /// [channels] is ignored, both paths render mono. [worklet] false skips
   /// the worklet even where it is available.
-  factory NesdAudio.open({
+  factory open({
     required int sampleRate,
     required int channels,
     required int bufferSamples,
@@ -138,8 +136,7 @@ class NesdAudio implements NesdAudioBackend {
   /// Ignored on web.
   static String? libraryPath;
 
-  final WebAudioQueue _queue;
-  final bool _nullDevice;
+  final WebAudioQueue _queue = WebAudioQueue(capacity: capacity);
   final List<Float32List> _preInit = [];
 
   /// Replaces the worklet path entirely once set.

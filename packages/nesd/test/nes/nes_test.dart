@@ -10,9 +10,8 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import '../test_roms/rom_robot.dart';
 import '../ui/mocks.dart';
 
-class _ThrowingNes extends NES {
-  _ThrowingNes({required super.cartridge, required super.eventBus});
-
+class _ThrowingNes({required super.cartridge, required super.eventBus})
+    extends NES {
   @override
   void step() => throw StateError('unexpected emulation error');
 }

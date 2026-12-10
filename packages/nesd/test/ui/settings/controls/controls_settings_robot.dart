@@ -8,9 +8,7 @@ import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../base_robot.dart';
 
-class ControlsSettingsRobot extends BaseRobot {
-  ControlsSettingsRobot(super.tester);
-
+class ControlsSettingsRobot(super.tester) extends BaseRobot {
   void expectControlsSettingsFound() {
     expectOne(
       find.byWidgetPredicate(

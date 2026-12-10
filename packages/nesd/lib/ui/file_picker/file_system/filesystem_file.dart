@@ -9,23 +9,14 @@ DateTime? _modifiedFromJson(Object? json) =>
 
 @JsonSerializable()
 @immutable
-class FilesystemFile {
-  const FilesystemFile({
-    required this.path,
-    required this.name,
-    required this.type,
-    this.modified,
-  });
-
-  final String path;
-  final String name;
-  final FilesystemFileType type;
-
+class const FilesystemFile({
+  required final String path,
+  required final String name,
+  required final FilesystemFileType type,
   @JsonKey(fromJson: _modifiedFromJson, includeToJson: false)
-  final DateTime? modified;
-
-  factory FilesystemFile.fromJson(Map<String, dynamic> json) =>
-      _$FilesystemFileFromJson(json);
+  final DateTime? modified,
+}) {
+  factory fromJson(Map<String, dynamic> json) => _$FilesystemFileFromJson(json);
 
   Map<String, dynamic> toJson() => _$FilesystemFileToJson(this);
 

@@ -29,16 +29,15 @@ import 'package:nesd/util/wait.dart';
 
 const scrubStepBudget = 96;
 
-class NES {
-  NES({
-    required Cartridge cartridge,
-    required this.eventBus,
-    this.governor = const PacingGovernor(),
-    this.audioFillProbe,
-    Stopwatch? clock,
-    this._sleep = wait,
-  }) : _clock = clock ?? Stopwatch(),
-       bus = Bus(cartridge) {
+class NES({
+  required Cartridge cartridge,
+  required final EventBus eventBus,
+  var PacingGovernor governor = const PacingGovernor(),
+  final AudioFillProbe? audioFillProbe,
+  Stopwatch? clock,
+  final Future<void> Function(Duration duration) _sleep = wait,
+}) {
+  this {
     bus
       ..cpu = cpu
       ..ppu = ppu
@@ -54,15 +53,10 @@ class NES {
     ppu.extendedPalette = cartridge.mapper.hasExtendedPalette;
   }
 
-  final Bus bus;
+  final Bus bus = Bus(cartridge);
   late final CPU cpu = CPU(eventBus: eventBus, bus: bus);
   late final PPU ppu = PPU(bus);
   late final APU apu = APU(bus);
-
-  final EventBus eventBus;
-
-  PacingGovernor governor;
-  final AudioFillProbe? audioFillProbe;
 
   bool on = false;
   bool running = false;
@@ -312,9 +306,7 @@ class NES {
 
   Region? _region;
 
-  final Stopwatch _clock;
-
-  final Future<void> Function(Duration duration) _sleep;
+  final Stopwatch _clock = clock ?? Stopwatch();
 
   /// Marked when a frame's sleep ends; measures pure work time per frame
   /// (the governor input).

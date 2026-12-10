@@ -49,11 +49,7 @@ final _bindings = [
   _gamepad(openMenu, GamepadButton.start),
 ];
 
-class _FixedRecentInput extends RecentInputMethod {
-  _FixedRecentInput(this.value);
-
-  final RecentInput value;
-
+class _FixedRecentInput(final RecentInput value) extends RecentInputMethod {
   @override
   RecentInput build() => value;
 }

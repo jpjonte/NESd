@@ -12,9 +12,7 @@ import 'package:nesd/ui/settings/backup/settings_backup_actions.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class ExportSettingsButton extends ConsumerWidget {
-  const ExportSettingsButton({super.key});
-
+class const ExportSettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(
@@ -50,9 +48,7 @@ class ExportSettingsButton extends ConsumerWidget {
   }
 }
 
-class ImportSettingsButton extends ConsumerWidget {
-  const ImportSettingsButton({super.key});
-
+class const ImportSettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(
@@ -131,9 +127,7 @@ class ImportSettingsButton extends ConsumerWidget {
   }
 }
 
-class ResetSettingsButton extends HookConsumerWidget {
-  const ResetSettingsButton({super.key});
-
+class const ResetSettingsButton({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final focused = useState(false);

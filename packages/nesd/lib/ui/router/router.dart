@@ -26,11 +26,8 @@ final routerProvider = ChangeNotifierProvider(
 );
 
 /// Redirects to the main menu when no emulator is running.
-class NesRunningGuard extends AutoRouteGuard {
-  NesRunningGuard({required this.isNesRunning});
-
-  final bool Function() isNesRunning;
-
+class NesRunningGuard({required final bool Function() isNesRunning})
+    extends AutoRouteGuard {
   @override
   void onNavigation(NavigationResolver resolver, StackRouter router) {
     if (isNesRunning()) {
@@ -49,13 +46,10 @@ class NesRunningGuard extends AutoRouteGuard {
 }
 
 @AutoRouterConfig(replaceInRouteName: 'Screen,Route')
-class Router extends RootStackRouter {
-  Router({bool Function()? isNesRunning})
-    : _nesRunningGuard = NesRunningGuard(
-        isNesRunning: isNesRunning ?? (() => false),
-      );
-
-  final NesRunningGuard _nesRunningGuard;
+class Router({bool Function()? isNesRunning}) extends RootStackRouter {
+  final NesRunningGuard _nesRunningGuard = NesRunningGuard(
+    isNesRunning: isNesRunning ?? (() => false),
+  );
 
   @override
   late final List<AutoRoute> routes = [

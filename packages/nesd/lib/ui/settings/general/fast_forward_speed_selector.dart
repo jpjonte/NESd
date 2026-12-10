@@ -14,9 +14,7 @@ extension on FastForwardSpeed {
   };
 }
 
-class FastForwardSpeedSelector extends ConsumerWidget {
-  const FastForwardSpeedSelector({super.key});
-
+class const FastForwardSpeedSelector({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

@@ -1,6 +1,10 @@
 import 'package:collection/collection.dart';
 
-enum EmulatorTool {
+enum EmulatorTool(
+  final String title, {
+  required final double contentWidth,
+  required final double minHeight,
+}) {
   display('Display', contentWidth: _standardToolWidth, minHeight: 526),
   audio('Audio', contentWidth: _standardToolWidth, minHeight: 240),
   tileViewer('Tile Viewer', contentWidth: _standardToolWidth, minHeight: 480),
@@ -16,18 +20,6 @@ enum EmulatorTool {
     contentWidth: executionLogWidth,
     minHeight: 400,
   );
-
-  const EmulatorTool(
-    this.title, {
-    required this.contentWidth,
-    required this.minHeight,
-  });
-
-  final String title;
-
-  final double contentWidth;
-
-  final double minHeight;
 
   bool get requiresDebugger => switch (this) {
     EmulatorTool.debugger ||

@@ -39,15 +39,11 @@ enum CpuMemoryType { prgRom, prgRam, prgSaveRam }
 
 enum PpuMemoryType { chrRom, chrRam, nametable }
 
-enum MemoryAccess {
+enum MemoryAccess(final int value) {
   none(0),
   read(1),
   write(2),
-  readWrite(3);
-
-  const MemoryAccess(this.value);
-
-  final int value;
+  readWrite(3),
 }
 
 const _cpuBlockAddressWidth = 10;
@@ -60,26 +56,17 @@ const _ppuBlockSize = 1 << _ppuBlockAddressWidth;
 const _ppuBlockMask = _ppuBlockSize - 1;
 const _ppuBlockCount = 0x4000 ~/ _ppuBlockSize;
 
-class MemoryMapping {
-  MemoryMapping({
-    required this.source,
-    required this.offset,
-    this.access = MemoryAccess.read,
-  }) : readable = (access.value & MemoryAccess.read.value) != 0,
-       writable = (access.value & MemoryAccess.write.value) != 0;
-
-  final Uint8List source;
-  final int offset;
-  final MemoryAccess access;
-
-  final bool readable;
-  final bool writable;
+class MemoryMapping({
+  required final Uint8List source,
+  required final int offset,
+  final MemoryAccess access = MemoryAccess.read,
+}) {
+  final bool readable = (access.value & MemoryAccess.read.value) != 0;
+  final bool writable = (access.value & MemoryAccess.write.value) != 0;
 }
 
-abstract class Mapper {
-  Mapper(this.id, [this.subMapperId = 0]);
-
-  factory Mapper.fromId(int mapperId, int subMapperId, int prgSaveRamSize) {
+abstract class Mapper(final int id, [final int subMapperId = 0]) {
+  factory fromId(int mapperId, int subMapperId, int prgSaveRamSize) {
     return switch (mapperId) {
       0 => NROM(),
       1 => MMC1(),
@@ -112,9 +99,6 @@ abstract class Mapper {
       _ => throw UnsupportedMapper(mapperId, subMapperId),
     };
   }
-
-  final int id;
-  final int subMapperId;
 
   late final Bus bus;
 

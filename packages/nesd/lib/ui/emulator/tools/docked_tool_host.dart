@@ -11,9 +11,7 @@ import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_host_hints.dart';
 import 'package:nesd/ui/emulator/tools/tool_widgets.dart';
 
-class DockedToolHost extends HookConsumerWidget {
-  const DockedToolHost({super.key});
-
+class const DockedToolHost({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scrollController = useScrollController();

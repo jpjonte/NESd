@@ -107,9 +107,7 @@ Future<void> _waitUntil(
   );
 }
 
-class _FeatureGraphic extends StatelessWidget {
-  const _FeatureGraphic();
-
+class const _FeatureGraphic() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(

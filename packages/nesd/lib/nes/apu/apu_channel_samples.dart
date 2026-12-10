@@ -7,26 +7,18 @@ import 'dart:typed_data';
 /// `sampleIndex` indexes every one of them.
 ///
 /// Values are raw channel outputs, not normalized.
-class ApuChannelSamples {
-  ApuChannelSamples(int length, [int expansionLanes = 0])
-    : pulse1 = Uint8List(length),
-      pulse2 = Uint8List(length),
-      triangle = Uint8List(length),
-      noise = Uint8List(length),
-      dmc = Uint8List(length),
-      expansion = List.generate(
-        expansionLanes,
-        (_) => Uint8List(length),
-        growable: false,
-      );
+class ApuChannelSamples(int length, [int expansionLanes = 0]) {
+  final Uint8List pulse1 = Uint8List(length);
+  final Uint8List pulse2 = Uint8List(length);
+  final Uint8List triangle = Uint8List(length);
+  final Uint8List noise = Uint8List(length);
+  final Uint8List dmc = Uint8List(length);
 
-  final Uint8List pulse1;
-  final Uint8List pulse2;
-  final Uint8List triangle;
-  final Uint8List noise;
-  final Uint8List dmc;
-
-  final List<Uint8List> expansion;
+  final List<Uint8List> expansion = List.generate(
+    expansionLanes,
+    (_) => Uint8List(length),
+    growable: false,
+  );
 
   /// Capacity of every buffer, so consumers can bounds-check instead of
   /// assuming agreement with `APU.sampleBuffer`.

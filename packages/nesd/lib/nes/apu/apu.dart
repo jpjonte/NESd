@@ -20,11 +20,7 @@ const palCpuFrequency = 1662607;
 
 const apuSampleRate = 48000;
 
-class APU {
-  APU(this.bus);
-
-  final Bus bus;
-
+class APU(final Bus bus) {
   int cycles = 0;
 
   int sampleIndex = 0;

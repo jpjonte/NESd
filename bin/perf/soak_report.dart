@@ -16,21 +16,13 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
-class Sample {
-  const Sample({
-    required this.ts,
-    required this.exhaust,
-    required this.full,
-    required this.fillMin,
-    required this.fillMax,
-  });
-
-  final int ts;
-  final int exhaust;
-  final int full;
-  final int fillMin;
-  final int fillMax;
-}
+class const Sample({
+  required final int ts,
+  required final int exhaust,
+  required final int full,
+  required final int fillMin,
+  required final int fillMax,
+});
 
 typedef PcmFindings = ({
   int zeroRuns,

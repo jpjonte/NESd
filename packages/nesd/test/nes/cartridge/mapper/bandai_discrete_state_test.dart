@@ -46,9 +46,9 @@ void main() {
 
       original.serialize(writer);
 
-      final decoded =
-          MapperState.deserialize(Payload.read(binarize(writer)))
-              as BandaiDiscreteState;
+      final decoded = MapperState.deserialize(
+        Payload.read(binarize(writer)),
+      ) as BandaiDiscreteState;
 
       expect(decoded.id, 70);
       expect(decoded.prgBank, 9);

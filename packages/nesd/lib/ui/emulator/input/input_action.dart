@@ -11,13 +11,11 @@ part 'action/state.dart';
 part 'action/tools.dart';
 part 'action/ui.dart';
 
-sealed class InputAction {
-  const InputAction({
-    required this.title,
-    required this.code,
-    this.toggleable = false,
-  });
-
+sealed class const InputAction({
+  required final String title,
+  required final String code,
+  final bool toggleable = false,
+}) {
   static InputAction? fromCode(String? code) {
     if (code == null) {
       return null;
@@ -27,10 +25,6 @@ sealed class InputAction {
   }
 
   static String? toJson(InputAction? action) => action?.code;
-
-  final String title;
-  final String code;
-  final bool toggleable;
 
   @override
   String toString() => title;

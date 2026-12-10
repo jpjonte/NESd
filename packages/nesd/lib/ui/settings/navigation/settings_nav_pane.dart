@@ -8,25 +8,15 @@ import 'package:nesd/ui/settings/search/settings_search.dart';
 import 'package:nesd/ui/settings/search/settings_search_field.dart';
 import 'package:nesd/ui/settings/search/settings_search_results.dart';
 
-class SettingsNavPane extends ConsumerWidget {
-  const SettingsNavPane({
-    required this.categoryFocusNodes,
-    required this.onSelectCategory,
-    required this.onSelectSection,
-    required this.onSelectEntry,
-    this.resultsFocusNode,
-    super.key,
-  });
-
-  final Map<SettingsCategory, FocusNode> categoryFocusNodes;
-
-  final FocusNode? resultsFocusNode;
-
-  final ValueChanged<SettingsCategory> onSelectCategory;
-  final void Function(SettingsCategory category, String sectionId)
-  onSelectSection;
-  final ValueChanged<SettingsEntryLocation> onSelectEntry;
-
+class const SettingsNavPane({
+  required final Map<SettingsCategory, FocusNode> categoryFocusNodes,
+  required final ValueChanged<SettingsCategory> onSelectCategory,
+  required final void Function(SettingsCategory category, String sectionId)
+  onSelectSection,
+  required final ValueChanged<SettingsEntryLocation> onSelectEntry,
+  final FocusNode? resultsFocusNode,
+  super.key,
+}) extends ConsumerWidget {
   static const width = 240.0;
 
   static Key itemKey(SettingsCategory category) =>
@@ -113,24 +103,15 @@ class SettingsNavPane extends ConsumerWidget {
   }
 }
 
-class SettingsNavItem extends StatelessWidget {
-  const SettingsNavItem({
-    required this.title,
-    required this.onTap,
-    this.icon,
-    this.selected = false,
-    this.indent = false,
-    this.focusNode,
-    super.key,
-  });
-
-  final String title;
-  final VoidCallback onTap;
-  final IconData? icon;
-  final bool selected;
-  final bool indent;
-  final FocusNode? focusNode;
-
+class const SettingsNavItem({
+  required final String title,
+  required final VoidCallback onTap,
+  final IconData? icon,
+  final bool selected = false,
+  final bool indent = false,
+  final FocusNode? focusNode,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FocusOnHover(

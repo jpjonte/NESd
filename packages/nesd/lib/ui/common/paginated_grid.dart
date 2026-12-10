@@ -11,22 +11,13 @@ import 'package:nesd/ui/emulator/input/intents.dart';
 
 const _gutterWidth = 40.0;
 
-class PaginatedGrid extends HookConsumerWidget {
-  const PaginatedGrid({
-    this.tileWidth = gameTileWidth,
-    this.tileHeight = gameTileHeight,
-    this.children = const [],
-    this.controller,
-    super.key,
-  });
-
-  final List<Widget> children;
-
-  final PaginatedGridController? controller;
-
-  final double tileWidth;
-  final double tileHeight;
-
+class const PaginatedGrid({
+  final double tileWidth = gameTileWidth,
+  final double tileHeight = gameTileHeight,
+  final List<Widget> children = const [],
+  final PaginatedGridController? controller,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ownController = usePaginatedGridController();
@@ -126,17 +117,11 @@ class PaginatedGrid extends HookConsumerWidget {
   }
 }
 
-class PaginatedGridActions extends StatelessWidget {
-  const PaginatedGridActions({
-    required this.controller,
-    required this.child,
-    super.key,
-  });
-
-  final PaginatedGridController controller;
-
-  final Widget child;
-
+class const PaginatedGridActions({
+  required final PaginatedGridController controller,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Actions(
     actions: {

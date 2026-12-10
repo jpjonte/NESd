@@ -2,41 +2,41 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3_state.dart';
 
-class Mapper176State extends MMC3State {
-  const Mapper176State({
-    required super.register,
-    required super.r0,
-    required super.r1,
-    required super.r2,
-    required super.r3,
-    required super.r4,
-    required super.r5,
-    required super.r6,
-    required super.r7,
-    required super.prgBankMode,
-    required super.chrBankMode,
-    required super.mirroring,
-    required super.irqCounter,
-    required super.irqLatch,
-    required super.irqReload,
-    required super.irqEnabled,
-    required super.a12LowStart,
-    required this.bank8,
-    required this.bank9,
-    required this.bank10,
-    required this.bank11,
-    required this.mode,
-    required this.prgBaseLsb,
-    required this.prgBaseMsb,
-    required this.chrBaseLsb,
-    required this.chrBaseMsb,
-    required this.extendedRegister,
-    required this.unromLatch,
-    required this.cnromLatch,
-    required this.solderPad,
-  }) : super(id: 176);
+class const Mapper176State({
+  required super.register,
+  required super.r0,
+  required super.r1,
+  required super.r2,
+  required super.r3,
+  required super.r4,
+  required super.r5,
+  required super.r6,
+  required super.r7,
+  required super.prgBankMode,
+  required super.chrBankMode,
+  required super.mirroring,
+  required super.irqCounter,
+  required super.irqLatch,
+  required super.irqReload,
+  required super.irqEnabled,
+  required super.a12LowStart,
+  required final int bank8,
+  required final int bank9,
+  required final int bank10,
+  required final int bank11,
+  required final int mode,
+  required final int prgBaseLsb,
+  required final int prgBaseMsb,
+  required final int chrBaseLsb,
+  required final int chrBaseMsb,
+  required final int extendedRegister,
+  required final int unromLatch,
+  required final int cnromLatch,
+  required final int solderPad,
+}) extends MMC3State {
+  this : super(id: 176);
 
-  factory Mapper176State.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final mmc3 = MMC3State.deserialize(reader);
 
     final version = reader.get(uint8);
@@ -78,23 +78,6 @@ class Mapper176State extends MMC3State {
       solderPad: reader.get(uint8),
     );
   }
-
-  final int bank8;
-  final int bank9;
-  final int bank10;
-  final int bank11;
-
-  final int mode;
-  final int prgBaseLsb;
-  final int prgBaseMsb;
-  final int chrBaseLsb;
-  final int chrBaseMsb;
-  final int extendedRegister;
-
-  final int unromLatch;
-  final int cnromLatch;
-
-  final int solderPad;
 
   @override
   void serialize(PayloadWriter writer) {

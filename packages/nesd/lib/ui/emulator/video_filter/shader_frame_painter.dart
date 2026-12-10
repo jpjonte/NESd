@@ -4,20 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 
-class ShaderFramePainter extends CustomPainter {
-  ShaderFramePainter({
-    required this.image,
-    required this.shader,
-    required this.parameters,
-    required this.sourceRect,
-  });
-
-  final ui.Image image;
-  final ui.FragmentShader shader;
-  final List<double> parameters;
-
-  final Rect sourceRect;
-
+class ShaderFramePainter({
+  required final ui.Image image,
+  required final ui.FragmentShader shader,
+  required final List<double> parameters,
+  required final Rect sourceRect,
+}) extends CustomPainter {
   final Paint _backgroundPaint = Paint()..color = Colors.black;
   late final Paint _framePaint = Paint()..shader = shader;
 

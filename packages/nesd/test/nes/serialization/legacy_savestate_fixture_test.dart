@@ -37,9 +37,8 @@ void main() {
   });
 
   test('pre-widening mid-tile fixture loads and replays identically', () {
-    final bytes = File(
-      'test/fixtures/prewiden_midtile.state',
-    ).readAsBytesSync();
+    final bytes = File('test/fixtures/prewiden_midtile.state')
+        .readAsBytesSync();
 
     final robot = RomRobot(_romPath);
 

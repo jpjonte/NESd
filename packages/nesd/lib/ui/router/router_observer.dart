@@ -26,11 +26,8 @@ NesdRouterObserver nesdRouterObserver(Ref ref) =>
 /// `didChangeTop` is the only navigator callback whose route is guaranteed to
 /// be the one on screen, and the navigator fires it for every change of the
 /// topmost route.
-class NesdRouterObserver extends NavigatorObserver {
-  NesdRouterObserver(this._currentRoute);
-
-  final CurrentRoute _currentRoute;
-
+class NesdRouterObserver(final CurrentRoute _currentRoute)
+    extends NavigatorObserver {
   @override
   void didChangeTop(Route topRoute, Route? previousTopRoute) {
     scheduleMicrotask(() => _currentRoute.update(topRoute.settings.name));

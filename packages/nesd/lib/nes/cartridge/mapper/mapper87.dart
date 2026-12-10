@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper87_state.dart';
 
-class Mapper87 extends Mapper {
-  Mapper87() : super(87);
+class Mapper87() extends Mapper {
+  this : super(87);
 
   @override
   String get name => 'J87';

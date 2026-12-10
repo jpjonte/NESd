@@ -11,9 +11,11 @@ import 'package:nesd/ui/emulator/input/gamepad/gamepad_device_directory.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_input_mapper.dart';
 import 'package:nesd/ui/emulator/input/input_method.dart';
 
-class _Tracker {
-  _Tracker._(this._tester, this._events, this._container);
-
+class _Tracker._(
+  final WidgetTester _tester,
+  final StreamController<GamepadEvent> _events,
+  final ProviderContainer _container,
+) {
   static Future<_Tracker> start(
     WidgetTester tester,
     TargetPlatform platform,
@@ -45,10 +47,6 @@ class _Tracker {
 
     return tracker;
   }
-
-  final WidgetTester _tester;
-  final StreamController<GamepadEvent> _events;
-  final ProviderContainer _container;
 
   RecentInput get recent => _container.read(recentInputMethodProvider);
 

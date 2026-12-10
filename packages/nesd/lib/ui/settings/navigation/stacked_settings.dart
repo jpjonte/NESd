@@ -7,9 +7,7 @@ import 'package:nesd/ui/settings/navigation/settings_category_page.dart';
 import 'package:nesd/ui/settings/navigation/settings_navigation.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
-class StackedSettings extends HookConsumerWidget {
-  const StackedSettings({super.key});
-
+class const StackedSettings({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final category = ref.watch(

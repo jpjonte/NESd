@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class RemoveSpriteLimitSwitch extends ConsumerWidget {
-  const RemoveSpriteLimitSwitch({super.key});
-
+class const RemoveSpriteLimitSwitch({super.key}) extends ConsumerWidget {
   static const subtitle =
       'Remove the limit of 8 sprites per line, reducing flicker ';
 

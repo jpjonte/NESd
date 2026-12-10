@@ -7,11 +7,8 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/graphics/scaling.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class ScalingDropdown extends HookConsumerWidget {
-  const ScalingDropdown({this.expand = false, super.key});
-
-  final bool expand;
-
+class const ScalingDropdown({final bool expand = false, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

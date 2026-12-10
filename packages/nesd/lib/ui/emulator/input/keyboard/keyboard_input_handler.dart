@@ -61,15 +61,13 @@ KeyboardInputHandler keyboardInputHandler(Ref ref) {
   return handler;
 }
 
-class KeyboardInputHandler {
-  KeyboardInputHandler({
-    required Bindings bindings,
-    required this.actionStream,
-  }) {
+class KeyboardInputHandler({
+  required Bindings bindings,
+  required final ActionStream actionStream,
+}) {
+  this {
     _bindings = _buildBindingMap(bindings);
   }
-
-  final ActionStream actionStream;
 
   late final KeyMap _bindings;
 

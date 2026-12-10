@@ -1,9 +1,7 @@
 import 'dart:math';
 
-class RingBuffer<T, S extends List<T>> {
-  RingBuffer({required this.buffer}) : size = buffer.length;
-
-  final S buffer;
+class RingBuffer<T, S extends List<T>>({required final S buffer}) {
+  this : size = buffer.length;
 
   late final int size;
 

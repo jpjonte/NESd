@@ -7,48 +7,20 @@ import 'package:flutter/foundation.dart';
 import 'package:nesd/exception/nesd_exception.dart';
 
 typedef _CompressBound = int Function(int inputSize);
-typedef _Compress =
-    int Function(
-      Pointer<Uint8> src,
-      Pointer<Uint8> dst,
-      int srcSize,
-      int dstCapacity,
-    );
-typedef _Decompress =
-    int Function(
-      Pointer<Uint8> src,
-      Pointer<Uint8> dst,
-      int compressedSize,
-      int dstCapacity,
-    );
+typedef _Compress = int Function(
+  Pointer<Uint8> src,
+  Pointer<Uint8> dst,
+  int srcSize,
+  int dstCapacity,
+);
+typedef _Decompress = int Function(
+  Pointer<Uint8> src,
+  Pointer<Uint8> dst,
+  int compressedSize,
+  int dstCapacity,
+);
 
-class Lz4 {
-  Lz4._(DynamicLibrary library)
-    : _compressBound = library
-          .lookupFunction<Int32 Function(Int32 inputSize), _CompressBound>(
-            'LZ4_compressBound',
-          ),
-      _compress = library
-          .lookupFunction<
-            Int32 Function(
-              Pointer<Uint8> src,
-              Pointer<Uint8> dst,
-              Int32 srcSize,
-              Int32 dstCapacity,
-            ),
-            _Compress
-          >('LZ4_compress_default'),
-      _decompress = library
-          .lookupFunction<
-            Int32 Function(
-              Pointer<Uint8> src,
-              Pointer<Uint8> dst,
-              Int32 compressedSize,
-              Int32 dstCapacity,
-            ),
-            _Decompress
-          >('LZ4_decompress_safe');
-
+class Lz4._(DynamicLibrary library) {
   static const int prefixLength = 4;
 
   static String? libraryPath;
@@ -72,9 +44,30 @@ class Lz4 {
     };
   }
 
-  final _CompressBound _compressBound;
-  final _Compress _compress;
-  final _Decompress _decompress;
+  final _CompressBound _compressBound = library
+      .lookupFunction<Int32 Function(Int32 inputSize), _CompressBound>(
+        'LZ4_compressBound',
+      );
+  final _Compress _compress = library
+      .lookupFunction<
+        Int32 Function(
+          Pointer<Uint8> src,
+          Pointer<Uint8> dst,
+          Int32 srcSize,
+          Int32 dstCapacity,
+        ),
+        _Compress
+      >('LZ4_compress_default');
+  final _Decompress _decompress = library
+      .lookupFunction<
+        Int32 Function(
+          Pointer<Uint8> src,
+          Pointer<Uint8> dst,
+          Int32 compressedSize,
+          Int32 dstCapacity,
+        ),
+        _Decompress
+      >('LZ4_decompress_safe');
 
   Pointer<Uint8> _input = nullptr;
   int _inputCapacity = 0;

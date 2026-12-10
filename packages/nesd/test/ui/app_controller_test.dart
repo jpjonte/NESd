@@ -22,11 +22,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import 'mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 Uint8List _batteryRom() {
   return Uint8List(16 + 0x4000 + 0x2000)
@@ -189,9 +189,8 @@ void main() {
   });
 
   test('a failing save still lets NESd quit', () async {
-    when(
-      () => romManager.saveState(any(), any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.quit();
 

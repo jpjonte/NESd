@@ -19,9 +19,7 @@ import 'package:nesd/ui/emulator/video_filter/video_filter_chain.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class FrameBufferStreamBuilder extends HookConsumerWidget {
-  const FrameBufferStreamBuilder({super.key});
-
+class const FrameBufferStreamBuilder({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nes = ref.watch(nesStateProvider);
@@ -49,16 +47,14 @@ class FrameBufferStreamBuilder extends HookConsumerWidget {
   }
 }
 
-class DisplayBuilder extends ConsumerWidget {
-  const DisplayBuilder._({
-    required this.image,
-    required this.textureId,
-    required this.imageWidth,
-    required this.imageHeight,
-    super.key,
-  });
-
-  factory DisplayBuilder.image({required ui.Image image, Key? key}) {
+class const DisplayBuilder._({
+  required final ui.Image? image,
+  required final int? textureId,
+  required final int imageWidth,
+  required final int imageHeight,
+  super.key,
+}) extends ConsumerWidget {
+  factory image({required ui.Image image, Key? key}) {
     return DisplayBuilder._(
       key: key,
       image: image,
@@ -68,7 +64,7 @@ class DisplayBuilder extends ConsumerWidget {
     );
   }
 
-  factory DisplayBuilder.texture({
+  factory texture({
     required int textureId,
     required int imageWidth,
     required int imageHeight,
@@ -84,13 +80,6 @@ class DisplayBuilder extends ConsumerWidget {
   }
 
   static const screenKey = Key('emulator-display-screen');
-
-  final ui.Image? image;
-
-  final int imageWidth;
-  final int imageHeight;
-
-  final int? textureId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

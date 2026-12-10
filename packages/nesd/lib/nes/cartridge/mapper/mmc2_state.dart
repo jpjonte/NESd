@@ -2,18 +2,16 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class MMC2State extends MapperState {
-  const MMC2State({
-    required this.prgBank,
-    required this.chrBank0,
-    required this.chrBank1,
-    required this.chrLatch0,
-    required this.chrLatch1,
-    required this.mirroring,
-    super.id = 9,
-  });
-
-  factory MMC2State.deserialize(PayloadReader reader) {
+class const MMC2State({
+  required final int prgBank,
+  required final List<int> chrBank0,
+  required final List<int> chrBank1,
+  required final int chrLatch0,
+  required final int chrLatch1,
+  required final int mirroring,
+  super.id = 9,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -22,7 +20,7 @@ class MMC2State extends MapperState {
     };
   }
 
-  factory MMC2State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return MMC2State(
       prgBank: reader.get(uint8),
       chrBank0: [reader.get(uint8), reader.get(uint8)],
@@ -32,16 +30,6 @@ class MMC2State extends MapperState {
       mirroring: reader.get(uint8),
     );
   }
-
-  final int prgBank;
-
-  final List<int> chrBank0;
-  final List<int> chrBank1;
-
-  final int chrLatch0;
-  final int chrLatch1;
-
-  final int mirroring;
 
   @override
   void serialize(PayloadWriter writer) {

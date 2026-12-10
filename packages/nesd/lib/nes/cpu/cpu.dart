@@ -33,12 +33,7 @@ const _dmcDmaHalted = 2;
 const _dmcDmaAligning = 3;
 const _dmcDmaAborting = 4;
 
-class CPU {
-  CPU({required this.eventBus, required this.bus});
-
-  final EventBus eventBus;
-  final Bus bus;
-
+class CPU({required final EventBus eventBus, required final Bus bus}) {
   bool executionLogEnabled = false;
 
   /// Maintained only while the debugger UI is open (drives step-out).

@@ -12,11 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'cartridge_factory.g.dart';
 
-class CartridgeFactory {
-  const CartridgeFactory({required this.database});
-
-  final NesDatabase database;
-
+class const CartridgeFactory({required final NesDatabase database}) {
   Cartridge fromFile(FilesystemFile file, Uint8List rom) {
     if (rom[0] != 0x4E || rom[1] != 0x45 || rom[2] != 0x53 || rom[3] != 0x1A) {
       throw InvalidRomHeader(rom.sublist(0, 4));

@@ -31,8 +31,12 @@ MaterialColor frameRateColor(double fps) {
 }
 
 @immutable
-class FrameGraphColumn {
-  factory FrameGraphColumn({
+class const FrameGraphColumn._({
+  required final double workHeight,
+  required final double sleepHeight,
+  required final bool clamped,
+}) {
+  factory({
     required int workMicroseconds,
     required int sleepMicroseconds,
     required double height,
@@ -48,17 +52,6 @@ class FrameGraphColumn {
           workMicroseconds + sleepMicroseconds > frameGraphRangeMicroseconds,
     );
   }
-
-  const FrameGraphColumn._({
-    required this.workHeight,
-    required this.sleepHeight,
-    required this.clamped,
-  });
-
-  final double workHeight;
-  final double sleepHeight;
-
-  final bool clamped;
 }
 
 const _backgroundColor = Colors.black26;
@@ -70,10 +63,9 @@ const _clampHeight = 1.0;
 
 const _sleepOpacity = 0.3;
 
-class FrameGraphPainter extends CustomPainter {
-  FrameGraphPainter({required this.history}) : super(repaint: history);
-
-  final FrameGraphHistory history;
+class FrameGraphPainter({required final FrameGraphHistory history})
+    extends CustomPainter {
+  this : super(repaint: history);
 
   final _workPaints = <Color, Paint>{};
   final _sleepPaints = <Color, Paint>{};

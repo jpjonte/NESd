@@ -27,28 +27,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'main_menu.g.dart';
 
-sealed class InitialRomSource {
-  const InitialRomSource();
-}
+sealed class const InitialRomSource();
 
-final class InitialRomPath extends InitialRomSource {
-  const InitialRomPath(this.path);
+final class const InitialRomPath(final String path) extends InitialRomSource;
 
-  final String path;
-}
-
-final class InitialRomLink extends InitialRomSource {
-  const InitialRomLink(this.page);
-
-  final Uri page;
-}
+final class const InitialRomLink(final Uri page) extends InitialRomSource;
 
 @riverpod
-class InitialRom extends _$InitialRom {
-  InitialRom({this.initialValue});
-
-  final InitialRomSource? initialValue;
-
+class InitialRom({final InitialRomSource? initialValue}) extends _$InitialRom {
   @override
   InitialRomSource? build() => initialValue;
 
@@ -57,9 +43,7 @@ class InitialRom extends _$InitialRom {
   }
 }
 
-class MainMenu extends HookConsumerWidget {
-  const MainMenu({super.key});
-
+class const MainMenu({super.key}) extends HookConsumerWidget {
   static const dimDuration = Duration(milliseconds: 200);
 
   static const dimKey = Key('mainMenuDim');
@@ -152,9 +136,7 @@ class MainMenu extends HookConsumerWidget {
   }
 }
 
-class OpenRomButton extends ConsumerWidget {
-  const OpenRomButton({super.key});
-
+class const OpenRomButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(nesControllerProvider);
@@ -238,9 +220,7 @@ class OpenRomButton extends ConsumerWidget {
   }
 }
 
-class SettingsButton extends ConsumerWidget {
-  const SettingsButton({super.key});
-
+class const SettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return NesdButton(
@@ -250,9 +230,7 @@ class SettingsButton extends ConsumerWidget {
   }
 }
 
-class QuitButton extends ConsumerWidget {
-  const QuitButton({super.key});
-
+class const QuitButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return NesdButton(

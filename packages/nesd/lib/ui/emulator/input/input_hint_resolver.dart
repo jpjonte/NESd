@@ -11,17 +11,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'input_hint_resolver.g.dart';
 
 @immutable
-class InputHintResolver {
-  const InputHintResolver({
-    required this.method,
-    required this.bindings,
-    this.gamepadSlot = 0,
-  });
-
-  final InputMethod method;
-  final Bindings bindings;
-  final int gamepadSlot;
-
+class const InputHintResolver({
+  required final InputMethod method,
+  required final Bindings bindings,
+  final int gamepadSlot = 0,
+}) {
   InputCombination? bindingFor(InputAction action) {
     Binding? best;
 

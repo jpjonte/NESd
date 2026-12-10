@@ -1,44 +1,24 @@
 import 'package:flutter/material.dart';
 
-class NesdVerticalDivider extends StatelessWidget {
-  const NesdVerticalDivider({this.height = 16});
-
-  final double height;
-
+class const NesdVerticalDivider({final double height = 16})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(height: height);
   }
 }
 
-class DividedColumn extends StatelessWidget {
-  const DividedColumn({
-    required this.children,
-    this.mainAxisAlignment = MainAxisAlignment.start,
-    this.mainAxisSize = MainAxisSize.max,
-    this.crossAxisAlignment = CrossAxisAlignment.center,
-    this.textDirection,
-    this.verticalDirection = VerticalDirection.down,
-    this.textBaseline,
-    this.divider = const NesdVerticalDivider(),
-    super.key,
-  });
-
-  final List<Widget> children;
-
-  final MainAxisAlignment mainAxisAlignment;
-  final MainAxisSize mainAxisSize;
-
-  final CrossAxisAlignment crossAxisAlignment;
-
-  final TextDirection? textDirection;
-
-  final VerticalDirection verticalDirection;
-
-  final TextBaseline? textBaseline;
-
-  final Widget divider;
-
+class const DividedColumn({
+  required final List<Widget> children,
+  final MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
+  final MainAxisSize mainAxisSize = MainAxisSize.max,
+  final CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  final TextDirection? textDirection,
+  final VerticalDirection verticalDirection = VerticalDirection.down,
+  final TextBaseline? textBaseline,
+  final Widget divider = const NesdVerticalDivider(),
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(

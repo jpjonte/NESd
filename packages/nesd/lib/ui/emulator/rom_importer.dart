@@ -9,11 +9,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'rom_importer.g.dart';
 
-typedef PickFile =
-    Future<PlatformFile?> Function({
-      required FileType type,
-      List<String>? allowedExtensions,
-    });
+typedef PickFile = Future<PlatformFile?> Function({
+  required FileType type,
+  List<String>? allowedExtensions,
+});
 
 @riverpod
 RomImporter romImporter(Ref ref) => kIsWeb
@@ -26,11 +25,8 @@ abstract interface class RomImporter {
   Future<FilesystemFile> importDropped(XFile file);
 }
 
-class NativeRomImporter implements RomImporter {
-  NativeRomImporter({this.pickFile = FilePicker.pickFile});
-
-  final PickFile pickFile;
-
+class NativeRomImporter({final PickFile pickFile = FilePicker.pickFile})
+    implements RomImporter {
   @override
   Future<FilesystemFile?> pickRom() async {
     final result = await _pickRomFile(pickFile);
@@ -54,12 +50,10 @@ class NativeRomImporter implements RomImporter {
 }
 
 /// Copies the picked bytes into browser storage under [webRomsDirectory].
-class WebRomImporter implements RomImporter {
-  WebRomImporter({required this.storage, this.pickFile = FilePicker.pickFile});
-
-  final StorageFilesystem storage;
-  final PickFile pickFile;
-
+class WebRomImporter({
+  required final StorageFilesystem storage,
+  final PickFile pickFile = FilePicker.pickFile,
+}) implements RomImporter {
   @override
   Future<FilesystemFile?> pickRom() async {
     final result = await _pickRomFile(pickFile);

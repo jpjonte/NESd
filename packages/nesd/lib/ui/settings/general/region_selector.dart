@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/segmented_settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class RegionSelector extends ConsumerWidget {
-  const RegionSelector({super.key});
-
+class const RegionSelector({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

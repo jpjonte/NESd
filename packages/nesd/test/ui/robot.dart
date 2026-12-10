@@ -38,37 +38,29 @@ import 'mocks.dart';
 import 'save_states/save_states_robot.dart';
 import 'settings/settings_robot.dart';
 
-class Robot extends BaseRobot {
-  Robot(super.tester)
-    : mainMenu = MainMenuRobot(tester),
-      settingsScreen = SettingsScreenRobot(tester),
-      emulator = EmulatorRobot(tester),
-      menuScreen = MenuScreenRobot(tester),
-      saveStates = SaveStatesRobot(tester),
-      filePickerScreen = FilePickerScreenRobot(tester),
-      tools = ToolsScreenRobot(tester) {
+class Robot(super.tester) extends BaseRobot {
+  this {
     tester.binding.platformDispatcher.platformBrightnessTestValue =
         Brightness.dark;
 
     initSettings({});
   }
 
-  final MainMenuRobot mainMenu;
-  final SettingsScreenRobot settingsScreen;
-  final EmulatorRobot emulator;
-  final MenuScreenRobot menuScreen;
-  final SaveStatesRobot saveStates;
-  final FilePickerScreenRobot filePickerScreen;
-  final ToolsScreenRobot tools;
+  final MainMenuRobot mainMenu = MainMenuRobot(tester);
+  final SettingsScreenRobot settingsScreen = SettingsScreenRobot(tester);
+  final EmulatorRobot emulator = EmulatorRobot(tester);
+  final MenuScreenRobot menuScreen = MenuScreenRobot(tester);
+  final SaveStatesRobot saveStates = SaveStatesRobot(tester);
+  final FilePickerScreenRobot filePickerScreen = FilePickerScreenRobot(tester);
+  final ToolsScreenRobot tools = ToolsScreenRobot(tester);
 
   final List<FakeNesIsolateHandle> isolateHandles = [];
 
   final MockFileSystem fileSystem = MockFileSystem();
 
-  ProviderContainer get container =>
-      (tester.widget(find.byType(UncontrolledProviderScope))
-              as UncontrolledProviderScope)
-          .container;
+  ProviderContainer get container => (tester.widget(
+    find.byType(UncontrolledProviderScope),
+  ) as UncontrolledProviderScope).container;
 
   SettingsController get settings =>
       container.read(settingsControllerProvider.notifier);

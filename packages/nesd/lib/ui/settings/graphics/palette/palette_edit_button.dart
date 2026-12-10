@@ -27,9 +27,7 @@ String paletteForkName(String base, Iterable<String> taken) {
   }
 }
 
-class PaletteEditButton extends ConsumerWidget {
-  const PaletteEditButton({super.key});
-
+class const PaletteEditButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(

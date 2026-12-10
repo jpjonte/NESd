@@ -6,7 +6,7 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 const _fileHash = 'f11e0000000000000000000000000000000000ff';
 const _romHash = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';

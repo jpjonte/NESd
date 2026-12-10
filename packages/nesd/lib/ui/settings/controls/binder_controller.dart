@@ -19,27 +19,19 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'binder_controller.g.dart';
 
-class BinderController {
-  BinderController({
-    required this.action,
-    required this.profileIndex,
-    required this.settingsController,
-    required this.state,
-    required this.stateNotifier,
-    required this.actionHandler,
-    required this.gamepadSlotRegistry,
-    required GamepadInputMapper gamepadInputMapper,
-  }) {
+class BinderController({
+  required final InputAction action,
+  required final int profileIndex,
+  required final SettingsController settingsController,
+  required final BinderState state,
+  required final BinderStateNotifier stateNotifier,
+  required final ActionHandler actionHandler,
+  required final GamepadSlotRegistry gamepadSlotRegistry,
+  required GamepadInputMapper gamepadInputMapper,
+}) {
+  this {
     _subscription = gamepadInputMapper.stream.listen(_handleGamepadEvent);
   }
-
-  final InputAction action;
-  final int profileIndex;
-  final SettingsController settingsController;
-  final BinderState state;
-  final BinderStateNotifier stateNotifier;
-  final ActionHandler actionHandler;
-  final GamepadSlotRegistry gamepadSlotRegistry;
 
   late final StreamSubscription<GamepadInputEvent> _subscription;
 

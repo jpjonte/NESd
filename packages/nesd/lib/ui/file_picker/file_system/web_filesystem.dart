@@ -6,11 +6,8 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:path/path.dart' as p;
 
-class WebFilesystem extends Filesystem {
-  WebFilesystem({required this.storage});
-
-  final StorageFilesystem storage;
-
+class WebFilesystem({required final StorageFilesystem storage})
+    extends Filesystem {
   @override
   Future<List<FilesystemFile>> list(String path) async {
     final entries = await storage.list(path);

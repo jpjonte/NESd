@@ -19,13 +19,13 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockFilesystem extends Mock implements Filesystem {}
+class _MockFilesystem extends Mock implements Filesystem;
 
 const _file = FilesystemFile(
   path: '/test/toast.nes',
@@ -41,8 +41,13 @@ LatestSaveState _latest(Uint8List data, {int slot = 0}) => LatestSaveState(
   modified: DateTime(2026, 9, 4, 18, 30, 12),
 );
 
-class _Harness {
-  factory _Harness() {
+class _Harness._({
+  required final NesController controller,
+  required final _MockRomManager romManager,
+  required final _MockSettingsController settings,
+  required final _MockToaster toaster,
+}) {
+  factory() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -73,9 +78,8 @@ class _Harness {
     when(() => romManager.load(any())).thenAnswer((_) async => null);
     when(() => romManager.loadLatestState(any())).thenAnswer((_) async => null);
     when(() => romManager.save(any(), any())).thenAnswer((_) async {});
-    when(
-      () => romManager.saveState(any(), any(), any()),
-    ).thenAnswer((_) async {});
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenAnswer((_) async {});
     when(
       () => romManager.saveThumbnail(
         any(),
@@ -84,9 +88,8 @@ class _Harness {
         pixels: any(named: 'pixels'),
       ),
     ).thenAnswer((_) async {});
-    when(
-      () => romManager.backupUnreadableState(any(), any()),
-    ).thenAnswer((_) async => _backupName);
+    when(() => romManager.backupUnreadableState(any(), any()))
+        .thenAnswer((_) async => _backupName);
 
     final database = MockNesDatabase();
     final handle = FakeNesIsolateHandle();
@@ -118,18 +121,6 @@ class _Harness {
     );
   }
 
-  _Harness._({
-    required this.controller,
-    required this.romManager,
-    required this.settings,
-    required this.toaster,
-  });
-
-  final NesController controller;
-  final _MockRomManager romManager;
-  final _MockSettingsController settings;
-  final _MockToaster toaster;
-
   Future<Uint8List> captureState() async {
     await controller.loadRom(_file, data: minimalValidRom());
 
@@ -138,9 +129,11 @@ class _Harness {
     return state!;
   }
 
-  List<String> takeMessages() => verify(
-    () => toaster.send(captureAny()),
-  ).captured.whereType<Toast>().map((toast) => toast.message).toList();
+  List<String> takeMessages() =>
+      verify(() => toaster.send(captureAny())).captured
+          .whereType<Toast>()
+          .map((toast) => toast.message)
+          .toList();
 }
 
 void main() {
@@ -165,12 +158,10 @@ void main() {
     final harness = _Harness();
     final state = await harness.captureState();
 
-    when(
-      () => harness.romManager.load(any()),
-    ).thenAnswer((_) async => Uint8List(0x2000));
-    when(
-      () => harness.romManager.loadLatestState(any()),
-    ).thenAnswer((_) async => _latest(state));
+    when(() => harness.romManager.load(any()))
+        .thenAnswer((_) async => Uint8List(0x2000));
+    when(() => harness.romManager.loadLatestState(any()))
+        .thenAnswer((_) async => _latest(state));
 
     clearInteractions(harness.toaster);
 
@@ -185,9 +176,8 @@ void main() {
   test('loading SRAM without a state announces the SRAM', () async {
     final harness = _Harness();
 
-    when(
-      () => harness.romManager.load(any()),
-    ).thenAnswer((_) async => Uint8List(0x2000));
+    when(() => harness.romManager.load(any()))
+        .thenAnswer((_) async => Uint8List(0x2000));
 
     await harness.controller.loadRom(_file, data: minimalValidRom());
 
@@ -197,9 +187,8 @@ void main() {
   test('an unreadable latest state boots the game and reports it', () async {
     final harness = _Harness();
 
-    when(
-      () => harness.romManager.loadLatestState(any()),
-    ).thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+    when(() => harness.romManager.loadLatestState(any()))
+        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
 
     final loaded = await harness.controller.loadRom(
       _file,
@@ -218,12 +207,10 @@ void main() {
   test('SRAM is announced when the latest state is unreadable', () async {
     final harness = _Harness();
 
-    when(
-      () => harness.romManager.load(any()),
-    ).thenAnswer((_) async => Uint8List(0x2000));
-    when(
-      () => harness.romManager.loadLatestState(any()),
-    ).thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+    when(() => harness.romManager.load(any()))
+        .thenAnswer((_) async => Uint8List(0x2000));
+    when(() => harness.romManager.loadLatestState(any()))
+        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
 
     await harness.controller.loadRom(_file, data: minimalValidRom());
 
@@ -251,9 +238,8 @@ void main() {
       final harness = _Harness();
       final broken = Uint8List.fromList([1, 2, 3, 4, 5]);
 
-      when(
-        () => harness.romManager.loadLatestState(any()),
-      ).thenAnswer((_) async => _latest(broken, slot: 3));
+      when(() => harness.romManager.loadLatestState(any()))
+          .thenAnswer((_) async => _latest(broken, slot: 3));
 
       await harness.controller.loadRom(_file, data: minimalValidRom());
 
@@ -290,12 +276,10 @@ void main() {
   test('a failed backup is reported without stopping the game', () async {
     final harness = _Harness();
 
-    when(
-      () => harness.romManager.loadLatestState(any()),
-    ).thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
-    when(
-      () => harness.romManager.backupUnreadableState(any(), any()),
-    ).thenAnswer((_) async => throw Exception('disk full'));
+    when(() => harness.romManager.loadLatestState(any()))
+        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+    when(() => harness.romManager.backupUnreadableState(any(), any()))
+        .thenAnswer((_) async => throw Exception('disk full'));
 
     final loaded = await harness.controller.loadRom(
       _file,
@@ -313,9 +297,8 @@ void main() {
     final harness = _Harness();
     final state = await harness.captureState();
 
-    when(
-      () => harness.romManager.loadLatestState(any()),
-    ).thenAnswer((_) async => _latest(state));
+    when(() => harness.romManager.loadLatestState(any()))
+        .thenAnswer((_) async => _latest(state));
 
     clearInteractions(harness.toaster);
     clearInteractions(harness.romManager);

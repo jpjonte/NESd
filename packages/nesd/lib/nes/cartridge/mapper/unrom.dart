@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/single_prg_bank_state.dart';
 
-class UNROM extends Mapper {
-  UNROM() : super(2);
+class UNROM() extends Mapper {
+  this : super(2);
 
   int prgBank = 0;
 

@@ -3,9 +3,7 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/bandai_discrete_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class BandaiDiscrete extends Mapper {
-  BandaiDiscrete(super.id);
-
+class BandaiDiscrete(super.id) extends Mapper {
   @override
   String name = 'Bandai discrete';
 

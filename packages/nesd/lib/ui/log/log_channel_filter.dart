@@ -3,13 +3,11 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/ui/log/log_colors.dart';
 
-class LogChannelFilter extends HookWidget {
-  const LogChannelFilter({
-    required this.selected,
-    required this.onChanged,
-    super.key,
-  });
-
+class const LogChannelFilter({
+  required final Set<LogChannel> selected,
+  required final ValueChanged<Set<LogChannel>> onChanged,
+  super.key,
+}) extends HookWidget {
   static const allKey = Key('logChannelAll');
 
   static Key checkboxKey(LogChannel channel) =>
@@ -19,9 +17,6 @@ class LogChannelFilter extends HookWidget {
       Key('logChannelOnly_${channel.name}');
 
   static Key dotKey(LogChannel channel) => Key('logChannelDot_${channel.name}');
-
-  final Set<LogChannel> selected;
-  final ValueChanged<Set<LogChannel>> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -107,19 +102,12 @@ class LogChannelFilter extends HookWidget {
   };
 }
 
-class _ChannelRow extends StatelessWidget {
-  const _ChannelRow({
-    required this.channel,
-    required this.checked,
-    required this.onToggle,
-    required this.onOnly,
-  });
-
-  final LogChannel channel;
-  final bool checked;
-  final VoidCallback onToggle;
-  final VoidCallback onOnly;
-
+class const _ChannelRow({
+  required final LogChannel channel,
+  required final bool checked,
+  required final VoidCallback onToggle,
+  required final VoidCallback onOnly,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

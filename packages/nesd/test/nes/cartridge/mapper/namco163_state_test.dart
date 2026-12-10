@@ -93,9 +93,9 @@ void main() {
       ..set(uint16, 0x1234)
       ..set(boolean, true);
 
-    final restored =
-        MapperState.deserialize(Payload.read(binarize(writer)))
-            as Namco163State;
+    final restored = MapperState.deserialize(
+      Payload.read(binarize(writer)),
+    ) as Namco163State;
 
     expect(restored.prgBank0, 1);
     expect(restored.irqCounter, 0x1234);

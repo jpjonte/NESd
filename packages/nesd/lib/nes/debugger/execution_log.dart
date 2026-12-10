@@ -28,13 +28,14 @@ ExecutionLog executionLog(Ref ref) {
 /// batches the isolate-side `ExecutionLogBackend` flushes via
 /// [ExecutionLogEvent], instead of building lines from a live CPU/
 /// disassembler of its own.
-class ExecutionLog {
-  ExecutionLog({required this.nes, required this.notifier}) {
+class ExecutionLog({
+  required final RemoteNes? nes,
+  required final ExecutionLogStateNotifier notifier,
+}) {
+  this {
     _subscription = nes?.events.listen(_handleEvent);
   }
 
-  final RemoteNes? nes;
-  final ExecutionLogStateNotifier notifier;
   final List<ExecutionLogLine> lines = [];
 
   StreamSubscription<NesIsolateEvent>? _subscription;

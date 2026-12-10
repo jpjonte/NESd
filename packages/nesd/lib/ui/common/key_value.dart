@@ -1,12 +1,11 @@
 import 'package:flutter/widgets.dart';
 
-class KeyValue extends StatelessWidget {
-  const KeyValue(this.label, this.value, {this.color, super.key});
-
-  final String label;
-  final String value;
-  final Color? color;
-
+class const KeyValue(
+  final String label,
+  final String value, {
+  final Color? color,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

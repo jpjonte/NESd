@@ -11,9 +11,7 @@ import 'package:nesd/ui/settings/controls/touch/touch_controls_editor_view.dart'
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
 @RoutePage()
-class TouchEditorScreen extends ConsumerWidget {
-  const TouchEditorScreen({super.key});
-
+class const TouchEditorScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(touchEditorStateProvider);

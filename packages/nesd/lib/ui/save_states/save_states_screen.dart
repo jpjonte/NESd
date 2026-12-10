@@ -19,11 +19,8 @@ import 'package:nesd/ui/save_states/save_states_screen_controller.dart';
 import 'package:path/path.dart' as p;
 
 @RoutePage()
-class SaveStatesScreen extends HookConsumerWidget {
-  const SaveStatesScreen({required this.romInfo, super.key});
-
-  final RomInfo romInfo;
-
+class const SaveStatesScreen({required final RomInfo romInfo, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.watch(nesControllerProvider);

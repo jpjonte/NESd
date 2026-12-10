@@ -11,9 +11,7 @@ import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 
 @RoutePage()
-class ToolsScreen extends ConsumerWidget {
-  const ToolsScreen({super.key});
-
+class const ToolsScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final openTools = ref.watch(emulatorToolsControllerProvider);

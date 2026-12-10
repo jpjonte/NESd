@@ -9,26 +9,24 @@ import 'package:nesd/ui/common/key_value.dart';
 /// The full [Cartridge] lives in the emulator isolate and isn't reachable
 /// from the UI, so this carries only the fields the panel displays.
 @immutable
-class CartridgeInfo {
-  const CartridgeInfo({
-    required this.filename,
-    required this.romFormat,
-    required this.prgRomSize,
-    required this.chrRomSize,
-    required this.nametableLayout,
-    required this.alternativeNametableLayout,
-    required this.hasBattery,
-    required this.hasTrainer,
-    required this.consoleType,
-    required this.mapperName,
-    required this.mapperId,
-    required this.subMapperId,
-    required this.prgRamSize,
-    required this.prgSaveRamSize,
-    required this.tvSystem,
-  });
-
-  factory CartridgeInfo.fromCartridge(Cartridge cartridge) => CartridgeInfo(
+class const CartridgeInfo({
+  required final String filename,
+  required final RomFormat romFormat,
+  required final int prgRomSize,
+  required final int chrRomSize,
+  required final NametableLayout nametableLayout,
+  required final bool alternativeNametableLayout,
+  required final bool hasBattery,
+  required final bool hasTrainer,
+  required final ConsoleType consoleType,
+  required final String mapperName,
+  required final int mapperId,
+  required final int subMapperId,
+  required final int prgRamSize,
+  required final int prgSaveRamSize,
+  required final TvSystem tvSystem,
+}) {
+  factory fromCartridge(Cartridge cartridge) => CartridgeInfo(
     filename: File(cartridge.file.name).uri.pathSegments.last,
     romFormat: cartridge.romFormat,
     prgRomSize: cartridge.prgRom.length,
@@ -45,29 +43,10 @@ class CartridgeInfo {
     prgSaveRamSize: cartridge.prgSaveRam.length,
     tvSystem: cartridge.tvSystem,
   );
-
-  final String filename;
-  final RomFormat romFormat;
-  final int prgRomSize;
-  final int chrRomSize;
-  final NametableLayout nametableLayout;
-  final bool alternativeNametableLayout;
-  final bool hasBattery;
-  final bool hasTrainer;
-  final ConsoleType consoleType;
-  final String mapperName;
-  final int mapperId;
-  final int subMapperId;
-  final int prgRamSize;
-  final int prgSaveRamSize;
-  final TvSystem tvSystem;
 }
 
-class CartridgeInfoWidget extends StatelessWidget {
-  const CartridgeInfoWidget({required this.info, super.key});
-
-  final CartridgeInfo info;
-
+class const CartridgeInfoWidget({required final CartridgeInfo info, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

@@ -396,15 +396,13 @@ List<int> keysToJson(Set<LogicalKeyboardKey> keys) {
 }
 
 @Freezed(unionKey: 'type', fallbackUnion: 'keyboard')
-sealed class InputCombination with _$InputCombination {
-  const InputCombination._();
-
-  const factory InputCombination.keyboard(
+sealed class const InputCombination._() with _$InputCombination {
+  const factory keyboard(
     @JsonKey(fromJson: keysFromJson, toJson: keysToJson)
     Set<LogicalKeyboardKey> keys,
   ) = KeyboardInputCombination;
 
-  const factory InputCombination.gamepad({
+  const factory gamepad({
     required int slot,
     required Set<GamepadInput> inputs,
   }) = GamepadInputCombination;
@@ -425,7 +423,7 @@ sealed class InputCombination with _$InputCombination {
     return 'Gamepad ${input.slot + 1}\n${buttons.join(' + ')}';
   }
 
-  factory InputCombination.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$InputCombinationFromJson(json);
 }
 

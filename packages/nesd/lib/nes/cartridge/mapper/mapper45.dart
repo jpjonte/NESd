@@ -2,8 +2,8 @@ import 'package:nesd/extension/bit_extension.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper45_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3.dart';
 
-class Mapper45 extends MMC3 {
-  Mapper45([int subMapperId = 0]) : super(45, subMapperId);
+class Mapper45([int subMapperId = 0]) extends MMC3 {
+  this : super(45, subMapperId);
 
   @override
   String get name => 'GA23C';

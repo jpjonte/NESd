@@ -6,13 +6,10 @@ import 'package:nesd/ui/emulator/input/intents.dart';
 
 typedef ContextMenuBuilder = List<Widget> Function(BuildContext, VoidCallback);
 
-class ContextMenu extends HookWidget {
-  const ContextMenu({required this.contextMenuBuilder, this.child});
-
-  final ContextMenuBuilder? contextMenuBuilder;
-
-  final Widget? child;
-
+class const ContextMenu({
+  required final ContextMenuBuilder? contextMenuBuilder,
+  final Widget? child,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final controller = useContextMenuController();

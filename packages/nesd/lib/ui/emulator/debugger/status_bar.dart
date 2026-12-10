@@ -9,9 +9,7 @@ import 'package:nesd/ui/theme/base.dart';
 
 final registerHeaderStyle = monoStyle.copyWith(color: Colors.grey[400]);
 
-class StatusBar extends ConsumerWidget {
-  const StatusBar({super.key});
-
+class const StatusBar({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(debuggerStateProvider);
@@ -102,12 +100,8 @@ class StatusBar extends ConsumerWidget {
   }
 }
 
-class StatusBarItem extends StatelessWidget {
-  const StatusBarItem(this.label, this.value, {super.key});
-
-  final String label;
-  final Widget value;
-
+class const StatusBarItem(final String label, final Widget value, {super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -120,11 +114,8 @@ class StatusBarItem extends StatelessWidget {
   }
 }
 
-class BoolIcon extends StatelessWidget {
-  const BoolIcon({required this.value, super.key});
-
-  final bool value;
-
+class const BoolIcon({required final bool value, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(value ? Icons.check : Icons.close, size: 14);

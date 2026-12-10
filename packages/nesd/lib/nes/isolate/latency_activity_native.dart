@@ -8,14 +8,24 @@ typedef _PointerFn = Pointer<Void> Function(Pointer<Utf8>);
 
 typedef _MsgSend = Pointer<Void> Function(Pointer<Void>, Pointer<Void>);
 
-typedef _MsgSendString =
-    Pointer<Void> Function(Pointer<Void>, Pointer<Void>, Pointer<Utf8>);
+typedef _MsgSendString = Pointer<Void> Function(
+  Pointer<Void>,
+  Pointer<Void>,
+  Pointer<Utf8>,
+);
 
-typedef _MsgSendActivity =
-    Pointer<Void> Function(Pointer<Void>, Pointer<Void>, int, Pointer<Void>);
+typedef _MsgSendActivity = Pointer<Void> Function(
+  Pointer<Void>,
+  Pointer<Void>,
+  int,
+  Pointer<Void>,
+);
 
-typedef _MsgSendVoid =
-    void Function(Pointer<Void>, Pointer<Void>, Pointer<Void>);
+typedef _MsgSendVoid = void Function(
+  Pointer<Void>,
+  Pointer<Void>,
+  Pointer<Void>,
+);
 
 typedef _PoolPush = Pointer<Void> Function();
 
@@ -91,8 +101,8 @@ class LatencyActivity {
   }
 }
 
-class _ObjcRuntime {
-  _ObjcRuntime._() {
+class _ObjcRuntime._() {
+  this {
     final process = DynamicLibrary.process();
 
     _getClass = process.lookupFunction<_PointerFn, _PointerFn>('objc_getClass');

@@ -11,9 +11,7 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import '../ui/mocks.dart';
 
 @immutable
-class RomResult {
-  const RomResult({required this.status, required this.text});
-
+class const RomResult({required final int status, required final String text}) {
   static RomResult? tryFromScreen(String text) {
     final word = _wordVerdict.firstMatch(text);
 
@@ -48,9 +46,6 @@ class RomResult {
 
   static final _hexVerdict = RegExp(r'^\$([0-9A-F]{2})$', multiLine: true);
 
-  final int status;
-  final String text;
-
   bool get passed => status == 0;
 
   @override
@@ -59,13 +54,13 @@ class RomResult {
 
 String _collapse(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
-class RomRobot {
+class RomRobot(final String path, {Region region = Region.ntsc}) {
   static const _statusAddress = 0x6000;
   static const _statusRunning = 0x80;
   static const _statusNeedsReset = 0x81;
   static const _maxResultText = 4096;
 
-  RomRobot(this.path, {Region region = Region.ntsc}) {
+  this {
     final file = File(path);
 
     final cartridgeFactory = CartridgeFactory(database: MockNesDatabase());
@@ -79,8 +74,6 @@ class RomRobot {
       ..region = region
       ..reset();
   }
-
-  final String path;
 
   late final NES nes;
 

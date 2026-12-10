@@ -3,9 +3,9 @@ import 'dart:typed_data';
 import 'package:nesd/ui/emulator/rom_link/rom_fetcher.dart';
 
 class FakeRomFetcher implements RomFetcher {
-  FakeRomFetcher(this._respond);
+  new(this._respond);
 
-  FakeRomFetcher.bytes(Uint8List bytes)
+  new bytes(Uint8List bytes)
     : _respond = ((_) async =>
           RomResponse(status: 200, bytes: () async => bytes));
 

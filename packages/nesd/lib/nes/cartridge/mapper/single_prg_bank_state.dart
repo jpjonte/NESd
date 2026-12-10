@@ -3,10 +3,9 @@ import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/exception/unsupported_mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class SinglePrgBankState extends MapperState {
-  const SinglePrgBankState({required super.id, required this.prgBank});
-
-  factory SinglePrgBankState.deserialize(PayloadReader reader, int id) {
+class const SinglePrgBankState({required super.id, required final int prgBank})
+    extends MapperState {
+  factory deserialize(PayloadReader reader, int id) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -15,14 +14,12 @@ class SinglePrgBankState extends MapperState {
     };
   }
 
-  factory SinglePrgBankState._version0(PayloadReader reader, int id) {
+  factory _version0(PayloadReader reader, int id) {
     return switch (id) {
       2 || 71 => SinglePrgBankState(id: id, prgBank: reader.get(uint8)),
       _ => throw UnsupportedMapper(id, 0),
     };
   }
-
-  final int prgBank;
 
   @override
   void serialize(PayloadWriter writer) {

@@ -5,13 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:nesd/ui/emulator/display_position.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 
-class CpuFramePainter extends CustomPainter {
-  CpuFramePainter({required this.image, required this.sourceRect});
-
-  final ui.Image image;
-
-  final Rect sourceRect;
-
+class CpuFramePainter({
+  required final ui.Image image,
+  required final Rect sourceRect,
+}) extends CustomPainter {
   final Paint _backgroundPaint = Paint()..color = Colors.black;
   final Paint _framePaint = Paint();
 
@@ -29,34 +26,23 @@ class CpuFramePainter extends CustomPainter {
 
 String frameSteppingLabel(int frame) => 'Frame $frame';
 
-class EmulatorOverlayPainter extends CustomPainter {
-  EmulatorOverlayPainter({
-    required this.scale,
-    required this.pixelAspectRatio,
-    required this.showBorder,
-    required this.paused,
-    required this.fastForward,
-    required this.rewind,
-    required this.frameStepping,
-    required this.frame,
-    this.overscan = Overscan.none,
-    this.crossHairPosition,
-  }) : super(repaint: crossHairPosition);
-
-  final double scale;
-  final double pixelAspectRatio;
-  final Overscan overscan;
-  final bool showBorder;
-  final bool paused;
-  final bool fastForward;
-  final bool rewind;
-  final bool frameStepping;
-  final int frame;
+class EmulatorOverlayPainter({
+  required final double scale,
+  required final double pixelAspectRatio,
+  required final bool showBorder,
+  required final bool paused,
+  required final bool fastForward,
+  required final bool rewind,
+  required final bool frameStepping,
+  required final int frame,
+  final Overscan overscan = Overscan.none,
 
   /// Listenable so pointer moves repaint the crosshair directly (via
   /// `CustomPainter`'s `repaint` constructor parameter) — the widget tree
   /// no longer rebuilds per frame.
-  final ValueListenable<Offset?>? crossHairPosition;
+  final ValueListenable<Offset?>? crossHairPosition,
+}) extends CustomPainter {
+  this : super(repaint: crossHairPosition);
 
   final Paint _pauseOverlayPaint = Paint()
     ..color = Colors.black.withValues(alpha: 0.5);

@@ -18,8 +18,8 @@ enum _FlashState {
   identify,
 }
 
-class UNROM512 extends Mapper {
-  UNROM512(int subMapperId) : super(30, subMapperId);
+class UNROM512(int subMapperId) extends Mapper {
+  this : super(30, subMapperId);
 
   int latch = 0;
 

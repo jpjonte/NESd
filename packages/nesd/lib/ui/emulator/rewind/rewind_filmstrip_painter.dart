@@ -36,19 +36,11 @@ const _cursorWidth = 2.0;
 const _cursorKnobRadius = 4.0;
 const _trackHeight = 3.0;
 
-class RewindFilmstripPainter extends CustomPainter {
-  RewindFilmstripPainter({
-    required this.state,
-    required this.secondsBack,
-    required this.labelStyle,
-  });
-
-  final RewindScrubState state;
-
-  final double Function(int sequence) secondsBack;
-
-  final TextStyle labelStyle;
-
+class RewindFilmstripPainter({
+  required final RewindScrubState state,
+  required final double Function(int sequence) secondsBack,
+  required final TextStyle labelStyle,
+}) extends CustomPainter {
   late final Paint _backgroundPaint = Paint()..color = _backgroundColor;
 
   late final Paint _placeholderPaint = Paint()..color = _placeholderColor;

@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/video_filter/crt_filter_settings.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class ScanlineIntensitySlider extends ConsumerWidget {
-  const ScanlineIntensitySlider({super.key});
-
+class const ScanlineIntensitySlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return _CrtSlider(
@@ -20,9 +18,7 @@ class ScanlineIntensitySlider extends ConsumerWidget {
   }
 }
 
-class MaskStrengthSlider extends ConsumerWidget {
-  const MaskStrengthSlider({super.key});
-
+class const MaskStrengthSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return _CrtSlider(
@@ -35,9 +31,7 @@ class MaskStrengthSlider extends ConsumerWidget {
   }
 }
 
-class CurvatureSlider extends ConsumerWidget {
-  const CurvatureSlider({super.key});
-
+class const CurvatureSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return _CrtSlider(
@@ -50,21 +44,13 @@ class CurvatureSlider extends ConsumerWidget {
   }
 }
 
-class _CrtSlider extends ConsumerWidget {
-  const _CrtSlider({
-    required this.label,
-    required this.value,
-    required this.update,
-    required this.max,
-    required this.defaultValue,
-  });
-
-  final String label;
-  final double Function(CrtFilterSettings) value;
-  final CrtFilterSettings Function(CrtFilterSettings, double) update;
-  final double max;
-  final double defaultValue;
-
+class const _CrtSlider({
+  required final String label,
+  required final double Function(CrtFilterSettings) value,
+  required final CrtFilterSettings Function(CrtFilterSettings, double) update,
+  required final double max,
+  required final double defaultValue,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final crt = ref.watch(

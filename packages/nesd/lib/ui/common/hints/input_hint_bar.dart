@@ -22,22 +22,12 @@ const _capSpacing = 3.0;
 const _bindingSpacing = 4.0;
 
 @immutable
-class InputHint {
-  const InputHint({
-    required this.label,
-    this.actions = const [],
-    this.icon,
-    this.onPressed,
-  });
-
-  final String label;
-
-  final List<InputAction> actions;
-
-  final IconData? icon;
-
-  final VoidCallback? onPressed;
-}
+class const InputHint({
+  required final String label,
+  final List<InputAction> actions = const [],
+  final IconData? icon,
+  final VoidCallback? onPressed,
+});
 
 const navigateHint = InputHint(
   actions: [inputUp, previousInput, inputDown, nextInput],
@@ -48,20 +38,12 @@ const selectHint = InputHint(actions: [confirm], label: 'Select');
 
 const backHint = InputHint(actions: [cancel], label: 'Back');
 
-class InputHintBar extends ConsumerWidget {
-  const InputHintBar({
-    required this.hints,
-    this.color,
-    this.padding = EdgeInsets.zero,
-    super.key,
-  });
-
-  final List<InputHint> hints;
-
-  final Color? color;
-
-  final EdgeInsets padding;
-
+class const InputHintBar({
+  required final List<InputHint> hints,
+  final Color? color,
+  final EdgeInsets padding = EdgeInsets.zero,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final resolver = ref.watch(inputHintResolverProvider);
@@ -144,26 +126,20 @@ String _metaLabel() => switch (defaultTargetPlatform) {
 };
 
 @immutable
-class _HintPalette {
-  _HintPalette(Color base)
-    : text = base,
-      label = base.withAlpha(0xb3),
-      fill = base.withAlpha(0x1f),
-      capFill = base.withAlpha(0x1a),
-      capBorder = base.withAlpha(0x61);
-
-  final Color text;
-  final Color label;
-  final Color fill;
-  final Color capFill;
-  final Color capBorder;
+// Can't be const: the field initializers call non-const methods.
+// ignore: prefer_const_constructors_in_immutables
+class _HintPalette(Color base) {
+  final Color text = base;
+  final Color label = base.withAlpha(0xb3);
+  final Color fill = base.withAlpha(0x1f);
+  final Color capFill = base.withAlpha(0x1a);
+  final Color capBorder = base.withAlpha(0x61);
 }
 
-class _HintPaletteScope extends InheritedWidget {
-  const _HintPaletteScope({required this.palette, required super.child});
-
-  final _HintPalette palette;
-
+class const _HintPaletteScope({
+  required final _HintPalette palette,
+  required super.child,
+}) extends InheritedWidget {
   static _HintPalette of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_HintPaletteScope>()!.palette;
 
@@ -172,19 +148,12 @@ class _HintPaletteScope extends InheritedWidget {
       palette.text != oldWidget.palette.text;
 }
 
-class _HintChip extends StatelessWidget {
-  const _HintChip({
-    required this.prompt,
-    required this.label,
-    this.minHeight = _minHeight,
-    this.onPressed,
-  });
-
-  final Widget? prompt;
-  final String label;
-  final double minHeight;
-  final VoidCallback? onPressed;
-
+class const _HintChip({
+  required final Widget? prompt,
+  required final String label,
+  final double minHeight = _minHeight,
+  final VoidCallback? onPressed,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = _HintPaletteScope.of(context);
@@ -219,11 +188,7 @@ class _HintChip extends StatelessWidget {
   }
 }
 
-class _HintIcon extends StatelessWidget {
-  const _HintIcon(this.icon);
-
-  final IconData icon;
-
+class const _HintIcon(final IconData icon) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(
@@ -234,11 +199,8 @@ class _HintIcon extends StatelessWidget {
   }
 }
 
-class _BindingPrompt extends StatelessWidget {
-  const _BindingPrompt(this.bindings);
-
-  final List<InputCombination> bindings;
-
+class const _BindingPrompt(final List<InputCombination> bindings)
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -256,11 +218,7 @@ class _BindingPrompt extends StatelessWidget {
   };
 }
 
-class _Caps extends StatelessWidget {
-  const _Caps(this.labels);
-
-  final List<String> labels;
-
+class const _Caps(final List<String> labels) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -276,11 +234,7 @@ class _Caps extends StatelessWidget {
   }
 }
 
-class _Cap extends StatelessWidget {
-  const _Cap(this.label);
-
-  final String label;
-
+class const _Cap(final String label) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = _HintPaletteScope.of(context);
@@ -296,11 +250,7 @@ class _Cap extends StatelessWidget {
   }
 }
 
-class _CapText extends StatelessWidget {
-  const _CapText(this.text);
-
-  final String text;
-
+class const _CapText(final String text) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(

@@ -5,21 +5,14 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 /// Configuration for one unattended audio soak run.
-class SoakConfig {
-  const SoakConfig({
-    required this.romPath,
-    required this.seconds,
-    required this.pcm,
-    required this.dirPath,
-  });
-
-  final String romPath;
-  final int seconds;
-  final bool pcm;
+class const SoakConfig({
+  required final String romPath,
+  required final int seconds,
+  required final bool pcm,
 
   /// Directory holding the pushed ROM and receiving stats.log/audio.pcm.
-  final String dirPath;
-
+  required final String dirPath,
+}) {
   String get statsPath => p.join(dirPath, 'stats.log');
 
   String get pcmPath => p.join(dirPath, 'audio.pcm');

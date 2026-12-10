@@ -215,46 +215,20 @@ NesController nesController(Ref ref) {
   return controller;
 }
 
-class NesController {
-  NesController({
-    required this.nesState,
-    required this.spawner,
-    required this.router,
-    required this.settingsController,
-    required this.toaster,
-    required this.romManager,
-    required this.filesystem,
-    required this.database,
-    required this.cartridgeFactory,
-    required this.romImporter,
-    this.romLoadTimeout = const Duration(seconds: 10),
-    this.rewindSupported = Features.rewind,
-  });
-
-  final NesState nesState;
-
-  final Router router;
-
-  final SettingsController settingsController;
-
-  final Toaster toaster;
-
-  final RomManager romManager;
-
-  final Filesystem filesystem;
-
-  final NesDatabase database;
-
-  final CartridgeFactory cartridgeFactory;
-
-  final NesIsolateSpawner spawner;
-
-  final RomImporter romImporter;
-
-  final Duration romLoadTimeout;
-
-  final bool rewindSupported;
-
+class NesController({
+  required final NesState nesState,
+  required final NesIsolateSpawner spawner,
+  required final Router router,
+  required final SettingsController settingsController,
+  required final Toaster toaster,
+  required final RomManager romManager,
+  required final Filesystem filesystem,
+  required final NesDatabase database,
+  required final CartridgeFactory cartridgeFactory,
+  required final RomImporter romImporter,
+  final Duration romLoadTimeout = const Duration(seconds: 10),
+  final bool rewindSupported = Features.rewind,
+}) {
   RemoteNes? get nes => nesState.nes;
 
   bool _emulatorActive = false;
@@ -351,9 +325,9 @@ class NesController {
     nesState.clear();
   }
 
-  Future<void> saveProgress({bool notify = false}) => _saving ??= _saveProgress(
-    notify: notify,
-  ).whenComplete(() => _saving = null);
+  Future<void> saveProgress({bool notify = false}) =>
+      _saving ??= _saveProgress(notify: notify)
+          .whenComplete(() => _saving = null);
 
   Future<void> _saveProgress({required bool notify}) async {
     if (nes case final nes?) {

@@ -7,16 +7,11 @@ import 'package:nesd/ui/settings/navigation/settings_category_content.dart';
 import 'package:nesd/ui/settings/navigation/settings_navigation.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
-class SettingsGroupTile extends HookConsumerWidget {
-  const SettingsGroupTile({
-    required this.group,
-    required this.entryKeys,
-    super.key,
-  });
-
-  final SettingsGroup group;
-  final EntryKeys entryKeys;
-
+class const SettingsGroupTile({
+  required final SettingsGroup group,
+  required final EntryKeys entryKeys,
+  super.key,
+}) extends HookConsumerWidget {
   static Key headerKey(String groupId) => Key('settings-group-$groupId');
 
   @override

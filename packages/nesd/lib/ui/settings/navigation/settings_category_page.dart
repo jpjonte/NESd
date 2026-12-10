@@ -7,17 +7,11 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/settings/navigation/settings_category_content.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
-class SettingsCategoryPage extends HookWidget {
-  const SettingsCategoryPage({
-    required this.category,
-    this.initialEntry,
-    super.key,
-  });
-
-  final SettingsCategory category;
-
-  final String? initialEntry;
-
+class const SettingsCategoryPage({
+  required final SettingsCategory category,
+  final String? initialEntry,
+  super.key,
+}) extends HookWidget {
   static Key chipKey(String sectionId) => Key('settings-chip-$sectionId');
 
   @override

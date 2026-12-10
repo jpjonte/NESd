@@ -28,9 +28,8 @@ void main() {
     final storage = await WebStorageFilesystem.open(newIdbFactoryMemory());
     final bytes = Uint8List.fromList([1, 2, 3, 4]);
 
-    final file = await WebRomImporter(
-      storage: storage,
-    ).importDropped(XFile.fromData(bytes, path: '/drops/game.zip'));
+    final file = await WebRomImporter(storage: storage)
+        .importDropped(XFile.fromData(bytes, path: '/drops/game.zip'));
 
     expect(
       file,

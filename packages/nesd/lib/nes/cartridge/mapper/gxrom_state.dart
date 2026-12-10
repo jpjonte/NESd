@@ -2,14 +2,12 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class GxROMState extends MapperState {
-  const GxROMState({
-    required this.prgBank,
-    required this.chrBank,
-    super.id = 66,
-  });
-
-  factory GxROMState.deserialize(PayloadReader reader) {
+class const GxROMState({
+  required final int prgBank,
+  required final int chrBank,
+  super.id = 66,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -18,12 +16,9 @@ class GxROMState extends MapperState {
     };
   }
 
-  factory GxROMState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return GxROMState(prgBank: reader.get(uint8), chrBank: reader.get(uint8));
   }
-
-  final int chrBank;
-  final int prgBank;
 
   @override
   void serialize(PayloadWriter writer) {

@@ -89,9 +89,9 @@ void main() {
 
     original.serialize(writer);
 
-    final decoded =
-        MapperState.deserialize(Payload.read(binarize(writer)))
-            as BandaiFCGState;
+    final decoded = MapperState.deserialize(
+      Payload.read(binarize(writer)),
+    ) as BandaiFCGState;
 
     _expectStatesEqual(decoded, original);
   });

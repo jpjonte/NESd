@@ -9,7 +9,7 @@ import 'package:nesd/ui/emulator/debug_overlay.dart';
 import 'package:nesd/ui/emulator/display_controller.dart';
 
 class _MockDisplayFrameController extends Mock
-    implements DisplayFrameController {}
+    implements DisplayFrameController;
 
 FrameEvent _frameEvent({
   required int frameTimeMicroseconds,

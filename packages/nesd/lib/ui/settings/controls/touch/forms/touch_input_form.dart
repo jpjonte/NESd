@@ -13,18 +13,12 @@ import 'package:nesd/ui/settings/controls/touch/forms/joy_stick_form.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/rectangle_button_form.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class TouchInputForm extends ConsumerWidget {
-  const TouchInputForm({
-    required this.config,
-    required this.orientation,
-    this.index,
-    super.key,
-  });
-
-  final TouchInputConfig config;
-  final Orientation orientation;
-  final int? index;
-
+class const TouchInputForm({
+  required final TouchInputConfig config,
+  required final Orientation orientation,
+  final int? index,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(touchEditorStateProvider.notifier);

@@ -10,7 +10,7 @@ import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:nesd/ui/theme/light.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 void main() {
   late _MockSharedPreferences prefs;
@@ -35,9 +35,9 @@ void main() {
   MixerSettings readMixer(WidgetTester tester, Type widget) {
     final element = tester.element(find.byType(widget));
 
-    return ProviderScope.containerOf(
-      element,
-    ).read(settingsControllerProvider).mixer;
+    return ProviderScope.containerOf(element)
+        .read(settingsControllerProvider)
+        .mixer;
   }
 
   Future<void> pump(WidgetTester tester, Widget child) async {

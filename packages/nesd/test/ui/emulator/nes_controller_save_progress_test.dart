@@ -17,11 +17,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 Uint8List _batteryRom() {
   return Uint8List(16 + 0x4000 + 0x2000)
@@ -130,9 +130,9 @@ void main() {
     });
   });
 
-  List<int> savedStateSlots() => verify(
-    () => romManager.saveState(any(), captureAny(), any()),
-  ).captured.cast<int>();
+  List<int> savedStateSlots() =>
+      verify(() => romManager.saveState(any(), captureAny(), any())).captured
+          .cast<int>();
 
   test('quitting a game writes the auto save state', () async {
     await controller.stop();

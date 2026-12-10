@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nesd/ui/emulator/display.dart';
 
-class PlaceholderDisplay extends HookWidget {
-  const PlaceholderDisplay({super.key});
-
+class const PlaceholderDisplay({super.key}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final imageState = useState<ui.Image?>(null);

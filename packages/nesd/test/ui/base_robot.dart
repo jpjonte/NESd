@@ -5,11 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/common/rom_tile.dart';
 
-abstract class BaseRobot {
-  BaseRobot(this.tester);
-
-  final WidgetTester tester;
-
+abstract class BaseRobot(final WidgetTester tester) {
   void expectOne(Finder finder) {
     expect(finder, findsOneWidget);
   }

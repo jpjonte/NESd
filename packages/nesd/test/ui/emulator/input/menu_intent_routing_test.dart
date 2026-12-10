@@ -14,23 +14,22 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _MockEmulatorToolsController extends Mock
-    implements EmulatorToolsController {}
+    implements EmulatorToolsController;
 
-class _MockToolFocusController extends Mock implements ToolFocusController {}
+class _MockToolFocusController extends Mock implements ToolFocusController;
 
-class _MockRewindScrubController extends Mock
-    implements RewindScrubController {}
+class _MockRewindScrubController extends Mock implements RewindScrubController;
 
-class _MockScreenshotController extends Mock implements ScreenshotController {}
+class _MockScreenshotController extends Mock implements ScreenshotController;
 
 void main() {
   late ActionHandler handler;

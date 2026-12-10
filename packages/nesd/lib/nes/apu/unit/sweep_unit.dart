@@ -3,12 +3,10 @@ import 'dart:math';
 import 'package:nesd/nes/apu/channel/pulse_channel.dart';
 import 'package:nesd/nes/apu/unit/sweep_unit_state.dart';
 
-class SweepUnit {
-  SweepUnit(this.channel, {this.onesComplement = false});
-
-  final PulseChannel channel;
-  final bool onesComplement;
-
+class SweepUnit(
+  final PulseChannel channel, {
+  final bool onesComplement = false,
+}) {
   bool enabled = false;
   bool muting = false;
 

@@ -21,9 +21,9 @@ void main() {
 
   group('encodeSettingsBackup', () {
     test('wraps the settings behind a version key', () {
-      final json =
-          jsonDecode(encodeSettingsBackup(Settings(volume: 0.5), now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(Settings(volume: 0.5), now: now),
+      ) as Map<String, dynamic>;
 
       expect(json['version'], settingsBackupVersion);
       expect(json['exportedAt'], '2026-10-10T12:30:05.000Z');
@@ -42,9 +42,9 @@ void main() {
         ),
       );
 
-      final json =
-          jsonDecode(encodeSettingsBackup(settings, now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(settings, now: now),
+      ) as Map<String, dynamic>;
       final exported = json['settings'] as Map<String, dynamic>;
 
       expect(
@@ -69,9 +69,9 @@ void main() {
         },
       );
 
-      final json =
-          jsonDecode(encodeSettingsBackup(settings, now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(settings, now: now),
+      ) as Map<String, dynamic>;
 
       expect((json['settings'] as Map)['cheats'], isNotEmpty);
     });

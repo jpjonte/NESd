@@ -52,9 +52,7 @@ class ProfileIndex extends _$ProfileIndex {
   }
 }
 
-class ProfileSelectionHeader extends ConsumerWidget {
-  const ProfileSelectionHeader({super.key});
-
+class const ProfileSelectionHeader({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final indexController = ref.watch(profileIndexProvider.notifier);
@@ -82,9 +80,7 @@ class ProfileSelectionHeader extends ConsumerWidget {
   }
 }
 
-class CurrentProfileHeader extends ConsumerWidget {
-  const CurrentProfileHeader({super.key});
-
+class const CurrentProfileHeader({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(profileIndexProvider);
@@ -105,9 +101,7 @@ class CurrentProfileHeader extends ConsumerWidget {
   }
 }
 
-class PreviousProfileButton extends ConsumerWidget {
-  const PreviousProfileButton({super.key});
-
+class const PreviousProfileButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(profileIndexProvider);
@@ -131,9 +125,7 @@ class PreviousProfileButton extends ConsumerWidget {
   }
 }
 
-class NextProfileButton extends ConsumerWidget {
-  const NextProfileButton({super.key});
-
+class const NextProfileButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(profileIndexProvider);

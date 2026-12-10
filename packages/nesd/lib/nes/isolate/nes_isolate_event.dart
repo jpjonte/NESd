@@ -9,238 +9,151 @@ import 'package:nesd/nes/debugger/execution_log_state.dart';
 import 'package:nesd/nes/isolate/apu_debug_state.dart';
 import 'package:nesd/nes/isolate/nes_bytes.dart';
 
-sealed class NesIsolateEvent {
-  const NesIsolateEvent();
-}
+sealed class const NesIsolateEvent();
 
-class IsolateReadyEvent extends NesIsolateEvent {
-  const IsolateReadyEvent({required this.commandPort});
+class const IsolateReadyEvent({required final SendPort commandPort})
+    extends NesIsolateEvent;
 
-  final SendPort commandPort;
-}
-
-class RomLoadedEvent extends NesIsolateEvent {
-  const RomLoadedEvent({required this.hasZapper, this.initialStateError});
-
-  final bool hasZapper;
+class const RomLoadedEvent({
+  required final bool hasZapper,
 
   /// Why `LoadRomCommand.initialState` was not applied; null when it was
   /// applied or there was none.
-  final String? initialStateError;
-}
+  final String? initialStateError,
+}) extends NesIsolateEvent;
 
-class RomLoadFailedEvent extends NesIsolateEvent {
-  const RomLoadFailedEvent({required this.message});
+class const RomLoadFailedEvent({required final String message})
+    extends NesIsolateEvent;
 
-  final String message;
-}
-
-sealed class FramePixels {
-  const FramePixels();
-}
+sealed class const FramePixels();
 
 /// The frame lives at [address] in the worker's native memory.
-class PointerFramePixels extends FramePixels {
-  const PointerFramePixels({required this.address});
+class const PointerFramePixels({required final int address})
+    extends FramePixels;
 
-  final int address;
-}
+class const InlineFramePixels({required final Uint8List bytes})
+    extends FramePixels;
 
-class InlineFramePixels extends FramePixels {
-  const InlineFramePixels({required this.bytes});
+class const FrameEvent({
+  required final int frameHandle,
+  required final FramePixels pixels,
+  required final int width,
+  required final int height,
+  required final int frameTimeMicroseconds,
+  required final int sleepTimeMicroseconds,
+  required final int frame,
+  required final int rewindSize,
+}) extends NesIsolateEvent;
 
-  final Uint8List bytes;
-}
+class const StatusEvent({
+  required final bool running,
+  required final bool paused,
+  required final bool fastForward,
+  required final bool rewind,
+  required final bool scrubbing,
+  required final bool canUndoLoadState,
+  required final int frame,
+  required final bool frameStepping,
+}) extends NesIsolateEvent;
 
-class FrameEvent extends NesIsolateEvent {
-  const FrameEvent({
-    required this.frameHandle,
-    required this.pixels,
-    required this.width,
-    required this.height,
-    required this.frameTimeMicroseconds,
-    required this.sleepTimeMicroseconds,
-    required this.frame,
-    required this.rewindSize,
-  });
+class const RewindScrubBeganResponse({
+  required final int requestId,
+  required final bool available,
+  required final int oldestSequence,
+  required final int newestSequence,
+  required final int captureInterval,
+  required final int frameRate,
+  required final List<int> thumbnailSequences,
+  required final NesBytes thumbnails,
+  required final int thumbnailWidth,
+  required final int thumbnailHeight,
+}) extends NesIsolateEvent;
 
-  final int frameHandle;
-
-  final FramePixels pixels;
-
-  final int width;
-  final int height;
-  final int frameTimeMicroseconds;
-  final int sleepTimeMicroseconds;
-  final int frame;
-  final int rewindSize;
-}
-
-class StatusEvent extends NesIsolateEvent {
-  const StatusEvent({
-    required this.running,
-    required this.paused,
-    required this.fastForward,
-    required this.rewind,
-    required this.scrubbing,
-    required this.canUndoLoadState,
-    required this.frame,
-    required this.frameStepping,
-  });
-
-  final bool running;
-  final bool paused;
-  final bool fastForward;
-  final bool rewind;
-  final bool scrubbing;
-
-  final bool canUndoLoadState;
-
-  final int frame;
-  final bool frameStepping;
-}
-
-class RewindScrubBeganResponse extends NesIsolateEvent {
-  const RewindScrubBeganResponse({
-    required this.requestId,
-    required this.available,
-    required this.oldestSequence,
-    required this.newestSequence,
-    required this.captureInterval,
-    required this.frameRate,
-    required this.thumbnailSequences,
-    required this.thumbnails,
-    required this.thumbnailWidth,
-    required this.thumbnailHeight,
-  });
-
-  final int requestId;
-
-  final bool available;
-
-  final int oldestSequence;
-  final int newestSequence;
-  final int captureInterval;
-  final int frameRate;
-
-  final List<int> thumbnailSequences;
-
-  final NesBytes thumbnails;
-  final int thumbnailWidth;
-  final int thumbnailHeight;
-}
-
-class RewindScrubPositionEvent extends NesIsolateEvent {
-  const RewindScrubPositionEvent({
-    required this.sequence,
-    required this.settled,
-  });
-
-  final int sequence;
-
-  final bool settled;
-}
+class const RewindScrubPositionEvent({
+  required final int sequence,
+  required final bool settled,
+}) extends NesIsolateEvent;
 
 /// Once-per-second audio-path health sample from the worker. `logLine`
 /// is the on-device wire format scraped by bin/perf tooling — treat it
 /// as a stable format.
-class AudioStatsEvent extends NesIsolateEvent {
-  const AudioStatsEvent({
-    required this.timestampMilliseconds,
-    required this.exhaustDelta,
-    required this.fullDelta,
-    required this.fillMin,
-    required this.fillMax,
-    required this.popMax,
-  });
-
-  final int timestampMilliseconds;
-  final int exhaustDelta;
-  final int fullDelta;
-  final int fillMin;
-  final int fillMax;
-  final int popMax;
-
+class const AudioStatsEvent({
+  required final int timestampMilliseconds,
+  required final int exhaustDelta,
+  required final int fullDelta,
+  required final int fillMin,
+  required final int fillMax,
+  required final int popMax,
+}) extends NesIsolateEvent {
   String get logLine =>
       'NESD_AUDIO ts=$timestampMilliseconds exhaust=$exhaustDelta '
       'full=$fullDelta fill_min=$fillMin fill_max=$fillMax '
       'pop_max=$popMax';
 }
 
-class ErrorEvent extends NesIsolateEvent {
-  const ErrorEvent({required this.message, this.stackTrace});
-
-  factory ErrorEvent.from(Object error, StackTrace stackTrace) =>
+class const ErrorEvent({
+  required final String message,
+  final String? stackTrace,
+}) extends NesIsolateEvent {
+  factory from(Object error, StackTrace stackTrace) =>
       ErrorEvent(message: '$error', stackTrace: '$stackTrace');
-
-  final String message;
-  final String? stackTrace;
 }
 
-class DebuggerEvent extends NesIsolateEvent {
-  const DebuggerEvent({required this.state, required this.cpuMemory});
+class const DebuggerEvent({
+  required final DebuggerState state,
+  required final NesBytes cpuMemory,
+}) extends NesIsolateEvent;
 
-  final DebuggerState state;
-  final NesBytes cpuMemory;
-}
-
-class ExecutionLogEvent extends NesIsolateEvent {
-  const ExecutionLogEvent({required this.lines});
-
-  final List<ExecutionLogLine> lines;
-}
+class const ExecutionLogEvent({required final List<ExecutionLogLine> lines})
+    extends NesIsolateEvent;
 
 /// The per-channel sample views carried by one [ApuDebugEvent], sliced
 /// out of its single packed payload by [ApuDebugEvent.unpackSamples].
 @immutable
-class ApuDebugSamples {
-  const ApuDebugSamples({
-    required this.pulse1,
-    required this.pulse2,
-    required this.triangle,
-    required this.noise,
-    required this.dmc,
-    required this.expansion,
-    required this.mix,
-  });
-
+class const ApuDebugSamples({
   /// Channel lanes, each `sampleCount` long. Values are raw channel
   /// outputs, not normalized.
-  final Uint8List pulse1;
-  final Uint8List pulse2;
-  final Uint8List triangle;
-  final Uint8List noise;
-  final Uint8List dmc;
-
-  final List<Uint8List> expansion;
+  required final Uint8List pulse1,
+  required final Uint8List pulse2,
+  required final Uint8List triangle,
+  required final Uint8List noise,
+  required final Uint8List dmc,
+  required final List<Uint8List> expansion,
 
   /// The mixed output, pre-volume, in the range 0-1.
-  final Float32List mix;
-}
+  required final Float32List mix,
+});
 
-class ApuDebugEvent extends NesIsolateEvent {
-  const ApuDebugEvent({
-    required this.channelSamples,
-    required this.mixSamples,
-    required this.sampleCount,
-    required this.pulse1,
-    required this.pulse2,
-    required this.triangle,
-    required this.noise,
-    required this.dmc,
-    required this.expansionLaneCount,
-    required this.mmc5,
-    required this.n163,
-    required this.sunsoft5b,
-    required this.cpuFrequency,
-  });
+class const ApuDebugEvent({
+  /// [channelCount] `sampleCount`-byte lanes packed back to back; see
+  /// [ApuDebugEvent.pack] for the order.
+  required final NesBytes channelSamples,
 
+  /// The frame's mixed samples as float32 bytes, pre-volume. Exactly
+  /// [sampleCount] floats, unlike [channelSamples] the receiver has no
+  /// separate length to slice against.
+  required final NesBytes mixSamples,
+  required final int sampleCount,
+  required final PulseDebugState pulse1,
+  required final PulseDebugState pulse2,
+  required final TriangleDebugState triangle,
+  required final NoiseDebugState noise,
+  required final DmcDebugState dmc,
+  required final int expansionLaneCount,
+  required final Mmc5DebugState? mmc5,
+  required final Namco163DebugState? n163,
+  required final Sunsoft5BDebugState? sunsoft5b,
+
+  /// CPU frequency in Hz for the active region, for deriving channel
+  /// frequencies UI-side.
+  required final int cpuFrequency,
+}) extends NesIsolateEvent {
   /// Packs the first [sampleCount] entries of [channels] and [mix] into
   /// one transferable payload, in [_channelOrder].
   ///
   /// This is the only place the layout is written, [unpackSamples] is the
   /// only place it is read. Keep the two in step.
-  factory ApuDebugEvent.pack({
+  factory pack({
     required ApuChannelSamples channels,
     required Float32List mix,
     required int sampleCount,
@@ -302,8 +215,6 @@ class ApuDebugEvent extends NesIsolateEvent {
 
   static const builtinChannelCount = 5;
 
-  final int expansionLaneCount;
-
   int get channelCount => builtinChannelCount + expansionLaneCount;
 
   /// Materializes the payload and slices it back into per-channel views.
@@ -341,108 +252,46 @@ class ApuDebugEvent extends NesIsolateEvent {
       mix: mix,
     );
   }
-
-  /// [channelCount] `sampleCount`-byte lanes packed back to back; see
-  /// [ApuDebugEvent.pack] for the order.
-  final NesBytes channelSamples;
-
-  /// The frame's mixed samples as float32 bytes, pre-volume. Exactly
-  /// [sampleCount] floats, unlike [channelSamples] the receiver has no
-  /// separate length to slice against.
-  final NesBytes mixSamples;
-
-  final int sampleCount;
-
-  final PulseDebugState pulse1;
-  final PulseDebugState pulse2;
-  final TriangleDebugState triangle;
-  final NoiseDebugState noise;
-  final DmcDebugState dmc;
-
-  final Mmc5DebugState? mmc5;
-
-  final Namco163DebugState? n163;
-
-  final Sunsoft5BDebugState? sunsoft5b;
-
-  /// CPU frequency in Hz for the active region, for deriving channel
-  /// frequencies UI-side.
-  final int cpuFrequency;
 }
 
-class BreakpointsEvent extends NesIsolateEvent {
-  const BreakpointsEvent({required this.romHash, required this.breakpoints});
+class const BreakpointsEvent({
+  required final String romHash,
+  required final List<Breakpoint> breakpoints,
+}) extends NesIsolateEvent;
 
-  final String romHash;
-  final List<Breakpoint> breakpoints;
-}
+class const SaveStateResponse({
+  required final int requestId,
+  required final NesBytes? state,
+}) extends NesIsolateEvent;
 
-class SaveStateResponse extends NesIsolateEvent {
-  const SaveStateResponse({required this.requestId, required this.state});
+class const SramResponse({
+  required final int requestId,
+  required final NesBytes? sram,
+}) extends NesIsolateEvent;
 
-  final int requestId;
-  final NesBytes? state;
-}
+class const ThumbnailResponse({
+  required final int requestId,
+  required final NesBytes pixels,
+  required final int width,
+  required final int height,
+}) extends NesIsolateEvent;
 
-class SramResponse extends NesIsolateEvent {
-  const SramResponse({required this.requestId, required this.sram});
+class const RepaintFrameResponse({
+  required final int requestId,
+  required final NesBytes? pixels,
+  required final int width,
+  required final int height,
+}) extends NesIsolateEvent;
 
-  final int requestId;
-  final NesBytes? sram;
-}
+class const TileDebugResponse({
+  required final int requestId,
+  required final NesBytes ppuMemory,
+  required final int ppuCtrl,
+  required final int v,
+  required final int t,
+  required final int x,
+}) extends NesIsolateEvent;
 
-class ThumbnailResponse extends NesIsolateEvent {
-  const ThumbnailResponse({
-    required this.requestId,
-    required this.pixels,
-    required this.width,
-    required this.height,
-  });
+class const StoppedEvent() extends NesIsolateEvent;
 
-  final int requestId;
-  final NesBytes pixels;
-  final int width;
-  final int height;
-}
-
-class RepaintFrameResponse extends NesIsolateEvent {
-  const RepaintFrameResponse({
-    required this.requestId,
-    required this.pixels,
-    required this.width,
-    required this.height,
-  });
-
-  final int requestId;
-  final NesBytes? pixels;
-  final int width;
-  final int height;
-}
-
-class TileDebugResponse extends NesIsolateEvent {
-  const TileDebugResponse({
-    required this.requestId,
-    required this.ppuMemory,
-    required this.ppuCtrl,
-    required this.v,
-    required this.t,
-    required this.x,
-  });
-
-  final int requestId;
-  final NesBytes ppuMemory;
-  final int ppuCtrl;
-  final int v;
-  final int t;
-  final int x;
-}
-
-class StoppedEvent extends NesIsolateEvent {
-  const StoppedEvent();
-}
-
-class LogEvent extends NesIsolateEvent {
-  const LogEvent({required this.record});
-
-  final LogRecord record;
-}
+class const LogEvent({required final LogRecord record}) extends NesIsolateEvent;

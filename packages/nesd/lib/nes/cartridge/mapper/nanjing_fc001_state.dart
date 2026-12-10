@@ -2,18 +2,16 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class NanjingFC001State extends MapperState {
-  const NanjingFC001State({
-    required this.prgLow,
-    required this.feedback,
-    required this.prgHigh,
-    required this.mode,
-    required this.pa09,
-    required this.pa13,
-    super.id = 163,
-  });
-
-  factory NanjingFC001State.deserialize(PayloadReader reader) {
+class const NanjingFC001State({
+  required final int prgLow,
+  required final int feedback,
+  required final int prgHigh,
+  required final int mode,
+  required final bool pa09,
+  required final bool pa13,
+  super.id = 163,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -22,7 +20,7 @@ class NanjingFC001State extends MapperState {
     };
   }
 
-  factory NanjingFC001State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return NanjingFC001State(
       prgLow: reader.get(uint8),
       feedback: reader.get(uint8),
@@ -32,14 +30,6 @@ class NanjingFC001State extends MapperState {
       pa13: reader.get(boolean),
     );
   }
-
-  final int prgLow;
-  final int feedback;
-  final int prgHigh;
-  final int mode;
-
-  final bool pa09;
-  final bool pa13;
 
   @override
   void serialize(PayloadWriter writer) {

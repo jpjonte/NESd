@@ -9,8 +9,8 @@ import 'package:nesd/nes/cpu/irq_source.dart';
 
 enum SplitSide { left, right }
 
-class MMC5 extends Mapper {
-  MMC5() : super(5);
+class MMC5() extends Mapper {
+  this : super(5);
 
   @override
   String name = 'MMC5';

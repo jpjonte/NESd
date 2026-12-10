@@ -94,9 +94,8 @@ void main() {
 
     await r.pumpApp(
       extraFiles: {
-        '/test/roms/second.nes': File(
-          '../../roms/test/nestest/nestest.nes',
-        ).readAsBytesSync(),
+        '/test/roms/second.nes': File('../../roms/test/nestest/nestest.nes')
+            .readAsBytesSync(),
       },
     );
 

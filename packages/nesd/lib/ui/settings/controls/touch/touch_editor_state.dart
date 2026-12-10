@@ -12,7 +12,7 @@ part 'touch_editor_state.g.dart';
 
 @freezed
 sealed class TouchEditorState with _$TouchEditorState {
-  const factory TouchEditorState({
+  const factory({
     @Default(true) bool showHint,
     @Default(null) int? editingIndex,
     @Default(null) Orientation? editingOrientation,

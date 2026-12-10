@@ -8,23 +8,21 @@ import 'package:nesd/nes/cpu/cpu_state.dart';
 import 'package:nesd/nes/ppu/ppu_state.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class NESState {
-  static const headerBytes = [0x4e, 0x45, 0x53, 0x64]; // "NESd"
+class const NESState({
+  required final CPUState cpuState,
+  required final PPUState ppuState,
+  required final APUState apuState,
+  required final CartridgeState cartridgeState,
+  // ignore: avoid_unused_constructor_parameters
+  int cycles = 0,
+}) {
+  static const headerBytes = [0x4e, 0x45, 0x53, 0x64];
 
-  const NESState({
-    required this.cpuState,
-    required this.ppuState,
-    required this.apuState,
-    required this.cartridgeState,
-    // ignore: avoid_unused_constructor_parameters
-    int cycles = 0,
-  });
-
-  factory NESState.fromBytes(List<int> bytes) {
+  factory fromBytes(List<int> bytes) {
     return NESState.deserialize(Payload.read(bytes));
   }
 
-  factory NESState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final header = reader.get(const Bytes(4));
 
     if (!const ListEquality().equals(header, headerBytes)) {
@@ -51,7 +49,7 @@ class NESState {
     };
   }
 
-  factory NESState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return NESState(
       cpuState: CPUState.deserialize(reader),
       ppuState: PPUState.deserialize(reader),
@@ -60,14 +58,6 @@ class NESState {
       cycles: reader.get(nesdUint64),
     );
   }
-
-  final CPUState cpuState;
-
-  final PPUState ppuState;
-
-  final APUState apuState;
-
-  final CartridgeState cartridgeState;
 
   Uint8List serialize({bool includeFrame = true}) {
     final writer = Payload.write()

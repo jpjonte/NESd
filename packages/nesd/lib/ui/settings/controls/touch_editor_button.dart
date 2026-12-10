@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class TouchEditorButton extends ConsumerWidget {
-  const TouchEditorButton({super.key});
-
+class const TouchEditorButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final touchControlsActive = ref.watch(

@@ -11,9 +11,7 @@ final displayCaptureKey = GlobalKey(debugLabel: 'display-capture');
 @riverpod
 DisplayCapture displayCapture(Ref ref) => const DisplayCapture();
 
-class DisplayCapture {
-  const DisplayCapture();
-
+class const DisplayCapture() {
   Future<ui.Image?> capture() async {
     final context = displayCaptureKey.currentContext;
 

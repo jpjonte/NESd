@@ -5,9 +5,7 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3_state.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 
-class MMC3 extends Mapper {
-  MMC3([super.id = 4, super.subMapperId = 0]);
-
+class MMC3([super.id = 4, super.subMapperId = 0]) extends Mapper {
   @override
   String name = 'MMC3';
 

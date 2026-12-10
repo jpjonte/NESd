@@ -4,9 +4,7 @@ import 'package:nesd/ui/save_states/save_states_screen.dart';
 
 import '../base_robot.dart';
 
-class SaveStatesRobot extends BaseRobot {
-  SaveStatesRobot(super.tester);
-
+class SaveStatesRobot(super.tester) extends BaseRobot {
   void expectSaveStatesScreenFound() {
     expectOne(find.byType(SaveStatesScreen));
   }

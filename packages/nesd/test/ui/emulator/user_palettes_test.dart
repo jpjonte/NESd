@@ -29,11 +29,8 @@ ProviderContainer _containerFor(MemoryStorageFilesystem storage) {
 
 /// In-memory storage whose [read] fails for one path, standing in for a
 /// file the platform cannot open.
-class _UnreadableStorage extends MemoryStorageFilesystem {
-  _UnreadableStorage(this.unreadablePath);
-
-  final String unreadablePath;
-
+class _UnreadableStorage(final String unreadablePath)
+    extends MemoryStorageFilesystem {
   @override
   Future<Uint8List?> read(String path) {
     if (path == unreadablePath) {

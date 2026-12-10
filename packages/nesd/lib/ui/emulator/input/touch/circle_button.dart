@@ -3,11 +3,8 @@ import 'package:nesd/ui/emulator/input/touch/align_touch_control.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_button.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 
-class CircleButton extends StatelessWidget {
-  const CircleButton({required this.config, super.key});
-
-  final CircleButtonConfig config;
-
+class const CircleButton({required final CircleButtonConfig config, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlignTouchControl(

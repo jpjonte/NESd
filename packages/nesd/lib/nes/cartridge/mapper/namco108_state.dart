@@ -2,21 +2,19 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class Namco108State extends MapperState {
-  const Namco108State({
-    required this.register,
-    required this.r0,
-    required this.r1,
-    required this.r2,
-    required this.r3,
-    required this.r4,
-    required this.r5,
-    required this.r6,
-    required this.r7,
-    super.id = 206,
-  });
-
-  factory Namco108State.deserialize(PayloadReader reader) {
+class const Namco108State({
+  required final int register,
+  required final int r0,
+  required final int r1,
+  required final int r2,
+  required final int r3,
+  required final int r4,
+  required final int r5,
+  required final int r6,
+  required final int r7,
+  super.id = 206,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -25,7 +23,7 @@ class Namco108State extends MapperState {
     };
   }
 
-  factory Namco108State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Namco108State(
       register: reader.get(uint8),
       r0: reader.get(uint8),
@@ -38,17 +36,6 @@ class Namco108State extends MapperState {
       r7: reader.get(uint8),
     );
   }
-
-  final int register;
-
-  final int r0;
-  final int r1;
-  final int r2;
-  final int r3;
-  final int r4;
-  final int r5;
-  final int r6;
-  final int r7;
 
   @override
   void serialize(PayloadWriter writer) {

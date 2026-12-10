@@ -11,8 +11,10 @@ part 'screenshot_writer.g.dart';
 
 const screenshotDirectoryName = 'NESd';
 
-typedef ScreenshotWriter =
-    Future<String> Function(String fileName, Uint8List png);
+typedef ScreenshotWriter = Future<String> Function(
+  String fileName,
+  Uint8List png,
+);
 
 @riverpod
 ScreenshotWriter screenshotWriter(Ref ref) {
@@ -27,11 +29,9 @@ ScreenshotWriter screenshotWriter(Ref ref) {
   return NativeScreenshotWriter(directory: defaultScreenshotDirectory).write;
 }
 
-class NativeScreenshotWriter {
-  NativeScreenshotWriter({required this.directory});
-
-  final Future<String> Function() directory;
-
+class NativeScreenshotWriter({
+  required final Future<String> Function() directory,
+}) {
   Future<String> write(String fileName, Uint8List png) async {
     final target = Directory(await directory());
 
@@ -45,9 +45,7 @@ class NativeScreenshotWriter {
   }
 }
 
-class AndroidScreenshotWriter {
-  const AndroidScreenshotWriter();
-
+class const AndroidScreenshotWriter() {
   static const _channel = MethodChannel('nesd.jpj.dev/filesystem');
 
   Future<String> write(String fileName, Uint8List png) async {
@@ -65,9 +63,8 @@ class AndroidScreenshotWriter {
       }
     }
 
-    return await NativeScreenshotWriter(
-      directory: _appPicturesDirectory,
-    ).write(fileName, png);
+    return await NativeScreenshotWriter(directory: _appPicturesDirectory)
+        .write(fileName, png);
   }
 
   Future<String> _appPicturesDirectory() async {
@@ -83,9 +80,7 @@ class AndroidScreenshotWriter {
   }
 }
 
-class WebScreenshotWriter {
-  const WebScreenshotWriter();
-
+class const WebScreenshotWriter() {
   Future<String> write(String fileName, Uint8List png) async {
     await FilePicker.saveFile(
       bytes: png,

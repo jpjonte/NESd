@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class HueSlider extends ConsumerWidget {
-  const HueSlider({super.key});
-
+class const HueSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _NtscSlider(
     label: 'Hue',
@@ -19,9 +17,7 @@ class HueSlider extends ConsumerWidget {
   );
 }
 
-class SaturationSlider extends ConsumerWidget {
-  const SaturationSlider({super.key});
-
+class const SaturationSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _NtscSlider(
     label: 'Saturation',
@@ -33,9 +29,7 @@ class SaturationSlider extends ConsumerWidget {
   );
 }
 
-class ContrastSlider extends ConsumerWidget {
-  const ContrastSlider({super.key});
-
+class const ContrastSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _NtscSlider(
     label: 'Contrast',
@@ -47,9 +41,7 @@ class ContrastSlider extends ConsumerWidget {
   );
 }
 
-class BrightnessSlider extends ConsumerWidget {
-  const BrightnessSlider({super.key});
-
+class const BrightnessSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _NtscSlider(
     label: 'Brightness',
@@ -61,9 +53,7 @@ class BrightnessSlider extends ConsumerWidget {
   );
 }
 
-class GammaSlider extends ConsumerWidget {
-  const GammaSlider({super.key});
-
+class const GammaSlider({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => _NtscSlider(
     label: 'Gamma',
@@ -75,23 +65,15 @@ class GammaSlider extends ConsumerWidget {
   );
 }
 
-class _NtscSlider extends ConsumerWidget {
-  const _NtscSlider({
-    required this.label,
-    required this.value,
-    required this.update,
-    required this.min,
-    required this.max,
-    required this.defaultValue,
-  });
-
-  final String label;
-  final double Function(NtscPaletteSettings) value;
-  final NtscPaletteSettings Function(NtscPaletteSettings, double) update;
-  final double min;
-  final double max;
-  final double defaultValue;
-
+class const _NtscSlider({
+  required final String label,
+  required final double Function(NtscPaletteSettings) value,
+  required final NtscPaletteSettings Function(NtscPaletteSettings, double)
+  update,
+  required final double min,
+  required final double max,
+  required final double defaultValue,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(

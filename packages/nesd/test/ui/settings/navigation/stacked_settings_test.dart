@@ -23,7 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../helpers/focus.dart';
 import '../../../helpers/fonts.dart';
 
-class _FakeFilesystem extends Mock implements Filesystem {}
+class _FakeFilesystem extends Mock implements Filesystem;
 
 void main() {
   Finder content(SettingsCategory category) => find.byWidgetPredicate(
@@ -311,9 +311,8 @@ void main() {
     await tester.tap(find.byKey(SettingsSearchResults.rowKey(startId)));
     await tester.pumpAndSettle();
 
-    await Navigator.of(
-      tester.element(find.byType(SettingsCategoryPage)),
-    ).maybePop();
+    await Navigator.of(tester.element(find.byType(SettingsCategoryPage)))
+        .maybePop();
     await tester.pumpAndSettle();
 
     expect(find.byType(SettingsCategoryList), findsOneWidget);

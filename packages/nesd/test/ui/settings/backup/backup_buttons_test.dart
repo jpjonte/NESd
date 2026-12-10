@@ -14,12 +14,8 @@ import 'package:nesd/ui/toast/toaster.dart';
 import '../../../helpers/fake_platform_file.dart';
 import '../settings_robot.dart';
 
-class _FakeBackupActions implements SettingsBackupActions {
-  _FakeBackupActions({this.picked, this.saveResult});
-
-  final PlatformFile? picked;
-  final Uri? saveResult;
-
+class _FakeBackupActions({final PlatformFile? picked, final Uri? saveResult})
+    implements SettingsBackupActions {
   String? exported;
   String? exportedName;
 

@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/segmented_settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class ThemeModeSelector extends ConsumerWidget {
-  const ThemeModeSelector({super.key});
-
+class const ThemeModeSelector({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

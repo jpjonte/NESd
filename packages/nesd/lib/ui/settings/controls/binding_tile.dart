@@ -10,11 +10,8 @@ import 'package:nesd/ui/settings/controls/binder_state.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/binding_type_dropdown.dart';
 
-class BindingTile extends HookConsumerWidget {
-  const BindingTile({required this.action, super.key});
-
-  final InputAction action;
-
+class const BindingTile({required final InputAction action, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(binderStateProvider(action));

@@ -3,9 +3,11 @@ import 'package:flutter/foundation.dart';
 const unknownGamepadName = 'Unknown';
 
 @immutable
-class GamepadDeviceKey {
-  const GamepadDeviceKey({required this.name, this.vendorId, this.productId});
-
+class const GamepadDeviceKey({
+  required final String name,
+  final int? vendorId,
+  final int? productId,
+}) {
   static GamepadDeviceKey? tryFromJson(Object? json) {
     if (json is! Map || json['name'] is! String) {
       return null;
@@ -19,10 +21,6 @@ class GamepadDeviceKey {
   }
 
   static int? _idFromJson(Object? value) => value is num ? value.toInt() : null;
-
-  final String name;
-  final int? vendorId;
-  final int? productId;
 
   bool get _hasIds => vendorId != null && productId != null;
 

@@ -41,17 +41,11 @@ FilePickerController filePickerController(Ref ref) {
   );
 }
 
-class FilePickerController {
-  FilePickerController({
-    required this.filesystem,
-    required this.notifier,
-    required this.settingsController,
-  });
-
-  final Filesystem filesystem;
-  final FilePickerStateNotifier notifier;
-  final SettingsController settingsController;
-
+class FilePickerController({
+  required final Filesystem filesystem,
+  required final FilePickerStateNotifier notifier,
+  required final SettingsController settingsController,
+}) {
   final TextEditingController textEditingController = TextEditingController();
 
   String? _filter;

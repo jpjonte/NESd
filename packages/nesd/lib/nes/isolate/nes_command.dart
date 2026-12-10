@@ -12,356 +12,177 @@ import 'package:nesd/nes/region.dart';
 import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-sealed class NesCommand {
-  const NesCommand();
-}
+sealed class const NesCommand();
 
-class LoadRomCommand extends NesCommand {
-  const LoadRomCommand({
-    required this.rom,
-    required this.file,
-    required this.databaseEntry,
-    required this.region,
-    required this.rewindEnabled,
-    required this.cheats,
-    required this.breakpoints,
-    this.rewindCaptureInterval = 1,
-    this.initialState,
-    this.sram,
-    this.suspended = false,
-  });
+class const LoadRomCommand({
+  required final NesBytes rom,
+  required final FilesystemFile file,
+  required final NesDatabaseEntry? databaseEntry,
+  required final Region? region,
+  required final bool rewindEnabled,
+  required final List<Cheat> cheats,
+  required final List<Breakpoint> breakpoints,
+  final int rewindCaptureInterval = 1,
+  final NesBytes? initialState,
+  final NesBytes? sram,
+  final bool suspended = false,
+}) extends NesCommand;
 
-  final NesBytes rom;
-  final FilesystemFile file;
-  final NesDatabaseEntry? databaseEntry;
-  final Region? region;
-  final bool rewindEnabled;
-  final List<Cheat> cheats;
-  final List<Breakpoint> breakpoints;
-  final int rewindCaptureInterval;
-  final NesBytes? initialState;
-  final NesBytes? sram;
-  final bool suspended;
-}
+class const ResetCommand() extends NesCommand;
 
-class ResetCommand extends NesCommand {
-  const ResetCommand();
-}
+class const HardResetCommand() extends NesCommand;
 
-class HardResetCommand extends NesCommand {
-  const HardResetCommand();
-}
+class const PauseCommand() extends NesCommand;
 
-class PauseCommand extends NesCommand {
-  const PauseCommand();
-}
+class const UnpauseCommand() extends NesCommand;
 
-class UnpauseCommand extends NesCommand {
-  const UnpauseCommand();
-}
+class const TogglePauseCommand() extends NesCommand;
 
-class TogglePauseCommand extends NesCommand {
-  const TogglePauseCommand();
-}
+class const NextFrameCommand() extends NesCommand;
 
-class NextFrameCommand extends NesCommand {
-  const NextFrameCommand();
-}
+class const SuspendCommand() extends NesCommand;
 
-class SuspendCommand extends NesCommand {
-  const SuspendCommand();
-}
+class const ResumeCommand() extends NesCommand;
 
-class ResumeCommand extends NesCommand {
-  const ResumeCommand();
-}
+class const StopCommand() extends NesCommand;
 
-class StopCommand extends NesCommand {
-  const StopCommand();
-}
+class const ShutdownCommand() extends NesCommand;
 
-class ShutdownCommand extends NesCommand {
-  const ShutdownCommand();
-}
+class const ButtonDownCommand({
+  required final int controller,
+  required final NesButton button,
+  final bool turbo = false,
+}) extends NesCommand;
 
-class ButtonDownCommand extends NesCommand {
-  const ButtonDownCommand({
-    required this.controller,
-    required this.button,
-    this.turbo = false,
-  });
+class const ButtonUpCommand({
+  required final int controller,
+  required final NesButton button,
+  final bool turbo = false,
+}) extends NesCommand;
 
-  final int controller;
-  final NesButton button;
-  final bool turbo;
-}
+class const ButtonToggleCommand({
+  required final int controller,
+  required final NesButton button,
+  final bool turbo = false,
+}) extends NesCommand;
 
-class ButtonUpCommand extends NesCommand {
-  const ButtonUpCommand({
-    required this.controller,
-    required this.button,
-    this.turbo = false,
-  });
+class const ToggleFastForwardCommand() extends NesCommand;
 
-  final int controller;
-  final NesButton button;
-  final bool turbo;
-}
+class const ToggleRewindCommand() extends NesCommand;
 
-class ButtonToggleCommand extends NesCommand {
-  const ButtonToggleCommand({
-    required this.controller,
-    required this.button,
-    this.turbo = false,
-  });
+class const SetRewindEnabledCommand({required final bool enabled})
+    extends NesCommand;
 
-  final int controller;
-  final NesButton button;
-  final bool turbo;
-}
+class const SetFastForwardCommand({required final bool enabled})
+    extends NesCommand;
 
-class ToggleFastForwardCommand extends NesCommand {
-  const ToggleFastForwardCommand();
-}
+class const SetRewindCommand({required final bool enabled}) extends NesCommand;
 
-class ToggleRewindCommand extends NesCommand {
-  const ToggleRewindCommand();
-}
+class const BeginRewindScrubCommand({required final int requestId})
+    extends NesCommand;
 
-class SetRewindEnabledCommand extends NesCommand {
-  const SetRewindEnabledCommand({required this.enabled});
+class const ScrubToCommand({required final int sequence}) extends NesCommand;
 
-  final bool enabled;
-}
+class const CommitRewindScrubCommand() extends NesCommand;
 
-class SetFastForwardCommand extends NesCommand {
-  const SetFastForwardCommand({required this.enabled});
+class const CancelRewindScrubCommand() extends NesCommand;
 
-  final bool enabled;
-}
-
-class SetRewindCommand extends NesCommand {
-  const SetRewindCommand({required this.enabled});
-
-  final bool enabled;
-}
-
-class BeginRewindScrubCommand extends NesCommand {
-  const BeginRewindScrubCommand({required this.requestId});
-
-  final int requestId;
-}
-
-class ScrubToCommand extends NesCommand {
-  const ScrubToCommand({required this.sequence});
-
-  final int sequence;
-}
-
-class CommitRewindScrubCommand extends NesCommand {
-  const CommitRewindScrubCommand();
-}
-
-class CancelRewindScrubCommand extends NesCommand {
-  const CancelRewindScrubCommand();
-}
-
-class SetRegionCommand extends NesCommand {
-  const SetRegionCommand({required this.region});
-
+class const SetRegionCommand({
   /// Null means: auto-detect from database entry / filename (worker-side).
-  final Region? region;
-}
+  required final Region? region,
+}) extends NesCommand;
 
-class SetCheatsCommand extends NesCommand {
-  const SetCheatsCommand({required this.cheats});
+class const SetCheatsCommand({required final List<Cheat> cheats})
+    extends NesCommand;
 
-  final List<Cheat> cheats;
-}
+class const SetVolumeCommand({required final double volume}) extends NesCommand;
 
-class SetVolumeCommand extends NesCommand {
-  const SetVolumeCommand({required this.volume});
+class const SetFastForwardSpeedCommand({required final FastForwardSpeed speed})
+    extends NesCommand;
 
-  final double volume;
-}
+class const SetTurboSpeedCommand({required final TurboSpeed speed})
+    extends NesCommand;
 
-class SetFastForwardSpeedCommand extends NesCommand {
-  const SetFastForwardSpeedCommand({required this.speed});
+class const SetLowPassFilterCommand({required final bool enabled})
+    extends NesCommand;
 
-  final FastForwardSpeed speed;
-}
+class const SetSwapDutyCyclesCommand({required final bool enabled})
+    extends NesCommand;
 
-class SetTurboSpeedCommand extends NesCommand {
-  const SetTurboSpeedCommand({required this.speed});
+class const SetOamCorruptionCommand({required final bool enabled})
+    extends NesCommand;
 
-  final TurboSpeed speed;
-}
+class const SetRemoveSpriteLimitCommand({required final bool enabled})
+    extends NesCommand;
 
-class SetLowPassFilterCommand extends NesCommand {
-  const SetLowPassFilterCommand({required this.enabled});
+class const SetMixerCommand({required final MixerSettings mixer})
+    extends NesCommand;
 
-  final bool enabled;
-}
+class const SetPaletteCommand({required final Uint32List palette})
+    extends NesCommand;
 
-class SetSwapDutyCyclesCommand extends NesCommand {
-  const SetSwapDutyCyclesCommand({required this.enabled});
+class const StartPcmDumpCommand({required final String path})
+    extends NesCommand;
 
-  final bool enabled;
-}
+class const StopPcmDumpCommand() extends NesCommand;
 
-class SetOamCorruptionCommand extends NesCommand {
-  const SetOamCorruptionCommand({required this.enabled});
+class const AddBreakpointCommand({required final Breakpoint breakpoint})
+    extends NesCommand;
 
-  final bool enabled;
-}
+class const RemoveBreakpointCommand({required final int address})
+    extends NesCommand;
 
-class SetRemoveSpriteLimitCommand extends NesCommand {
-  const SetRemoveSpriteLimitCommand({required this.enabled});
+class const SetBreakpointsCommand({required final List<Breakpoint> breakpoints})
+    extends NesCommand;
 
-  final bool enabled;
-}
+class const StepIntoCommand() extends NesCommand;
 
-class SetMixerCommand extends NesCommand {
-  const SetMixerCommand({required this.mixer});
+class const StepOverCommand() extends NesCommand;
 
-  final MixerSettings mixer;
-}
+class const StepOutCommand() extends NesCommand;
 
-class SetPaletteCommand extends NesCommand {
-  const SetPaletteCommand({required this.palette});
+class const SetDebuggerActiveCommand({required final bool active})
+    extends NesCommand;
 
-  final Uint32List palette;
-}
+class const SetExecutionLogEnabledCommand({required final bool enabled})
+    extends NesCommand;
 
-class StartPcmDumpCommand extends NesCommand {
-  const StartPcmDumpCommand({required this.path});
+class const SetApuDebugEnabledCommand({required final bool enabled})
+    extends NesCommand;
 
-  final String path;
-}
+class const SaveStateRequest({required final int requestId}) extends NesCommand;
 
-class StopPcmDumpCommand extends NesCommand {
-  const StopPcmDumpCommand();
-}
+class const LoadStateCommand({required final NesBytes state})
+    extends NesCommand;
 
-class AddBreakpointCommand extends NesCommand {
-  const AddBreakpointCommand({required this.breakpoint});
+class const UndoLoadStateCommand() extends NesCommand;
 
-  final Breakpoint breakpoint;
-}
+class const SaveSramRequest({required final int requestId}) extends NesCommand;
 
-class RemoveBreakpointCommand extends NesCommand {
-  const RemoveBreakpointCommand({required this.address});
+class const LoadSramCommand({required final NesBytes sram}) extends NesCommand;
 
-  final int address;
-}
+class const ThumbnailRequest({required final int requestId}) extends NesCommand;
 
-class SetBreakpointsCommand extends NesCommand {
-  const SetBreakpointsCommand({required this.breakpoints});
+class const TileDebugRequest({required final int requestId}) extends NesCommand;
 
-  final List<Breakpoint> breakpoints;
-}
+class const RepaintFrameRequest({
+  required final int requestId,
+  required final Uint32List palette,
+}) extends NesCommand;
 
-class StepIntoCommand extends NesCommand {
-  const StepIntoCommand();
-}
-
-class StepOverCommand extends NesCommand {
-  const StepOverCommand();
-}
-
-class StepOutCommand extends NesCommand {
-  const StepOutCommand();
-}
-
-class SetDebuggerActiveCommand extends NesCommand {
-  const SetDebuggerActiveCommand({required this.active});
-
-  final bool active;
-}
-
-class SetExecutionLogEnabledCommand extends NesCommand {
-  const SetExecutionLogEnabledCommand({required this.enabled});
-
-  final bool enabled;
-}
-
-class SetApuDebugEnabledCommand extends NesCommand {
-  const SetApuDebugEnabledCommand({required this.enabled});
-
-  final bool enabled;
-}
-
-class SaveStateRequest extends NesCommand {
-  const SaveStateRequest({required this.requestId});
-
-  final int requestId;
-}
-
-class LoadStateCommand extends NesCommand {
-  const LoadStateCommand({required this.state});
-
-  final NesBytes state;
-}
-
-class UndoLoadStateCommand extends NesCommand {
-  const UndoLoadStateCommand();
-}
-
-class SaveSramRequest extends NesCommand {
-  const SaveSramRequest({required this.requestId});
-
-  final int requestId;
-}
-
-class LoadSramCommand extends NesCommand {
-  const LoadSramCommand({required this.sram});
-
-  final NesBytes sram;
-}
-
-class ThumbnailRequest extends NesCommand {
-  const ThumbnailRequest({required this.requestId});
-
-  final int requestId;
-}
-
-class TileDebugRequest extends NesCommand {
-  const TileDebugRequest({required this.requestId});
-
-  final int requestId;
-}
-
-class RepaintFrameRequest extends NesCommand {
-  const RepaintFrameRequest({required this.requestId, required this.palette});
-
-  final int requestId;
-  final Uint32List palette;
-}
-
-class ReleaseFrameCommand extends NesCommand {
-  const ReleaseFrameCommand({required this.frameHandle});
-
+class const ReleaseFrameCommand({
   /// The `FrameEvent.frameHandle` of the frame to return to the pool.
-  final int frameHandle;
-}
+  required final int frameHandle,
+}) extends NesCommand;
 
-class SetZapperPositionCommand extends NesCommand {
-  const SetZapperPositionCommand({required this.x, required this.y});
+class const SetZapperPositionCommand({
+  required final double? x,
+  required final double? y,
+}) extends NesCommand;
 
-  final double? x;
-  final double? y;
-}
+class const ZapperPullCommand() extends NesCommand;
 
-class ZapperPullCommand extends NesCommand {
-  const ZapperPullCommand();
-}
+class const ZapperReleaseCommand() extends NesCommand;
 
-class ZapperReleaseCommand extends NesCommand {
-  const ZapperReleaseCommand();
-}
-
-class SetLogLevelCommand extends NesCommand {
-  const SetLogLevelCommand({required this.level});
-
-  final LogLevel level;
-}
+class const SetLogLevelCommand({required final LogLevel level})
+    extends NesCommand;

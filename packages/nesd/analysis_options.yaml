@@ -78,6 +78,7 @@ linter:
     unnecessary_statements: true
     unnecessary_string_escapes: true
     unnecessary_string_interpolations: true
+    use_primary_constructors: false
 
 dart_code_metrics:
   rules:

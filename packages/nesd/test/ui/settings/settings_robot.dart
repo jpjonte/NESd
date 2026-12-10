@@ -25,13 +25,9 @@ import '../base_robot.dart';
 import 'controls/controls_settings_robot.dart';
 import 'debug/debug_settings_robot.dart';
 
-class SettingsScreenRobot extends BaseRobot {
-  SettingsScreenRobot(super.tester)
-    : debug = DebugSettingsRobot(tester),
-      controls = ControlsSettingsRobot(tester);
-
-  final ControlsSettingsRobot controls;
-  final DebugSettingsRobot debug;
+class SettingsScreenRobot(super.tester) extends BaseRobot {
+  final ControlsSettingsRobot controls = ControlsSettingsRobot(tester);
+  final DebugSettingsRobot debug = DebugSettingsRobot(tester);
 
   Future<void> pumpSettingsScreen({List<Override> overrides = const []}) async {
     tester.view.physicalSize =

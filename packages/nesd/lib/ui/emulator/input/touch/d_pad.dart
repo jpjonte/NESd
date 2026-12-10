@@ -11,11 +11,8 @@ import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class DPad extends HookConsumerWidget {
-  const DPad({required this.config, super.key});
-
-  final DPadConfig config;
-
+class const DPad({required final DPadConfig config, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actionStream = ref.watch(actionStreamProvider);
@@ -204,20 +201,12 @@ class DPad extends HookConsumerWidget {
   }
 }
 
-class DPadSegment extends StatelessWidget {
-  const DPadSegment({
-    required this.rect,
-    required this.color,
-    this.borderRadius,
-    super.key,
-  });
-
-  final Rect rect;
-
-  final BorderRadius? borderRadius;
-
-  final Color color;
-
+class const DPadSegment({
+  required final Rect rect,
+  required final Color color,
+  final BorderRadius? borderRadius,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned.fromRect(

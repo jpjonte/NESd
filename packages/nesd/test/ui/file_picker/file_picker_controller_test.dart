@@ -11,9 +11,9 @@ import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockFilesystem extends Mock implements Filesystem {}
+class _MockFilesystem extends Mock implements Filesystem;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 const _directory = FilesystemFile(
   path: '/roms',
@@ -72,9 +72,8 @@ void main() {
   }
 
   test('sorts names case-insensitively when no filter is set', () async {
-    when(
-      () => filesystem.list('/roms'),
-    ).thenAnswer((_) async => [_file('Zelda.nes'), _file('adventure.nes')]);
+    when(() => filesystem.list('/roms'))
+        .thenAnswer((_) async => [_file('Zelda.nes'), _file('adventure.nes')]);
 
     await controller.go(_directory);
 
@@ -169,9 +168,8 @@ void main() {
     );
 
     setUp(() {
-      when(
-        () => filesystem.isDirectory('/other'),
-      ).thenAnswer((_) async => true);
+      when(() => filesystem.isDirectory('/other'))
+          .thenAnswer((_) async => true);
     });
 
     test(
@@ -180,9 +178,8 @@ void main() {
         final slow = Completer<List<FilesystemFile>>();
 
         when(() => filesystem.list('/roms')).thenAnswer((_) => slow.future);
-        when(
-          () => filesystem.list('/other'),
-        ).thenAnswer((_) async => [_file('b.nes')]);
+        when(() => filesystem.list('/other'))
+            .thenAnswer((_) async => [_file('b.nes')]);
 
         final first = controller.go(_directory);
 
@@ -202,9 +199,8 @@ void main() {
     test('a listing that finishes after a newer filter is dropped', () async {
       final answers = <Future<List<FilesystemFile>>>[];
 
-      when(
-        () => filesystem.list('/roms'),
-      ).thenAnswer((_) => answers.removeAt(0));
+      when(() => filesystem.list('/roms'))
+          .thenAnswer((_) => answers.removeAt(0));
 
       answers.add(Future.value([_file('a.nes'), _file('alpha.nes')]));
 
@@ -236,13 +232,11 @@ void main() {
     );
 
     setUp(() {
-      when(
-        () => filesystem.list('/roms'),
-      ).thenAnswer((_) async => [_file('Zelda.nes')]);
+      when(() => filesystem.list('/roms'))
+          .thenAnswer((_) async => [_file('Zelda.nes')]);
       when(() => filesystem.isDirectory('/')).thenAnswer((_) async => true);
-      when(
-        () => filesystem.list('/'),
-      ).thenAnswer((_) async => [_subDirectory('roms')]);
+      when(() => filesystem.list('/'))
+          .thenAnswer((_) async => [_subDirectory('roms')]);
     });
 
     test('navigates to the parent directory', () async {
@@ -274,9 +268,8 @@ void main() {
     });
 
     test('returns null when the parent is the directory itself', () async {
-      when(
-        () => filesystem.parent('/roms'),
-      ).thenAnswer((_) async => _directory);
+      when(() => filesystem.parent('/roms'))
+          .thenAnswer((_) async => _directory);
 
       await controller.go(_directory);
 
@@ -348,17 +341,14 @@ void main() {
     );
 
     setUp(() {
-      when(
-        () => filesystem.list('/roms'),
-      ).thenAnswer((_) async => [_subDirectory('/roms/sub')]);
-      when(
-        () => filesystem.isDirectory('/roms/sub'),
-      ).thenAnswer((_) async => true);
+      when(() => filesystem.list('/roms'))
+          .thenAnswer((_) async => [_subDirectory('/roms/sub')]);
+      when(() => filesystem.isDirectory('/roms/sub'))
+          .thenAnswer((_) async => true);
       when(() => filesystem.list('/roms/sub')).thenAnswer((_) async => []);
       when(() => filesystem.isDirectory('/')).thenAnswer((_) async => true);
-      when(
-        () => filesystem.list('/'),
-      ).thenAnswer((_) async => [_subDirectory('/roms')]);
+      when(() => filesystem.list('/'))
+          .thenAnswer((_) async => [_subDirectory('/roms')]);
     });
 
     test('is false before any directory was loaded', () {
@@ -406,13 +396,11 @@ void main() {
     });
 
     test('keeps the entry point when going up from below it', () async {
-      when(
-        () => filesystem.isDirectory('/roms/sub/deep'),
-      ).thenAnswer((_) async => true);
+      when(() => filesystem.isDirectory('/roms/sub/deep'))
+          .thenAnswer((_) async => true);
       when(() => filesystem.list('/roms/sub/deep')).thenAnswer((_) async => []);
-      when(
-        () => filesystem.parent('/roms/sub/deep'),
-      ).thenAnswer((_) async => sub);
+      when(() => filesystem.parent('/roms/sub/deep'))
+          .thenAnswer((_) async => sub);
 
       await controller.go(_directory, isEntryPoint: true);
       await controller.go(deep);
@@ -433,9 +421,8 @@ void main() {
   });
 
   test('puts directories first for equally good matches', () async {
-    when(
-      () => filesystem.list('/roms'),
-    ).thenAnswer((_) async => [_file('Mario.nes'), _subDirectory('Mario')]);
+    when(() => filesystem.list('/roms'))
+        .thenAnswer((_) async => [_file('Mario.nes'), _subDirectory('Mario')]);
 
     await controller.go(_directory);
     await applyFilter('mario');
@@ -445,9 +432,8 @@ void main() {
 
   test('lists files in the stored sort order', () async {
     when(() => settings.fileSortOrder).thenReturn(FileSortOrder.nameDescending);
-    when(
-      () => filesystem.list('/roms'),
-    ).thenAnswer((_) async => [_file('a.nes'), _file('b.nes')]);
+    when(() => filesystem.list('/roms'))
+        .thenAnswer((_) async => [_file('a.nes'), _file('b.nes')]);
 
     await controller.go(_directory);
 
@@ -461,9 +447,8 @@ void main() {
     when(() => settings.fileSortOrder = any()).thenAnswer((invocation) {
       return order = invocation.positionalArguments.single as FileSortOrder;
     });
-    when(
-      () => filesystem.list('/roms'),
-    ).thenAnswer((_) async => [_file('a.nes'), _file('b.nes')]);
+    when(() => filesystem.list('/roms'))
+        .thenAnswer((_) async => [_file('a.nes'), _file('b.nes')]);
 
     await controller.go(_directory);
 

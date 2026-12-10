@@ -7,9 +7,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class LogLevelDropdown extends HookConsumerWidget {
-  const LogLevelDropdown({super.key});
-
+class const LogLevelDropdown({super.key}) extends HookConsumerWidget {
   static const subtitle = 'Events below this level are not recorded';
 
   @override

@@ -8,11 +8,9 @@ import 'package:nesd/nes/database/database.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-class _FakeNesDatabase extends Mock implements NesDatabase {
-  _FakeNesDatabase(this.entry);
-
-  final NesDatabaseEntry? entry;
-
+class _FakeNesDatabase(final NesDatabaseEntry? entry)
+    extends Mock
+    implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => entry;
 }
@@ -51,9 +49,8 @@ NesDatabaseEntry _entry({
 }
 
 Cartridge _load(Uint8List rom, NesDatabaseEntry? entry) {
-  return CartridgeFactory(
-    database: _FakeNesDatabase(entry),
-  ).fromFile(_file, rom);
+  return CartridgeFactory(database: _FakeNesDatabase(entry))
+      .fromFile(_file, rom);
 }
 
 void main() {

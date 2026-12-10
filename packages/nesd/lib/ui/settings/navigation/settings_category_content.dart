@@ -55,18 +55,12 @@ Future<void> scrollToEntry(EntryKeys keys, String entryId) async {
   await _scrollToAndFocus(state, state.focus);
 }
 
-class SettingsCategoryContent extends StatelessWidget {
-  const SettingsCategoryContent({
-    required this.category,
-    required this.sectionKeys,
-    required this.entryKeys,
-    super.key,
-  });
-
-  final SettingsCategory category;
-  final SectionKeys sectionKeys;
-  final EntryKeys entryKeys;
-
+class const SettingsCategoryContent({
+  required final SettingsCategory category,
+  required final SectionKeys sectionKeys,
+  required final EntryKeys entryKeys,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sections = sectionsOf(category);
@@ -88,18 +82,12 @@ class SettingsCategoryContent extends StatelessWidget {
   }
 }
 
-class SettingsSectionView extends StatefulWidget {
-  const SettingsSectionView({
-    required this.section,
-    required this.showHeader,
-    required this.entryKeys,
-    super.key,
-  });
-
-  final SettingsSection section;
-  final bool showHeader;
-  final EntryKeys entryKeys;
-
+class const SettingsSectionView({
+  required final SettingsSection section,
+  required final bool showHeader,
+  required final EntryKeys entryKeys,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<SettingsSectionView> createState() => SettingsSectionViewState();
 }
@@ -146,11 +134,8 @@ class SettingsSectionViewState extends State<SettingsSectionView> {
   }
 }
 
-class SettingsEntryView extends ConsumerStatefulWidget {
-  const SettingsEntryView({required this.entry, super.key});
-
-  final SettingsEntry entry;
-
+class const SettingsEntryView({required final SettingsEntry entry, super.key})
+    extends ConsumerStatefulWidget {
   @override
   ConsumerState<SettingsEntryView> createState() => SettingsEntryViewState();
 }

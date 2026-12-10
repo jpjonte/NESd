@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-class WrapAroundTraversalPolicy extends ReadingOrderTraversalPolicy {
-  WrapAroundTraversalPolicy({required this.scope, super.requestFocusCallback});
-
-  final FocusScopeNode scope;
-
+class WrapAroundTraversalPolicy({
+  required final FocusScopeNode scope,
+  super.requestFocusCallback,
+}) extends ReadingOrderTraversalPolicy {
   @override
   bool inDirection(FocusNode currentNode, TraversalDirection direction) {
     if (super.inDirection(currentNode, direction)) {

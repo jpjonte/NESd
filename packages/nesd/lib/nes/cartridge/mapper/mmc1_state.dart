@@ -3,18 +3,16 @@ import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class MMC1State extends MapperState {
-  const MMC1State({
-    required this.shift,
-    required this.control,
-    required this.chrBank0,
-    required this.chrBank1,
-    required this.prgBank,
-    required this.lastWrite,
-    super.id = 1,
-  });
-
-  factory MMC1State.deserialize(PayloadReader reader) {
+class const MMC1State({
+  required final int shift,
+  required final int control,
+  required final int chrBank0,
+  required final int chrBank1,
+  required final int prgBank,
+  required final int lastWrite,
+  super.id = 1,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -24,7 +22,7 @@ class MMC1State extends MapperState {
     };
   }
 
-  factory MMC1State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return MMC1State(
       shift: reader.get(uint8),
       control: reader.get(uint8),
@@ -35,7 +33,7 @@ class MMC1State extends MapperState {
     );
   }
 
-  factory MMC1State._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return MMC1State(
       shift: reader.get(uint8),
       control: reader.get(uint8),
@@ -45,17 +43,6 @@ class MMC1State extends MapperState {
       lastWrite: reader.get(nesdUint64),
     );
   }
-
-  final int shift;
-
-  final int control;
-
-  final int chrBank0;
-  final int chrBank1;
-
-  final int prgBank;
-
-  final int lastWrite;
 
   @override
   void serialize(PayloadWriter writer) {

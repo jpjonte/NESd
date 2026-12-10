@@ -37,14 +37,13 @@ String _paletteIndexLabel(int index) {
   return 'Color \$$hex';
 }
 
-class PaletteColorEditor extends HookConsumerWidget {
-  const PaletteColorEditor({required this.state, super.key});
-
+class const PaletteColorEditor({
+  required final PaletteEditorState state,
+  super.key,
+}) extends HookConsumerWidget {
   static const hexKey = Key('paletteHex');
 
   static Key channelKey(int channel) => ValueKey('paletteChannel$channel');
-
-  final PaletteEditorState state;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,23 +116,14 @@ class PaletteColorEditor extends HookConsumerWidget {
   }
 }
 
-class _ChannelSlider extends StatelessWidget {
-  const _ChannelSlider({
-    required this.channel,
-    required this.color,
-    required this.onChanged,
-    required this.onReset,
-    required this.onDragStart,
-    required this.onDragEnd,
-  });
-
-  final int channel;
-  final int color;
-  final ValueChanged<int> onChanged;
-  final VoidCallback onReset;
-  final VoidCallback onDragStart;
-  final VoidCallback onDragEnd;
-
+class const _ChannelSlider({
+  required final int channel,
+  required final int color,
+  required final ValueChanged<int> onChanged,
+  required final VoidCallback onReset,
+  required final VoidCallback onDragStart,
+  required final VoidCallback onDragEnd,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final value = _channelValue(color, channel);

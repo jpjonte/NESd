@@ -26,7 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helpers/focus.dart';
 
-class _FakeFilesystem extends Mock implements Filesystem {}
+class _FakeFilesystem extends Mock implements Filesystem;
 
 void main() {
   Future<ProviderContainer> pumpContent(

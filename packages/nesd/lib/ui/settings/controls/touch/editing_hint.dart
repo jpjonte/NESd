@@ -3,9 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 import 'package:nesd/ui/theme/base.dart';
 
-class EditingHint extends ConsumerWidget {
-  const EditingHint({super.key});
-
+class const EditingHint({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(touchEditorStateProvider);
@@ -42,9 +40,7 @@ class EditingHint extends ConsumerWidget {
   }
 }
 
-class HintText extends StatelessWidget {
-  const HintText({super.key});
-
+class const HintText({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OrientationBuilder(
@@ -71,8 +67,10 @@ class HintText extends StatelessWidget {
   }
 }
 
-class BoldSpan extends TextSpan {
-  BoldSpan(String text)
+// Can't be const: the field initializers call non-const methods.
+// ignore: prefer_const_constructors_in_immutables
+class BoldSpan(String text) extends TextSpan {
+  this
     : super(
         text: text,
         style: baseTextStyle.copyWith(

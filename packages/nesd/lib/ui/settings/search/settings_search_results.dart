@@ -2,19 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
-class SettingsSearchResults extends StatelessWidget {
-  const SettingsSearchResults({
-    required this.matches,
-    required this.onSelect,
-    super.key,
-  });
-
+class const SettingsSearchResults({
+  required final List<SettingsEntryLocation> matches,
+  required final ValueChanged<SettingsEntryLocation> onSelect,
+  super.key,
+}) extends StatelessWidget {
   static Key rowKey(String entryId) => Key('settings-result-$entryId');
 
   static const emptyKey = Key('settings-results-empty');
-
-  final List<SettingsEntryLocation> matches;
-  final ValueChanged<SettingsEntryLocation> onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -46,18 +41,12 @@ class SettingsSearchResults extends StatelessWidget {
   }
 }
 
-class _ResultRow extends StatelessWidget {
-  const _ResultRow({
-    required this.title,
-    required this.breadcrumb,
-    required this.onTap,
-    super.key,
-  });
-
-  final String title;
-  final String breadcrumb;
-  final VoidCallback onTap;
-
+class const _ResultRow({
+  required final String title,
+  required final String breadcrumb,
+  required final VoidCallback onTap,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FocusOnHover(

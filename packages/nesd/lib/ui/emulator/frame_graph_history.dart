@@ -2,15 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
-class FrameGraphHistory extends ChangeNotifier {
-  FrameGraphHistory({required this.capacity})
-    : _work = Int32List(capacity),
-      _sleep = Int32List(capacity);
-
-  final int capacity;
-
-  final Int32List _work;
-  final Int32List _sleep;
+class FrameGraphHistory({required final int capacity}) extends ChangeNotifier {
+  final Int32List _work = Int32List(capacity);
+  final Int32List _sleep = Int32List(capacity);
 
   int _length = 0;
   int _next = 0;

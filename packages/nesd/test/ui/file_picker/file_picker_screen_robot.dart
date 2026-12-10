@@ -6,9 +6,7 @@ import 'package:nesd/ui/file_picker/file_picker_screen.dart';
 
 import '../base_robot.dart';
 
-class FilePickerScreenRobot extends BaseRobot {
-  FilePickerScreenRobot(super.tester);
-
+class FilePickerScreenRobot(super.tester) extends BaseRobot {
   Finder get _searchField => find.descendant(
     of: find.byType(SearchBox),
     matching: find.byType(EditableText),

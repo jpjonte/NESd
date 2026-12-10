@@ -7,7 +7,7 @@ part 'log_view_filter.g.dart';
 
 @freezed
 sealed class LogViewFilterState with _$LogViewFilterState {
-  const factory LogViewFilterState({
+  const factory({
     required Set<LogChannel> channels,
     @Default(LogLevel.info) LogLevel level,
     @Default('') String search,

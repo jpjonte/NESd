@@ -14,7 +14,7 @@ part 'rewind_scrub_controller.g.dart';
 
 @immutable
 class RewindScrubState {
-  const RewindScrubState({
+  const new({
     required this.open,
     required this.cursorSequence,
     required this.oldestSequence,
@@ -26,7 +26,7 @@ class RewindScrubState {
     required this.settled,
   });
 
-  const RewindScrubState.closed()
+  const new closed()
     : open = false,
       cursorSequence = 0,
       oldestSequence = 0,

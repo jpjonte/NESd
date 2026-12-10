@@ -16,11 +16,7 @@ const _minimumTriggerFrames = 6;
 
 const _noPull = -1;
 
-class Zapper implements InputDevice {
-  Zapper({required this.bus});
-
-  final Bus bus;
-
+class Zapper({required final Bus bus}) implements InputDevice {
   bool get trigger => _held;
 
   set trigger(bool value) {

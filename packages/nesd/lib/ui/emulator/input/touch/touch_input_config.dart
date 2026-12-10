@@ -23,10 +23,8 @@ enum TouchInputType {
 }
 
 @Freezed(unionKey: 'type')
-sealed class TouchInputConfig with _$TouchInputConfig {
-  const TouchInputConfig._();
-
-  const factory TouchInputConfig.rectangleButton({
+sealed class const TouchInputConfig._() with _$TouchInputConfig {
+  const factory rectangleButton({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -37,7 +35,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default('') String label,
   }) = RectangleButtonConfig;
 
-  const factory TouchInputConfig.circleButton({
+  const factory circleButton({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -47,7 +45,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default('') String label,
   }) = CircleButtonConfig;
 
-  const factory TouchInputConfig.joyStick({
+  const factory joyStick({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -64,7 +62,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default(0.25) double deadZone,
   }) = JoyStickConfig;
 
-  const factory TouchInputConfig.dPad({
+  const factory dPad({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -104,7 +102,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     DPadConfig(:final size) => size,
   };
 
-  factory TouchInputConfig.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$TouchInputConfigFromJson(json);
 }
 

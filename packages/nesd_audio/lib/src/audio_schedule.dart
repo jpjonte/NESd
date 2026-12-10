@@ -2,20 +2,12 @@ typedef ScheduledSlot = ({int samples, double startTime});
 
 const _renderQuantum = 128;
 
-class AudioSchedule {
-  AudioSchedule({
-    required this.capacity,
-    required this.sampleRate,
-    required this.recoverSamples,
-    required this.currentTime,
-  });
-
-  final int capacity;
-  final int sampleRate;
-  final int recoverSamples;
-
-  final double Function() currentTime;
-
+class AudioSchedule({
+  required final int capacity,
+  required final int sampleRate,
+  required final int recoverSamples,
+  required final double Function() currentTime,
+}) {
   double _anchorTime = 0;
   int _scheduled = 0;
   bool _starved = true;

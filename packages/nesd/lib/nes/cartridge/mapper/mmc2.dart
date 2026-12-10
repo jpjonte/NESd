@@ -2,8 +2,8 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc2_state.dart';
 
-class MMC2 extends Mapper {
-  MMC2() : super(9);
+class MMC2() extends Mapper {
+  this : super(9);
 
   @override
   String name = 'MMC2';

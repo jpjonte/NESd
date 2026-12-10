@@ -1,19 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 
-class PaletteSwatchGrid extends StatelessWidget {
-  const PaletteSwatchGrid({
-    required this.colors,
-    required this.selected,
-    required this.onSelected,
-    super.key,
-  });
-
+class const PaletteSwatchGrid({
+  required final List<int> colors,
+  required final int selected,
+  required final ValueChanged<int> onSelected,
+  super.key,
+}) extends StatelessWidget {
   static Key swatchKey(int index) => ValueKey('paletteSwatch$index');
-
-  final List<int> colors;
-  final int selected;
-  final ValueChanged<int> onSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -42,21 +36,13 @@ class PaletteSwatchGrid extends StatelessWidget {
   }
 }
 
-class _Swatch extends StatelessWidget {
-  const _Swatch({
-    required this.index,
-    required this.colors,
-    required this.selected,
-    required this.highlight,
-    required this.onSelected,
-  });
-
-  final int index;
-  final List<int> colors;
-  final int selected;
-  final Color highlight;
-  final ValueChanged<int> onSelected;
-
+class const _Swatch({
+  required final int index,
+  required final List<int> colors,
+  required final int selected,
+  required final Color highlight,
+  required final ValueChanged<int> onSelected,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isSelected = index == selected;

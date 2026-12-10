@@ -10,22 +10,12 @@ part 'binding.freezed.dart';
 enum BindingType { hold, toggle }
 
 @freezed
-class Binding with _$Binding {
-  const Binding({
-    required this.index,
-    required this.input,
-    required this.action,
-    this.type = BindingType.hold,
-  });
-
-  final int index;
-
-  final InputCombination input;
-
-  final BindingType type;
-
-  final InputAction action;
-
+class const Binding({
+  required final int index,
+  required final InputCombination input,
+  required final InputAction action,
+  final BindingType type = BindingType.hold,
+}) with _$Binding {
   Map<String, dynamic> toJson() {
     return {
       'index': index,

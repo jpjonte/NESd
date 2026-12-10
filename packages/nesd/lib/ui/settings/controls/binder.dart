@@ -3,11 +3,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/controls/binder_state.dart';
 
-class Binder extends ConsumerWidget {
-  const Binder({required this.action, super.key});
-
-  final InputAction action;
-
+class const Binder({required final InputAction action, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(binderStateProvider(action));

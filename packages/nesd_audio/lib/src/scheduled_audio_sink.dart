@@ -8,23 +8,18 @@ import 'package:nesd_audio/src/nesd_audio_backend.dart';
 import 'package:nesd_audio/src/nesd_audio_state.dart';
 import 'package:web/web.dart' as web;
 
-class ScheduledAudioSink implements NesdAudioBackend {
-  ScheduledAudioSink({
-    required web.AudioContext context,
-    required int capacity,
-    required int recoverSamples,
-  }) : _context = context,
-       _resumer = AudioContextResumer(context),
-       _schedule = AudioSchedule(
-         capacity: capacity,
-         sampleRate: context.sampleRate.toInt(),
-         recoverSamples: recoverSamples,
-         currentTime: () => context.currentTime,
-       );
-
-  final web.AudioContext _context;
-  final AudioContextResumer _resumer;
-  final AudioSchedule _schedule;
+class ScheduledAudioSink({
+  required final web.AudioContext _context,
+  required int capacity,
+  required int recoverSamples,
+}) implements NesdAudioBackend {
+  final AudioContextResumer _resumer = AudioContextResumer(_context);
+  final AudioSchedule _schedule = AudioSchedule(
+    capacity: capacity,
+    sampleRate: _context.sampleRate.toInt(),
+    recoverSamples: recoverSamples,
+    currentTime: () => _context.currentTime,
+  );
 
   final List<web.AudioBufferSourceNode> _live = [];
 

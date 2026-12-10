@@ -22,11 +22,10 @@ const _punctuationStyle = TextStyle(color: Colors.grey);
 final _registerStyle = TextStyle(color: Colors.pinkAccent[200]);
 final _addressStyle = TextStyle(color: Colors.amber[400]);
 
-class DisassemblyList extends ConsumerWidget {
-  const DisassemblyList({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const DisassemblyList({
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -76,24 +75,15 @@ class DisassemblyList extends ConsumerWidget {
   }
 }
 
-class DisassemblyRow extends ConsumerWidget {
-  const DisassemblyRow({
-    required this.line,
-    this.jumpTo,
-    this.runTo,
-    this.breakpoint,
-    this.highlight = false,
-    this.selected = false,
-    super.key,
-  });
-
-  final DisassemblyLine line;
-  final Breakpoint? breakpoint;
-  final void Function(int)? jumpTo;
-  final void Function(int)? runTo;
-  final bool highlight;
-  final bool selected;
-
+class const DisassemblyRow({
+  required final DisassemblyLine line,
+  final void Function(int)? jumpTo,
+  final void Function(int)? runTo,
+  final Breakpoint? breakpoint,
+  final bool highlight = false,
+  final bool selected = false,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -246,11 +236,8 @@ class DisassemblyRow extends ConsumerWidget {
   }
 }
 
-class DisassemblyWidget extends StatelessWidget {
-  const DisassemblyWidget({required this.line, super.key});
-
-  final DisassemblyLine line;
-
+class const DisassemblyWidget({required final DisassemblyLine line, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RichText(
@@ -374,11 +361,10 @@ class DisassemblyWidget extends StatelessWidget {
   }
 }
 
-class EffectiveAddressSegment extends StatelessWidget {
-  const EffectiveAddressSegment({required this.line, super.key});
-
-  final DisassemblyLine line;
-
+class const EffectiveAddressSegment({
+  required final DisassemblyLine line,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
@@ -388,12 +374,11 @@ class EffectiveAddressSegment extends StatelessWidget {
   }
 }
 
-class BreakpointDot extends ConsumerWidget {
-  const BreakpointDot(this.line, this.breakpoint, {super.key});
-
-  final DisassemblyLine line;
-  final Breakpoint? breakpoint;
-
+class const BreakpointDot(
+  final DisassemblyLine line,
+  final Breakpoint? breakpoint, {
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -424,11 +409,8 @@ class BreakpointDot extends ConsumerWidget {
   }
 }
 
-class ValueSegment extends ConsumerWidget {
-  const ValueSegment(this.line, {super.key});
-
-  final DisassemblyLine line;
-
+class const ValueSegment(final DisassemblyLine line, {super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);

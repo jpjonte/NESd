@@ -67,9 +67,8 @@ void main() {
   });
 
   test('appends to an existing file rather than truncating it', () {
-    File(
-      p.join(directory.path, 'nesd.log'),
-    ).writeAsStringSync('existing line\n');
+    File(p.join(directory.path, 'nesd.log'))
+        .writeAsStringSync('existing line\n');
 
     final sink = RotatingFileSink(directory: directory.path)
       ..add(_record('new'));
@@ -91,9 +90,8 @@ void main() {
 
     unawaited(sink.close());
 
-    final previousContent = File(
-      p.join(directory.path, 'nesd.log.1'),
-    ).readAsStringSync();
+    final previousContent = File(p.join(directory.path, 'nesd.log.1'))
+        .readAsStringSync();
 
     expect(previousContent, 'x' * 100);
 
@@ -127,11 +125,7 @@ void main() {
   });
 }
 
-class _CollectingSink extends LogSink {
-  _CollectingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _CollectingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }

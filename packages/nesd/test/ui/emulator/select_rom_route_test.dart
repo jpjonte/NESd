@@ -32,11 +32,7 @@ import '../../helpers/fake_platform_file.dart';
 import '../mocks.dart';
 import '../robot.dart';
 
-class FakeFilePickerPlatform extends FilePickerPlatform {
-  FakeFilePickerPlatform(this.path);
-
-  final String path;
-
+class FakeFilePickerPlatform(final String path) extends FilePickerPlatform {
   @override
   Future<PlatformFile?> pickFile({
     String? dialogTitle,
@@ -75,11 +71,11 @@ class CancellingFilePickerPlatform extends FilePickerPlatform {
   }
 }
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 class _FailingWriteStorage implements StorageFilesystem {
   @override
@@ -126,9 +122,8 @@ void main() {
 
     await r.pumpApp(
       extraFiles: {
-        '/test/roms/native.nes': File(
-          '../../roms/test/nestest/nestest.nes',
-        ).readAsBytesSync(),
+        '/test/roms/native.nes': File('../../roms/test/nestest/nestest.nes')
+            .readAsBytesSync(),
       },
     );
 
@@ -158,9 +153,8 @@ void main() {
 
       await r.pumpApp(
         extraFiles: {
-          '/test/roms/native.nes': File(
-            '../../roms/test/nestest/nestest.nes',
-          ).readAsBytesSync(),
+          '/test/roms/native.nes': File('../../roms/test/nestest/nestest.nes')
+              .readAsBytesSync(),
         },
       );
 
@@ -402,9 +396,8 @@ void main() {
 
     final storage = await WebStorageFilesystem.open(newIdbFactoryMemory());
 
-    final romBytes = File(
-      '../../roms/test/nestest/nestest.nes',
-    ).readAsBytesSync();
+    final romBytes = File('../../roms/test/nestest/nestest.nes')
+        .readAsBytesSync();
     final archive = Archive()
       ..addFile(ArchiveFile('nestest.nes', romBytes.length, romBytes));
     final zipBytes = Uint8List.fromList(ZipEncoder().encode(archive));

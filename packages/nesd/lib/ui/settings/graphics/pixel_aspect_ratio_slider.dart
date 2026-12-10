@@ -4,11 +4,8 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class PixelAspectRatioSlider extends ConsumerWidget {
-  const PixelAspectRatioSlider({this.enabled = true, super.key});
-
-  final bool enabled;
-
+class const PixelAspectRatioSlider({final bool enabled = true, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

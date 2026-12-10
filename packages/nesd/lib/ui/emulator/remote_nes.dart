@@ -29,31 +29,20 @@ import 'package:nesd/ui/emulator/rom_manager.dart';
 ///
 /// Holds exactly one subscription on [NesIsolateHandle.events] for its
 /// entire lifetime, from construction until [dispose].
-class RemoteNes {
-  RemoteNes({
-    // named `isolate` for the public constructor surface; stored in the
-    // differently-named `_isolate` field below, so this can't be an
-    // initializing formal.
-    required NesIsolateHandle isolate,
-    required this.romInfo,
-    required this.hasZapper,
-    required this.cartridgeInfo,
-    this.requestTimeout = const Duration(seconds: 5),
-    // ignore: prefer_initializing_formals
-  }) : _isolate = isolate {
+class RemoteNes({
+  required final NesIsolateHandle _isolate,
+  required final RomInfo romInfo,
+  required final bool hasZapper,
+  required final CartridgeInfo cartridgeInfo,
+  final Duration requestTimeout = const Duration(seconds: 5),
+}) {
+  this {
     frameSource = RemoteFrameSource(sendCommand: _isolate.send);
 
     _subscription = _isolate.events.listen(_handleEvent);
   }
 
-  final RomInfo romInfo;
-  final bool hasZapper;
-  final CartridgeInfo cartridgeInfo;
-  final Duration requestTimeout;
-
   late final RemoteFrameSource frameSource;
-
-  final NesIsolateHandle _isolate;
 
   late final StreamSubscription<NesIsolateEvent> _subscription;
 
@@ -437,4 +426,4 @@ class RemoteNes {
   }
 }
 
-class _DisposedException implements Exception {}
+class _DisposedException implements Exception;

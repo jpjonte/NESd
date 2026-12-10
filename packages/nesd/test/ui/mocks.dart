@@ -60,7 +60,7 @@ class FakeNesdAudio implements NesdAudio {
   void close() {}
 }
 
-class MockSharedPreferences extends Mock implements SharedPreferences {}
+class MockSharedPreferences extends Mock implements SharedPreferences;
 
 class MockFileSystem extends Mock implements Filesystem {
   final Map<String, Uint8List> _files = {};
@@ -137,7 +137,7 @@ class MockNesDatabase extends Mock implements NesDatabase {
   Future<void> get ready => Future.value();
 }
 
-class MockStorageFilesystem extends Mock implements StorageFilesystem {}
+class MockStorageFilesystem extends Mock implements StorageFilesystem;
 
 class FakeRomImporter implements RomImporter {
   @override
@@ -203,8 +203,8 @@ const heldRomLoadPath = '/test/fixtures/held_load.nes';
 ///
 /// See [forcedRomLoadFailurePath] for forcing a `RomLoadFailedEvent` without
 /// a real worker-side parse failure.
-class FakeNesIsolateHandle implements NesIsolateHandle {
-  FakeNesIsolateHandle() {
+class FakeNesIsolateHandle() implements NesIsolateHandle {
+  this {
     _worker = NesWorker(
       send: (event) {
         if (!_events.isClosed) {
@@ -231,17 +231,15 @@ class FakeNesIsolateHandle implements NesIsolateHandle {
   void send(NesCommand command) {
     sentCommands.add(command);
 
-    if (command case LoadRomCommand(
-      :final file,
-    ) when file.path == forcedRomLoadFailurePath) {
+    if (command case LoadRomCommand(:final file)
+        when file.path == forcedRomLoadFailurePath) {
       _forceLoadFailure();
 
       return;
     }
 
-    if (command case LoadRomCommand(
-      :final file,
-    ) when file.path == heldRomLoadPath) {
+    if (command case LoadRomCommand(:final file)
+        when file.path == heldRomLoadPath) {
       _heldLoad = command;
 
       return;

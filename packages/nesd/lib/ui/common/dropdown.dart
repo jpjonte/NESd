@@ -27,20 +27,13 @@ T? stepDropdownValue<T>(List<DropdownMenuItem<T>> items, T value, int delta) {
   return items[target].value;
 }
 
-class Dropdown<T> extends StatelessWidget {
-  const Dropdown({
-    required this.value,
-    required this.onChanged,
-    required this.items,
-    this.focusNode,
-    super.key,
-  });
-
-  final T value;
-  final void Function(T?)? onChanged;
-  final List<DropdownMenuItem<T>> items;
-  final FocusNode? focusNode;
-
+class const Dropdown<T>({
+  required final T value,
+  required final void Function(T?)? onChanged,
+  required final List<DropdownMenuItem<T>> items,
+  final FocusNode? focusNode,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

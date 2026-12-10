@@ -12,27 +12,16 @@ enum CheatType {
 
 // Represents a single cheat code
 @JsonSerializable()
-class Cheat {
-  Cheat({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.address,
-    required this.value,
-    required this.code,
-    this.compareValue,
-    this.enabled = true,
-  });
-
-  final String id;
-  final String name;
-  final CheatType type;
-  final int address;
-  final int value;
-  final String code;
-  final int? compareValue;
-  final bool enabled;
-
+class Cheat({
+  required final String id,
+  required final String name,
+  required final CheatType type,
+  required final int address,
+  required final int value,
+  required final String code,
+  final int? compareValue,
+  final bool enabled = true,
+}) {
   Cheat copyWith({
     String? id,
     String? name,
@@ -55,7 +44,7 @@ class Cheat {
 
   Map<String, dynamic> toJson() => _$CheatToJson(this);
 
-  factory Cheat.fromJson(Map<String, dynamic> json) => _$CheatFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$CheatFromJson(json);
 
   @override
   String toString() {

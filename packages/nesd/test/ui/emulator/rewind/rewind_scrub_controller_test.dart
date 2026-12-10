@@ -14,16 +14,14 @@ import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _FakeRemoteNes extends Mock implements RemoteNes {
-  _FakeRemoteNes(this._response, {this.endsSessionDuringDecode = false});
-
-  final RewindScrubBeganResponse? _response;
+class _FakeRemoteNes(
+  final RewindScrubBeganResponse? _response, {
 
   /// The worker opens the session and ends it again before the
   /// controller has finished decoding and subscribed, so the status
   /// change that reports it lands in the gap and is never delivered.
-  final bool endsSessionDuringDecode;
-
+  final bool endsSessionDuringDecode = false,
+}) extends Mock implements RemoteNes {
   final _events = StreamController<NesIsolateEvent>.broadcast();
 
   final List<int> scrubToCalls = [];
@@ -108,12 +106,7 @@ class _FakeRemoteNes extends Mock implements RemoteNes {
   Future<void> close() => _events.close();
 }
 
-class _Harness {
-  _Harness(this.container, this.remote);
-
-  final ProviderContainer container;
-  final _FakeRemoteNes remote;
-
+class _Harness(final ProviderContainer container, final _FakeRemoteNes remote) {
   RewindScrubController get controller =>
       container.read(rewindScrubControllerProvider.notifier);
 

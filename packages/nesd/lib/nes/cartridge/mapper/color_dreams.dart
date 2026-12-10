@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/color_dreams_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class ColorDreams extends Mapper {
-  ColorDreams() : super(11);
+class ColorDreams() extends Mapper {
+  this : super(11);
 
   @override
   String name = 'Color Dreams';

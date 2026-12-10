@@ -1,4 +1,4 @@
-enum LogChannel {
+enum LogChannel(final String title) {
   app('App'),
   rom('ROM'),
   emulator('Emulator'),
@@ -7,9 +7,5 @@ enum LogChannel {
   input('Input'),
   settings('Settings'),
   storage('Storage'),
-  telemetry('Telemetry');
-
-  const LogChannel(this.title);
-
-  final String title;
+  telemetry('Telemetry'),
 }

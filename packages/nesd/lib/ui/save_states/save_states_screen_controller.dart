@@ -20,19 +20,14 @@ SaveStatesScreenController saveStatesScreenController(
   );
 }
 
-class SaveStatesScreenController {
-  SaveStatesScreenController({
-    required this.romInfo,
-    required this.romManager,
-    required this.nesController,
-  }) : streamController = BehaviorSubject<List<RomTileData>>() {
+class SaveStatesScreenController({
+  required final RomInfo romInfo,
+  required final RomManager romManager,
+  required final NesController nesController,
+}) {
+  this : streamController = BehaviorSubject<List<RomTileData>>() {
     _fetch();
   }
-
-  final RomInfo romInfo;
-  final RomManager romManager;
-
-  final NesController nesController;
 
   final BehaviorSubject<List<RomTileData>> streamController;
 

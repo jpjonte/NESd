@@ -11,9 +11,7 @@ import 'package:nesd/ui/settings/navigation/stacked_settings.dart';
 import 'package:nesd/ui/settings/navigation/two_pane_settings.dart';
 
 @RoutePage()
-class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({super.key});
-
+class const SettingsScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final twoPane = MediaQuery.sizeOf(context).width >= settingsTwoPaneMinWidth;

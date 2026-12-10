@@ -19,11 +19,7 @@ const palFiveStepEnd = 41566;
 
 const resetDividerOffset = 7;
 
-class FrameCounter {
-  FrameCounter(this.apu);
-
-  final APU apu;
-
+class FrameCounter(final APU apu) {
   int counter = 0;
 
   int resetDelay = 0;

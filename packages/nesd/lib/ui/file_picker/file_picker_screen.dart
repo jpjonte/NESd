@@ -24,25 +24,15 @@ import 'package:nesd/ui/toast/toaster.dart';
 enum FilePickerType { file, directory, any }
 
 @RoutePage()
-class FilePickerScreen extends HookConsumerWidget {
-  const FilePickerScreen({
-    required this.title,
-    required this.initialDirectory,
-    required this.type,
-    this.allowedExtensions = const [],
-    this.onChangeDirectory,
-    this.onSelect,
-    super.key,
-  });
-
-  final String title;
-  final FilesystemFile initialDirectory;
-  final FilePickerType type;
-  final List<String> allowedExtensions;
-  final void Function(FilesystemFile)? onChangeDirectory;
-
-  final Future<bool> Function(FilesystemFile)? onSelect;
-
+class const FilePickerScreen({
+  required final String title,
+  required final FilesystemFile initialDirectory,
+  required final FilePickerType type,
+  final List<String> allowedExtensions = const [],
+  final void Function(FilesystemFile)? onChangeDirectory,
+  final Future<bool> Function(FilesystemFile)? onSelect,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final busy = useState(false);
@@ -105,23 +95,14 @@ class FilePickerScreen extends HookConsumerWidget {
   }
 }
 
-class FilePicker extends ConsumerWidget {
-  const FilePicker({
-    required this.title,
-    required this.allowedExtensions,
-    required this.onSelectFile,
-    required this.busy,
-    this.onChangeDirectory,
-    super.key,
-  });
-
-  final String title;
-  final List<String> allowedExtensions;
-  final Future<void> Function(FilesystemFile) onSelectFile;
-  final void Function(FilesystemFile)? onChangeDirectory;
-
-  final bool busy;
-
+class const FilePicker({
+  required final String title,
+  required final List<String> allowedExtensions,
+  required final Future<void> Function(FilesystemFile) onSelectFile,
+  required final bool busy,
+  final void Function(FilesystemFile)? onChangeDirectory,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -235,10 +216,8 @@ class FilePicker extends ConsumerWidget {
   }
 }
 
-class SortButton extends ConsumerWidget {
+class const SortButton({super.key}) extends ConsumerWidget {
   static const buttonKey = Key('sortButton');
-
-  const SortButton({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -258,9 +237,7 @@ class SortButton extends ConsumerWidget {
   }
 }
 
-class SearchBox extends HookConsumerWidget {
-  const SearchBox({super.key});
-
+class const SearchBox({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(filePickerControllerProvider);
@@ -307,11 +284,8 @@ class SearchBox extends HookConsumerWidget {
   }
 }
 
-class FilePickerProgressIndicator extends ConsumerWidget {
-  const FilePickerProgressIndicator({required this.busy, super.key});
-
-  final bool busy;
-
+class const FilePickerProgressIndicator({required final bool busy, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(filePickerStateProvider);
@@ -326,11 +300,10 @@ class FilePickerProgressIndicator extends ConsumerWidget {
   }
 }
 
-class DirectoryPickerButton extends ConsumerWidget {
-  const DirectoryPickerButton({this.onChangeDirectory, super.key});
-
-  final void Function(FilesystemFile)? onChangeDirectory;
-
+class const DirectoryPickerButton({
+  final void Function(FilesystemFile)? onChangeDirectory,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final filesystem = ref.watch(filesystemProvider);

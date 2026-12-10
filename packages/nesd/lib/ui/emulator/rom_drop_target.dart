@@ -7,12 +7,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 
-class RomDropTarget extends HookConsumerWidget {
-  const RomDropTarget({required this.child, super.key});
-
+class const RomDropTarget({required final Widget child, super.key})
+    extends HookConsumerWidget {
   static const highlightKey = Key('romDropHighlight');
-
-  final Widget child;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

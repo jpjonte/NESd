@@ -7,10 +7,11 @@ import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 const _database = 'nesd';
 const _store = 'files';
 
-class _FileRecord {
-  const _FileRecord({required this.bytes, required this.modified});
-
-  factory _FileRecord.fromObject(Object record) {
+class const _FileRecord({
+  required final Uint8List bytes,
+  required final DateTime modified,
+}) {
+  factory fromObject(Object record) {
     final map = record as Map;
     final bytes = map['bytes'];
 
@@ -23,18 +24,13 @@ class _FileRecord {
     );
   }
 
-  final Uint8List bytes;
-  final DateTime modified;
-
   Map<String, Object> toMap() => {
     'bytes': bytes,
     'modified': modified.millisecondsSinceEpoch,
   };
 }
 
-class WebStorageFilesystem implements StorageFilesystem {
-  WebStorageFilesystem._(this._db);
-
+class WebStorageFilesystem._(final Database _db) implements StorageFilesystem {
   static Future<WebStorageFilesystem> open(IdbFactory factory) async {
     try {
       final db = await factory.open(
@@ -50,8 +46,6 @@ class WebStorageFilesystem implements StorageFilesystem {
       throw NesdException('Browser storage is unavailable: $e');
     }
   }
-
-  final Database _db;
 
   @override
   Future<Uint8List?> read(String path) async {
@@ -108,9 +102,8 @@ class WebStorageFilesystem implements StorageFilesystem {
       // with the prefix sorts below prefix + U+FFFF.
       final upperBound = '$prefix\uFFFF';
 
-      final keys = await _files(
-        idbModeReadOnly,
-      ).getAllKeys(KeyRange.bound(prefix, upperBound));
+      final keys = await _files(idbModeReadOnly)
+          .getAllKeys(KeyRange.bound(prefix, upperBound));
 
       return keys
           .cast<String>()

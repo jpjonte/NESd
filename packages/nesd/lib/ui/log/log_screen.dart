@@ -18,9 +18,7 @@ import 'package:nesd/ui/log/log_search_field.dart';
 import 'package:nesd/ui/log/log_view_filter.dart';
 
 @RoutePage()
-class LogScreen extends ConsumerWidget {
-  const LogScreen({super.key});
-
+class const LogScreen({super.key}) extends ConsumerWidget {
   static const levelFilterKey = Key('logLevelFilter');
   static const channelFilterKey = Key('logChannelFilter');
   static const searchFieldKey = Key('logSearchField');
@@ -143,19 +141,12 @@ class LogScreen extends ConsumerWidget {
   }
 }
 
-class _SearchRow extends StatelessWidget {
-  const _SearchRow({
-    required this.filter,
-    required this.notifier,
-    required this.shown,
-    required this.total,
-  });
-
-  final LogViewFilterState filter;
-  final LogViewFilter notifier;
-  final int shown;
-  final int total;
-
+class const _SearchRow({
+  required final LogViewFilterState filter,
+  required final LogViewFilter notifier,
+  required final int shown,
+  required final int total,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -183,12 +174,10 @@ class _SearchRow extends StatelessWidget {
   }
 }
 
-class _FilterRow extends StatelessWidget {
-  const _FilterRow({required this.filter, required this.notifier});
-
-  final LogViewFilterState filter;
-  final LogViewFilter notifier;
-
+class const _FilterRow({
+  required final LogViewFilterState filter,
+  required final LogViewFilter notifier,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

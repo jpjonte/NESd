@@ -9,16 +9,8 @@ abstract interface class RomFetcher {
 }
 
 @immutable
-class RomResponse {
-  const RomResponse({
-    required this.status,
-    required this.bytes,
-    this.contentLength,
-  });
-
-  final int status;
-
-  final int? contentLength;
-
-  final Future<Uint8List> Function() bytes;
-}
+class const RomResponse({
+  required final int status,
+  required final Future<Uint8List> Function() bytes,
+  final int? contentLength,
+});

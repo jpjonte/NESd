@@ -19,11 +19,8 @@ Uint8List _batteryRom() {
 
 /// Returns a database entry forcing [prgSaveRamSize] bytes of save RAM, as
 /// nes20db does for serial-EEPROM boards (e.g. 256 bytes for LZ93D50+24C02).
-class _FixedSaveRamDatabase implements NesDatabase {
-  const _FixedSaveRamDatabase(this.prgSaveRamSize);
-
-  final int prgSaveRamSize;
-
+class const _FixedSaveRamDatabase(final int prgSaveRamSize)
+    implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => NesDatabaseEntry(
     name: 'test',

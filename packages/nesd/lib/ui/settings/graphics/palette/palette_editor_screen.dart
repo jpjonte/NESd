@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,9 +20,7 @@ import 'package:nesd/ui/settings/graphics/palette/palette_swatch_grid.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
 @RoutePage()
-class PaletteEditorScreen extends HookConsumerWidget {
-  const PaletteEditorScreen({super.key});
-
+class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
   static const saveKey = Key('paletteEditorSave');
 
   static const exportKey = Key('paletteEditorExport');
@@ -245,9 +244,7 @@ class PaletteEditorScreen extends HookConsumerWidget {
   }
 }
 
-class _EmphasisWarning extends StatelessWidget {
-  const _EmphasisWarning({required super.key});
-
+class const _EmphasisWarning({required super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -269,11 +266,8 @@ class _EmphasisWarning extends StatelessWidget {
   }
 }
 
-class _HistoryAction<T extends Intent> extends Action<T> {
-  _HistoryAction(this.step);
-
-  final void Function() step;
-
+class _HistoryAction<T extends Intent>(final void Function() step)
+    extends Action<T> {
   @override
   bool isEnabled(T intent) => !_editingText();
 
@@ -292,10 +286,6 @@ class _HistoryAction<T extends Intent> extends Action<T> {
   }
 }
 
-class _UndoIntent extends Intent {
-  const _UndoIntent();
-}
+class const _UndoIntent() extends Intent;
 
-class _RedoIntent extends Intent {
-  const _RedoIntent();
-}
+class const _RedoIntent() extends Intent;

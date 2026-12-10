@@ -24,17 +24,13 @@ import 'package:nesd/ui/toast/toaster.dart';
 import '../mocks.dart';
 import '../robot.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _RecordingImporter implements RomImporter {
-  _RecordingImporter({this.fail = false});
-
-  final bool fail;
-
+class _RecordingImporter({final bool fail = false}) implements RomImporter {
   final imported = <XFile>[];
 
   @override
@@ -54,8 +50,14 @@ class _RecordingImporter implements RomImporter {
 
 const _romPath = '/test/roms/nestest.nes';
 
-class _Harness {
-  factory _Harness({bool failImport = false}) {
+class _Harness._(
+  final ProviderContainer container,
+  final NesController controller,
+  final FakeNesIsolateHandle handle,
+  final _MockToaster toaster,
+  final _RecordingImporter importer,
+) {
+  factory({bool failImport = false}) {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -123,20 +125,6 @@ class _Harness {
 
     return _Harness._(container, controller, handle, toaster, importer);
   }
-
-  _Harness._(
-    this.container,
-    this.controller,
-    this.handle,
-    this.toaster,
-    this.importer,
-  );
-
-  final ProviderContainer container;
-  final NesController controller;
-  final FakeNesIsolateHandle handle;
-  final _MockToaster toaster;
-  final _RecordingImporter importer;
 
   Future<void> startRunning() async {
     controller.emulatorActive = true;

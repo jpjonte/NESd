@@ -40,11 +40,8 @@ import 'package:nesd_audio/nesd_audio.dart';
 /// unavailable in a worker isolate. Implementing the interface (rather than
 /// extending the real class) skips that constructor entirely. Never
 /// construct the real `NesDatabase` in the worker.
-class _FixedDatabase implements NesDatabase {
-  const _FixedDatabase(this.entry);
-
-  final NesDatabaseEntry? entry;
-
+class const _FixedDatabase(final NesDatabaseEntry? entry)
+    implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => entry;
 
@@ -66,23 +63,15 @@ typedef _WorkerStatus = ({
 ///
 /// Owns the [NES] instance, the [AudioOutput], the debugger/execution-log
 /// backends, and the pool of in-flight frame buffers.
-class NesWorker {
-  NesWorker({
-    required this.send,
-    NesdAudio Function()? audioFactory,
-    LatencyActivity? latencyActivity,
-    this.audioStatsInterval = const Duration(seconds: 1),
-    this.rewindSupported = Features.rewind,
-  }) : _audioFactory = audioFactory ?? defaultNesdAudio,
-       _latencyActivity = latencyActivity ?? LatencyActivity();
-
-  final void Function(NesIsolateEvent event) send;
-  final NesdAudio Function() _audioFactory;
-  final LatencyActivity _latencyActivity;
-
-  final Duration audioStatsInterval;
-
-  final bool rewindSupported;
+class NesWorker({
+  required final void Function(NesIsolateEvent event) send,
+  NesdAudio Function()? audioFactory,
+  LatencyActivity? latencyActivity,
+  final Duration audioStatsInterval = const Duration(seconds: 1),
+  final bool rewindSupported = Features.rewind,
+}) {
+  final NesdAudio Function() _audioFactory = audioFactory ?? defaultNesdAudio;
+  final LatencyActivity _latencyActivity = latencyActivity ?? LatencyActivity();
 
   final Stopwatch _audioStatsTimer = Stopwatch();
 

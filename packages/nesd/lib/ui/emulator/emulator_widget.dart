@@ -9,10 +9,8 @@ import 'package:nesd/ui/emulator/rewind/rewind_timeline_overlay.dart';
 import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class EmulatorWidget extends ConsumerWidget {
+class const EmulatorWidget({super.key}) extends ConsumerWidget {
   static const menuKey = Key('menu');
-
-  const EmulatorWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

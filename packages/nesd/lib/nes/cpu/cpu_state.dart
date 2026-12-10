@@ -7,36 +7,34 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class CPUState {
-  const CPUState({
-    required this.PC,
-    required this.SP,
-    required this.A,
-    required this.X,
-    required this.Y,
-    required this.P,
-    required this.irq,
-    required this.doIrq,
-    required this.previousDoIrq,
-    required this.nmi,
-    required this.previousNmi,
-    required this.doNmi,
-    required this.ram,
-    required this.oamDma,
-    required this.oamDmaStarted,
-    required this.oamDmaOffset,
-    required this.oamDmaValue,
-    required this.dmcDma,
-    required this.dmcDmaPhase,
-    required this.dmcDmaHaltAt,
-    required this.oamDmaPage,
-    required this.cycles,
-    required this.consoleCycles,
-    required this.callStack,
-    this.openBus = 0,
-  });
-
-  factory CPUState.deserialize(PayloadReader reader) {
+class const CPUState({
+  required final int PC,
+  required final int SP,
+  required final int A,
+  required final int X,
+  required final int Y,
+  required final int P,
+  required final int irq,
+  required final bool doIrq,
+  required final bool previousDoIrq,
+  required final bool nmi,
+  required final bool previousNmi,
+  required final bool doNmi,
+  required final Uint8List ram,
+  required final bool oamDma,
+  required final bool oamDmaStarted,
+  required final int oamDmaOffset,
+  required final int oamDmaValue,
+  required final bool dmcDma,
+  required final int dmcDmaPhase,
+  required final int dmcDmaHaltAt,
+  required final int oamDmaPage,
+  required final int cycles,
+  required final int consoleCycles,
+  required final List<int> callStack,
+  final int openBus = 0,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -50,7 +48,7 @@ class CPUState {
     };
   }
 
-  factory CPUState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -79,7 +77,7 @@ class CPUState {
     );
   }
 
-  factory CPUState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -108,7 +106,7 @@ class CPUState {
     );
   }
 
-  factory CPUState._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -137,7 +135,7 @@ class CPUState {
     );
   }
 
-  factory CPUState._version3(PayloadReader reader) {
+  factory _version3(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -166,7 +164,7 @@ class CPUState {
     );
   }
 
-  factory CPUState._version4(PayloadReader reader) {
+  factory _version4(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -196,7 +194,7 @@ class CPUState {
     );
   }
 
-  factory CPUState._version5(PayloadReader reader) {
+  factory _version5(PayloadReader reader) {
     return CPUState(
       PC: reader.get(uint16),
       SP: reader.get(uint8),
@@ -234,43 +232,6 @@ class CPUState {
 
     return 0;
   }
-
-  final int PC;
-  final int SP;
-  final int A;
-  final int X;
-  final int Y;
-  final int P;
-
-  final int irq;
-  final bool doIrq;
-  final bool previousDoIrq;
-
-  final bool nmi;
-  final bool previousNmi;
-  final bool doNmi;
-
-  final Uint8List ram;
-
-  final bool oamDma;
-  final bool oamDmaStarted;
-  final int oamDmaOffset;
-  final int oamDmaValue;
-
-  final bool dmcDma;
-
-  final int dmcDmaPhase;
-
-  final int dmcDmaHaltAt;
-
-  final int oamDmaPage;
-
-  final int cycles;
-  final int consoleCycles;
-
-  final List<int> callStack;
-
-  final int openBus;
 
   void serialize(PayloadWriter writer) {
     writer

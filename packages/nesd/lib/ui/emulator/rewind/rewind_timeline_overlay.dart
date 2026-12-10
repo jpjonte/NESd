@@ -33,9 +33,7 @@ const _frameHeight = 240;
 
 const _dragPreviewFadeDuration = Duration(milliseconds: 200);
 
-class RewindTimelineOverlay extends ConsumerStatefulWidget {
-  const RewindTimelineOverlay({super.key});
-
+class const RewindTimelineOverlay({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<RewindTimelineOverlay> createState() =>
       _RewindTimelineOverlayState();
@@ -90,22 +88,15 @@ class _RewindTimelineOverlayState extends ConsumerState<RewindTimelineOverlay> {
   }
 }
 
-class RewindDragPreview extends ConsumerWidget {
-  const RewindDragPreview({
-    required this.state,
-    this.shaderFilterSupported,
-    this.imageFilterFactory,
-    super.key,
-  });
-
+class const RewindDragPreview({
+  required final RewindScrubState state,
+  final bool? shaderFilterSupported,
+  final ui.ImageFilter Function(ui.FragmentShader shader)? imageFilterFactory,
+  super.key,
+}) extends ConsumerWidget {
   static const previewKey = Key('rewind-drag-preview');
 
   static const imageKey = Key('rewind-drag-preview-image');
-
-  final RewindScrubState state;
-
-  final bool? shaderFilterSupported;
-  final ui.ImageFilter Function(ui.FragmentShader shader)? imageFilterFactory;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -221,24 +212,14 @@ class RewindDragPreview extends ConsumerWidget {
   }
 }
 
-class RewindFilmstrip extends StatefulWidget {
-  const RewindFilmstrip({
-    required this.state,
-    required this.secondsBack,
-    required this.onScrubBy,
-    required this.onCommit,
-    required this.onCancel,
-    super.key,
-  });
-
-  final RewindScrubState state;
-  final double Function(int sequence) secondsBack;
-
-  final ValueChanged<int> onScrubBy;
-
-  final VoidCallback onCommit;
-  final VoidCallback onCancel;
-
+class const RewindFilmstrip({
+  required final RewindScrubState state,
+  required final double Function(int sequence) secondsBack,
+  required final ValueChanged<int> onScrubBy,
+  required final VoidCallback onCommit,
+  required final VoidCallback onCancel,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<RewindFilmstrip> createState() => _RewindFilmstripState();
 }
@@ -263,9 +244,8 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
             .secondsBack(state.cursorSequence)
             .toStringAsFixed(1);
 
-        final labelStyle = DefaultTextStyle.of(
-          context,
-        ).style.copyWith(color: _labelColor, fontSize: _labelFontSize);
+        final labelStyle = DefaultTextStyle.of(context).style
+            .copyWith(color: _labelColor, fontSize: _labelFontSize);
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -282,9 +262,8 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: DefaultTextStyle(
-                  style: DefaultTextStyle.of(
-                    context,
-                  ).style.copyWith(color: _textColor),
+                  style: DefaultTextStyle.of(context).style
+                      .copyWith(color: _textColor),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -380,17 +359,11 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
   }
 }
 
-class _HintBar extends ConsumerWidget {
-  const _HintBar({
-    required this.captureInterval,
-    required this.onCommit,
-    required this.onCancel,
-  });
-
-  final int captureInterval;
-  final VoidCallback onCommit;
-  final VoidCallback onCancel;
-
+class const _HintBar({
+  required final int captureInterval,
+  required final VoidCallback onCommit,
+  required final VoidCallback onCancel,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final touch = ref.watch(

@@ -46,27 +46,25 @@ String noteName(double frequency) {
 /// buffers materialized and the derived readouts (frequency, note name,
 /// duty) the panel displays.
 @immutable
-class ApuDebugData {
-  const ApuDebugData({
-    required this.pulse1Samples,
-    required this.pulse2Samples,
-    required this.triangleSamples,
-    required this.noiseSamples,
-    required this.dmcSamples,
-    required this.mixSamples,
-    required this.pulse1,
-    required this.pulse2,
-    required this.triangle,
-    required this.noise,
-    required this.dmc,
-    required this.expansionSamples,
-    required this.mmc5,
-    required this.n163,
-    required this.sunsoft5b,
-    required this.cpuFrequency,
-  });
-
-  factory ApuDebugData.fromEvent(ApuDebugEvent event) {
+class const ApuDebugData({
+  required final Uint8List pulse1Samples,
+  required final Uint8List pulse2Samples,
+  required final Uint8List triangleSamples,
+  required final Uint8List noiseSamples,
+  required final Uint8List dmcSamples,
+  required final Float32List mixSamples,
+  required final PulseDebugState pulse1,
+  required final PulseDebugState pulse2,
+  required final TriangleDebugState triangle,
+  required final NoiseDebugState noise,
+  required final DmcDebugState dmc,
+  required final List<Uint8List> expansionSamples,
+  required final Mmc5DebugState? mmc5,
+  required final Namco163DebugState? n163,
+  required final Sunsoft5BDebugState? sunsoft5b,
+  required final int cpuFrequency,
+}) {
+  factory fromEvent(ApuDebugEvent event) {
     final samples = event.unpackSamples();
 
     return ApuDebugData(
@@ -90,29 +88,6 @@ class ApuDebugData {
   }
 
   static const _dutyLabels = ['12.5%', '25%', '50%', '75%'];
-
-  final Uint8List pulse1Samples;
-  final Uint8List pulse2Samples;
-  final Uint8List triangleSamples;
-  final Uint8List noiseSamples;
-  final Uint8List dmcSamples;
-  final Float32List mixSamples;
-
-  final PulseDebugState pulse1;
-  final PulseDebugState pulse2;
-  final TriangleDebugState triangle;
-  final NoiseDebugState noise;
-  final DmcDebugState dmc;
-
-  final List<Uint8List> expansionSamples;
-
-  final Mmc5DebugState? mmc5;
-
-  final Namco163DebugState? n163;
-
-  final Sunsoft5BDebugState? sunsoft5b;
-
-  final int cpuFrequency;
 
   double pulseFrequency(PulseDebugState pulse) =>
       cpuFrequency / (16 * (pulse.timerPeriod + 1));

@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/segmented_settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class RendererSelector extends ConsumerWidget {
-  const RendererSelector({super.key});
-
+class const RendererSelector({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

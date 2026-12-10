@@ -2,20 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/theme/base.dart';
 
-class NesdButton extends StatelessWidget {
-  const NesdButton({
-    required this.child,
-    this.autofocus = false,
-    this.icon,
-    this.onPressed,
-    super.key,
-  });
-
-  final Widget child;
-  final bool autofocus;
-  final Icon? icon;
-  final VoidCallback? onPressed;
-
+class const NesdButton({
+  required final Widget child,
+  final bool autofocus = false,
+  final Icon? icon,
+  final VoidCallback? onPressed,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FocusOnHover(

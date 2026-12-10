@@ -5,9 +5,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class MixerSliders extends StatelessWidget {
-  const MixerSliders({super.key});
-
+class const MixerSliders({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Column(
@@ -25,9 +23,7 @@ class MixerSliders extends StatelessWidget {
   }
 }
 
-class Pulse1GainSlider extends StatelessWidget {
-  const Pulse1GainSlider({super.key});
-
+class const Pulse1GainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Pulse 1',
@@ -36,9 +32,7 @@ class Pulse1GainSlider extends StatelessWidget {
   );
 }
 
-class Pulse2GainSlider extends StatelessWidget {
-  const Pulse2GainSlider({super.key});
-
+class const Pulse2GainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Pulse 2',
@@ -47,9 +41,7 @@ class Pulse2GainSlider extends StatelessWidget {
   );
 }
 
-class TriangleGainSlider extends StatelessWidget {
-  const TriangleGainSlider({super.key});
-
+class const TriangleGainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Triangle',
@@ -58,9 +50,7 @@ class TriangleGainSlider extends StatelessWidget {
   );
 }
 
-class NoiseGainSlider extends StatelessWidget {
-  const NoiseGainSlider({super.key});
-
+class const NoiseGainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Noise',
@@ -69,9 +59,7 @@ class NoiseGainSlider extends StatelessWidget {
   );
 }
 
-class DmcGainSlider extends StatelessWidget {
-  const DmcGainSlider({super.key});
-
+class const DmcGainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'DMC',
@@ -80,9 +68,7 @@ class DmcGainSlider extends StatelessWidget {
   );
 }
 
-class Mmc5GainSlider extends StatelessWidget {
-  const Mmc5GainSlider({super.key});
-
+class const Mmc5GainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'MMC5',
@@ -91,9 +77,7 @@ class Mmc5GainSlider extends StatelessWidget {
   );
 }
 
-class Namco163GainSlider extends StatelessWidget {
-  const Namco163GainSlider({super.key});
-
+class const Namco163GainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Namco 163',
@@ -102,9 +86,7 @@ class Namco163GainSlider extends StatelessWidget {
   );
 }
 
-class Sunsoft5BGainSlider extends StatelessWidget {
-  const Sunsoft5BGainSlider({super.key});
-
+class const Sunsoft5BGainSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _MixerSlider(
     label: 'Sunsoft 5B',
@@ -113,17 +95,11 @@ class Sunsoft5BGainSlider extends StatelessWidget {
   );
 }
 
-class _MixerSlider extends ConsumerWidget {
-  const _MixerSlider({
-    required this.label,
-    required this.value,
-    required this.update,
-  });
-
-  final String label;
-  final double Function(MixerSettings) value;
-  final MixerSettings Function(MixerSettings, double) update;
-
+class const _MixerSlider({
+  required final String label,
+  required final double Function(MixerSettings) value,
+  required final MixerSettings Function(MixerSettings, double) update,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mixer = ref.watch(settingsControllerProvider.select((s) => s.mixer));

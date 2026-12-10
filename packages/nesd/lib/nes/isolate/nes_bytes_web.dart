@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 extension type NesBytes._(Uint8List _bytes) {
-  NesBytes.fromList(List<TypedData> data) : _bytes = _concatenate(data);
+  new fromList(List<TypedData> data) : _bytes = _concatenate(data);
 
   ByteBuffer materialize() => _bytes.buffer;
 }

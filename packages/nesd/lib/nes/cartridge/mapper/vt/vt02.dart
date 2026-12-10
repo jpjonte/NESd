@@ -10,9 +10,7 @@ import 'package:nesd/nes/cartridge/mapper/vt/vt02_timer.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 import 'package:nesd/nes/region.dart';
 
-abstract class VT02 extends Mapper {
-  VT02(super.id, [super.subMapperId = 0]);
-
+abstract class VT02(super.id, [super.subMapperId = 0]) extends Mapper {
   /// `0x4100` - `0x411b`
   final Uint8List _systemRegisters = Uint8List(0x1c);
 

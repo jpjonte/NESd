@@ -5,12 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-class AddressDialog extends HookWidget {
-  const AddressDialog({required this.title, required this.onSubmitted});
-
-  final String title;
-  final Function(int) onSubmitted;
-
+class const AddressDialog({
+  required final String title,
+  required final Function(int) onSubmitted,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final controller = useTextEditingController();

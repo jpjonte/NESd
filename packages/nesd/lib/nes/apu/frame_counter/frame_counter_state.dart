@@ -1,17 +1,15 @@
 import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 
-class FrameCounterState {
-  const FrameCounterState({
-    required this.counter,
-    required this.resetDelay,
-    required this.fiveStep,
-    required this.interrupt,
-    required this.interruptInhibit,
-    this.interruptClearPending = false,
-  });
-
-  factory FrameCounterState.deserialize(PayloadReader reader) {
+class const FrameCounterState({
+  required final int counter,
+  required final int resetDelay,
+  required final bool fiveStep,
+  required final bool interrupt,
+  required final bool interruptInhibit,
+  final bool interruptClearPending = false,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -23,7 +21,7 @@ class FrameCounterState {
     };
   }
 
-  factory FrameCounterState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return FrameCounterState(
       counter: reader.get(uint8) * 2,
       resetDelay: 0,
@@ -33,7 +31,7 @@ class FrameCounterState {
     );
   }
 
-  factory FrameCounterState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return FrameCounterState(
       counter: reader.get(uint16) * 2,
       resetDelay: 0,
@@ -43,7 +41,7 @@ class FrameCounterState {
     );
   }
 
-  factory FrameCounterState._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return FrameCounterState(
       counter: reader.get(uint16),
       resetDelay: reader.get(uint8),
@@ -53,7 +51,7 @@ class FrameCounterState {
     );
   }
 
-  factory FrameCounterState._version3(PayloadReader reader) {
+  factory _version3(PayloadReader reader) {
     return FrameCounterState(
       counter: reader.get(uint16),
       resetDelay: reader.get(uint8),
@@ -63,15 +61,6 @@ class FrameCounterState {
       interruptClearPending: reader.get(boolean),
     );
   }
-
-  final int counter;
-  final int resetDelay;
-
-  final bool fiveStep;
-
-  final bool interrupt;
-  final bool interruptInhibit;
-  final bool interruptClearPending;
 
   void serialize(PayloadWriter writer) {
     writer

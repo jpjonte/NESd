@@ -4,19 +4,17 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class BandaiFCGState extends MapperState {
-  const BandaiFCGState({
-    required this.chrPages,
-    required this.prgPage,
-    required this.nametableLayout,
-    required this.irqEnabled,
-    required this.irqCounter,
-    required this.irqLatch,
-    required this.eeprom,
-    super.id = 16,
-  });
-
-  factory BandaiFCGState.deserialize(PayloadReader reader) {
+class const BandaiFCGState({
+  required final List<int> chrPages,
+  required final int prgPage,
+  required final NametableLayout nametableLayout,
+  required final bool irqEnabled,
+  required final int irqCounter,
+  required final int irqLatch,
+  required final Eeprom24C02State? eeprom,
+  super.id = 16,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -25,7 +23,7 @@ class BandaiFCGState extends MapperState {
     };
   }
 
-  factory BandaiFCGState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     final chrPages = reader.get(list(uint8));
     final prgPage = reader.get(uint8);
     final nametableLayout = reader.get(enumeration(NametableLayout.values));
@@ -44,18 +42,6 @@ class BandaiFCGState extends MapperState {
       eeprom: hasEeprom ? Eeprom24C02State.deserialize(reader) : null,
     );
   }
-
-  final List<int> chrPages;
-
-  final int prgPage;
-
-  final NametableLayout nametableLayout;
-
-  final bool irqEnabled;
-  final int irqCounter;
-  final int irqLatch;
-
-  final Eeprom24C02State? eeprom;
 
   @override
   void serialize(PayloadWriter writer) {

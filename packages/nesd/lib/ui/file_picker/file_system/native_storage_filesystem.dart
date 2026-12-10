@@ -54,9 +54,11 @@ class NativeStorageFilesystem implements StorageFilesystem {
   @override
   Future<List<String>> list(String directory) async {
     try {
-      return Directory(
-        directory,
-      ).listSync().whereType<File>().map((f) => f.path).toList();
+      return Directory(directory)
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.path)
+          .toList();
     } on PathNotFoundException {
       return [];
     } on Object catch (e) {

@@ -19,11 +19,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../mocks.dart';
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 const _romPath = '/test/roms/nestest.nes';
 

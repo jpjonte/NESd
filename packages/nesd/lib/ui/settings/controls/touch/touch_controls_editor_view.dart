@@ -4,11 +4,10 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class TouchControlsEditorView extends HookConsumerWidget {
-  const TouchControlsEditorView({required this.orientation, super.key});
-
-  final Orientation orientation;
-
+class const TouchControlsEditorView({
+  required final Orientation orientation,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final offset = useState<Offset>(Offset.zero);

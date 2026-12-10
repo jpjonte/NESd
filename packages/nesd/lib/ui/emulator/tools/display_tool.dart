@@ -13,9 +13,7 @@ import 'package:nesd/ui/settings/graphics/scaling_dropdown.dart';
 import 'package:nesd/ui/settings/graphics/video_filter_switches.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class DisplayToolWidget extends ConsumerWidget {
-  const DisplayToolWidget({super.key});
-
+class const DisplayToolWidget({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final videoFilters = ref.watch(

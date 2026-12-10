@@ -1,8 +1,6 @@
 import 'package:binarize/binarize.dart';
 
-class _NesdUint64 extends PayloadType<int> {
-  const _NesdUint64();
-
+class const _NesdUint64() extends PayloadType<int> {
   @override
   int get(ByteReader reader, [Endian? endian]) {
     final resolved = endian ?? Endian.big;

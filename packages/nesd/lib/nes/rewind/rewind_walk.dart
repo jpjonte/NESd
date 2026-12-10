@@ -5,21 +5,17 @@ import 'package:nesd/nes/rewind/rewind_extension.dart';
 import 'package:nesd/nes/rewind/rewind_frame_lane.dart';
 import 'package:nesd/nes/serialization/nes_state.dart';
 
-class RewindWalk {
-  RewindWalk({
-    required this._itemAt,
-    required this._itemCount,
-    required Uint8List seedState,
-    required this._seedFrame,
-  }) : _seedState = Uint8List.fromList(seedState) {
+class RewindWalk({
+  required final RewindItem? Function(int position) _itemAt,
+  required final int _itemCount,
+  required Uint8List seedState,
+  required final Uint8List? _seedFrame,
+}) {
+  this {
     _reseed();
   }
 
-  final RewindItem? Function(int position) _itemAt;
-  final int _itemCount;
-  final Uint8List _seedState;
-  final Uint8List? _seedFrame;
-
+  final Uint8List _seedState = Uint8List.fromList(seedState);
   RewindFrameLane? _lane;
 
   Uint8List _state = Uint8List(0);

@@ -1,8 +1,6 @@
 import 'package:nesd/log/log_record.dart';
 
-abstract class LogSink {
-  const LogSink();
-
+abstract class const LogSink() {
   bool get emitsAtOriginOnly => false;
 
   void add(LogRecord record);

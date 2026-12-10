@@ -3,11 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/touch_input_form.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class EditorPopup extends ConsumerWidget {
-  const EditorPopup({required this.orientation, super.key});
-
-  final Orientation orientation;
-
+class const EditorPopup({required final Orientation orientation, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(touchEditorStateProvider);

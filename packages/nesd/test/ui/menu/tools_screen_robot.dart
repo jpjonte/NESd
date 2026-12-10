@@ -5,9 +5,7 @@ import 'package:nesd/ui/menu/tools_screen.dart';
 
 import '../base_robot.dart';
 
-class ToolsScreenRobot extends BaseRobot {
-  ToolsScreenRobot(super.tester);
-
+class ToolsScreenRobot(super.tester) extends BaseRobot {
   void expectToolsScreenFound() {
     expectOne(find.byType(ToolsScreen));
   }

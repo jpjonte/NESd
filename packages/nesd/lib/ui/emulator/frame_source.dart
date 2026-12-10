@@ -4,24 +4,15 @@ import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/ui/emulator/frame_view.dart';
 
 /// A frame taken from a [FrameSource], to be released exactly once.
-class FrameHandle {
-  const FrameHandle({
-    required this.bytes,
-    required this.width,
-    required this.height,
-    required this.id,
-    this.pixelPointer,
-  });
-
-  final Uint8List bytes;
-  final int width;
-  final int height;
-
-  final int id;
+class const FrameHandle({
+  required final Uint8List bytes,
+  required final int width,
+  required final int height,
+  required final int id,
 
   /// Native frame memory address for the GPU texture path. `null` on web.
-  final int? pixelPointer;
-}
+  final int? pixelPointer,
+});
 
 abstract class FrameSource extends ChangeNotifier {
   FrameHandle? takeFrame();
@@ -31,11 +22,9 @@ abstract class FrameSource extends ChangeNotifier {
 
 /// Holds at most the latest frame from the worker. A superseded frame is
 /// released back to the worker's pool before the new one is stored.
-class RemoteFrameSource extends FrameSource {
-  RemoteFrameSource({required this.sendCommand});
-
-  final void Function(NesCommand command) sendCommand;
-
+class RemoteFrameSource({
+  required final void Function(NesCommand command) sendCommand,
+}) extends FrameSource {
   FrameHandle? _latest;
 
   void addFrame(FrameEvent event) {

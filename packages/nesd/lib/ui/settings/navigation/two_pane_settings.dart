@@ -13,9 +13,7 @@ import 'package:nesd/ui/settings/navigation/settings_navigation.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:nesd/ui/settings/search/settings_search.dart';
 
-class TwoPaneSettings extends HookConsumerWidget {
-  const TwoPaneSettings({super.key});
-
+class const TwoPaneSettings({super.key}) extends HookConsumerWidget {
   static const contentMaxWidth = 800.0;
 
   @override

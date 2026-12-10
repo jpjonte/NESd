@@ -117,13 +117,11 @@ void main() {
     controllerOf(container).importBackup({'volume': 0.4});
     await pumpEventQueue();
 
-    final stored =
-        jsonDecode(
-              container
-                  .read(sharedPreferencesProvider)
-                  .getString(SettingsController.settingsKey)!,
-            )
-            as Map<String, dynamic>;
+    final stored = jsonDecode(
+      container
+          .read(sharedPreferencesProvider)
+          .getString(SettingsController.settingsKey)!,
+    ) as Map<String, dynamic>;
 
     expect(stored['volume'], 0.4);
   });

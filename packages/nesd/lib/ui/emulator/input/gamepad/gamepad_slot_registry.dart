@@ -5,27 +5,17 @@ import 'package:nesd/ui/emulator/input/gamepad/gamepad_device_directory.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_device_key.dart';
 
 @immutable
-class GamepadSlotAssignment {
-  const GamepadSlotAssignment({
-    required this.slot,
-    required this.gamepadId,
-    required this.key,
-  });
+class const GamepadSlotAssignment({
+  required final int slot,
+  required final String gamepadId,
+  required final GamepadDeviceKey key,
+});
 
-  final int slot;
-  final String gamepadId;
-  final GamepadDeviceKey key;
-}
-
-class GamepadSlotRegistry extends ChangeNotifier {
-  GamepadSlotRegistry({
-    required this.directory,
-    Map<int, GamepadDeviceKey> remembered = const {},
-  }) : _remembered = {...remembered};
-
-  final GamepadDeviceDirectory directory;
-
-  final Map<int, GamepadDeviceKey> _remembered;
+class GamepadSlotRegistry({
+  required final GamepadDeviceDirectory directory,
+  Map<int, GamepadDeviceKey> remembered = const {},
+}) extends ChangeNotifier {
+  final Map<int, GamepadDeviceKey> _remembered = {...remembered};
   final Map<int, String> _live = {};
   final Map<String, GamepadDeviceKey> _keys = {};
 

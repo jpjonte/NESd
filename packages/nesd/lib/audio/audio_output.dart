@@ -35,11 +35,7 @@ NesdAudio defaultNesdAudio({bool nullDevice = false}) => NesdAudio.open(
   nullDevice: nullDevice,
 );
 
-class AudioOutput {
-  AudioOutput({required this.audio});
-
-  final NesdAudio audio;
-
+class AudioOutput({required final NesdAudio audio}) {
   final _audioBuffer = RingBuffer(
     buffer: Float32List(2400), // 50 ms
   );

@@ -37,53 +37,41 @@ const _sunsoft5bColors = [
 const _disabledOpacity = 0.38;
 
 @immutable
-class _Param {
-  const _Param(this.label, this.value);
-
-  final String label;
-  final String value;
-}
+class const _Param(final String label, final String value);
 
 @immutable
-class _LaneStyle {
-  _LaneStyle(Color color)
-    : this._(color, color.withValues(alpha: _disabledOpacity));
+// Can't be const: the field initializers call non-const methods.
+// ignore: prefer_const_constructors_in_immutables
+class _LaneStyle._(final Color color, Color dimmed) {
+  new(Color color) : this._(color, color.withValues(alpha: _disabledOpacity));
 
-  _LaneStyle._(this.color, Color dimmed)
-    : dimmedColor = dimmed,
-      nameStyle = monoStyle.copyWith(
-        color: color,
-        fontVariations: const [FontVariation.weight(700)],
-      ),
-      dimmedNameStyle = monoStyle.copyWith(
-        color: dimmed,
-        fontVariations: const [FontVariation.weight(700)],
-      ),
-      decoration = BoxDecoration(
-        color: Colors.black26,
-        border: Border(
-          left: BorderSide(color: color, width: 3),
-          top: const BorderSide(color: Colors.white24),
-          right: const BorderSide(color: Colors.white24),
-          bottom: const BorderSide(color: Colors.white24),
-        ),
-      ),
-      dimmedDecoration = BoxDecoration(
-        color: Colors.black26,
-        border: Border(
-          left: BorderSide(color: dimmed, width: 3),
-          top: const BorderSide(color: Colors.white24),
-          right: const BorderSide(color: Colors.white24),
-          bottom: const BorderSide(color: Colors.white24),
-        ),
-      );
-
-  final Color color;
-  final Color dimmedColor;
-  final TextStyle nameStyle;
-  final TextStyle dimmedNameStyle;
-  final BoxDecoration decoration;
-  final BoxDecoration dimmedDecoration;
+  final Color dimmedColor = dimmed;
+  final TextStyle nameStyle = monoStyle.copyWith(
+    color: color,
+    fontVariations: const [FontVariation.weight(700)],
+  );
+  final TextStyle dimmedNameStyle = monoStyle.copyWith(
+    color: dimmed,
+    fontVariations: const [FontVariation.weight(700)],
+  );
+  final BoxDecoration decoration = BoxDecoration(
+    color: Colors.black26,
+    border: Border(
+      left: BorderSide(color: color, width: 3),
+      top: const BorderSide(color: Colors.white24),
+      right: const BorderSide(color: Colors.white24),
+      bottom: const BorderSide(color: Colors.white24),
+    ),
+  );
+  final BoxDecoration dimmedDecoration = BoxDecoration(
+    color: Colors.black26,
+    border: Border(
+      left: BorderSide(color: dimmed, width: 3),
+      top: const BorderSide(color: Colors.white24),
+      right: const BorderSide(color: Colors.white24),
+      bottom: const BorderSide(color: Colors.white24),
+    ),
+  );
 
   // Dim label, bright value
   static final labelStyle = monoStyle.copyWith(color: Colors.white38);
@@ -118,9 +106,7 @@ const _sunsoft5bChannelNames = ['A', 'B', 'C'];
 
 String _frequency(double value) => '${value.toStringAsFixed(1).padLeft(6)}Hz';
 
-class ApuDebugWidget extends HookConsumerWidget {
-  const ApuDebugWidget({super.key});
-
+class const ApuDebugWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(apuDebugControllerProvider);
@@ -304,25 +290,15 @@ class ApuDebugWidget extends HookConsumerWidget {
   }
 }
 
-class _ApuLane extends StatelessWidget {
-  const _ApuLane({
-    required this.label,
-    required this.params,
-    required this.samples,
-    required this.maxValue,
-    required this.style,
-    this.triggered = false,
-    this.enabled = true,
-  });
-
-  final String label;
-  final List<_Param> params;
-  final List<num> samples;
-  final double maxValue;
-  final _LaneStyle style;
-  final bool triggered;
-  final bool enabled;
-
+class const _ApuLane({
+  required final String label,
+  required final List<_Param> params,
+  required final List<num> samples,
+  required final double maxValue,
+  required final _LaneStyle style,
+  final bool triggered = false,
+  final bool enabled = true,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final labelStyle = enabled

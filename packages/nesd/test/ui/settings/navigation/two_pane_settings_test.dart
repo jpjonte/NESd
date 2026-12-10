@@ -23,7 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../helpers/focus.dart';
 import '../../../helpers/fonts.dart';
 
-class _FakeFilesystem extends Mock implements Filesystem {}
+class _FakeFilesystem extends Mock implements Filesystem;
 
 void main() {
   Finder content(SettingsCategory category) => find.byWidgetPredicate(

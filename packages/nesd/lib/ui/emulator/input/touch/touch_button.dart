@@ -13,24 +13,15 @@ import 'package:nesd/ui/theme/base.dart';
 
 enum TouchButtonShape { circle, rectangle }
 
-class TouchButton extends HookConsumerWidget {
-  const TouchButton({
-    required this.width,
-    required this.height,
-    required this.label,
-    required this.decorationBuilder,
-    required this.config,
-    this.action,
-    super.key,
-  });
-
-  final double width;
-  final double height;
-  final String label;
-  final Decoration Function(Color) decorationBuilder;
-  final TouchInputConfig config;
-  final InputAction? action;
-
+class const TouchButton({
+  required final double width,
+  required final double height,
+  required final String label,
+  required final Decoration Function(Color) decorationBuilder,
+  required final TouchInputConfig config,
+  final InputAction? action,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final active = useState(false);

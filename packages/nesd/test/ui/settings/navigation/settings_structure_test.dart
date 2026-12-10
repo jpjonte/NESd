@@ -64,9 +64,8 @@ void main() {
   });
 
   test('the bindings section lists every bindable action once, in order', () {
-    final bindings = sectionsOf(
-      SettingsCategory.controls,
-    ).singleWhere((s) => s.id == 'controls.bindings');
+    final bindings = sectionsOf(SettingsCategory.controls)
+        .singleWhere((s) => s.id == 'controls.bindings');
 
     final titles = [
       for (final item in bindings.items)
@@ -83,9 +82,8 @@ void main() {
   });
 
   test('the palette section orders import before remove', () {
-    final palette = sectionsOf(
-      SettingsCategory.video,
-    ).singleWhere((s) => s.id == 'video.palette');
+    final palette = sectionsOf(SettingsCategory.video)
+        .singleWhere((s) => s.id == 'video.palette');
 
     final titles = [
       for (final item in palette.items)

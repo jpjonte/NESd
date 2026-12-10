@@ -49,19 +49,19 @@ class SpriteOutput {
   }
 }
 
-class SpriteOutputState {
-  const SpriteOutputState({
-    required this.patternLow,
-    required this.patternHigh,
-    required this.attribute,
-    required this.x,
-    this.patternLow2 = 0,
-    this.patternHigh2 = 0,
-    this.counter,
-    this.shifted,
-  });
+class const SpriteOutputState({
+  required final int patternLow,
+  required final int patternHigh,
+  required final int attribute,
+  required final int x,
+  final int patternLow2 = 0,
+  final int patternHigh2 = 0,
 
-  factory SpriteOutputState.deserialize(PayloadReader reader) {
+  /// Null in states saved before the counters ran per dot.
+  final int? counter,
+  final int? shifted,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -72,7 +72,7 @@ class SpriteOutputState {
     };
   }
 
-  factory SpriteOutputState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return SpriteOutputState(
       patternLow: reader.get(uint8),
       patternHigh: reader.get(uint8),
@@ -81,7 +81,7 @@ class SpriteOutputState {
     );
   }
 
-  factory SpriteOutputState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return SpriteOutputState(
       patternLow: reader.get(uint8),
       patternHigh: reader.get(uint8),
@@ -92,7 +92,7 @@ class SpriteOutputState {
     );
   }
 
-  factory SpriteOutputState._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return SpriteOutputState(
       patternLow: reader.get(uint8),
       patternHigh: reader.get(uint8),
@@ -121,20 +121,6 @@ class SpriteOutputState {
       state.serialize(writer);
     }
   }
-
-  final int patternLow;
-  final int patternHigh;
-
-  final int patternLow2;
-  final int patternHigh2;
-
-  final int attribute;
-
-  final int x;
-
-  /// Null in states saved before the counters ran per dot.
-  final int? counter;
-  final int? shifted;
 
   void serialize(PayloadWriter writer) {
     writer

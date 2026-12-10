@@ -15,19 +15,15 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockNesState extends Mock implements NesState {}
+class _MockNesState extends Mock implements NesState;
 
-class _MockRemoteNes extends Mock implements RemoteNes {}
+class _MockRemoteNes extends Mock implements RemoteNes;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _FakeDisplayCapture extends DisplayCapture {
-  const _FakeDisplayCapture(this.image);
-
-  final ui.Image? image;
-
+class const _FakeDisplayCapture(final ui.Image? image) extends DisplayCapture {
   @override
   Future<ui.Image?> capture() async => image;
 }
@@ -67,9 +63,8 @@ void main() {
     when(() => nesState.nes).thenReturn(nes);
     when(() => nes.romInfo).thenReturn(_romInfo);
     when(() => settings.screenshotMode).thenReturn(ScreenshotMode.raw);
-    when(
-      nes.requestThumbnail,
-    ).thenAnswer((_) async => (pixels: _frame(), width: 4, height: 2));
+    when(nes.requestThumbnail)
+        .thenAnswer((_) async => (pixels: _frame(), width: 4, height: 2));
   });
 
   ScreenshotController controller({

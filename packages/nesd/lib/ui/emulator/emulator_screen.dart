@@ -11,9 +11,7 @@ import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 
 @RoutePage()
-class EmulatorScreen extends ConsumerWidget {
-  const EmulatorScreen({super.key});
-
+class const EmulatorScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toolsFocused = ref.watch(toolFocusControllerProvider);

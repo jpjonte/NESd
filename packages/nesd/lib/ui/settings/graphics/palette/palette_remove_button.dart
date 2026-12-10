@@ -8,9 +8,7 @@ import 'package:nesd/ui/emulator/user_palettes.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class PaletteRemoveButton extends ConsumerWidget {
-  const PaletteRemoveButton({super.key});
-
+class const PaletteRemoveButton({super.key}) extends ConsumerWidget {
   static String? selectedUserPalette(WidgetRef ref) {
     final selection = ref.watch(
       settingsControllerProvider.select((s) => s.paletteSelection),

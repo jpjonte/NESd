@@ -7,11 +7,8 @@ import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/form_row.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class JoyStickForm extends ConsumerWidget {
-  const JoyStickForm({required this.config, super.key});
-
-  final JoyStickConfig config;
-
+class const JoyStickForm({required final JoyStickConfig config, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(touchEditorStateProvider.notifier);

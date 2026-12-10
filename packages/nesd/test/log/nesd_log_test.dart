@@ -2,11 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class _RecordingSink extends LogSink {
-  _RecordingSink({this.originOnly = false});
-
-  final bool originOnly;
-
+class _RecordingSink({final bool originOnly = false}) extends LogSink {
   final List<LogRecord> records = [];
 
   @override

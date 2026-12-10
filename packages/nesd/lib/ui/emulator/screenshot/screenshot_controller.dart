@@ -26,23 +26,14 @@ ScreenshotController screenshotController(Ref ref) => ScreenshotController(
   displayCapture: ref.watch(displayCaptureProvider),
 );
 
-class ScreenshotController {
-  ScreenshotController({
-    required this.nesState,
-    required this.settingsController,
-    required this.toaster,
-    required this.writer,
-    required this.displayCapture,
-    this.now = DateTime.now,
-  });
-
-  final NesState nesState;
-  final SettingsController settingsController;
-  final Toaster toaster;
-  final ScreenshotWriter writer;
-  final DisplayCapture displayCapture;
-  final DateTime Function() now;
-
+class ScreenshotController({
+  required final NesState nesState,
+  required final SettingsController settingsController,
+  required final Toaster toaster,
+  required final ScreenshotWriter writer,
+  required final DisplayCapture displayCapture,
+  final DateTime Function() now = DateTime.now,
+}) {
   Future<void> takeScreenshot() async {
     final nes = nesState.nes;
 

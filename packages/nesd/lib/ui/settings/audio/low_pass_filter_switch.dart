@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class LowPassFilterSwitch extends ConsumerWidget {
-  const LowPassFilterSwitch({super.key});
-
+class const LowPassFilterSwitch({super.key}) extends ConsumerWidget {
   static const subtitle = 'Softens high frequencies like the original hardware';
 
   @override

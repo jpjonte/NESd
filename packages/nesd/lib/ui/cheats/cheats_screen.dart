@@ -12,11 +12,8 @@ import 'package:nesd/ui/common/nesd_scaffold.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 
 @RoutePage()
-class CheatsScreen extends ConsumerWidget {
-  const CheatsScreen({required this.romInfo, super.key});
-
-  final RomInfo romInfo;
-
+class const CheatsScreen({required final RomInfo romInfo, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cheats = ref.watch(cheatManagerProvider(romInfo));
@@ -143,19 +140,12 @@ class CheatsScreen extends ConsumerWidget {
       );
 }
 
-class _CheatListItem extends ConsumerWidget {
-  const _CheatListItem({
-    required this.cheat,
-    required this.romInfo,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final Cheat cheat;
-  final RomInfo romInfo;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-
+class const _CheatListItem({
+  required final Cheat cheat,
+  required final RomInfo romInfo,
+  required final VoidCallback onEdit,
+  required final VoidCallback onDelete,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final addressHex = cheat.address
@@ -244,12 +234,10 @@ class _CheatListItem extends ConsumerWidget {
   }
 }
 
-class _AddEditCheatDialog extends HookConsumerWidget {
-  const _AddEditCheatDialog({required this.romInfo, this.cheat});
-
-  final RomInfo romInfo;
-  final Cheat? cheat;
-
+class const _AddEditCheatDialog({
+  required final RomInfo romInfo,
+  final Cheat? cheat,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nameController = useTextEditingController(text: cheat?.name ?? '');

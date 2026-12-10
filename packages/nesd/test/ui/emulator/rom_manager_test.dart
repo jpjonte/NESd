@@ -12,7 +12,7 @@ import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/web_storage_filesystem.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
 void main() {
   const romInfo = RomInfo(
@@ -95,9 +95,8 @@ void main() {
     await manager.backupUnreadableState(romInfo, state);
     await manager.backupUnreadableState(romInfo, state);
 
-    final copies = (await storage.list(
-      '/nesd/states',
-    )).where((path) => path.endsWith('.unreadable'));
+    final copies = (await storage.list('/nesd/states'))
+        .where((path) => path.endsWith('.unreadable'));
 
     expect(copies, hasLength(1));
   });

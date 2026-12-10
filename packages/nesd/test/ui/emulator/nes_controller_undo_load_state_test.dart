@@ -18,11 +18,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 Uint8List _batteryRom() {
   return Uint8List(16 + 0x4000 + 0x2000)
@@ -148,17 +148,15 @@ void main() {
   Future<void> saveAndLoadSlot1() async {
     late Uint8List saved;
 
-    when(() => romManager.saveState(any(), any(), any())).thenAnswer((
-      invocation,
-    ) async {
-      saved = invocation.positionalArguments[2] as Uint8List;
-    });
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenAnswer((invocation) async {
+          saved = invocation.positionalArguments[2] as Uint8List;
+        });
 
     await controller.saveState(1);
 
-    when(
-      () => romManager.loadState(any(), any()),
-    ).thenAnswer((_) async => saved);
+    when(() => romManager.loadState(any(), any()))
+        .thenAnswer((_) async => saved);
 
     await controller.loadState(1);
 

@@ -9,7 +9,7 @@ import 'package:nesd/ui/emulator/frame_source.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd_texture/nesd_texture_platform_interface.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _FakeNesdTexturePlatform extends NesdTexturePlatform {
   int updates = 0;
@@ -58,10 +58,7 @@ class _ThrowingNesdTexturePlatform extends NesdTexturePlatform {
 /// a frame and notifies listeners, like [RemoteFrameSource.addFrame].
 /// Completes [released] on the first release so tests can await the
 /// (asynchronous) CPU decode without polling.
-class _FakeFrameSource extends FrameSource {
-  _FakeFrameSource([this._handle]);
-
-  FrameHandle? _handle;
+class _FakeFrameSource([var FrameHandle? _handle]) extends FrameSource {
   int takenFrames = 0;
   int releaseCount = 0;
   final Completer<void> _released = Completer<void>();

@@ -46,14 +46,12 @@ int getChrAddress(int patternTableIndex, int nametableByte) {
 ///
 /// Guards against overlapping requests (a tick is skipped if the previous
 /// request is still in flight) and against updating [data] after [dispose].
-class TileDebugController extends ChangeNotifier {
-  TileDebugController(this._nes) {
+class TileDebugController(final RemoteNes? _nes) extends ChangeNotifier {
+  this {
     if (_nes != null) {
       _timer = Timer.periodic(_pollInterval, (_) => unawaited(_poll()));
     }
   }
-
-  final RemoteNes? _nes;
 
   Timer? _timer;
   bool _requestInFlight = false;
@@ -100,9 +98,7 @@ class TileDebugController extends ChangeNotifier {
   }
 }
 
-class TileDebugWidget extends HookConsumerWidget {
-  const TileDebugWidget({super.key});
-
+class const TileDebugWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nes = ref.watch(nesStateProvider);
@@ -195,12 +191,11 @@ class TileDebugWidget extends HookConsumerWidget {
   }
 }
 
-class TileDebugContent extends HookWidget {
-  const TileDebugContent({required this.image, required this.data, super.key});
-
-  final ui.Image image;
-  final TileDebugData data;
-
+class const TileDebugContent({
+  required final ui.Image image,
+  required final TileDebugData data,
+  super.key,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final locked = useState(false);
@@ -291,18 +286,12 @@ class TileDebugContent extends HookWidget {
   }
 }
 
-class TileTooltip extends StatelessWidget {
-  const TileTooltip({
-    required this.data,
-    required this.position,
-    required this.locked,
-    super.key,
-  });
-
-  final TileDebugData data;
-  final Offset position;
-  final bool locked;
-
+class const TileTooltip({
+  required final TileDebugData data,
+  required final Offset position,
+  required final bool locked,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final x = position.dx.round();
@@ -361,17 +350,11 @@ class TileTooltip extends StatelessWidget {
   }
 }
 
-class TileDebugPainter extends CustomPainter {
-  TileDebugPainter({
-    required this.image,
-    required this.data,
-    required this.highlight,
-  });
-
-  final ui.Image image;
-  final TileDebugData data;
-  final Offset? highlight;
-
+class TileDebugPainter({
+  required final ui.Image image,
+  required final TileDebugData data,
+  required final Offset? highlight,
+}) extends CustomPainter {
   final Paint backgroundPaint = Paint()..color = Colors.black;
 
   final _highlightFillPaint = Paint()

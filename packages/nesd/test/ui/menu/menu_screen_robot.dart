@@ -3,9 +3,7 @@ import 'package:nesd/ui/menu/menu_screen.dart';
 
 import '../base_robot.dart';
 
-class MenuScreenRobot extends BaseRobot {
-  MenuScreenRobot(super.tester);
-
+class MenuScreenRobot(super.tester) extends BaseRobot {
   void expectMenuScreenFound() {
     expectOne(find.byType(MenuScreen));
   }

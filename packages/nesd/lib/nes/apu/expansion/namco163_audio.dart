@@ -5,12 +5,8 @@ import 'package:nesd/nes/apu/expansion/expansion_audio.dart';
 import 'package:nesd/nes/apu/expansion/namco163_audio_state.dart';
 import 'package:nesd/nes/apu/tables.dart';
 
-class Namco163Audio implements ExpansionAudio {
-  Namco163Audio(this.subMapperId) : _scale = n163ScaleFor(subMapperId);
-
-  final int subMapperId;
-
-  final double _scale;
+class Namco163Audio(final int subMapperId) implements ExpansionAudio {
+  final double _scale = n163ScaleFor(subMapperId);
 
   final Uint8List ram = Uint8List(0x80);
 

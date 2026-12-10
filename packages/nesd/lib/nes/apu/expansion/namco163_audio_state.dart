@@ -5,7 +5,7 @@ import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/apu/tables.dart';
 
 class Namco163AudioState {
-  const Namco163AudioState({
+  const new({
     required this.ram,
     required this.channelOutput,
     required this.address,
@@ -15,7 +15,7 @@ class Namco163AudioState {
     required this.slot,
   });
 
-  Namco163AudioState.initial()
+  new initial()
     : ram = Uint8List(0x80),
       channelOutput = Int8List(8),
       address = 0,
@@ -24,7 +24,7 @@ class Namco163AudioState {
       slotTimer = n163SlotCycles,
       slot = 0;
 
-  factory Namco163AudioState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -33,7 +33,7 @@ class Namco163AudioState {
     };
   }
 
-  factory Namco163AudioState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Namco163AudioState(
       ram: Uint8List.fromList(reader.get(list(uint8))),
       channelOutput: Int8List.fromList(reader.get(list(int8))),

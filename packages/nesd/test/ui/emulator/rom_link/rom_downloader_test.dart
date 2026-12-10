@@ -20,9 +20,8 @@ void main() {
     test('returns the name and bytes of the ROM', () async {
       final fetcher = FakeRomFetcher.bytes(bytes);
 
-      final rom = await downloader(
-        fetcher,
-      ).download(Uri.parse('https://example.com/roms/My%20Game.nes?v=2'));
+      final rom = await downloader(fetcher)
+          .download(Uri.parse('https://example.com/roms/My%20Game.nes?v=2'));
 
       expect(rom.name, 'My Game.nes');
       expect(rom.bytes, bytes);
@@ -35,9 +34,8 @@ void main() {
       final fetcher = FakeRomFetcher.bytes(bytes);
 
       for (final name in ['game.zip', 'game.7z', 'GAME.NES']) {
-        final rom = await downloader(
-          fetcher,
-        ).download(Uri.parse('https://example.com/$name'));
+        final rom = await downloader(fetcher)
+            .download(Uri.parse('https://example.com/$name'));
 
         expect(rom.name, name);
       }

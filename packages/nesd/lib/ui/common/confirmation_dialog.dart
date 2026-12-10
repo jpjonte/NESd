@@ -1,21 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class ConfirmationDialog extends ConsumerWidget {
-  const ConfirmationDialog({
-    this.title,
-    this.content,
-    this.confirmLabel,
-    this.cancelLabel,
-    super.key,
-  });
-
-  final Widget? title;
-  final Widget? content;
-
-  final Widget? confirmLabel;
-  final Widget? cancelLabel;
-
+class const ConfirmationDialog({
+  final Widget? title,
+  final Widget? content,
+  final Widget? confirmLabel,
+  final Widget? cancelLabel,
+  super.key,
+}) extends ConsumerWidget {
   static Future<bool?> show(
     BuildContext context, {
     Widget? title,

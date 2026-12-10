@@ -11,11 +11,8 @@ import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class JoyStick extends HookConsumerWidget {
-  const JoyStick({required this.config, super.key});
-
-  final JoyStickConfig config;
-
+class const JoyStick({required final JoyStickConfig config, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actionStream = ref.watch(actionStreamProvider);

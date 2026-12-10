@@ -8,9 +8,7 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
 import '../helpers/synthetic_rom.dart';
 
-class _NullNesDatabase implements NesDatabase {
-  const _NullNesDatabase();
-
+class const _NullNesDatabase() implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => null;
 

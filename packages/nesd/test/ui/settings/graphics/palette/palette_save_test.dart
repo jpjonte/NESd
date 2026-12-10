@@ -39,11 +39,7 @@ Future<Robot> _openEditor(
   return robot;
 }
 
-class _SlowUserPalettes extends UserPalettes {
-  _SlowUserPalettes(this.saving);
-
-  final Completer<void> saving;
-
+class _SlowUserPalettes(final Completer<void> saving) extends UserPalettes {
   @override
   Future<void> save(String name, List<int> rgb) async {
     await saving.future;

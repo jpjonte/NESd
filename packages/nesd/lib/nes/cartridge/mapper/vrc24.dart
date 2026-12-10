@@ -7,15 +7,15 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/vrc24_state.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 
-class VRC24Variant {
-  const VRC24Variant({
-    required this.line0,
-    required this.line1,
-    this.vrc2 = false,
-    this.chrShift = 0,
-  });
+class const VRC24Variant({
+  required final int line0,
+  required final int line1,
+  final bool vrc2 = false,
 
-  factory VRC24Variant.fromIds(int mapperId, int subMapperId) {
+  /// VRC2a ignores the low bit of every CHR bank number.
+  final int chrShift = 0,
+}) {
+  factory fromIds(int mapperId, int subMapperId) {
     return switch ((mapperId, subMapperId)) {
       (21, 1) => const VRC24Variant(line0: 0x02, line1: 0x04), // VRC4a
       (21, 2) => const VRC24Variant(line0: 0x40, line1: 0x80), // VRC4c
@@ -38,14 +38,6 @@ class VRC24Variant {
     };
   }
 
-  final int line0;
-  final int line1;
-
-  final bool vrc2;
-
-  /// VRC2a ignores the low bit of every CHR bank number.
-  final int chrShift;
-
   int registerIndex(int address) =>
       (address & line0 != 0 ? 1 : 0) | (address & line1 != 0 ? 2 : 0);
 
@@ -53,9 +45,7 @@ class VRC24Variant {
       (index & 1 != 0 ? line0 : 0) | (index & 2 != 0 ? line1 : 0);
 }
 
-class VRC24 extends Mapper {
-  VRC24(super.id, super.subMapperId);
-
+class VRC24(super.id, super.subMapperId) extends Mapper {
   late final VRC24Variant variant = VRC24Variant.fromIds(id, subMapperId);
 
   @override

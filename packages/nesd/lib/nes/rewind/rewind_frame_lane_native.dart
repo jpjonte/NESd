@@ -6,10 +6,8 @@ import 'package:nesd/exception/nesd_exception.dart';
 import 'package:nesd/nes/ppu/frame_buffer_memory.dart';
 import 'package:nesd/nes/rewind/lz4_native.dart';
 
-class RewindFrameLane {
-  RewindFrameLane({required this.size})
-    : _current = calloc<Uint8>(_checkedSize(size)),
-      _scratch = calloc<Uint8>(size) {
+class RewindFrameLane({required final int size}) {
+  this {
     _finalizer.attach(this, [_current, _scratch], detach: this);
   }
 
@@ -31,10 +29,8 @@ class RewindFrameLane {
     return size;
   }
 
-  final int size;
-
-  Pointer<Uint8> _current;
-  Pointer<Uint8> _scratch;
+  Pointer<Uint8> _current = calloc<Uint8>(_checkedSize(size));
+  Pointer<Uint8> _scratch = calloc<Uint8>(size);
 
   bool _hasCurrent = false;
 

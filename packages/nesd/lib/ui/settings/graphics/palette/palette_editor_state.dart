@@ -10,10 +10,10 @@ part 'palette_editor_state.g.dart';
 
 @immutable
 class EditSource {
-  const EditSource.channel(this.index, this.channel);
-  const EditSource.hex(this.index) : channel = -1;
-  const EditSource.name() : index = -1, channel = -2;
-  const EditSource.reset() : index = -1, channel = -3;
+  const new channel(this.index, this.channel);
+  const new hex(this.index) : channel = -1;
+  const new name() : index = -1, channel = -2;
+  const new reset() : index = -1, channel = -3;
 
   final int index;
   final int channel;
@@ -27,42 +27,26 @@ class EditSource {
 }
 
 @immutable
-class _HistoryEntry {
-  const _HistoryEntry({
-    required this.name,
-    required this.colors,
-    required this.source,
-  });
-
-  final String name;
-  final List<int> colors;
-
-  final EditSource? source;
-}
+class const _HistoryEntry({
+  required final String name,
+  required final List<int> colors,
+  required final EditSource? source,
+});
 
 @immutable
-class PaletteEditorState {
-  PaletteEditorState({
-    required this.name,
-    required List<int> colors,
-    required this.originalName,
-    required List<int> original,
-    required this.sourceHadEmphasis,
-    this.selected = 0,
-  }) : colors = _unmodifiable(colors),
-       original = _unmodifiable(original);
+// Can't be const: the field initializers call non-const methods.
+// ignore: prefer_const_constructors_in_immutables
+class PaletteEditorState({
+  required final String name,
+  required List<int> colors,
+  required final String originalName,
+  required List<int> original,
+  required final bool sourceHadEmphasis,
+  final int selected = 0,
+}) {
+  final List<int> colors = _unmodifiable(colors);
 
-  final String name;
-
-  final List<int> colors;
-
-  final String originalName;
-
-  final List<int> original;
-
-  final bool sourceHadEmphasis;
-
-  final int selected;
+  final List<int> original = _unmodifiable(original);
 
   bool get dirty => name != originalName || colorsChanged;
 

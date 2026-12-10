@@ -14,11 +14,8 @@ const _chevronSlot = 18.0;
 
 const _copiedFeedback = Duration(seconds: 1);
 
-class LogRecordTile extends HookConsumerWidget {
-  const LogRecordTile({required this.record, super.key});
-
-  final LogRecord record;
-
+class const LogRecordTile({required final LogRecord record, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final expanded = useState(false);
@@ -117,12 +114,10 @@ class LogRecordTile extends HookConsumerWidget {
   }
 }
 
-class _CopyButton extends HookWidget {
-  const _CopyButton({required this.record, required this.actions});
-
-  final LogRecord record;
-  final LogActions actions;
-
+class const _CopyButton({
+  required final LogRecord record,
+  required final LogActions actions,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final hovered = useState(false);
@@ -164,11 +159,8 @@ class _CopyButton extends HookWidget {
   }
 }
 
-class _Details extends StatelessWidget {
-  const _Details({required this.record});
-
-  final LogRecord record;
-
+class const _Details({required final LogRecord record})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

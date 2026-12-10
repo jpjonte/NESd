@@ -2,17 +2,13 @@ import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/file_extensions.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-enum FileSortOrder {
+enum FileSortOrder(final String label) {
   nameAscending('Name ↑'),
   nameDescending('Name ↓'),
   lastPlayedNewest('Played ↓'),
   lastPlayedOldest('Played ↑'),
   modifiedNewest('Modified ↓'),
   modifiedOldest('Modified ↑');
-
-  const FileSortOrder(this.label);
-
-  final String label;
 
   bool get byName => this == nameAscending || this == nameDescending;
 

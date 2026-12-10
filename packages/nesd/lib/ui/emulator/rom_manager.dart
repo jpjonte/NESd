@@ -36,23 +36,14 @@ RomManager romManager(Ref ref) {
 
 @JsonSerializable()
 @immutable
-class RomInfo {
-  const RomInfo({
-    required this.file,
-    this.hash,
-    this.romHash,
-    this.chrHash,
-    this.prgHash,
-  });
-
-  final FilesystemFile file;
-  final String? hash;
-  final String? romHash;
-  final String? chrHash;
-  final String? prgHash;
-
-  factory RomInfo.fromJson(Map<String, dynamic> json) =>
-      _$RomInfoFromJson(json);
+class const RomInfo({
+  required final FilesystemFile file,
+  final String? hash,
+  final String? romHash,
+  final String? chrHash,
+  final String? prgHash,
+}) {
+  factory fromJson(Map<String, dynamic> json) => _$RomInfoFromJson(json);
 
   Map<String, dynamic> toJson() => _$RomInfoToJson(this);
 
@@ -95,36 +86,24 @@ extension RomIdentity on RomInfo {
 
 /// The newest save state on disk for a ROM and where it came from.
 @immutable
-class LatestSaveState {
-  const LatestSaveState({
-    required this.slot,
-    required this.data,
-    required this.modified,
-  });
+class const LatestSaveState({
+  required final int slot,
+  required final Uint8List data,
+  required final DateTime modified,
+});
 
-  final int slot;
-  final Uint8List data;
-  final DateTime modified;
-}
-
-class RomManager {
+class RomManager({
+  required final String baseDirectory,
+  required final StorageFilesystem storage,
+  final Toaster? toaster,
+}) {
   static const directoryName = 'NESd';
 
   static const _hashTagLength = 12;
 
-  RomManager({
-    required this.baseDirectory,
-    required this.storage,
-    this.toaster,
-  }) {
+  this {
     _initialized = _initialize();
   }
-
-  final String baseDirectory;
-
-  final StorageFilesystem storage;
-
-  final Toaster? toaster;
 
   // Every public storage operation awaits this so nothing can read or
   // write while the legacy-layout migration is still moving files.
@@ -417,9 +396,9 @@ class RomManager {
       return cached;
     }
 
-    final names = (await storage.list(
-      _getDirectory(component),
-    )).map(p.basename).toList();
+    final names = (await storage.list(_getDirectory(component)))
+        .map(p.basename)
+        .toList();
 
     final tagged = _taggedStem(names, tag);
 

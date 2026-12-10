@@ -21,11 +21,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 const _runningPath = '/test/roms/nestest.nes';
 const _corruptPath = '/test/roms/corrupt.nes';
@@ -37,8 +37,14 @@ const _corrupt = FilesystemFile(
   type: FilesystemFileType.file,
 );
 
-class _Harness {
-  factory _Harness() {
+class _Harness._(
+  final ProviderContainer container,
+  final NesController controller,
+  final FakeNesIsolateHandle handle,
+  final _MockToaster toaster,
+  final _MockRomManager romManager,
+) {
+  factory() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -107,20 +113,6 @@ class _Harness {
 
     return _Harness._(container, controller, handle, toaster, romManager);
   }
-
-  _Harness._(
-    this.container,
-    this.controller,
-    this.handle,
-    this.toaster,
-    this.romManager,
-  );
-
-  final ProviderContainer container;
-  final NesController controller;
-  final FakeNesIsolateHandle handle;
-  final _MockToaster toaster;
-  final _MockRomManager romManager;
 
   Future<void> startRunning() async {
     controller.emulatorActive = true;

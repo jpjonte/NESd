@@ -14,9 +14,7 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toast_overlay.dart';
 
 @RoutePage()
-class MainScreen extends HookConsumerWidget {
-  const MainScreen({super.key});
-
+class const MainScreen({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(nesControllerProvider);
@@ -25,9 +23,8 @@ class MainScreen extends HookConsumerWidget {
 
     useEffect(() {
       scheduleMicrotask(() {
-        Overlay.of(
-          context,
-        ).insert(OverlayEntry(builder: (context) => const ToastOverlay()));
+        Overlay.of(context)
+            .insert(OverlayEntry(builder: (context) => const ToastOverlay()));
       });
 
       return null;

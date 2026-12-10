@@ -1,20 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 
-class OverscanCrop extends StatelessWidget {
-  const OverscanCrop({
-    required this.overscan,
-    required this.imageWidth,
-    required this.imageHeight,
-    required this.child,
-    super.key,
-  });
-
-  final Overscan overscan;
-  final int imageWidth;
-  final int imageHeight;
-  final Widget child;
-
+class const OverscanCrop({
+  required final Overscan overscan,
+  required final int imageWidth,
+  required final int imageHeight,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (overscan == Overscan.none) {

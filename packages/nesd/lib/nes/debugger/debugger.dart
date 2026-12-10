@@ -59,22 +59,18 @@ abstract class DebuggerInterface {
 /// Holds no live CPU/PPU reference of its own — [DebuggerEvent] carries the
 /// full [DebuggerState] plus a CPU memory dump, materialized once per event
 /// and served back out through [read].
-class Debugger implements DebuggerInterface {
-  Debugger({
-    required this.nes,
-    required this.notifier,
-    required this.settingsController,
-  }) {
+class Debugger({
+  required final RemoteNes nes,
+  required final DebuggerStateNotifier notifier,
+  required final SettingsController settingsController,
+}) implements DebuggerInterface {
+  this {
     _subscription = nes.events.listen(_handleEvent);
 
     nes
       ..setDebuggerActive(true)
       ..breakpoints = settingsController.breakpoints[nes.romInfo.key] ?? [];
   }
-
-  final RemoteNes nes;
-  final DebuggerStateNotifier notifier;
-  final SettingsController settingsController;
 
   Uint8List? _cpuMemory;
 

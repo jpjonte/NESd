@@ -32,11 +32,8 @@ Future<Map<String, GamepadDeviceKey>> defaultGamepadDeviceLookup() async {
   return devices;
 }
 
-class GamepadDeviceDirectory {
-  GamepadDeviceDirectory({GamepadDeviceLookup? lookup})
-    : _lookup = lookup ?? defaultGamepadDeviceLookup;
-
-  final GamepadDeviceLookup _lookup;
+class GamepadDeviceDirectory({GamepadDeviceLookup? lookup}) {
+  final GamepadDeviceLookup _lookup = lookup ?? defaultGamepadDeviceLookup;
 
   final _keys = <String, GamepadDeviceKey>{};
 

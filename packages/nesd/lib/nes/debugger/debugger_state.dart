@@ -11,7 +11,7 @@ part 'debugger_state.g.dart';
 
 @freezed
 sealed class DebuggerState with _$DebuggerState {
-  const factory DebuggerState({
+  const factory({
     @Default(false) bool enabled,
     @Default([]) Disassembly disassembly,
     @Default(0) int PC,

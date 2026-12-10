@@ -18,21 +18,19 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockFilesystem extends Mock implements Filesystem {}
+class _MockFilesystem extends Mock implements Filesystem;
 
 /// A [NesController] wired to a [FakeNesIsolateHandle] with a ROM loaded.
-class _Harness {
-  _Harness._({required this.handle, required this.toaster});
-
-  final FakeNesIsolateHandle handle;
-  final _MockToaster toaster;
-
+class _Harness._({
+  required final FakeNesIsolateHandle handle,
+  required final _MockToaster toaster,
+}) {
   static Future<_Harness> load() async {
     final container = ProviderContainer();
     addTearDown(container.dispose);

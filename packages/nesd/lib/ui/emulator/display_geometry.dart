@@ -8,18 +8,11 @@ import 'package:nesd/ui/settings/settings.dart';
 const _topAnchorOffset = 40.0;
 
 @immutable
-class DisplayGeometry {
-  const DisplayGeometry({
-    required this.scale,
-    required this.scaledSize,
-    required this.topLeft,
-  });
-
-  final double scale;
-  final Size scaledSize;
-
-  final Offset topLeft;
-}
+class const DisplayGeometry({
+  required final double scale,
+  required final Size scaledSize,
+  required final Offset topLeft,
+});
 
 DisplayGeometry calculateDisplayGeometry({
   required BoxConstraints constraints,

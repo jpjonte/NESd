@@ -9,15 +9,9 @@ import 'package:nesd/log/log.dart';
 /// Buffering into a chunk keeps file IO down to roughly one write per
 /// second. An IO failure (e.g. disk full) logs once and disables the
 /// recorder instead of breaking audio output.
-class PcmRecorder {
-  PcmRecorder({required this.path, int chunkSamples = 48000})
-    : _file = File(path).openSync(mode: FileMode.writeOnly),
-      _chunk = Float32List(chunkSamples);
-
-  final String path;
-
-  final RandomAccessFile _file;
-  final Float32List _chunk;
+class PcmRecorder({required final String path, int chunkSamples = 48000}) {
+  final RandomAccessFile _file = File(path).openSync(mode: FileMode.writeOnly);
+  final Float32List _chunk = Float32List(chunkSamples);
 
   int _index = 0;
   bool _failed = false;

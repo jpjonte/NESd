@@ -4,9 +4,7 @@ import 'package:nesd/ui/common/outline_text.dart';
 import 'package:nesd/ui/theme/base.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class ToastOverlay extends ConsumerWidget {
-  const ToastOverlay({super.key});
-
+class const ToastOverlay({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toasts = ref.watch(toastStateProvider);
@@ -32,12 +30,11 @@ class ToastOverlay extends ConsumerWidget {
   }
 }
 
-class ToastWidget extends ConsumerWidget {
-  const ToastWidget(this.toast, {required this.isFirst, super.key});
-
-  final Toast toast;
-  final bool isFirst;
-
+class const ToastWidget(
+  final Toast toast, {
+  required final bool isFirst,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeData = Theme.of(context);

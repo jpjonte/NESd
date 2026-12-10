@@ -1,25 +1,13 @@
 import 'package:flutter/widgets.dart';
 
-class DecreaseIntent extends Intent {
-  const DecreaseIntent();
-}
+class const DecreaseIntent() extends Intent;
 
-class IncreaseIntent extends Intent {
-  const IncreaseIntent();
-}
+class const IncreaseIntent() extends Intent;
 
-class PreviousTabIntent extends Intent {
-  const PreviousTabIntent();
-}
+class const PreviousTabIntent() extends Intent;
 
-class NextTabIntent extends Intent {
-  const NextTabIntent();
-}
+class const NextTabIntent() extends Intent;
 
-class SecondaryActionIntent extends Intent {
-  const SecondaryActionIntent();
-}
+class const SecondaryActionIntent() extends Intent;
 
-class SortIntent extends Intent {
-  const SortIntent();
-}
+class const SortIntent() extends Intent;

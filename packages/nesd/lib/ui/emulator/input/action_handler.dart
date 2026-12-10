@@ -20,17 +20,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'action_handler.g.dart';
 
-class InputActionEvent {
-  const InputActionEvent({
-    required this.action,
-    required this.value,
-    required this.bindingType,
-  });
-
-  final InputAction action;
-  final double value;
-  final BindingType bindingType;
-}
+class const InputActionEvent({
+  required final InputAction action,
+  required final double value,
+  required final BindingType bindingType,
+});
 
 @riverpod
 ActionStream actionStream(Ref ref) {
@@ -101,31 +95,21 @@ ActionHandler actionHandler(Ref ref) {
   return handler;
 }
 
-class ActionHandler {
-  ActionHandler({
-    required this.nes,
-    required this.nesController,
-    required this.router,
-    required this.romManager,
-    required this.settingsController,
-    required this.toolsController,
-    required this.toolFocusController,
-    required this.scrubController,
-    required this.screenshotController,
-    required Stream<InputActionEvent> actionStream,
-  }) {
+class ActionHandler({
+  required final RemoteNes? nes,
+  required final NesController nesController,
+  required final Router router,
+  required final RomManager romManager,
+  required final SettingsController settingsController,
+  required final EmulatorToolsController toolsController,
+  required final ToolFocusController toolFocusController,
+  required final RewindScrubController scrubController,
+  required final ScreenshotController screenshotController,
+  required Stream<InputActionEvent> actionStream,
+}) {
+  this {
     _actionSubscription = actionStream.listen(handleAction);
   }
-
-  final RemoteNes? nes;
-  final NesController nesController;
-  final Router router;
-  final RomManager romManager;
-  final SettingsController settingsController;
-  final EmulatorToolsController toolsController;
-  final ToolFocusController toolFocusController;
-  final RewindScrubController scrubController;
-  final ScreenshotController screenshotController;
 
   late final StreamSubscription<InputActionEvent> _actionSubscription;
 

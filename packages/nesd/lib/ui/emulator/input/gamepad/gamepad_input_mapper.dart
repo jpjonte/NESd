@@ -29,25 +29,21 @@ GamepadInputMapper gamepadInputMapper(Ref ref) {
   return inputMapper;
 }
 
-class GamepadInputMapper {
-  GamepadInputMapper({
-    required this.directory,
-    Stream<GamepadEvent>? events,
-    GamepadNormalizer? normalizer,
-    bool? scaleAnalogFallback,
-  }) : _normalizer = normalizer ?? GamepadNormalizer(),
-       _scaleAnalogFallback =
-           scaleAnalogFallback ??
-           (defaultTargetPlatform == TargetPlatform.linux),
-       _streamController = StreamController<GamepadInputEvent>.broadcast() {
+class GamepadInputMapper({
+  required final GamepadDeviceDirectory directory,
+  Stream<GamepadEvent>? events,
+  GamepadNormalizer? normalizer,
+  bool? scaleAnalogFallback,
+}) {
+  this : _streamController = StreamController<GamepadInputEvent>.broadcast() {
     _subscription = (events ?? Gamepads.events).listen(_handleGamepadEvent);
   }
 
   Stream<GamepadInputEvent> get stream => _streamController.stream;
 
-  final GamepadNormalizer _normalizer;
-  final GamepadDeviceDirectory directory;
-  final bool _scaleAnalogFallback;
+  final GamepadNormalizer _normalizer = normalizer ?? GamepadNormalizer();
+  final bool _scaleAnalogFallback =
+      scaleAnalogFallback ?? (defaultTargetPlatform == TargetPlatform.linux);
   final StreamController<GamepadInputEvent> _streamController;
 
   late final StreamSubscription<GamepadEvent> _subscription;

@@ -78,9 +78,9 @@ void main() {
 
       nes.reset();
 
-      final event =
-          await firstFrame.timeout(const Duration(seconds: 30))
-              as FrameNesEvent;
+      final event = await firstFrame.timeout(
+        const Duration(seconds: 30),
+      ) as FrameNesEvent;
 
       nes.stop();
 
@@ -153,9 +153,9 @@ void main() {
       ..fastForwardSpeed = FastForwardSpeed.x2
       ..fastForward = true;
 
-    final event =
-        await fastForwardFrame.timeout(const Duration(seconds: 30))
-            as FrameNesEvent;
+    final event = await fastForwardFrame.timeout(
+      const Duration(seconds: 30),
+    ) as FrameNesEvent;
 
     nes.stop();
 
@@ -178,9 +178,9 @@ void main() {
       ..fastForwardSpeed = FastForwardSpeed.max
       ..fastForward = true;
 
-    final event =
-        await fastForwardFrame.timeout(const Duration(seconds: 30))
-            as FrameNesEvent;
+    final event = await fastForwardFrame.timeout(
+      const Duration(seconds: 30),
+    ) as FrameNesEvent;
 
     nes.stop();
 

@@ -37,9 +37,7 @@ int _addressIndex(DebuggerState state, int address) =>
 
 const monoStyle = TextStyle(fontFamily: 'Ubuntu Mono', fontSize: 13);
 
-class DebuggerWidget extends HookConsumerWidget {
-  const DebuggerWidget({super.key});
-
+class const DebuggerWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scrollController = useScrollController();
@@ -117,11 +115,8 @@ class DebuggerWidget extends HookConsumerWidget {
   }
 }
 
-class StackTooltip extends StatelessWidget {
-  const StackTooltip({required this.stack, super.key});
-
-  final List<int> stack;
-
+class const StackTooltip({required final List<int> stack, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(

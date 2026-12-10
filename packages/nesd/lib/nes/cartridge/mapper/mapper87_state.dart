@@ -2,10 +2,9 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class Mapper87State extends MapperState {
-  const Mapper87State({required this.chrBank, super.id = 87});
-
-  factory Mapper87State.deserialize(PayloadReader reader) {
+class const Mapper87State({required final int chrBank, super.id = 87})
+    extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -14,11 +13,9 @@ class Mapper87State extends MapperState {
     };
   }
 
-  factory Mapper87State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Mapper87State(chrBank: reader.get(uint8));
   }
-
-  final int chrBank;
 
   @override
   void serialize(PayloadWriter writer) {

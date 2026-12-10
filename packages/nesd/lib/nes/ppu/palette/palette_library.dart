@@ -16,8 +16,8 @@ const _assets = {
   NesPaletteId.flat: 'assets/palettes/flat.pal',
 };
 
-class PaletteLibrary {
-  PaletteLibrary() {
+class PaletteLibrary() {
+  this {
     ready = _load();
   }
 

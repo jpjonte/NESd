@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:nesd/ui/emulator/frame_graph_history.dart';
 import 'package:nesd/ui/emulator/frame_graph_painter.dart';
 
-class FrameGraph extends StatelessWidget {
-  const FrameGraph({required this.history, super.key});
-
-  final FrameGraphHistory history;
-
+class const FrameGraph({required final FrameGraphHistory history, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

@@ -27,13 +27,11 @@ Uri _page([String extra = '']) => Uri.parse(
   '?rom=${Uri.encodeQueryComponent(_romUrl.toString())}$extra',
 );
 
-class _Harness {
-  _Harness(this.r, this.storage, this.fetcher);
-
-  final Robot r;
-  final MemoryStorageFilesystem storage;
-  final FakeRomFetcher fetcher;
-
+class _Harness(
+  final Robot r,
+  final MemoryStorageFilesystem storage,
+  final FakeRomFetcher fetcher,
+) {
   List<String> get toasts => [
     for (final toast in r.container.read(toastStateProvider)) toast.message,
   ];

@@ -4,17 +4,11 @@ import 'package:nesd/nes/bus.dart';
 import 'rom_robot.dart';
 
 @immutable
-class AccuracyCoinTest {
-  const AccuracyCoinTest({
-    required this.suite,
-    required this.name,
-    required this.resultAddress,
-  });
-
-  final String suite;
-  final String name;
-  final int resultAddress;
-
+class const AccuracyCoinTest({
+  required final String suite,
+  required final String name,
+  required final int resultAddress,
+}) {
   bool get isDraw => resultAddress >> 8 == 3;
 
   String get id => '$suite / $name';
@@ -23,12 +17,10 @@ class AccuracyCoinTest {
 enum AccuracyCoinStatus { notRun, passed, failed, running, skipped }
 
 @immutable
-class AccuracyCoinResult {
-  const AccuracyCoinResult({required this.test, required this.value});
-
-  final AccuracyCoinTest test;
-  final int value;
-
+class const AccuracyCoinResult({
+  required final AccuracyCoinTest test,
+  required final int value,
+}) {
   AccuracyCoinStatus get status {
     if (value == 0xff) {
       return AccuracyCoinStatus.skipped;
@@ -59,7 +51,7 @@ class AccuracyCoinResult {
   };
 }
 
-class AccuracyCoinRobot {
+class AccuracyCoinRobot(final String path) {
   static const _tableTable = 0x8100;
   static const _menuCursorYPos = 0x16;
   static const _runningAllTests = 0x35;
@@ -67,10 +59,7 @@ class AccuracyCoinRobot {
   static const _skipMarker = 0xff;
   static const _runningMarker = 3;
 
-  AccuracyCoinRobot(this.path) : tests = _parseTests(RomRobot(path));
-
-  final String path;
-  final List<AccuracyCoinTest> tests;
+  final List<AccuracyCoinTest> tests = _parseTests(RomRobot(path));
 
   List<AccuracyCoinTest> get scoredTests => [
     for (final test in tests)

@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/cnrom_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class CNROM extends Mapper {
-  CNROM() : super(3);
+class CNROM() extends Mapper {
+  this : super(3);
 
   int chrBank = 0;
 

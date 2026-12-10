@@ -15,13 +15,10 @@ const mouseMoveThreshold = 24.0;
 enum InputMethod { keyboardMouse, gamepad, touch }
 
 @immutable
-class RecentInput {
-  const RecentInput({required this.method, this.gamepadId});
-
-  final InputMethod method;
-
-  final String? gamepadId;
-}
+class const RecentInput({
+  required final InputMethod method,
+  final String? gamepadId,
+});
 
 @Riverpod(keepAlive: true)
 class RecentInputMethod extends _$RecentInputMethod {

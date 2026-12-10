@@ -11,11 +11,8 @@ const _unfocusedHints = [
   InputHint(actions: [focusTools], label: 'Focus tools'),
 ];
 
-class ToolHostHints extends StatelessWidget {
-  const ToolHostHints({required this.focused, super.key});
-
-  final bool focused;
-
+class const ToolHostHints({required final bool focused, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeFocus(

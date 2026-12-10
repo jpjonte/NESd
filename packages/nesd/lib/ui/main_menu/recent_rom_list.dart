@@ -17,17 +17,12 @@ List<RomInfo> mainMenuRoms(List<RomInfo> favorites, List<RomInfo> recents) => [
   ...recents.where((recent) => !favorites.any((f) => f.sameRom(recent))),
 ];
 
-class RecentRomList extends HookConsumerWidget {
+class const RecentRomList({
+  required final PaginatedGridController gridController,
+  required final ValueNotifier<RomInfo?> startingRom,
+  super.key,
+}) extends HookConsumerWidget {
   static const logoKey = Key('logo');
-
-  const RecentRomList({
-    required this.gridController,
-    required this.startingRom,
-    super.key,
-  });
-
-  final PaginatedGridController gridController;
-  final ValueNotifier<RomInfo?> startingRom;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

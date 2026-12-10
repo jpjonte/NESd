@@ -21,9 +21,7 @@ String logExportFileName(DateTime now) => 'nesd-log-${_stamp.format(now)}.log';
 /// A class rather than free functions so tests can substitute a fake for
 /// the clipboard and the file picker, neither of which is reachable from
 /// a unit test.
-class LogActions {
-  const LogActions();
-
+class const LogActions() {
   /// Copies a single [record] in the log file's own line format.
   Future<void> copyRecord(LogRecord record) =>
       Clipboard.setData(ClipboardData(text: formatRecordForFile(record)));

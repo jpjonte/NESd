@@ -6,12 +6,10 @@ import 'package:nesd/ui/theme/light.dart';
 
 import '../../../helpers/fonts.dart';
 
-class _Harness extends StatefulWidget {
-  const _Harness({required this.onDismiss, required this.onSubmitted});
-
-  final VoidCallback onDismiss;
-  final VoidCallback onSubmitted;
-
+class const _Harness({
+  required final VoidCallback onDismiss,
+  required final VoidCallback onSubmitted,
+}) extends StatefulWidget {
   @override
   State<_Harness> createState() => _HarnessState();
 }

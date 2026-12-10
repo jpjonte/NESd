@@ -22,7 +22,7 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 @RoutePage()
-class MenuScreen extends ConsumerWidget {
+class const MenuScreen({super.key}) extends ConsumerWidget {
   static const resumeKey = Key('resume');
   static const saveRomKey = Key('saveRom');
   static const saveStatesKey = Key('saveStates');
@@ -34,8 +34,6 @@ class MenuScreen extends ConsumerWidget {
   static const quitNesdKey = Key('quitNesd');
   static const settingsKey = Key('settings');
   static const toolsKey = Key('tools');
-
-  const MenuScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

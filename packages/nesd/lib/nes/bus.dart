@@ -21,14 +21,12 @@ const addressA = -2;
 
 enum NesButton { a, b, select, start, up, down, left, right }
 
-class Bus {
-  Bus(this.cartridge) {
+class Bus(final Cartridge cartridge) {
+  this {
     if (cartridge.databaseEntry?.hasZapper ?? false) {
       _inputs[1] = _zapper;
     }
   }
-
-  final Cartridge cartridge;
 
   late final CPU cpu;
   late final PPU ppu;

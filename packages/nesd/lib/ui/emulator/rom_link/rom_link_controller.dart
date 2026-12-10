@@ -13,12 +13,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'rom_link_controller.g.dart';
 
 @immutable
-class UnsavedRom {
-  const UnsavedRom({required this.file, required this.bytes});
-
-  final FilesystemFile file;
-  final Uint8List bytes;
-}
+class const UnsavedRom({
+  required final FilesystemFile file,
+  required final Uint8List bytes,
+});
 
 @Riverpod(keepAlive: true)
 class RomLinkController extends _$RomLinkController {

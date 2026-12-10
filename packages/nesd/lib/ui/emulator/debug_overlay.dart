@@ -19,7 +19,7 @@ part 'debug_overlay.g.dart';
 
 @freezed
 sealed class DebugOverlayState with _$DebugOverlayState {
-  const factory DebugOverlayState({
+  const factory({
     @Default(0) double frameTime,
     @Default(0) double fps,
     @Default(0) double sleepTime,
@@ -63,16 +63,13 @@ DebugOverlayController debugOverlayController(Ref ref) {
   return controller;
 }
 
-class DebugOverlayController {
-  DebugOverlayController({
-    required this.notifier,
-    required this.frameController,
-  }) {
+class DebugOverlayController({
+  required final DebugOverlayStateNotifier notifier,
+  required final DisplayFrameController frameController,
+}) {
+  this {
     frameController.addListener(_handleFrameDelivery);
   }
-
-  final DebugOverlayStateNotifier notifier;
-  final DisplayFrameController frameController;
 
   final history = FrameGraphHistory(capacity: frameGraphColumns);
 
@@ -141,9 +138,7 @@ class DebugOverlayController {
   }
 }
 
-class DebugOverlay extends ConsumerWidget {
-  const DebugOverlay({super.key});
-
+class const DebugOverlay({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(debugOverlayStateProvider);
@@ -160,9 +155,8 @@ class DebugOverlay extends ConsumerWidget {
           padding: const EdgeInsets.all(8),
           color: Colors.black.withValues(alpha: 0.5),
           child: DefaultTextStyle(
-            style: DefaultTextStyle.of(
-              context,
-            ).style.copyWith(color: Colors.white),
+            style: DefaultTextStyle.of(context).style
+                .copyWith(color: Colors.white),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

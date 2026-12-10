@@ -7,11 +7,8 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/screenshot/screenshot_mode.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class ScreenshotModeDropdown extends HookConsumerWidget {
-  const ScreenshotModeDropdown({this.expand = false, super.key});
-
-  final bool expand;
-
+class const ScreenshotModeDropdown({final bool expand = false, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

@@ -7,11 +7,8 @@ import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/controls_settings.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class BindingTypeDropdown extends ConsumerWidget {
-  const BindingTypeDropdown({required this.action, super.key});
-
-  final InputAction action;
-
+class const BindingTypeDropdown({required final InputAction action, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileIndex = ref.watch(profileIndexProvider);

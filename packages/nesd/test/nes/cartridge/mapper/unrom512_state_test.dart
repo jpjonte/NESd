@@ -41,9 +41,9 @@ void main() {
 
     original.serialize(writer);
 
-    final decoded =
-        MapperState.deserialize(Payload.read(binarize(writer)))
-            as UNROM512State;
+    final decoded = MapperState.deserialize(
+      Payload.read(binarize(writer)),
+    ) as UNROM512State;
 
     expect(decoded.latch, 0x1f);
     expect(decoded.flashSectors, isEmpty);
