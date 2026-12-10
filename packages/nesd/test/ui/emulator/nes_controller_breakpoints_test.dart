@@ -33,11 +33,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));
@@ -100,11 +96,7 @@ void main() {
   });
 
   Future<bool> loadRom() => controller.loadRom(
-    const FilesystemFile(
-      path: _romPath,
-      name: 'nestest.nes',
-      type: FilesystemFileType.file,
-    ),
+    const FilesystemFile(path: _romPath, name: 'nestest.nes', type: .file),
   );
 
   test('breakpoints stored under the old file hash follow the ROM', () async {

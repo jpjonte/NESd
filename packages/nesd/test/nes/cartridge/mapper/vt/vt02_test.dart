@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/cartridge/cartridge.dart';
-import 'package:nesd/nes/region.dart';
 
 import 'vt02_harness.dart';
 
@@ -181,7 +180,7 @@ void main() {
     test('reports NTSC in the region bits', () {
       final (:nes, :mapper) = buildVt02();
 
-      nes.region = Region.ntsc;
+      nes.region = .ntsc;
 
       final flags = nes.bus.cpuRead(0x4119);
 
@@ -192,7 +191,7 @@ void main() {
     test('reports PAL in the region bits', () {
       final (:nes, :mapper) = buildVt02();
 
-      nes.region = Region.pal;
+      nes.region = .pal;
 
       final flags = nes.bus.cpuRead(0x4119);
 

@@ -124,7 +124,7 @@ class const JoyStick({required final JoyStickConfig config, super.key})
           width: config.size,
           height: config.size,
           decoration: const BoxDecoration(
-            shape: BoxShape.circle,
+            shape: .circle,
             color: touchInputColorSecondary,
           ),
           child: Align(
@@ -133,7 +133,7 @@ class const JoyStick({required final JoyStickConfig config, super.key})
               width: config.innerSize,
               height: config.innerSize,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                shape: .circle,
                 color: active.value ? touchInputColor : touchInputColorActive,
               ),
             ),

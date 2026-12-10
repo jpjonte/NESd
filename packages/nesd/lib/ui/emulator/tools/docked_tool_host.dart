@@ -144,18 +144,14 @@ class const DockedToolHost({super.key}) extends HookConsumerWidget {
     CartridgeInfo? cartridgeInfo, {
     required bool focus,
   }) => switch (tool) {
-    EmulatorTool.debugger || EmulatorTool.executionLog => Expanded(
-      child: _panel(tool, cartridgeInfo, focus: focus),
-    ),
-    EmulatorTool.display ||
-    EmulatorTool.audio ||
-    EmulatorTool.apuDebug => Expanded(
+    .debugger ||
+    .executionLog => Expanded(child: _panel(tool, cartridgeInfo, focus: focus)),
+    .display || .audio || .apuDebug => Expanded(
       child: SingleChildScrollView(
         child: _panel(tool, cartridgeInfo, focus: focus),
       ),
     ),
-    EmulatorTool.tileViewer ||
-    EmulatorTool.cartridgeInfo => _panel(tool, cartridgeInfo, focus: focus),
+    .tileViewer || .cartridgeInfo => _panel(tool, cartridgeInfo, focus: focus),
   };
 
   Widget _pinned(
@@ -165,15 +161,9 @@ class const DockedToolHost({super.key}) extends HookConsumerWidget {
   }) => SizedBox(
     height: tool.minHeight,
     child: switch (tool) {
-      EmulatorTool.display ||
-      EmulatorTool.audio ||
-      EmulatorTool.tileViewer ||
-      EmulatorTool.cartridgeInfo ||
-      EmulatorTool.apuDebug => SingleChildScrollView(
-        child: _panel(tool, cartridgeInfo, focus: focus),
-      ),
-      EmulatorTool.debugger ||
-      EmulatorTool.executionLog => _panel(tool, cartridgeInfo, focus: focus),
+      .display || .audio || .tileViewer || .cartridgeInfo || .apuDebug =>
+        SingleChildScrollView(child: _panel(tool, cartridgeInfo, focus: focus)),
+      .debugger || .executionLog => _panel(tool, cartridgeInfo, focus: focus),
     },
   );
 }

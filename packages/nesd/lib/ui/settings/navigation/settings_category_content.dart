@@ -68,7 +68,7 @@ class const SettingsCategoryContent({
     final showHeaders = sections.length > 1;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         for (final section in sections)
           SettingsSectionView(
@@ -114,7 +114,7 @@ class SettingsSectionViewState extends State<SettingsSectionView> {
       focusNode: _focusNode,
       skipTraversal: true,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           if (widget.showHeader) SettingsSectionHeader(title: section.title),
           for (final item in section.items)

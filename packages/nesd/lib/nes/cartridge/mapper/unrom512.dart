@@ -124,7 +124,7 @@ class UNROM512(int subMapperId) extends Mapper {
   Map<int, Uint8List> _captureFlashSectors() {
     return {
       for (final sector in _dirtySectors)
-        sector: Uint8List.fromList(
+        sector: .fromList(
           cartridge.prgRom.sublist(
             sector * _sectorSize,
             min((sector + 1) * _sectorSize, cartridge.prgRom.length),
@@ -287,9 +287,7 @@ class UNROM512(int subMapperId) extends Mapper {
 
   void _updateMirroring() {
     if (subMapperId == 3) {
-      nametableLayout = latch.bit(7) == 0
-          ? NametableLayout.vertical
-          : NametableLayout.horizontal;
+      nametableLayout = latch.bit(7) == 0 ? .vertical : .horizontal;
 
       return;
     }
@@ -301,8 +299,6 @@ class UNROM512(int subMapperId) extends Mapper {
       return;
     }
 
-    nametableLayout = latch.bit(7) == 0
-        ? NametableLayout.singleLower
-        : NametableLayout.singleUpper;
+    nametableLayout = latch.bit(7) == 0 ? .singleLower : .singleUpper;
   }
 }

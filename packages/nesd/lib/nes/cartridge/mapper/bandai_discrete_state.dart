@@ -12,7 +12,7 @@ class const BandaiDiscreteState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => BandaiDiscreteState._version0(reader, id),
+      0 => ._version0(reader, id),
       _ => throw InvalidSerializationVersion('BandaiDiscrete', version),
     };
   }

@@ -14,7 +14,7 @@ class const RectangleButtonForm({
     final controller = ref.watch(touchEditorStateProvider.notifier);
 
     return DividedColumn(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         SliderRow(
           label: 'Width',

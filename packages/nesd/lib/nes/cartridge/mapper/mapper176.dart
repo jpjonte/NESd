@@ -57,7 +57,7 @@ class Mapper176(int subMapperId, {final int solderPad = 0}) extends MMC3 {
       return PpuMemoryType.chrRom;
     }
 
-    return mode.bit(5) == 1 ? PpuMemoryType.chrRam : PpuMemoryType.chrRom;
+    return mode.bit(5) == 1 ? .chrRam : .chrRom;
   }
 
   @override

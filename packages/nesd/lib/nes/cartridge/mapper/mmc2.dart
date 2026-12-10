@@ -1,4 +1,3 @@
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc2_state.dart';
 
@@ -16,8 +15,8 @@ class MMC2() extends Mapper {
 
   int _prgBank = 0;
 
-  final List<int> _chrBank0 = List.filled(2, 0);
-  final List<int> _chrBank1 = List.filled(2, 0);
+  final List<int> _chrBank0 = .filled(2, 0);
+  final List<int> _chrBank1 = .filled(2, 0);
 
   int _chrLatch0 = 0;
   int _chrLatch1 = 0;
@@ -157,9 +156,9 @@ class MMC2() extends Mapper {
 
   void _updateMirroring() {
     nametableLayout = switch (_mirroring) {
-      0 => NametableLayout.horizontal,
-      1 => NametableLayout.vertical,
-      _ => NametableLayout.horizontal,
+      0 => .horizontal,
+      1 => .vertical,
+      _ => .horizontal,
     };
   }
 }

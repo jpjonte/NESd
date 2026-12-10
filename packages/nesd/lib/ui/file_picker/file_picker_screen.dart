@@ -134,7 +134,7 @@ class const FilePicker({
           title,
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),
@@ -157,7 +157,7 @@ class const FilePicker({
 
                   ref
                       .read(toasterProvider)
-                      .send(Toast.info('Sorted by ${order.label}'));
+                      .send(.info('Sorted by ${order.label}'));
 
                   return null;
                 },
@@ -339,7 +339,7 @@ class const DirectoryPickerButton({
               currentDirectory?.name ?? '',
               style: TextStyle(
                 fontSize: theme.textTheme.bodyLarge?.fontSize,
-                fontVariations: const [FontVariation.weight(700)],
+                fontVariations: const [.weight(700)],
               ),
             ),
           ),

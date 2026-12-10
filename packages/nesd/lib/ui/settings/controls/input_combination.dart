@@ -17,10 +17,7 @@ Binding _gamepadButton(
 }) => Binding(
   index: 1,
   action: action,
-  input: InputCombination.gamepad(
-    slot: slot,
-    inputs: {gamepadButtonInput(button)},
-  ),
+  input: .gamepad(slot: slot, inputs: {gamepadButtonInput(button)}),
   type: type,
 );
 
@@ -32,10 +29,7 @@ Binding _gamepadAxis(
 }) => Binding(
   index: 2,
   action: action,
-  input: InputCombination.gamepad(
-    slot: slot,
-    inputs: {gamepadAxisInput(axis, direction)},
-  ),
+  input: .gamepad(slot: slot, inputs: {gamepadAxisInput(axis, direction)}),
 );
 
 List<Binding> _controllerGamepadDefaults({
@@ -51,40 +45,36 @@ List<Binding> _controllerGamepadDefaults({
   required InputAction start,
   required InputAction select,
 }) => [
-  _gamepadButton(up, GamepadButton.dpadUp, slot: slot),
-  _gamepadButton(down, GamepadButton.dpadDown, slot: slot),
-  _gamepadButton(left, GamepadButton.dpadLeft, slot: slot),
-  _gamepadButton(right, GamepadButton.dpadRight, slot: slot),
-  _gamepadButton(b, GamepadButton.a, slot: slot),
-  _gamepadButton(a, GamepadButton.b, slot: slot),
-  _gamepadButton(turboB, GamepadButton.x, slot: slot),
-  _gamepadButton(turboA, GamepadButton.y, slot: slot),
-  _gamepadButton(start, GamepadButton.start, slot: slot),
-  _gamepadButton(select, GamepadButton.back, slot: slot),
-  _gamepadAxis(up, GamepadAxis.leftStickY, 1, slot: slot),
-  _gamepadAxis(down, GamepadAxis.leftStickY, -1, slot: slot),
-  _gamepadAxis(left, GamepadAxis.leftStickX, -1, slot: slot),
-  _gamepadAxis(right, GamepadAxis.leftStickX, 1, slot: slot),
+  _gamepadButton(up, .dpadUp, slot: slot),
+  _gamepadButton(down, .dpadDown, slot: slot),
+  _gamepadButton(left, .dpadLeft, slot: slot),
+  _gamepadButton(right, .dpadRight, slot: slot),
+  _gamepadButton(b, .a, slot: slot),
+  _gamepadButton(a, .b, slot: slot),
+  _gamepadButton(turboB, .x, slot: slot),
+  _gamepadButton(turboA, .y, slot: slot),
+  _gamepadButton(start, .start, slot: slot),
+  _gamepadButton(select, .back, slot: slot),
+  _gamepadAxis(up, .leftStickY, 1, slot: slot),
+  _gamepadAxis(down, .leftStickY, -1, slot: slot),
+  _gamepadAxis(left, .leftStickX, -1, slot: slot),
+  _gamepadAxis(right, .leftStickX, 1, slot: slot),
 ];
 
 final defaultMenuGamepadBindings = [
-  _gamepadButton(inputLeft, GamepadButton.dpadLeft, slot: 0),
-  _gamepadButton(inputRight, GamepadButton.dpadRight, slot: 0),
-  _gamepadButton(secondaryAction, GamepadButton.x, slot: 0),
+  _gamepadButton(inputLeft, .dpadLeft, slot: 0),
+  _gamepadButton(inputRight, .dpadRight, slot: 0),
+  _gamepadButton(secondaryAction, .x, slot: 0),
   defaultSortGamepadBinding,
 ];
 
 final defaultSortKeyboardBinding = Binding(
   index: 0,
   action: sort,
-  input: InputCombination.keyboard({LogicalKeyboardKey.keyS}),
+  input: .keyboard({.keyS}),
 );
 
-final defaultSortGamepadBinding = _gamepadButton(
-  sort,
-  GamepadButton.y,
-  slot: 0,
-);
+final defaultSortGamepadBinding = _gamepadButton(sort, .y, slot: 0);
 
 final defaultSortBindings = [
   defaultSortKeyboardBinding,
@@ -118,266 +108,72 @@ final defaultGamepadBindings = [
     start: controller2Start,
     select: controller2Select,
   ),
-  _gamepadButton(openMenu, GamepadButton.leftStick, slot: 0),
-  _gamepadButton(fastForward, GamepadButton.rightBumper, slot: 0),
-  _gamepadButton(rewind, GamepadButton.leftBumper, slot: 0),
-  _gamepadButton(confirm, GamepadButton.a, slot: 0),
-  _gamepadButton(cancel, GamepadButton.b, slot: 0),
-  _gamepadButton(previousInput, GamepadButton.dpadUp, slot: 0),
-  _gamepadButton(nextInput, GamepadButton.dpadDown, slot: 0),
-  _gamepadButton(previousTab, GamepadButton.leftBumper, slot: 0),
-  _gamepadButton(nextTab, GamepadButton.rightBumper, slot: 0),
+  _gamepadButton(openMenu, .leftStick, slot: 0),
+  _gamepadButton(fastForward, .rightBumper, slot: 0),
+  _gamepadButton(rewind, .leftBumper, slot: 0),
+  _gamepadButton(confirm, .a, slot: 0),
+  _gamepadButton(cancel, .b, slot: 0),
+  _gamepadButton(previousInput, .dpadUp, slot: 0),
+  _gamepadButton(nextInput, .dpadDown, slot: 0),
+  _gamepadButton(previousTab, .leftBumper, slot: 0),
+  _gamepadButton(nextTab, .rightBumper, slot: 0),
   ...defaultMenuGamepadBindings,
 ];
 
 final defaultScreenshotBinding = Binding(
   index: 0,
   action: screenshot,
-  input: InputCombination.keyboard({LogicalKeyboardKey.f12}),
+  input: .keyboard({.f12}),
 );
 
 final defaultBindings = [
-  Binding(
-    index: 0,
-    action: controller1Up,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowUp}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1Down,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowDown}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1Left,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowLeft}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1Right,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowRight}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1Start,
-    input: InputCombination.keyboard({LogicalKeyboardKey.enter}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1Select,
-    input: InputCombination.keyboard({LogicalKeyboardKey.shift}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1A,
-    input: InputCombination.keyboard({LogicalKeyboardKey.keyZ}),
-  ),
-  Binding(
-    index: 0,
-    action: controller1B,
-    input: InputCombination.keyboard({LogicalKeyboardKey.keyX}),
-  ),
-  Binding(
-    index: 0,
-    action: loadState0,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit0}),
-  ),
-  Binding(
-    index: 0,
-    action: loadState1,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit1}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState1,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit1,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState2,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit2}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState2,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit2,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState3,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit3}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState3,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit3,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState4,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit4}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState4,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit4,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState5,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit5}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState5,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit5,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState6,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit6}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState6,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit6,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState7,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit7}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState7,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit7,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState8,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit8}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState8,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit8,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: loadState9,
-    input: InputCombination.keyboard({LogicalKeyboardKey.digit9}),
-  ),
-  Binding(
-    index: 0,
-    action: saveState9,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.digit9,
-      LogicalKeyboardKey.shift,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: pause,
-    input: InputCombination.keyboard({LogicalKeyboardKey.space}),
-    type: BindingType.toggle,
-  ),
-  Binding(
-    index: 0,
-    action: fastForward,
-    input: InputCombination.keyboard({LogicalKeyboardKey.tab}),
-  ),
-  Binding(
-    index: 0,
-    action: rewind,
-    input: InputCombination.keyboard({LogicalKeyboardKey.backspace}),
-  ),
+  Binding(index: 0, action: controller1Up, input: .keyboard({.arrowUp})),
+  Binding(index: 0, action: controller1Down, input: .keyboard({.arrowDown})),
+  Binding(index: 0, action: controller1Left, input: .keyboard({.arrowLeft})),
+  Binding(index: 0, action: controller1Right, input: .keyboard({.arrowRight})),
+  Binding(index: 0, action: controller1Start, input: .keyboard({.enter})),
+  Binding(index: 0, action: controller1Select, input: .keyboard({.shift})),
+  Binding(index: 0, action: controller1A, input: .keyboard({.keyZ})),
+  Binding(index: 0, action: controller1B, input: .keyboard({.keyX})),
+  Binding(index: 0, action: loadState0, input: .keyboard({.digit0})),
+  Binding(index: 0, action: loadState1, input: .keyboard({.digit1})),
+  Binding(index: 0, action: saveState1, input: .keyboard({.digit1, .shift})),
+  Binding(index: 0, action: loadState2, input: .keyboard({.digit2})),
+  Binding(index: 0, action: saveState2, input: .keyboard({.digit2, .shift})),
+  Binding(index: 0, action: loadState3, input: .keyboard({.digit3})),
+  Binding(index: 0, action: saveState3, input: .keyboard({.digit3, .shift})),
+  Binding(index: 0, action: loadState4, input: .keyboard({.digit4})),
+  Binding(index: 0, action: saveState4, input: .keyboard({.digit4, .shift})),
+  Binding(index: 0, action: loadState5, input: .keyboard({.digit5})),
+  Binding(index: 0, action: saveState5, input: .keyboard({.digit5, .shift})),
+  Binding(index: 0, action: loadState6, input: .keyboard({.digit6})),
+  Binding(index: 0, action: saveState6, input: .keyboard({.digit6, .shift})),
+  Binding(index: 0, action: loadState7, input: .keyboard({.digit7})),
+  Binding(index: 0, action: saveState7, input: .keyboard({.digit7, .shift})),
+  Binding(index: 0, action: loadState8, input: .keyboard({.digit8})),
+  Binding(index: 0, action: saveState8, input: .keyboard({.digit8, .shift})),
+  Binding(index: 0, action: loadState9, input: .keyboard({.digit9})),
+  Binding(index: 0, action: saveState9, input: .keyboard({.digit9, .shift})),
+  Binding(index: 0, action: pause, input: .keyboard({.space}), type: .toggle),
+  Binding(index: 0, action: fastForward, input: .keyboard({.tab})),
+  Binding(index: 0, action: rewind, input: .keyboard({.backspace})),
   Binding(
     index: 0,
     action: rewindTimeline,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.shift,
-      LogicalKeyboardKey.backspace,
-    }),
+    input: .keyboard({.shift, .backspace}),
   ),
   defaultScreenshotBinding,
-  Binding(
-    index: 0,
-    action: openMenu,
-    input: InputCombination.keyboard({LogicalKeyboardKey.escape}),
-  ),
-  Binding(
-    index: 0,
-    action: previousInput,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowUp}),
-  ),
-  Binding(
-    index: 0,
-    action: nextInput,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowDown}),
-  ),
-  Binding(
-    index: 0,
-    action: inputLeft,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowLeft}),
-  ),
-  Binding(
-    index: 0,
-    action: inputRight,
-    input: InputCombination.keyboard({LogicalKeyboardKey.arrowRight}),
-  ),
-  Binding(
-    index: 0,
-    action: confirm,
-    input: InputCombination.keyboard({LogicalKeyboardKey.enter}),
-  ),
-  Binding(
-    index: 0,
-    action: secondaryAction,
-    input: InputCombination.keyboard({LogicalKeyboardKey.shift}),
-  ),
+  Binding(index: 0, action: openMenu, input: .keyboard({.escape})),
+  Binding(index: 0, action: previousInput, input: .keyboard({.arrowUp})),
+  Binding(index: 0, action: nextInput, input: .keyboard({.arrowDown})),
+  Binding(index: 0, action: inputLeft, input: .keyboard({.arrowLeft})),
+  Binding(index: 0, action: inputRight, input: .keyboard({.arrowRight})),
+  Binding(index: 0, action: confirm, input: .keyboard({.enter})),
+  Binding(index: 0, action: secondaryAction, input: .keyboard({.shift})),
   defaultSortKeyboardBinding,
-  Binding(
-    index: 0,
-    action: cancel,
-    input: InputCombination.keyboard({LogicalKeyboardKey.backspace}),
-  ),
-  Binding(
-    index: 0,
-    action: previousTab,
-    input: InputCombination.keyboard({
-      LogicalKeyboardKey.shift,
-      LogicalKeyboardKey.tab,
-    }),
-  ),
-  Binding(
-    index: 0,
-    action: nextTab,
-    input: InputCombination.keyboard({LogicalKeyboardKey.tab}),
-  ),
+  Binding(index: 0, action: cancel, input: .keyboard({.backspace})),
+  Binding(index: 0, action: previousTab, input: .keyboard({.shift, .tab})),
+  Binding(index: 0, action: nextTab, input: .keyboard({.tab})),
   ...defaultGamepadBindings,
 ];
 

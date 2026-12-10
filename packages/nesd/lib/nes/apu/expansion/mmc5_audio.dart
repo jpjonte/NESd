@@ -12,7 +12,7 @@ class Mmc5Audio implements ExpansionAudio {
 
   int sequencerTimer = mmc5SequencerPeriod;
 
-  final List<int> _debugOutputs = List.filled(3, 0);
+  final List<int> _debugOutputs = .filled(3, 0);
 
   int pcmLevel = 0;
 
@@ -50,7 +50,7 @@ class Mmc5Audio implements ExpansionAudio {
   }
 
   @override
-  ExpansionAudioKind get kind => ExpansionAudioKind.mmc5;
+  ExpansionAudioKind get kind => .mmc5;
 
   @override
   double get output =>

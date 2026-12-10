@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,7 +6,6 @@ import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/backup/settings_backup.dart';
 import 'package:nesd/ui/settings/backup/settings_backup_actions.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
@@ -34,15 +32,11 @@ class _FakeBackupActions({final PlatformFile? picked, final Uri? saveResult})
 FakePlatformFile _file(String contents) => FakePlatformFile(
   name: 'backup.json',
   path: '',
-  bytes: Uint8List.fromList(utf8.encode(contents)),
+  bytes: .fromList(utf8.encode(contents)),
 );
 
 const _rom = RomInfo(
-  file: FilesystemFile(
-    path: '/roms/game.nes',
-    name: 'game.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: '/roms/game.nes', name: 'game.nes', type: .file),
   hash: 'abc',
 );
 
@@ -62,7 +56,7 @@ void main() {
       overrides: [settingsBackupActionsProvider.overrideWithValue(actions)],
     );
     robot.container.listen(toasterProvider, (_, _) {});
-    await robot.openCategory(SettingsCategory.advanced);
+    await robot.openCategory(.advanced);
 
     return actions;
   }
@@ -80,7 +74,7 @@ void main() {
   Toast toast() => robot.container.read(toastStateProvider).single;
 
   testWidgets('export saves the current settings', (tester) async {
-    final actions = await pump(tester, saveResult: Uri.file('/tmp/x.json'));
+    final actions = await pump(tester, saveResult: .file('/tmp/x.json'));
 
     controller().volume = 0.3;
 

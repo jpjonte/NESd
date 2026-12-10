@@ -57,7 +57,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(events.last.rewindSize, greaterThan(0));
   });
@@ -77,7 +77,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(events.every((event) => event.rewindSize == 0), isTrue);
   });
@@ -97,7 +97,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
   });
 
   test('run loop clears inLoop when an unexpected error escapes', () async {
@@ -108,7 +108,7 @@ void main() {
       const FilesystemFile(
         path: 'nrom-test.nes',
         name: 'nrom-test.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       rom,
     )..databaseEntry = null;

@@ -123,14 +123,14 @@ class NesDatabase() {
       mapper: mapper,
       submapper: submapper,
       region: switch (region) {
-        0 => Region.ntsc,
-        1 => Region.pal,
+        0 => .ntsc,
+        1 => .pal,
         _ => null,
       },
       expansion: int.parse(_getAttribute(game, 'expansion', 'type')!),
       nametableLayout: switch (_getAttribute(game, 'pcb', 'mirroring')) {
-        'H' => NametableLayout.vertical,
-        'V' => NametableLayout.horizontal,
+        'H' => .vertical,
+        'V' => .horizontal,
         _ => null,
       },
     );

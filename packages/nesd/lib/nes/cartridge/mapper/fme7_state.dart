@@ -21,7 +21,7 @@ class const FME7State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => FME7State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('FME7', version),
     };
   }
@@ -38,7 +38,7 @@ class const FME7State({
       irqCounter: reader.get(uint16),
       irqCounterEnabled: reader.get(boolean),
       irqEnabled: reader.get(boolean),
-      audioState: Sunsoft5BAudioState.deserialize(reader),
+      audioState: .deserialize(reader),
     );
   }
 

@@ -24,6 +24,6 @@ class MMC3ChrRam(super.id) extends MMC3 {
       _ => page >= 8 && page <= 11,
     };
 
-    return isRam ? PpuMemoryType.chrRam : PpuMemoryType.chrRom;
+    return isRam ? .chrRam : .chrRom;
   }
 }

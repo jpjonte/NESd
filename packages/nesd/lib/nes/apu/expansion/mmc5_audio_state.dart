@@ -41,7 +41,7 @@ class Mmc5PulseState {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mmc5PulseState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Mmc5PulseState', version),
     };
   }
@@ -55,8 +55,8 @@ class Mmc5PulseState {
       dutyIndex: reader.get(uint8),
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
@@ -102,7 +102,7 @@ class Mmc5AudioState {
   /// The state of a chip that has never been written: silent. This is
   /// what `MMC5State` version 0 and 1 restore.
   const new initial()
-    : pulse1State = const Mmc5PulseState.initial(),
+    : pulse1State = const .initial(),
       pulse2State = const Mmc5PulseState.initial(),
       cycles = 0,
       sequencerTimer = mmc5SequencerPeriod,
@@ -115,15 +115,15 @@ class Mmc5AudioState {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mmc5AudioState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Mmc5AudioState', version),
     };
   }
 
   factory _version0(PayloadReader reader) {
     return Mmc5AudioState(
-      pulse1State: Mmc5PulseState.deserialize(reader),
-      pulse2State: Mmc5PulseState.deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
       cycles: reader.get(nesdUint64),
       sequencerTimer: reader.get(uint16),
       pcmLevel: reader.get(uint8),

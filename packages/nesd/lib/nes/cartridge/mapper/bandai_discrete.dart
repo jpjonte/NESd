@@ -1,5 +1,4 @@
 import 'package:nesd/extension/bit_extension.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/bandai_discrete_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
@@ -89,8 +88,6 @@ class BandaiDiscrete(super.id) extends Mapper {
       return;
     }
 
-    nametableLayout = _nametable == 0
-        ? NametableLayout.singleLower
-        : NametableLayout.singleUpper;
+    nametableLayout = _nametable == 0 ? .singleLower : .singleUpper;
   }
 }

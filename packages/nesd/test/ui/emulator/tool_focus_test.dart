@@ -37,7 +37,7 @@ Future<void> hoverVolumeSlider(Robot r) async {
 
   final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
 
-  await mouse.addPointer(location: Offset.zero);
+  await mouse.addPointer(location: .zero);
 
   addTearDown(mouse.removePointer);
 
@@ -55,7 +55,7 @@ void main() {
   testWidgets('hovering a docked tool keeps game keys out of the tool', (
     tester,
   ) async {
-    final r = Robot(tester)..initSettings(settingsWithTool(EmulatorTool.audio));
+    final r = Robot(tester)..initSettings(settingsWithTool(.audio));
 
     await r.pumpApp();
     await r.mainMenu.tapFirstRomTile();
@@ -73,7 +73,7 @@ void main() {
     await hoverVolumeSlider(r);
 
     // Z is bound to controller 1's A button.
-    await pressKey(r, LogicalKeyboardKey.keyZ);
+    await pressKey(r, .keyZ);
 
     expect(
       actions.map((action) => action.code),
@@ -87,7 +87,7 @@ void main() {
   testWidgets('escape opens the in-game menu while a tool is hovered', (
     tester,
   ) async {
-    final r = Robot(tester)..initSettings(settingsWithTool(EmulatorTool.audio));
+    final r = Robot(tester)..initSettings(settingsWithTool(.audio));
 
     await r.pumpApp();
     await r.mainMenu.tapFirstRomTile();
@@ -95,7 +95,7 @@ void main() {
 
     await hoverVolumeSlider(r);
 
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
 
     expect(
       find.byType(MainScreen),
@@ -109,7 +109,7 @@ void main() {
   });
 
   testWidgets('a tool control still responds to the pointer', (tester) async {
-    final r = Robot(tester)..initSettings(settingsWithTool(EmulatorTool.audio));
+    final r = Robot(tester)..initSettings(settingsWithTool(.audio));
 
     await r.pumpApp();
     await r.mainMenu.tapFirstRomTile();
@@ -132,8 +132,7 @@ void main() {
   });
 
   testWidgets('a dialog opened from a tool still takes typing', (tester) async {
-    final r = Robot(tester)
-      ..initSettings(settingsWithTool(EmulatorTool.debugger));
+    final r = Robot(tester)..initSettings(settingsWithTool(.debugger));
 
     await r.pumpApp();
     await r.mainMenu.tapFirstRomTile();
@@ -156,7 +155,7 @@ void main() {
   testWidgets('the compact tool host keeps the keyboard on the game', (
     tester,
   ) async {
-    final r = Robot(tester)..initSettings(settingsWithTool(EmulatorTool.audio));
+    final r = Robot(tester)..initSettings(settingsWithTool(.audio));
 
     await r.pumpApp(logicalSize: const Size(800, 600));
     await r.mainMenu.tapFirstRomTile();
@@ -164,7 +163,7 @@ void main() {
 
     await hoverVolumeSlider(r);
 
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
 
     expect(
       find.byType(MainScreen),

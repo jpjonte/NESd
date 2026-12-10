@@ -1,7 +1,6 @@
 import 'package:binarize/binarize.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/cartridge/cartridge_state.dart';
 import 'package:nesd/nes/event/event_bus.dart';
 import 'package:nesd/nes/nes.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
@@ -31,7 +30,7 @@ NES _buildNes() {
     const FilesystemFile(
       path: 'mmc1-test.nes',
       name: 'mmc1-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _rom,
   )..databaseEntry = null;
@@ -75,7 +74,7 @@ void main() {
 
       // Rewind moves the CPU clock backwards and restores the snapshot.
       nes.cpu.cycles = 100;
-      cartridge.state = CartridgeState.deserialize(Payload.read(snapshot));
+      cartridge.state = .deserialize(Payload.read(snapshot));
 
       _writeRegister(nes, 0xe000, 3);
 

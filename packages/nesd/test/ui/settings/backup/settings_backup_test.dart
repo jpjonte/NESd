@@ -8,11 +8,7 @@ import 'package:nesd/ui/settings/backup/settings_backup.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 const _rom = RomInfo(
-  file: FilesystemFile(
-    path: '/roms/game.nes',
-    name: 'game.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: '/roms/game.nes', name: 'game.nes', type: .file),
   hash: 'abc',
 );
 
@@ -38,7 +34,7 @@ void main() {
         lastRomPath: const FilesystemFile(
           path: '/roms',
           name: 'roms',
-          type: FilesystemFileType.directory,
+          type: .directory,
         ),
       );
 
@@ -60,7 +56,7 @@ void main() {
             Cheat(
               id: '1',
               name: 'Lives',
-              type: CheatType.gameGenie,
+              type: .gameGenie,
               address: 0x1234,
               value: 9,
               code: 'SXIOPO',

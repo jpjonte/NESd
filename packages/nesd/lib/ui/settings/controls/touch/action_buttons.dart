@@ -15,7 +15,7 @@ class const ActionButtons({required final Orientation orientation, super.key})
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: .end,
           children: [
             FloatingActionButton(
               heroTag: 'reset',

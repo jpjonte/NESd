@@ -19,7 +19,7 @@ class const SettingsNavigationState({
 
   @override
   int get hashCode =>
-      Object.hash(category, Object.hashAllUnordered(expandedGroups), query);
+      Object.hash(category, .hashAllUnordered(expandedGroups), query);
 }
 
 @riverpod

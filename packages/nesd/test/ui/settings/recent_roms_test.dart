@@ -17,7 +17,7 @@ RomInfo _rom({
   String name = 'game.nes',
   String? romHash = _romHash,
 }) => RomInfo(
-  file: FilesystemFile(path: path, name: name, type: FilesystemFileType.file),
+  file: FilesystemFile(path: path, name: name, type: .file),
   romHash: romHash,
 );
 

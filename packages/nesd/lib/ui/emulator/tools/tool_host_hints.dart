@@ -18,7 +18,7 @@ class const ToolHostHints({required final bool focused, super.key})
     return ExcludeFocus(
       child: InputHintBar(
         hints: focused ? _focusedHints : _unfocusedHints,
-        padding: const EdgeInsets.all(4),
+        padding: const .all(4),
       ),
     );
   }

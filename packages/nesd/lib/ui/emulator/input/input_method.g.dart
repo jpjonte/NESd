@@ -41,7 +41,7 @@ final class RecentInputMethodProvider
   }
 }
 
-String _$recentInputMethodHash() => r'4cf0a39ee8619501a754f49f42b899f134310d99';
+String _$recentInputMethodHash() => r'2b432022f92b4f1acd0eb84b5c7020ac6d8015b9';
 
 abstract class _$RecentInputMethod extends $Notifier<RecentInput> {
   RecentInput build();

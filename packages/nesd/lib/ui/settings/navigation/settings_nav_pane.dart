@@ -143,13 +143,11 @@ class const SettingsNavItem({
                       child: Text(
                         title,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: .ellipsis,
                         style: TextStyle(
                           color: color,
                           fontSize: indent ? 14 : 15,
-                          fontVariations: [
-                            FontVariation.weight(indent ? 400 : 700),
-                          ],
+                          fontVariations: [.weight(indent ? 400 : 700)],
                         ),
                       ),
                     ),

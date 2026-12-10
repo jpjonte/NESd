@@ -56,7 +56,7 @@ class NesdAudio._(final Pointer<Void> _handle, final _Bindings _bindings)
       throw StateError('Failed to open the nesd_audio stream');
     }
 
-    return NesdAudio._(handle, bindings);
+    return ._(handle, bindings);
   }
 
   /// Overrides where the native library is loaded from. Per-isolate:
@@ -131,18 +131,18 @@ class NesdAudio._(final Pointer<Void> _handle, final _Bindings _bindings)
 
   static DynamicLibrary _load() {
     if (libraryPath case final path?) {
-      return DynamicLibrary.open(path);
+      return .open(path);
     }
 
     if (Platform.isWindows) {
-      return DynamicLibrary.open('nesd_audio.dll');
+      return .open('nesd_audio.dll');
     }
 
     if (Platform.isMacOS) {
-      return DynamicLibrary.process();
+      return .process();
     }
 
-    return DynamicLibrary.open('libnesd_audio.so');
+    return .open('libnesd_audio.so');
   }
 }
 

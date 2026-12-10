@@ -13,7 +13,7 @@ Future<String> renderHtml(
 
   final response = await renderComponent(
     component,
-    request: Request('GET', Uri.parse('https://nesd.app$path')),
+    request: Request('GET', .parse('https://nesd.app$path')),
     standalone: !fullDocument,
   );
 

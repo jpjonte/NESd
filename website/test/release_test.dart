@@ -42,21 +42,21 @@ void main() {
         for (final asset in manifest.forPlatform(platform)) asset.label,
       ];
 
-      expect(labels(DownloadPlatform.macos), ['.dmg']);
-      expect(labels(DownloadPlatform.windows), ['.zip']);
-      expect(labels(DownloadPlatform.linux), [
+      expect(labels(.macos), ['.dmg']);
+      expect(labels(.windows), ['.zip']);
+      expect(labels(.linux), [
         'AppImage (x64)',
         'AppImage (arm64)',
         '.rpm (x64)',
         '.rpm (arm64)',
       ]);
-      expect(labels(DownloadPlatform.android), ['.apk']);
+      expect(labels(.android), ['.apk']);
     });
 
     test('keeps the browser download url of each asset', () {
       final manifest = ReleaseManifest.fromJson(_fixture());
 
-      final dmg = manifest.forPlatform(DownloadPlatform.macos).single;
+      final dmg = manifest.forPlatform(.macos).single;
 
       expect(
         dmg.url,
@@ -90,7 +90,7 @@ void main() {
       );
 
       expect(
-        [for (final a in manifest.forPlatform(DownloadPlatform.linux)) a.label],
+        [for (final a in manifest.forPlatform(.linux)) a.label],
         [
           'AppImage (x64)',
           '.deb (x64)',
@@ -112,7 +112,7 @@ void main() {
       );
 
       expect(
-        [for (final a in manifest.forPlatform(DownloadPlatform.linux)) a.label],
+        [for (final a in manifest.forPlatform(.linux)) a.label],
         ['AppImage (x64)', 'AppImage (arm64)', '.deb (x64)'],
       );
     });
@@ -122,7 +122,7 @@ void main() {
         _manifestWith(['nesd.1.0.0.macos-universal.dmg']),
       );
 
-      expect(manifest.forPlatform(DownloadPlatform.android), isEmpty);
+      expect(manifest.forPlatform(.android), isEmpty);
     });
 
     test('throws when no asset matches at all', () {

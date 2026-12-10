@@ -11,21 +11,16 @@ void main() {
   final lz4 = Lz4.instance;
 
   test('compressBytes prefixes the uncompressed length', () {
-    final data = Uint8List.fromList(List.generate(4096, (i) => i % 7));
+    final data = Uint8List.fromList(.generate(4096, (i) => i % 7));
 
     final block = lz4.compressBytes(data);
 
-    expect(
-      ByteData.sublistView(block).getUint32(0, Endian.little),
-      data.length,
-    );
+    expect(ByteData.sublistView(block).getUint32(0, .little), data.length);
     expect(block.length, lessThan(data.length));
   });
 
   test('round-trips through the Dart-list conveniences', () {
-    final data = Uint8List.fromList(
-      List.generate(50000, (i) => (i * 31) & 0xff),
-    );
+    final data = Uint8List.fromList(.generate(50000, (i) => (i * 31) & 0xff));
 
     expect(lz4.decompressBytes(lz4.compressBytes(data)), data);
   });
@@ -53,7 +48,7 @@ void main() {
   });
 
   test('a corrupt block throws NesdException', () {
-    final block = lz4.compressBytes(Uint8List.fromList(List.filled(300, 1)));
+    final block = lz4.compressBytes(.fromList(.filled(300, 1)));
 
     for (var i = 4; i < block.length; i++) {
       block[i] = 0xff;

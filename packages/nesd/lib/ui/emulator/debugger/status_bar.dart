@@ -25,7 +25,7 @@ class const StatusBar({super.key}) extends ConsumerWidget {
           children: [
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   StatusBarItem('PC', Text(state.PC.toHex(width: 4))),
                   StatusBarItem('A', Text(state.A.toHex())),
@@ -50,7 +50,7 @@ class const StatusBar({super.key}) extends ConsumerWidget {
             const SizedBox(height: 4),
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   Text('IRQs', style: registerHeaderStyle),
                   StatusBarItem(
@@ -74,7 +74,7 @@ class const StatusBar({super.key}) extends ConsumerWidget {
             const SizedBox(height: 4),
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   StatusBarItem('Scanline', Text('${state.scanline}')),
                   StatusBarItem('Cycle', Text('${state.cycle}')),
@@ -105,7 +105,7 @@ class const StatusBarItem(final String label, final Widget value, {super.key})
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      mainAxisAlignment: .spaceAround,
       children: [
         Text(label, style: registerHeaderStyle),
         value,

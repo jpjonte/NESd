@@ -35,7 +35,7 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
   final error = paletteNameError(state.name);
 
   if (error != null) {
-    toaster.send(Toast.error(error));
+    toaster.send(.error(error));
 
     return;
   }
@@ -77,7 +77,7 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
       stackTrace: s,
     );
 
-    toaster.send(Toast.error('Could not save $saveName'));
+    toaster.send(.error('Could not save $saveName'));
 
     return;
   }
@@ -86,5 +86,5 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
 
   editor.markSaved(saveName, state.colors);
 
-  toaster.send(Toast.info('Saved $saveName'));
+  toaster.send(.info('Saved $saveName'));
 }

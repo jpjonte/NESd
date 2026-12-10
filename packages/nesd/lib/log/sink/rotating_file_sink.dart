@@ -62,7 +62,7 @@ class RotatingFileSink({
 
     _bytes = file.existsSync() ? file.lengthSync() : 0;
 
-    return file.openSync(mode: FileMode.append);
+    return file.openSync(mode: .append);
   }
 
   void _rotate() {

@@ -43,7 +43,7 @@ class FakeNesdAudio implements NesdAudio {
   int get restarts => 0;
 
   @override
-  NesdAudioState get state => NesdAudioState.nullDevice;
+  NesdAudioState get state => .nullDevice;
 
   @override
   int push(Float32List samples) => samples.length;
@@ -94,9 +94,9 @@ class MockFileSystem extends Mock implements Filesystem {
       final slash = rest.indexOf('/');
 
       if (slash == -1) {
-        children[rest] = FilesystemFileType.file;
+        children[rest] = .file;
       } else {
-        children[rest.substring(0, slash)] = FilesystemFileType.directory;
+        children[rest.substring(0, slash)] = .directory;
       }
     }
 
@@ -111,11 +111,7 @@ class MockFileSystem extends Mock implements Filesystem {
   Future<FilesystemFile?> parent(String path) async {
     final parentPath = p.dirname(path);
 
-    return FilesystemFile(
-      path: parentPath,
-      name: parentPath,
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: parentPath, name: parentPath, type: .directory);
   }
 
   @override
@@ -134,7 +130,7 @@ class MockNesDatabase extends Mock implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 class MockStorageFilesystem extends Mock implements StorageFilesystem;

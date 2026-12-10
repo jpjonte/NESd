@@ -224,7 +224,7 @@ class const OpenExecutionLogButton({super.key}) extends ConsumerWidget {
     final tools = ref.read(emulatorToolsControllerProvider.notifier);
 
     return IconButton(
-      onPressed: () => tools.toggle(EmulatorTool.executionLog),
+      onPressed: () => tools.toggle(.executionLog),
       icon: Icon(open ? Icons.list_alt : Icons.list),
       tooltip: open ? 'Close execution log' : 'Open execution log',
     );

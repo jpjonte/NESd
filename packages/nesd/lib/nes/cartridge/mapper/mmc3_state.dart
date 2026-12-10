@@ -27,7 +27,7 @@ class const MMC3State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => MMC3State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('MMC3', version),
     };
   }

@@ -31,7 +31,7 @@ Offset displayPositionFromNes({
   required Offset position,
   required double scale,
   required double pixelAspectRatio,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   final visible = position.translate(
     -overscan.left.toDouble(),

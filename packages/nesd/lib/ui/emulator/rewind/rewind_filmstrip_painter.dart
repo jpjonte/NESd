@@ -47,10 +47,10 @@ class RewindFilmstripPainter({
 
   late final Paint _borderPaint = Paint()
     ..color = _cellBorderColor
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 1;
 
-  late final Paint _imagePaint = Paint()..filterQuality = FilterQuality.low;
+  late final Paint _imagePaint = Paint()..filterQuality = .low;
 
   late final Paint _cursorPaint = Paint()
     ..color = state.settled ? _cursorColor : _settlingCursorColor;
@@ -103,7 +103,7 @@ class RewindFilmstripPainter({
   }
 
   Rect _cellRect(double centerX, double cellWidth, double filmHeight) =>
-      Rect.fromLTWH(
+      .fromLTWH(
         centerX - cellWidth / 2 + _cellGap / 2,
         _cellGap / 2,
         cellWidth - _cellGap,
@@ -123,7 +123,7 @@ class RewindFilmstripPainter({
 
     canvas.drawImageRect(
       image,
-      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      .fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
       rect,
       _imagePaint,
     );
@@ -157,7 +157,7 @@ class RewindFilmstripPainter({
 
   TextPainter _label(String text) => TextPainter(
     text: TextSpan(text: text, style: labelStyle),
-    textDirection: TextDirection.ltr,
+    textDirection: .ltr,
   )..layout();
 
   void _paintCursor(Canvas canvas, Size size, double filmHeight) {
@@ -165,7 +165,7 @@ class RewindFilmstripPainter({
 
     canvas
       ..drawRect(
-        Rect.fromLTWH(centerX - _cursorWidth / 2, 0, _cursorWidth, filmHeight),
+        .fromLTWH(centerX - _cursorWidth / 2, 0, _cursorWidth, filmHeight),
         _cursorPaint,
       )
       ..drawCircle(
@@ -179,9 +179,9 @@ class RewindFilmstripPainter({
     final top = size.height - _trackHeight;
 
     canvas
-      ..drawRect(Rect.fromLTWH(0, top, size.width, _trackHeight), _trackPaint)
+      ..drawRect(.fromLTWH(0, top, size.width, _trackHeight), _trackPaint)
       ..drawRect(
-        Rect.fromLTWH(0, top, size.width * _cursorFraction, _trackHeight),
+        .fromLTWH(0, top, size.width * _cursorFraction, _trackHeight),
         _trackFillPaint,
       );
   }

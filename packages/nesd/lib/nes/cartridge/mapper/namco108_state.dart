@@ -18,7 +18,7 @@ class const Namco108State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Namco108State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Namco108', version),
     };
   }

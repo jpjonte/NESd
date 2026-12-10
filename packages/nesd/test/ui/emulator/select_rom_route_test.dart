@@ -9,12 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:idb_shim/idb_client_memory.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/exception/nesd_exception.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_importer.dart';
@@ -57,7 +54,7 @@ class CancellingFilePickerPlatform extends FilePickerPlatform {
   Future<PlatformFile?> pickFile({
     String? dialogTitle,
     String? initialDirectory,
-    FileType type = FileType.any,
+    FileType type = .any,
     List<String>? allowedExtensions,
     Function(FilePickerStatus)? onFileLoading,
     int compressionQuality = 0,
@@ -105,11 +102,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));
@@ -205,12 +198,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
 
     final romManager = _MockRomManager();
 
@@ -257,7 +250,7 @@ void main() {
       const FilesystemFile(
         path: '/test/roms/nestest.nes',
         name: 'nestest.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 
@@ -308,12 +301,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
 
     final romManager = _MockRomManager();
 
@@ -368,12 +361,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
     when(() => settings.addRecentRom(any())).thenAnswer((_) {});
 
     final romManager = _MockRomManager();
@@ -448,12 +441,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
 
     final romManager = _MockRomManager();
 
@@ -497,7 +490,7 @@ void main() {
             FakePlatformFile(
               name: 'game.nes',
               path: '',
-              bytes: Uint8List.fromList([1, 2, 3, 4]),
+              bytes: .fromList([1, 2, 3, 4]),
             ),
       ),
     )..emulatorActive = true;
@@ -506,7 +499,7 @@ void main() {
       const FilesystemFile(
         path: '/test/roms/nestest.nes',
         name: 'nestest.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 

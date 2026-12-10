@@ -7,7 +7,7 @@ void main() {
   RingBuffer<double, Float32List> createBuffer(int size) =>
       RingBuffer(buffer: Float32List(size));
 
-  Float32List samples(List<double> values) => Float32List.fromList(values);
+  Float32List samples(List<double> values) => .fromList(values);
 
   group('RingBuffer', () {
     test('write stores data and readInto retrieves it', () {

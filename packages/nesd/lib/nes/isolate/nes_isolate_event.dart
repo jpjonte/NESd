@@ -185,8 +185,8 @@ class const ApuDebugEvent({
     }
 
     return ApuDebugEvent(
-      channelSamples: NesBytes.fromList([packed]),
-      mixSamples: NesBytes.fromList([mix]),
+      channelSamples: .fromList([packed]),
+      mixSamples: .fromList([mix]),
       sampleCount: sampleCount,
       pulse1: pulse1,
       pulse2: pulse2,
@@ -232,11 +232,8 @@ class const ApuDebugEvent({
       );
     }
 
-    Uint8List lane(int index) => Uint8List.sublistView(
-      bytes,
-      index * sampleCount,
-      (index + 1) * sampleCount,
-    );
+    Uint8List lane(int index) =>
+        .sublistView(bytes, index * sampleCount, (index + 1) * sampleCount);
 
     return ApuDebugSamples(
       pulse1: lane(0),
@@ -244,7 +241,7 @@ class const ApuDebugEvent({
       triangle: lane(2),
       noise: lane(3),
       dmc: lane(4),
-      expansion: List.generate(
+      expansion: .generate(
         expansionLaneCount,
         (i) => lane(builtinChannelCount + i),
         growable: false,

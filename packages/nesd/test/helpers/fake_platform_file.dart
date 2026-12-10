@@ -29,7 +29,7 @@ base class FakePlatformFile({
   }
 
   @override
-  Uri get uri => Uri.parse(path);
+  Uri get uri => .parse(path);
 
   @override
   XFile get xFile => throw UnimplementedError();

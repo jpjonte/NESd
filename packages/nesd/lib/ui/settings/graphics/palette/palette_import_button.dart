@@ -33,7 +33,7 @@ class const PaletteImportButton({super.key}) extends ConsumerWidget {
     final toaster = ref.read(toasterProvider);
 
     final file = await pickFile(
-      type: FileType.custom,
+      type: .custom,
       allowedExtensions: const ['pal'],
     );
 
@@ -44,7 +44,7 @@ class const PaletteImportButton({super.key}) extends ConsumerWidget {
     final name = p.basenameWithoutExtension(file.name).trim();
 
     if (name.isEmpty) {
-      toaster.send(Toast.error('The palette file needs a name'));
+      toaster.send(.error('The palette file needs a name'));
 
       return;
     }
@@ -52,7 +52,7 @@ class const PaletteImportButton({super.key}) extends ConsumerWidget {
     try {
       await palettes.import(name, await file.readAsBytes());
     } on FormatException catch (e) {
-      toaster.send(Toast.error('Could not import $name: ${e.message}'));
+      toaster.send(.error('Could not import $name: ${e.message}'));
 
       return;
     } on Object catch (e, s) {
@@ -62,13 +62,13 @@ class const PaletteImportButton({super.key}) extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not import $name'));
+      toaster.send(.error('Could not import $name'));
 
       return;
     }
 
     settings.paletteSelection = UserPaletteSelection(name);
 
-    toaster.send(Toast.info('Imported $name'));
+    toaster.send(.info('Imported $name'));
   }
 }

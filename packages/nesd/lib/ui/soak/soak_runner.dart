@@ -90,7 +90,7 @@ class SoakRunner({
         FilesystemFile(
           path: config.romPath,
           name: p.basename(config.romPath),
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         data: bytes,
       );

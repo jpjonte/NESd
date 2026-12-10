@@ -15,7 +15,7 @@ void main() {
     final library = PaletteLibrary();
 
     expect(
-      library.resolve(NesPaletteId.defaultPalette, const NtscPaletteSettings()),
+      library.resolve(.defaultPalette, const NtscPaletteSettings()),
       equals(expandRgbToPalette(defaultPaletteRgb)),
     );
   });
@@ -24,12 +24,12 @@ void main() {
     final library = PaletteLibrary();
 
     final bright = library.resolve(
-      NesPaletteId.generated,
+      .generated,
       const NtscPaletteSettings(brightness: 1.2),
     );
 
     final dim = library.resolve(
-      NesPaletteId.generated,
+      .generated,
       const NtscPaletteSettings(brightness: 0.8),
     );
 
@@ -50,7 +50,7 @@ void main() {
     final library = PaletteLibrary();
 
     expect(
-      library.resolve(NesPaletteId.warm, const NtscPaletteSettings()),
+      library.resolve(.warm, const NtscPaletteSettings()),
       equals(expandRgbToPalette(defaultPaletteRgb)),
     );
 
@@ -82,10 +82,10 @@ void main() {
 
       const ntsc = NtscPaletteSettings();
 
-      final warm = library.resolve(NesPaletteId.warm, ntsc);
-      final cool = library.resolve(NesPaletteId.cool, ntsc);
-      final flat = library.resolve(NesPaletteId.flat, ntsc);
-      final fallback = library.resolve(NesPaletteId.defaultPalette, ntsc);
+      final warm = library.resolve(.warm, ntsc);
+      final cool = library.resolve(.cool, ntsc);
+      final flat = library.resolve(.flat, ntsc);
+      final fallback = library.resolve(.defaultPalette, ntsc);
 
       expect(warm, isNot(equals(cool)));
       expect(warm, isNot(equals(flat)));
@@ -161,7 +161,7 @@ void main() {
       return library;
     });
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(
       resolved,
@@ -175,10 +175,7 @@ void main() {
 
     final library = await future;
 
-    final warm = library.resolve(
-      NesPaletteId.warm,
-      const NtscPaletteSettings(),
-    );
+    final warm = library.resolve(.warm, const NtscPaletteSettings());
 
     expect(warm, isNot(equals(expandRgbToPalette(defaultPaletteRgb))));
   });

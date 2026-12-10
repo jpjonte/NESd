@@ -13,7 +13,7 @@ final filledButtonTheme = FilledButtonThemeData(
     overlayColor: WidgetStateProperty.resolveWith((states) {
       return nesdRed[500];
     }),
-    backgroundColor: WidgetStateProperty.resolveWith((states) {
+    backgroundColor: .resolveWith((states) {
       if (states.contains(WidgetState.disabled)) {
         return Colors.grey[500];
       }
@@ -24,16 +24,16 @@ final filledButtonTheme = FilledButtonThemeData(
 
       return nesdRed[700];
     }),
-    foregroundColor: WidgetStateProperty.all(Colors.white),
-    shape: WidgetStateProperty.resolveWith((states) {
+    foregroundColor: .all(Colors.white),
+    shape: .resolveWith((states) {
       if (states.contains(WidgetState.focused)) {
         return StadiumBorder(side: BorderSide(width: 2, color: nesdRed[700]!));
       }
 
       return const StadiumBorder();
     }),
-    textStyle: WidgetStateProperty.all(
-      baseTextStyle.copyWith(fontVariations: const [FontVariation.weight(700)]),
+    textStyle: .all(
+      baseTextStyle.copyWith(fontVariations: const [.weight(700)]),
     ),
   ),
 );
@@ -65,7 +65,7 @@ final segmentedButtonTheme = SegmentedButtonThemeData(
 );
 
 final switchTheme = SwitchThemeData(
-  trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+  trackOutlineColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -81,7 +81,7 @@ final switchTheme = SwitchThemeData(
 
     return Colors.black;
   }),
-  trackColor: WidgetStateProperty.resolveWith((states) {
+  trackColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -92,7 +92,7 @@ final switchTheme = SwitchThemeData(
 
     return null;
   }),
-  thumbColor: WidgetStateProperty.resolveWith((states) {
+  thumbColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -116,12 +116,10 @@ const appBarTheme = AppBarTheme(
   iconTheme: IconThemeData(color: Colors.black),
 );
 
-final tabBarTheme = tabBarThemeBase.copyWith(
-  overlayColor: WidgetStateProperty.all(Colors.white),
-);
+final tabBarTheme = tabBarThemeBase.copyWith(overlayColor: .all(Colors.white));
 
 final checkboxTheme = CheckboxThemeData(
-  fillColor: WidgetStateProperty.resolveWith((states) {
+  fillColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -132,14 +130,14 @@ final checkboxTheme = CheckboxThemeData(
 
     return Colors.transparent;
   }),
-  checkColor: WidgetStateProperty.all(Colors.white),
+  checkColor: .all(Colors.white),
   side: const BorderSide(width: 2, color: Colors.white),
 );
 
 final nesdThemeLight = ThemeData(
   useMaterial3: true,
   fontFamily: 'Inter',
-  colorScheme: ColorScheme.light(
+  colorScheme: .light(
     primary: nesdRed,
     onPrimaryContainer: Colors.white,
     surfaceContainer: nesdRed[700],

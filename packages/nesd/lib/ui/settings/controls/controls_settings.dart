@@ -93,7 +93,7 @@ class const CurrentProfileHeader({super.key}) extends ConsumerWidget {
         'Profile ${index + 1}',
         style: DefaultTextStyle.of(context).style.copyWith(
           fontSize: theme.textTheme.bodyLarge?.fontSize,
-          fontVariations: const [FontVariation.weight(700)],
+          fontVariations: const [.weight(700)],
           color: focused ? theme.colorScheme.onPrimary : null,
         ),
       ),

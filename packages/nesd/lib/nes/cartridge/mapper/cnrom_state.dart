@@ -8,7 +8,7 @@ class const CNROMState({required final int chrBank, super.id = 3})
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => CNROMState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('CNROM', version),
     };
   }

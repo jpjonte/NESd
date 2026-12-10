@@ -47,12 +47,8 @@ class const MainScreen({super.key}) extends HookConsumerWidget {
     final mainMenu = PlatformMenu(
       label: 'NESd',
       menus: [
-        if (PlatformProvidedMenuItem.hasMenu(
-          PlatformProvidedMenuItemType.about,
-        ))
-          const PlatformProvidedMenuItem(
-            type: PlatformProvidedMenuItemType.about,
-          ),
+        if (PlatformProvidedMenuItem.hasMenu(.about))
+          const PlatformProvidedMenuItem(type: .about),
         PlatformMenuItem(
           label: 'Settings...',
           shortcut: const CharacterActivator(',', meta: true),

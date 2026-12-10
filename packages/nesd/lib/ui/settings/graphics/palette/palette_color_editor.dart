@@ -89,7 +89,7 @@ class const PaletteColorEditor({
                       editor.setColor(
                         state.selected,
                         parsed,
-                        source: EditSource.hex(state.selected),
+                        source: .hex(state.selected),
                       );
                     },
                   ),
@@ -105,7 +105,7 @@ class const PaletteColorEditor({
             onChanged: (value) => editor.setColor(
               state.selected,
               _withChannel(color, channel, value),
-              source: EditSource.channel(state.selected, channel),
+              source: .channel(state.selected, channel),
             ),
             onDragStart: editor.beginEdit,
             onDragEnd: editor.endEdit,

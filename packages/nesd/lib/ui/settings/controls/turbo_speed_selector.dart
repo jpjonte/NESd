@@ -7,10 +7,10 @@ import 'package:nesd/ui/settings/settings.dart';
 
 extension on TurboSpeed {
   String get label => switch (this) {
-    TurboSpeed.x1 => '30 Hz',
-    TurboSpeed.x2 => '15 Hz',
-    TurboSpeed.x3 => '10 Hz',
-    TurboSpeed.x4 => '7.5 Hz',
+    .x1 => '30 Hz',
+    .x2 => '15 Hz',
+    .x3 => '10 Hz',
+    .x4 => '7.5 Hz',
   };
 }
 

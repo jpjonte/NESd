@@ -56,7 +56,7 @@ class CNROM() extends Mapper {
   }
 
   void _updatePrgPages() {
-    mapCpu(0x8000, 0xffff, 0, type: CpuMemoryType.prgRom);
+    mapCpu(0x8000, 0xffff, 0, type: .prgRom);
   }
 
   void _updateChrPages() {

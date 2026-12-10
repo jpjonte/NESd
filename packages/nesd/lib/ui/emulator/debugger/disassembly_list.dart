@@ -138,7 +138,7 @@ class const DisassemblyRow({
                     border: Border.fromBorderSide(
                       selected ? _selectedBorder : _unselectedBorder,
                     ),
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    borderRadius: const BorderRadius.all(.circular(4)),
                   ),
                   child: Row(
                     children: [
@@ -217,11 +217,11 @@ class const DisassemblyRow({
 
   BorderRadius? _buildBorderRadius(bool start, bool end) {
     if (start) {
-      return const BorderRadius.only(topRight: Radius.circular(4));
+      return const .only(topRight: .circular(4));
     }
 
     if (end) {
-      return const BorderRadius.only(bottomRight: Radius.circular(4));
+      return const .only(bottomRight: .circular(4));
     }
 
     return null;
@@ -229,8 +229,8 @@ class const DisassemblyRow({
 
   Border _buildBorder(bool start, bool end) {
     return Border(
-      top: start ? _sectionBorder : BorderSide.none,
-      bottom: end ? _sectionBorder : BorderSide.none,
+      top: start ? _sectionBorder : .none,
+      bottom: end ? _sectionBorder : .none,
       right: start || end ? _sectionBorder : _defaultRowBorder,
     );
   }
@@ -398,7 +398,7 @@ class const BreakpointDot(
                   height: disassemblyRowHeight - 4,
                   decoration: BoxDecoration(
                     color: nesdRed.withAlpha(breakpoint.enabled ? 255 : 0),
-                    shape: BoxShape.circle,
+                    shape: .circle,
                     border: Border.all(color: nesdRed, width: 2),
                   ),
                 ),

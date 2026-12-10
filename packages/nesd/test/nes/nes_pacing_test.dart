@@ -6,7 +6,6 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
 import 'package:nesd/nes/event/event_bus.dart';
 import 'package:nesd/nes/event/nes_event.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/nes.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
@@ -53,7 +52,7 @@ Cartridge loadNestest() {
   final factory = CartridgeFactory(database: MockNesDatabase());
 
   return factory.fromFile(
-    const FilesystemFile(path: path, name: path, type: FilesystemFileType.file),
+    const FilesystemFile(path: path, name: path, type: .file),
     File(path).readAsBytesSync(),
   )..databaseEntry = null;
 }
@@ -98,7 +97,7 @@ void main() {
     Future<void> sleep(Duration duration) async {
       clock.advance(duration + overshoot);
 
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(.zero);
     }
 
     final nes = NES(
@@ -150,7 +149,7 @@ void main() {
 
     nes
       ..reset()
-      ..fastForwardSpeed = FastForwardSpeed.x2
+      ..fastForwardSpeed = .x2
       ..fastForward = true;
 
     final event = await fastForwardFrame.timeout(
@@ -175,7 +174,7 @@ void main() {
     // reset() clears fastForward, so enable it after the loop starts.
     nes
       ..reset()
-      ..fastForwardSpeed = FastForwardSpeed.max
+      ..fastForwardSpeed = .max
       ..fastForward = true;
 
     final event = await fastForwardFrame.timeout(

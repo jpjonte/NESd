@@ -21,7 +21,7 @@ const _romInfo = RomInfo(
   file: FilesystemFile(
     path: '/test/roms/nestest.nes',
     name: 'nestest.nes',
-    type: FilesystemFileType.file,
+    type: .file,
   ),
 );
 

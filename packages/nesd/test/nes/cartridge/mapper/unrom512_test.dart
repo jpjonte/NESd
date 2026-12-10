@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import 'unrom512_flash_commands.dart';
@@ -460,7 +458,7 @@ void main() {
 
     test('a battery file that is not a flash overlay is ignored', () {
       final mapper = buildUnrom512(battery: true)
-        ..load(Uint8List.fromList([1, 2, 3, 4]));
+        ..load(.fromList([1, 2, 3, 4]));
 
       expect(mapper.cpuRead(0x8000), 0);
     });

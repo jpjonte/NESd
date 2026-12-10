@@ -44,9 +44,8 @@ class ScheduledAudioSink({
   int get restarts => 0;
 
   @override
-  NesdAudioState get state => _context.state == 'running'
-      ? NesdAudioState.realDevice
-      : NesdAudioState.nullFallback;
+  NesdAudioState get state =>
+      _context.state == 'running' ? .realDevice : .nullFallback;
 
   @override
   int push(Float32List samples) {

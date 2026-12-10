@@ -24,7 +24,7 @@ sealed class const Overscan._() with _$Overscan {
 
   int visibleHeight(int sourceHeight) => sourceHeight - top - bottom;
 
-  Rect visibleRect(int sourceWidth, int sourceHeight) => Rect.fromLTWH(
+  Rect visibleRect(int sourceWidth, int sourceHeight) => .fromLTWH(
     left.toDouble(),
     top.toDouble(),
     visibleWidth(sourceWidth).toDouble(),

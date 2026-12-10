@@ -47,14 +47,14 @@ class ScreenshotController({
       final png = await _encode(nes, settingsController.screenshotMode);
 
       if (png == null) {
-        toaster.send(Toast.error('Could not capture the screen'));
+        toaster.send(.error('Could not capture the screen'));
 
         return;
       }
 
       final location = await writer(fileName, png);
 
-      toaster.send(Toast.info('Saved screenshot to $location'));
+      toaster.send(.info('Saved screenshot to $location'));
     } on Object catch (e, s) {
       log.video.error(
         'Failed to save screenshot $fileName',
@@ -62,7 +62,7 @@ class ScreenshotController({
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not save screenshot'));
+      toaster.send(.error('Could not save screenshot'));
     }
   }
 

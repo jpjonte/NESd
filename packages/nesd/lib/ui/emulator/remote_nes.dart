@@ -9,7 +9,6 @@ import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/cheat/cheat.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
 import 'package:nesd/nes/fast_forward_speed.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
@@ -94,7 +93,7 @@ class RemoteNes({
     _send(SetFastForwardSpeedCommand(speed: speed));
   }
 
-  TurboSpeed _turboSpeed = TurboSpeed.x1;
+  TurboSpeed _turboSpeed = .x1;
 
   TurboSpeed get turboSpeed => _turboSpeed;
 
@@ -249,12 +248,12 @@ class RemoteNes({
   void zapperRelease() => _send(const ZapperReleaseCommand());
 
   void loadState(Uint8List bytes) =>
-      _send(LoadStateCommand(state: NesBytes.fromList([bytes])));
+      _send(LoadStateCommand(state: .fromList([bytes])));
 
   void undoLoadState() => _send(const UndoLoadStateCommand());
 
   void loadSram(Uint8List bytes) =>
-      _send(LoadSramCommand(sram: NesBytes.fromList([bytes])));
+      _send(LoadSramCommand(sram: .fromList([bytes])));
 
   Future<Uint8List?> requestSaveState() async {
     final response = await _request<SaveStateResponse>(

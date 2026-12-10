@@ -13,7 +13,7 @@ class const _NullNesDatabase() implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 void main() {
@@ -24,7 +24,7 @@ void main() {
       const FilesystemFile(
         path: 'synthetic.nes',
         name: 'synthetic.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       syntheticNrom(),
     )..databaseEntry = null;

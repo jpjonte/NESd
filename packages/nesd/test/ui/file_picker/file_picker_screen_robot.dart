@@ -1,4 +1,3 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/file_picker/file_list.dart';
@@ -76,7 +75,7 @@ class FilePickerScreenRobot(super.tester) extends BaseRobot {
 
     expectOne(tile);
 
-    final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    final gesture = await tester.createGesture(kind: .mouse);
 
     await gesture.addPointer(location: Offset.zero);
     await gesture.moveTo(tester.getCenter(tile));

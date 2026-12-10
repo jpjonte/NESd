@@ -93,7 +93,7 @@ class const DebuggerWidget({super.key}) extends HookConsumerWidget {
         child: Stack(
           children: [
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: .center,
               children: [
                 ActionBar(scrollController: scrollController),
                 const StatusBar(),
@@ -125,7 +125,7 @@ class const StackTooltip({required final List<int> stack, super.key})
       decoration: BoxDecoration(
         color: Colors.black.withAlpha(200),
         border: Border.all(color: Colors.white),
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(.circular(8)),
       ),
       child: DefaultTextStyle(
         style: monoStyle,
@@ -137,7 +137,7 @@ class const StackTooltip({required final List<int> stack, super.key})
                 'Empty',
                 style: TextStyle(
                   color: Colors.grey,
-                  fontVariations: [FontVariation.italic(1.0)],
+                  fontVariations: [.italic(1.0)],
                 ),
               ),
           ],

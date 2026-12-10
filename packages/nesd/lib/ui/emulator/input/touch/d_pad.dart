@@ -145,7 +145,7 @@ class const DPad({required final DPadConfig config, super.key})
           child: Stack(
             children: [
               DPadSegment(
-                rect: Rect.fromLTWH(
+                rect: .fromLTWH(
                   half - deadZone,
                   half - deadZone,
                   config.deadZone * config.size,
@@ -155,7 +155,7 @@ class const DPad({required final DPadConfig config, super.key})
               ),
               DPadSegment(
                 rect: left,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topLeft: borderRadius,
                   bottomLeft: borderRadius,
                 ),
@@ -165,7 +165,7 @@ class const DPad({required final DPadConfig config, super.key})
               ),
               DPadSegment(
                 rect: right,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topRight: borderRadius,
                   bottomRight: borderRadius,
                 ),
@@ -175,7 +175,7 @@ class const DPad({required final DPadConfig config, super.key})
               ),
               DPadSegment(
                 rect: up,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topLeft: borderRadius,
                   topRight: borderRadius,
                 ),
@@ -185,7 +185,7 @@ class const DPad({required final DPadConfig config, super.key})
               ),
               DPadSegment(
                 rect: down,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   bottomLeft: borderRadius,
                   bottomRight: borderRadius,
                 ),

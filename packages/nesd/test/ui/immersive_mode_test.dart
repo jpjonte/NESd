@@ -1,5 +1,4 @@
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/immersive_mode.dart';
 
@@ -40,7 +39,7 @@ void main() {
     await tester.pump();
 
     expect(requestedModes, ['SystemUiMode.immersiveSticky']);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }, variant: TargetPlatformVariant.only(.android));
 
   testWidgets('re-hides the system bars when the app resumes', (tester) async {
     await interceptSystemUiModeRequests(tester);
@@ -53,13 +52,13 @@ void main() {
 
     requestedModes.clear();
 
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    tester.binding.handleAppLifecycleStateChanged(.inactive);
+    tester.binding.handleAppLifecycleStateChanged(.resumed);
 
     await tester.pump();
 
     expect(requestedModes, ['SystemUiMode.immersiveSticky']);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }, variant: TargetPlatformVariant.only(.android));
 
   testWidgets('does nothing on other platforms', (tester) async {
     await interceptSystemUiModeRequests(tester);
@@ -71,5 +70,5 @@ void main() {
     await tester.pump();
 
     expect(requestedModes, isEmpty);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
+  }, variant: TargetPlatformVariant.only(.macOS));
 }

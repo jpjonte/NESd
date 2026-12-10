@@ -30,11 +30,7 @@ void main(List<String> args) async {
   final bytes = await File(romPath).readAsBytes();
 
   final factory = CartridgeFactory(database: _NullNesDatabase());
-  final file = FilesystemFile(
-    path: romPath,
-    name: romPath,
-    type: FilesystemFileType.file,
-  );
+  final file = FilesystemFile(path: romPath, name: romPath, type: .file);
 
   final cart = factory.fromFile(file, bytes);
 
@@ -168,5 +164,5 @@ class _NullNesDatabase implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }

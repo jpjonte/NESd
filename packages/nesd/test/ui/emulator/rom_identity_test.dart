@@ -11,7 +11,7 @@ RomInfo _rom({
   String? hash,
   String? romHash = _romHash,
 }) => RomInfo(
-  file: FilesystemFile(path: path, name: name, type: FilesystemFileType.file),
+  file: FilesystemFile(path: path, name: name, type: .file),
   hash: hash,
   romHash: romHash,
 );

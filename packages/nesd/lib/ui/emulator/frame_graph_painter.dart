@@ -45,7 +45,7 @@ class const FrameGraphColumn._({
     final work = (workMicroseconds * scale).clamp(0.0, height);
     final sleep = (sleepMicroseconds * scale).clamp(0.0, height - work);
 
-    return FrameGraphColumn._(
+    return ._(
       workHeight: work,
       sleepHeight: sleep,
       clamped:
@@ -100,7 +100,7 @@ class FrameGraphPainter({required final FrameGraphHistory history})
 
       if (column.workHeight > 0) {
         canvas.drawRect(
-          Rect.fromLTWH(
+          .fromLTWH(
             x,
             size.height - column.workHeight,
             columnWidth,
@@ -112,7 +112,7 @@ class FrameGraphPainter({required final FrameGraphHistory history})
 
       if (column.sleepHeight > 0) {
         canvas.drawRect(
-          Rect.fromLTWH(
+          .fromLTWH(
             x,
             size.height - column.workHeight - column.sleepHeight,
             columnWidth,
@@ -127,7 +127,7 @@ class FrameGraphPainter({required final FrameGraphHistory history})
 
       if (column.clamped) {
         canvas.drawRect(
-          Rect.fromLTWH(x, 0, columnWidth, _clampHeight),
+          .fromLTWH(x, 0, columnWidth, _clampHeight),
           _clampPaint,
         );
       }

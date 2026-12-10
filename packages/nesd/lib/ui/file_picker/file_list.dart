@@ -216,11 +216,11 @@ class const FileList({
       }
 
       switch (direction) {
-        case TraversalDirection.down:
+        case .down:
           wrapTo(forward: true);
-        case TraversalDirection.up:
+        case .up:
           wrapTo(forward: false);
-        case TraversalDirection.left || TraversalDirection.right:
+        case .left || .right:
           break;
       }
     }
@@ -300,7 +300,7 @@ class const FileList({
                     message,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                 ),
@@ -515,7 +515,7 @@ class const FileTile({
               title: Text(
                 p.basename(file.name),
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: .ellipsis,
                 style: TextStyle(color: focused ? colorScheme.onPrimary : null),
               ),
               trailing: starrable
@@ -577,7 +577,7 @@ class const _PositionIndicator({
               border: Border.all(color: colorScheme.primary),
             ),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 if (group case final group?)
                   Text(
@@ -585,7 +585,7 @@ class const _PositionIndicator({
                     style: TextStyle(
                       fontSize: 32,
                       color: colorScheme.primary,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                 Text('$position / $total'),

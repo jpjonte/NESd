@@ -14,7 +14,7 @@ class const Binding({
   required final int index,
   required final InputCombination input,
   required final InputAction action,
-  final BindingType type = BindingType.hold,
+  final BindingType type = .hold,
 }) with _$Binding {
   Map<String, dynamic> toJson() {
     return {
@@ -97,11 +97,11 @@ Binding? _bindingFromJson(Map<String, dynamic> json) {
 
   return Binding(
     index: json['index'] as int,
-    input: InputCombination.fromJson(json['input'] as Map<String, dynamic>),
+    input: .fromJson(json['input'] as Map<String, dynamic>),
     action: action,
-    type: BindingType.values.firstWhere(
+    type: .values.firstWhere(
       (e) => e.name == json['type'],
-      orElse: () => BindingType.hold,
+      orElse: () => .hold,
     ),
   );
 }
@@ -109,16 +109,13 @@ Binding? _bindingFromJson(Map<String, dynamic> json) {
 List<InputCombination?> _inputsFromJson(dynamic value) {
   if (value is! List) {
     return [
-      if (value != null)
-        InputCombination.fromJson(value as Map<String, dynamic>)
-      else
-        null,
+      if (value != null) .fromJson(value as Map<String, dynamic>) else null,
     ];
   }
 
   return [
     for (final e in value)
-      decorate(e, (e) => InputCombination.fromJson(e as Map<String, dynamic>)),
+      decorate(e, (e) => .fromJson(e as Map<String, dynamic>)),
   ];
 }
 

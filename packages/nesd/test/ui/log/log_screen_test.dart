@@ -14,7 +14,6 @@ import 'package:nesd/ui/log/log_search_field.dart';
 import 'package:nesd/ui/log/log_view_filter.dart';
 import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/debug/view_log_button.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:riverpod/misc.dart';
 
 import '../robot.dart';
@@ -22,7 +21,7 @@ import '../robot.dart';
 LogRecord _record({
   required String message,
   LogLevel level = LogLevel.info,
-  LogChannel channel = LogChannel.app,
+  LogChannel channel = .app,
   Map<String, Object?>? context,
 }) => LogRecord(
   time: DateTime(2026, 8, 18, 14, 3, 22, 145),
@@ -48,9 +47,7 @@ class _RecordingLogActions extends LogActions {
 
 void main() {
   setUp(() {
-    NesdLog.install(
-      NesdLog(sinks: [LogBufferSink()], minimumLevel: LogLevel.debug),
-    );
+    NesdLog.install(NesdLog(sinks: [LogBufferSink()], minimumLevel: .debug));
   });
 
   tearDown(() => NesdLog.install(NesdLog()));
@@ -106,7 +103,7 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'a debug line', level: LogLevel.debug),
+        _record(message: 'a debug line', level: .debug),
         _record(message: 'an info line'),
       ],
     );
@@ -125,8 +122,8 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'a debug line', level: LogLevel.debug),
-        _record(message: 'an error line', level: LogLevel.error),
+        _record(message: 'a debug line', level: .debug),
+        _record(message: 'an error line', level: .error),
       ],
     );
 
@@ -156,14 +153,14 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'rom line', channel: LogChannel.rom),
-        _record(message: 'audio line', channel: LogChannel.audio),
+        _record(message: 'rom line', channel: .rom),
+        _record(message: 'audio line', channel: .audio),
       ],
     );
 
     await tester.tap(find.byKey(LogScreen.channelFilterKey));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(LogChannelFilter.onlyKey(LogChannel.rom)));
+    await tester.tap(find.byKey(LogChannelFilter.onlyKey(.rom)));
     await tester.pumpAndSettle();
 
     expect(find.byType(LogRecordTile), findsOneWidget);
@@ -176,16 +173,14 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'rom line', channel: LogChannel.rom),
-        _record(message: 'audio line', channel: LogChannel.audio),
+        _record(message: 'rom line', channel: .rom),
+        _record(message: 'audio line', channel: .audio),
       ],
     );
 
     await tester.tap(find.byKey(LogScreen.channelFilterKey));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(LogChannelFilter.checkboxKey(LogChannel.audio)),
-    );
+    await tester.tap(find.byKey(LogChannelFilter.checkboxKey(.audio)));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('rom line'), findsOneWidget);
@@ -198,14 +193,14 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'rom line', channel: LogChannel.rom),
-        _record(message: 'audio line', channel: LogChannel.audio),
+        _record(message: 'rom line', channel: .rom),
+        _record(message: 'audio line', channel: .audio),
       ],
     );
 
     await tester.tap(find.byKey(LogScreen.channelFilterKey));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(LogChannelFilter.onlyKey(LogChannel.rom)));
+    await tester.tap(find.byKey(LogChannelFilter.onlyKey(.rom)));
     await tester.pumpAndSettle();
 
     expect(find.byType(LogRecordTile), findsOneWidget);
@@ -223,7 +218,7 @@ void main() {
 
     await openLog(
       robot,
-      records: [_record(message: 'rom line', channel: LogChannel.rom)],
+      records: [_record(message: 'rom line', channel: .rom)],
     );
 
     await tester.tap(find.byKey(LogScreen.channelFilterKey));
@@ -249,7 +244,7 @@ void main() {
         // Info, not debug: a filter wrongly reset to the info default
         // would still hide a debug record and mask the regression.
         _record(message: 'an info line'),
-        _record(message: 'an error line', level: LogLevel.error),
+        _record(message: 'an error line', level: .error),
       ],
     );
 
@@ -325,7 +320,7 @@ void main() {
       robot,
       records: [
         _record(message: 'an info line'),
-        _record(message: 'an error line', level: LogLevel.error),
+        _record(message: 'an error line', level: .error),
       ],
     );
 
@@ -459,14 +454,14 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'rom line', channel: LogChannel.rom),
-        _record(message: 'audio line', channel: LogChannel.audio),
+        _record(message: 'rom line', channel: .rom),
+        _record(message: 'audio line', channel: .audio),
       ],
     );
 
     await tester.tap(find.byKey(LogScreen.channelFilterKey));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(LogChannelFilter.onlyKey(LogChannel.rom)));
+    await tester.tap(find.byKey(LogChannelFilter.onlyKey(.rom)));
     await tester.pumpAndSettle();
 
     await robot.container.read(routerProvider).maybePop();
@@ -486,8 +481,8 @@ void main() {
 
       final record = _record(
         message: 'buffer underrun',
-        level: LogLevel.warning,
-        channel: LogChannel.audio,
+        level: .warning,
+        channel: .audio,
       );
 
       await openLog(robot, records: [record]);
@@ -507,9 +502,9 @@ void main() {
         reason: 'coloring must not change the rendered text itself',
       );
       expect(spans[0].style!.color, logTimestampColor);
-      expect(spans[1].style!.color, logLevelColor(LogLevel.warning));
-      expect(spans[2].style!.color, logChannelColor(LogChannel.audio));
-      expect(spans[3].style!.color, logLevelColor(LogLevel.warning));
+      expect(spans[1].style!.color, logLevelColor(.warning));
+      expect(spans[2].style!.color, logChannelColor(.audio));
+      expect(spans[3].style!.color, logLevelColor(.warning));
     },
   );
 
@@ -731,7 +726,7 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'a debug line', level: LogLevel.debug),
+        _record(message: 'a debug line', level: .debug),
         _record(message: 'an info line'),
       ],
     );
@@ -760,7 +755,7 @@ void main() {
     await openLog(
       robot,
       records: [
-        _record(message: 'a debug line', level: LogLevel.debug),
+        _record(message: 'a debug line', level: .debug),
         _record(message: 'an info line'),
       ],
       overrides: [logActionsProvider.overrideWithValue(actions)],
@@ -799,7 +794,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    await robot.settingsScreen.openCategory(SettingsCategory.advanced);
+    await robot.settingsScreen.openCategory(.advanced);
 
     robot.settingsScreen.debug.expectViewLogButtonFound();
 

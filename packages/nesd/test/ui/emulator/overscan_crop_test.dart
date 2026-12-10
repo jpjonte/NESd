@@ -69,7 +69,7 @@ void main() {
   testWidgets('leaves the child untouched when nothing is cropped', (
     tester,
   ) async {
-    await pumpCrop(tester, overscan: Overscan.none);
+    await pumpCrop(tester, overscan: .none);
 
     expect(find.byType(ClipRect), findsNothing);
     expect(

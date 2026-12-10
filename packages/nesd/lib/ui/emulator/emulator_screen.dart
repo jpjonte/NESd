@@ -34,7 +34,7 @@ class const EmulatorScreen({super.key}) extends ConsumerWidget {
               ],
             )
           : Stack(
-              fit: StackFit.expand,
+              fit: .expand,
               children: [
                 game,
                 ExcludeFocus(

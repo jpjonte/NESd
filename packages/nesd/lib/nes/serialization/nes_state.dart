@@ -19,7 +19,7 @@ class const NESState({
   static const headerBytes = [0x4e, 0x45, 0x53, 0x64];
 
   factory fromBytes(List<int> bytes) {
-    return NESState.deserialize(Payload.read(bytes));
+    return .deserialize(Payload.read(bytes));
   }
 
   factory deserialize(PayloadReader reader) {
@@ -44,17 +44,17 @@ class const NESState({
     final nesStateVersion = reader.get(uint8);
 
     return switch (nesStateVersion) {
-      0 => NESState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('NESState', nesStateVersion),
     };
   }
 
   factory _version0(PayloadReader reader) {
     return NESState(
-      cpuState: CPUState.deserialize(reader),
-      ppuState: PPUState.deserialize(reader),
-      apuState: APUState.deserialize(reader),
-      cartridgeState: CartridgeState.deserialize(reader),
+      cpuState: .deserialize(reader),
+      ppuState: .deserialize(reader),
+      apuState: .deserialize(reader),
+      cartridgeState: .deserialize(reader),
       cycles: reader.get(nesdUint64),
     );
   }

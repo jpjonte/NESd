@@ -46,7 +46,7 @@ abstract class BaseRobot(final WidgetTester tester) {
     final focusManager = tester.binding.focusManager;
     final previous = focusManager.highlightStrategy;
 
-    focusManager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    focusManager.highlightStrategy = .alwaysTraditional;
 
     addTearDown(() => focusManager.highlightStrategy = previous);
   }

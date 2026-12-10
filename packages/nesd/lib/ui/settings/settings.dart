@@ -79,15 +79,11 @@ FilesystemFile? _lastRomPathFromJson(dynamic json) {
   }
 
   if (json is String) {
-    return FilesystemFile(
-      path: json,
-      name: p.basename(json),
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: json, name: p.basename(json), type: .directory);
   }
 
   if (json is Map<String, dynamic>) {
-    return FilesystemFile.fromJson(json);
+    return .fromJson(json);
   }
 
   return null;
@@ -98,26 +94,25 @@ Map<String, dynamic> _crtFilterToJson(CrtFilterSettings filter) =>
 
 CrtFilterSettings _crtFilterFromJson(dynamic json) => json == null
     ? const CrtFilterSettings()
-    : CrtFilterSettings.fromJson(json as Map<String, dynamic>);
+    : .fromJson(json as Map<String, dynamic>);
 
 Map<String, dynamic> _overscanToJson(Overscan overscan) => overscan.toJson();
 
-Overscan _overscanFromJson(dynamic json) => json == null
-    ? const Overscan()
-    : Overscan.fromJson(json as Map<String, dynamic>);
+Overscan _overscanFromJson(dynamic json) =>
+    json == null ? const Overscan() : .fromJson(json as Map<String, dynamic>);
 
 Map<String, dynamic> _mixerToJson(MixerSettings mixer) => mixer.toJson();
 
 MixerSettings _mixerFromJson(dynamic json) => json == null
     ? const MixerSettings()
-    : MixerSettings.fromJson(json as Map<String, dynamic>).clamped();
+    : .fromJson(json as Map<String, dynamic>).clamped();
 
 Map<String, dynamic> _ntscPaletteToJson(NtscPaletteSettings settings) =>
     settings.toJson();
 
 NtscPaletteSettings _ntscPaletteFromJson(dynamic json) => json == null
     ? const NtscPaletteSettings()
-    : NtscPaletteSettings.fromJson(json as Map<String, dynamic>);
+    : .fromJson(json as Map<String, dynamic>);
 
 Map<int, GamepadDeviceKey> gamepadSlotsFromJson(Map<String, dynamic>? json) {
   if (json == null) {
@@ -126,7 +121,7 @@ Map<int, GamepadDeviceKey> gamepadSlotsFromJson(Map<String, dynamic>? json) {
 
   return {
     for (final MapEntry(:key, :value) in json.entries)
-      ?int.tryParse(key): ?GamepadDeviceKey.tryFromJson(value),
+      ?int.tryParse(key): ?.tryFromJson(value),
   };
 }
 
@@ -209,8 +204,8 @@ sealed class Settings with _$Settings {
 
 extension SettingsPaletteSelection on Settings {
   PaletteSelection get paletteSelection => switch ((paletteId, userPalette)) {
-    (NesPaletteId.user, final name?) => UserPaletteSelection(name),
-    (NesPaletteId.user, null) => PaletteSelection.defaultSelection,
+    (.user, final name?) => UserPaletteSelection(name),
+    (.user, null) => .defaultSelection,
     (final id, _) => BuiltInPaletteSelection(id),
   };
 }
@@ -462,8 +457,8 @@ class SettingsController extends _$SettingsController {
     Orientation orientation,
   ) {
     return switch (orientation) {
-      Orientation.portrait => portraitTouchInputConfig,
-      Orientation.landscape => landscapeTouchInputConfig,
+      .portrait => portraitTouchInputConfig,
+      .landscape => landscapeTouchInputConfig,
     };
   }
 
@@ -497,9 +492,9 @@ class SettingsController extends _$SettingsController {
     List<TouchInputConfig> configs,
   ) {
     switch (orientation) {
-      case Orientation.portrait:
+      case .portrait:
         portraitTouchInputConfig = configs;
-      case Orientation.landscape:
+      case .landscape:
         landscapeTouchInputConfig = configs;
     }
   }
@@ -526,7 +521,7 @@ class SettingsController extends _$SettingsController {
   void removeTouchInputConfig(Orientation orientation, int index) {
     updateTouchInputConfigs(
       orientation,
-      List.of(touchInputConfigsForOrientation(orientation))..removeAt(index),
+      .of(touchInputConfigsForOrientation(orientation))..removeAt(index),
     );
   }
 
@@ -550,10 +545,10 @@ class SettingsController extends _$SettingsController {
 
   Future<void> resetTouchInputConfigs(Orientation orientation) async {
     _update(switch (orientation) {
-      Orientation.portrait => state.copyWith(
+      .portrait => state.copyWith(
         narrowTouchInputConfig: defaultPortraitConfig,
       ),
-      Orientation.landscape => state.copyWith(
+      .landscape => state.copyWith(
         wideTouchInputConfig: defaultLandscapeConfig,
       ),
     });
@@ -683,7 +678,7 @@ class SettingsController extends _$SettingsController {
         userPalette: null,
       ),
       UserPaletteSelection(:final name) => state.copyWith(
-        paletteId: NesPaletteId.user,
+        paletteId: .user,
         userPalette: name,
       ),
     });
@@ -721,7 +716,7 @@ class SettingsController extends _$SettingsController {
 
     ref
         .read(toasterProvider)
-        .send(Toast.warning('Failed to save settings; changes may be lost'));
+        .send(.warning('Failed to save settings; changes may be lost'));
   }
 
   Settings _load() {
@@ -886,7 +881,7 @@ class SettingsController extends _$SettingsController {
     Map<String, dynamic> fallback,
   ) {
     try {
-      return Settings.fromJson(json);
+      return .fromJson(json);
     } on Object {
       for (final key in json.keys.toList()) {
         try {
@@ -903,7 +898,7 @@ class SettingsController extends _$SettingsController {
       }
 
       // try parsing the whole object, caller handles throw
-      return Settings.fromJson(json);
+      return .fromJson(json);
     }
   }
 
@@ -914,11 +909,11 @@ class SettingsController extends _$SettingsController {
     unawaited(_backUp(raw));
 
     unawaited(
-      Future.microtask(() {
+      .microtask(() {
         if (ref.mounted) {
           ref
               .read(toasterProvider)
-              .send(Toast.warning('$message; a backup was kept'));
+              .send(.warning('$message; a backup was kept'));
         }
       }),
     );
@@ -1008,11 +1003,7 @@ class SettingsController extends _$SettingsController {
     return [
       for (final path in recentRomPaths)
         RomInfo(
-          file: FilesystemFile(
-            path: path,
-            name: p.basename(path),
-            type: FilesystemFileType.file,
-          ),
+          file: FilesystemFile(path: path, name: p.basename(path), type: .file),
           hash: '',
         ),
     ];

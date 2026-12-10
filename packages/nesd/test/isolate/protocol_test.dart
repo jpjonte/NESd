@@ -2,13 +2,10 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
 import 'package:nesd/nes/debugger/debugger_state.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
-import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
 void _echo(SendPort port) {
@@ -37,16 +34,16 @@ Future<Object?> _roundTrip(Object message) async {
 void main() {
   test('LoadRomCommand round-trips through an isolate', () async {
     final command = LoadRomCommand(
-      rom: NesBytes.fromList([
+      rom: .fromList([
         Uint8List.fromList([1, 2, 3]),
       ]),
       file: const FilesystemFile(
         path: '/tmp/a.nes',
         name: 'a.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       databaseEntry: null,
-      region: Region.ntsc,
+      region: .ntsc,
       rewindEnabled: true,
       cheats: const [],
       breakpoints: const [],
@@ -63,8 +60,8 @@ void main() {
 
   test('simple commands round-trip', () async {
     final commands = <NesCommand>[
-      const ButtonDownCommand(controller: 0, button: NesButton.a),
-      const SetRegionCommand(region: Region.pal),
+      const ButtonDownCommand(controller: 0, button: .a),
+      const SetRegionCommand(region: .pal),
       const SetFastForwardCommand(enabled: true),
       const SetRewindCommand(enabled: false),
       const ReleaseFrameCommand(frameHandle: 0xdeadbeef),
@@ -113,7 +110,7 @@ void main() {
   test('DebuggerEvent with DebuggerState round-trips', () async {
     final event = DebuggerEvent(
       state: const DebuggerState(),
-      cpuMemory: NesBytes.fromList([Uint8List(0x10000)]),
+      cpuMemory: .fromList([Uint8List(0x10000)]),
     );
 
     final result = await _roundTrip(event);
@@ -163,16 +160,16 @@ void main() {
 
   test('LoadRomCommand carries the rewind capture interval', () async {
     final command = LoadRomCommand(
-      rom: NesBytes.fromList([
+      rom: .fromList([
         Uint8List.fromList([1, 2, 3]),
       ]),
       file: const FilesystemFile(
         path: '/tmp/a.nes',
         name: 'a.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       databaseEntry: null,
-      region: Region.ntsc,
+      region: .ntsc,
       rewindEnabled: true,
       rewindCaptureInterval: 4,
       cheats: const [],
@@ -217,7 +214,7 @@ void main() {
       captureInterval: 1,
       frameRate: 60,
       thumbnailSequences: const [10, 70],
-      thumbnails: NesBytes.fromList([
+      thumbnails: .fromList([
         Uint8List.fromList([1, 2, 3, 4]),
       ]),
       thumbnailWidth: 64,

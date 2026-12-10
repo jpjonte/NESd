@@ -52,19 +52,19 @@ Uint8List _buildRom() {
       type: FilesystemFileType.file,
     ),
     rom: rom,
-    prgRom: Uint8List.sublistView(rom, 16, 16 + 2 * 0x4000),
-    chrRom: Uint8List.sublistView(rom, 16 + 2 * 0x4000),
+    prgRom: .sublistView(rom, 16, 16 + 2 * 0x4000),
+    chrRom: .sublistView(rom, 16 + 2 * 0x4000),
     chrRam: Uint8List(0),
     prgRam: Uint8List(0),
     prgSaveRam: Uint8List(256),
-    nametableLayout: NametableLayout.horizontal,
+    nametableLayout: .horizontal,
     alternativeNametableLayout: false,
     hasBattery: true,
     hasTrainer: false,
     mapper: BandaiFCG(0, 256),
-    consoleType: ConsoleType.nes,
-    romFormat: RomFormat.iNes,
-    tvSystem: TvSystem.ntsc,
+    consoleType: .nes,
+    romFormat: .iNes,
+    tvSystem: .ntsc,
     fileHash: '',
     romHash: '',
     chrHash: '',
@@ -86,7 +86,7 @@ Eeprom24C02State _idleEepromState(Uint8List data) => Eeprom24C02State(
   control: 0,
   shift: 0,
   flush: false,
-  mode: Eeprom24C02Mode.idle,
+  mode: .idle,
   buffer: Uint8List(16),
   data: data,
   output: 1,
@@ -101,7 +101,7 @@ Eeprom24C02State _idleEepromState(Uint8List data) => Eeprom24C02State(
     const FilesystemFile(
       path: 'bandai-test.nes',
       name: 'bandai-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;
@@ -123,7 +123,7 @@ void main() {
     // Counter is 0 after reset; enabling asserts IRQ immediately (level
     // behavior while the counter is 0). Clear it to observe the wrap.
     cartridge.cpuWrite(0x600a, 1);
-    nes.bus.clearIrq(IrqSource.mapper);
+    nes.bus.clearIrq(.mapper);
 
     // 0 wraps to $FFFF and counts down; after 65535 steps it is at 1.
     for (var i = 0; i < 0xffff; i++) {
@@ -219,7 +219,7 @@ void main() {
     final (cartridge, _) = _buildBandaiFcgWithEeprom();
     final mapper = cartridge.mapper as BandaiFCG;
 
-    cartridge.load(Uint8List.fromList([1, 2, 3]));
+    cartridge.load(.fromList([1, 2, 3]));
 
     final data = mapper.state.eeprom!.data;
 
@@ -268,7 +268,7 @@ void main() {
     // the IRQ asserts immediately — clear it to observe the countdown
     expect(nes.cpu.irq & IrqSource.mapper.value, isNot(0));
 
-    nes.bus.clearIrq(IrqSource.mapper);
+    nes.bus.clearIrq(.mapper);
 
     expect(cartridge.ppuRead(0), 0x13);
     expect(cartridge.cpuRead(0x8000), 0xb1);

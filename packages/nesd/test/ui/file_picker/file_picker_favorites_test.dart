@@ -68,9 +68,9 @@ void main() {
     await r.mainMenu.tapOpenRomButton();
     await r.filePickerScreen.focusFile('nestest.nes');
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
-    await r.pressKey(LogicalKeyboardKey.tab);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
+    await r.pressKey(.tab);
+    await tester.sendKeyUpEvent(.shift);
     await r.fixAsync();
 
     expect(r.settings.favoriteRoms, isEmpty);

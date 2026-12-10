@@ -61,7 +61,7 @@ Mapper45 buildMapper45({bool chrRam = false}) {
     const FilesystemFile(
       path: 'mapper45-test.nes',
       name: 'mapper45-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

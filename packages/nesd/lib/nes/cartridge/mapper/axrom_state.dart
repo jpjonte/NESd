@@ -11,7 +11,7 @@ class const AXROMState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => AXROMState.version0(reader),
+      0 => .version0(reader),
       _ => throw InvalidSerializationVersion('AXROM', version),
     };
   }

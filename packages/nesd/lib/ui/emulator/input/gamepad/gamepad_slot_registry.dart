@@ -21,7 +21,7 @@ class GamepadSlotRegistry({
 
   bool _disposed = false;
 
-  Map<int, GamepadDeviceKey> get remembered => Map.unmodifiable(_remembered);
+  Map<int, GamepadDeviceKey> get remembered => .unmodifiable(_remembered);
 
   @override
   void dispose() {

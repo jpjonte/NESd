@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/settings/search/settings_search_field.dart';
@@ -163,7 +162,7 @@ void main() {
 
     await tester.enterText(field, 'start');
     await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyEvent(.escape);
     await tester.pumpAndSettle();
 
     expect(harness.value, '');
@@ -174,7 +173,7 @@ void main() {
     await pumpField(tester);
 
     await tester.enterText(field, 'start');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.testTextInput.receiveAction(.search);
     await tester.pumpAndSettle();
 
     expect(submitted, 1);

@@ -51,8 +51,8 @@ class const ContextMenu({
                       child: FocusChild(
                         autofocus: true,
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: .min,
+                          crossAxisAlignment: .start,
                           children: contextMenuBuilder!(context, close),
                         ),
                       ),
@@ -88,7 +88,7 @@ class const ContextMenu({
         ),
       },
       child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
+        behavior: .translucent,
         onLongPressStart: (details) => offset.value = details.globalPosition,
         onLongPress: () => open(offset.value),
         onSecondaryTapUp: (details) => open(details.globalPosition),

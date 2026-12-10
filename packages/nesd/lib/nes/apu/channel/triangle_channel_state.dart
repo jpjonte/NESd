@@ -17,8 +17,8 @@ class const TriangleChannelState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => TriangleChannelState._version0(reader),
-      1 => TriangleChannelState._version1(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
       _ => throw InvalidSerializationVersion('TriangleChannelState', version),
     };
   }
@@ -33,7 +33,7 @@ class const TriangleChannelState({
       timer: reader.get(uint8),
       timerPeriod: reader.get(uint8),
       reload: reader.get(boolean),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
@@ -47,7 +47,7 @@ class const TriangleChannelState({
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
       reload: reader.get(boolean),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 

@@ -4,11 +4,9 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/apu/apu.dart';
 import 'package:nesd/nes/apu/expansion/namco163_audio.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/isolate/nes_worker.dart';
-import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:path/path.dart' as p;
 
@@ -25,14 +23,10 @@ LoadRomCommand _loadRomCommand({
   final bytes = File(romPath).readAsBytesSync();
 
   return LoadRomCommand(
-    rom: NesBytes.fromList([bytes]),
-    file: FilesystemFile(
-      path: romPath,
-      name: p.basename(romPath),
-      type: FilesystemFileType.file,
-    ),
+    rom: .fromList([bytes]),
+    file: FilesystemFile(path: romPath, name: p.basename(romPath), type: .file),
     databaseEntry: null,
-    region: Region.ntsc,
+    region: .ntsc,
     rewindEnabled: rewindEnabled,
     cheats: const [],
     breakpoints: const [],
@@ -41,14 +35,10 @@ LoadRomCommand _loadRomCommand({
 
 LoadRomCommand _loadSyntheticRomCommand(Uint8List bytes, String name) =>
     LoadRomCommand(
-      rom: NesBytes.fromList([bytes]),
-      file: FilesystemFile(
-        path: name,
-        name: name,
-        type: FilesystemFileType.file,
-      ),
+      rom: .fromList([bytes]),
+      file: FilesystemFile(path: name, name: name, type: .file),
       databaseEntry: null,
-      region: Region.ntsc,
+      region: .ntsc,
       rewindEnabled: false,
       cheats: const [],
       breakpoints: const [],

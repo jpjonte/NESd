@@ -41,11 +41,11 @@ class const BindingTile({required final InputAction action, super.key})
               ? () => controller.bindingType = BindingType.hold
               : null,
           onIncrease: action.toggleable
-              ? () => controller.bindingType = BindingType.toggle
+              ? () => controller.bindingType = .toggle
               : null,
           title: Text(action.title),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               if (action.toggleable)
                 Expanded(child: BindingTypeDropdown(action: action)),

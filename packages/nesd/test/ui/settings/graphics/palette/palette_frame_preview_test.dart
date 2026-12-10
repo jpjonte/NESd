@@ -10,7 +10,6 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_color_editor.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_editor_state.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_frame_preview.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../../robot.dart';
 
@@ -45,7 +44,7 @@ Future<Robot> _openEditor(WidgetTester tester, {RepaintFrame? repaint}) async {
   robot.container.read(routerProvider).navigate(const SettingsRoute());
   await tester.pumpAndSettle();
 
-  await robot.settingsScreen.openCategory(SettingsCategory.video);
+  await robot.settingsScreen.openCategory(.video);
   await robot.settingsScreen.tapEditPalette();
 
   return robot;

@@ -49,7 +49,7 @@ class ApuDebugController(final RemoteNes _nes) extends ChangeNotifier {
       return;
     }
 
-    data = ApuDebugData.fromEvent(event);
+    data = .fromEvent(event);
 
     notifyListeners();
   }

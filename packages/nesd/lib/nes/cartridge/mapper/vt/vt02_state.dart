@@ -36,8 +36,8 @@ class const VT02State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => VT02State._version0(reader, id),
-      1 => VT02State._version1(reader, id),
+      0 => ._version0(reader, id),
+      1 => ._version1(reader, id),
       _ => throw InvalidSerializationVersion('VT02', version),
     };
   }
@@ -59,7 +59,7 @@ class const VT02State({
       timerPreload: reader.get(uint8),
       decodeControl: reader.get(uint8),
       scrollSelect: reader.get(uint8),
-      programBanks: Uint8List.fromList(reader.get(list(uint8))),
+      programBanks: .fromList(reader.get(list(uint8))),
       bankControl: reader.get(uint8),
       ioControl: reader.get(uint8),
       ioData01: reader.get(uint8),
@@ -72,7 +72,7 @@ class const VT02State({
       xop2: reader.get(uint8),
       extendedControl1: reader.get(uint8),
       extendedControl2: reader.get(uint8),
-      videoBanks: Uint8List.fromList(reader.get(list(uint8))),
+      videoBanks: .fromList(reader.get(list(uint8))),
       videoBank1: reader.get(uint8),
       videoBank0Select: reader.get(uint8),
       timerCounter: reader.get(uint8),

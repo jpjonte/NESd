@@ -64,7 +64,7 @@ class const SettingsSearchField({
             controller: controller,
             onChanged: onChanged,
             onSubmitted: (_) => onSubmitted(),
-            textInputAction: TextInputAction.search,
+            textInputAction: .search,
             cursorColor: foreground,
             style: TextStyle(color: foreground),
             decoration: InputDecoration(

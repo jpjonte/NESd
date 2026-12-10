@@ -75,7 +75,7 @@ class const TouchButton({
             label,
             style: baseTextStyle.copyWith(
               color: Colors.white,
-              fontVariations: const [FontVariation.weight(700)],
+              fontVariations: const [.weight(700)],
             ),
           ),
         ),

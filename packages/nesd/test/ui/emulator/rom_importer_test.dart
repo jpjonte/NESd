@@ -19,7 +19,7 @@ void main() {
       const FilesystemFile(
         path: '/downloads/Some Game (USA).nes',
         name: 'Some Game (USA).nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
   });
@@ -29,14 +29,14 @@ void main() {
     final bytes = Uint8List.fromList([1, 2, 3, 4]);
 
     final file = await WebRomImporter(storage: storage)
-        .importDropped(XFile.fromData(bytes, path: '/drops/game.zip'));
+        .importDropped(.fromData(bytes, path: '/drops/game.zip'));
 
     expect(
       file,
       const FilesystemFile(
         path: '$webRomsDirectory/game.zip',
         name: 'game.zip',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
     expect(await storage.read('$webRomsDirectory/game.zip'), bytes);

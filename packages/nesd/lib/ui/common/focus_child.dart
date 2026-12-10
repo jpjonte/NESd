@@ -22,9 +22,7 @@ class const FocusChild({
     final ownNode = useFocusScopeNode(skipTraversal: true);
     final focusScopeNode = (node ?? ownNode)
       ..skipTraversal = true
-      ..traversalEdgeBehavior = wrapTraversal
-          ? TraversalEdgeBehavior.closedLoop
-          : TraversalEdgeBehavior.stop;
+      ..traversalEdgeBehavior = wrapTraversal ? .closedLoop : .stop;
 
     final policy = useMemoized(
       () =>

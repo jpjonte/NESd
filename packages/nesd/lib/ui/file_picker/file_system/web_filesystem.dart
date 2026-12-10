@@ -17,7 +17,7 @@ class WebFilesystem({required final StorageFilesystem storage})
         FilesystemFile(
           path: entry,
           name: p.basename(entry),
-          type: FilesystemFileType.file,
+          type: .file,
           modified: await storage.lastModified(entry),
         ),
     ];

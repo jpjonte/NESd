@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:nesd/nes/event/nes_event.dart';
 
 class EventBus() {
-  this : _streamController = StreamController.broadcast();
+  this : _streamController = .broadcast();
 
   final StreamController<NesEvent> _streamController;
 

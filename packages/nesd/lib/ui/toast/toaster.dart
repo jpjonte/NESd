@@ -45,7 +45,7 @@ class Toaster({required final ToastState state}) {
     final elapsed = DateTime.now().difference(top.createdAt);
     final remaining = _lifetime(top) - elapsed;
 
-    if (remaining <= Duration.zero) {
+    if (remaining <= .zero) {
       _onExpiry();
 
       return;
@@ -60,9 +60,9 @@ class Toaster({required final ToastState state}) {
   }
 
   Duration _lifetime(Toast toast) => switch (toast.type) {
-    ToastType.info => const Duration(seconds: 3),
-    ToastType.warning => const Duration(seconds: 5),
-    ToastType.error => const Duration(seconds: 8),
+    .info => const Duration(seconds: 3),
+    .warning => const Duration(seconds: 5),
+    .error => const Duration(seconds: 8),
   };
 }
 
@@ -121,7 +121,7 @@ class Toast({required final ToastType type, required String message}) {
   new error(String message) : this(type: ToastType.error, message: message);
 
   final String message = _stripStackTrace(message);
-  final DateTime createdAt = DateTime.now();
+  final DateTime createdAt = .now();
 }
 
 final _stackFrame = RegExp(r'^\s*(#\d+\s|<asynchronous suspension>)');

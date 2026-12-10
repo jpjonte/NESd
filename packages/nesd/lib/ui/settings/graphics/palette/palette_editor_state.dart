@@ -134,15 +134,15 @@ class PaletteEditor extends _$PaletteEditor {
       _edit(source, (s) => s.copyWith(colors: [...s.colors]..[index] = rgb));
 
   void revertColor(int index) => _edit(
-    EditSource.hex(index),
+    .hex(index),
     (s) => s.copyWith(colors: [...s.colors]..[index] = s.original[index]),
   );
 
   void setName(String name) =>
-      _edit(const EditSource.name(), (s) => s.copyWith(name: name));
+      _edit(const .name(), (s) => s.copyWith(name: name));
 
   void resetColors() =>
-      _edit(const EditSource.reset(), (s) => s.copyWith(colors: s.original));
+      _edit(const .reset(), (s) => s.copyWith(colors: s.original));
 
   void beginEdit() {
     _dragging = true;

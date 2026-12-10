@@ -15,14 +15,14 @@ class NesdLog({
 
   final List<LogSink> _sinks = [...sinks];
 
-  late final ChannelLog app = ChannelLog(this, LogChannel.app);
-  late final ChannelLog rom = ChannelLog(this, LogChannel.rom);
-  late final ChannelLog emulator = ChannelLog(this, LogChannel.emulator);
-  late final ChannelLog audio = ChannelLog(this, LogChannel.audio);
-  late final ChannelLog video = ChannelLog(this, LogChannel.video);
-  late final ChannelLog input = ChannelLog(this, LogChannel.input);
-  late final ChannelLog settings = ChannelLog(this, LogChannel.settings);
-  late final ChannelLog storage = ChannelLog(this, LogChannel.storage);
+  late final ChannelLog app = ChannelLog(this, .app);
+  late final ChannelLog rom = ChannelLog(this, .rom);
+  late final ChannelLog emulator = ChannelLog(this, .emulator);
+  late final ChannelLog audio = ChannelLog(this, .audio);
+  late final ChannelLog video = ChannelLog(this, .video);
+  late final ChannelLog input = ChannelLog(this, .input);
+  late final ChannelLog settings = ChannelLog(this, .settings);
+  late final ChannelLog storage = ChannelLog(this, .storage);
   late final TelemetryLog telemetry = TelemetryLog(this);
 
   T? sinkOfType<T extends LogSink>() {
@@ -80,28 +80,28 @@ class const ChannelLog(final NesdLog _log, final LogChannel channel) {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.debug, message, context, error, stackTrace);
+  }) => _write(.debug, message, context, error, stackTrace);
 
   void info(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.info, message, context, error, stackTrace);
+  }) => _write(.info, message, context, error, stackTrace);
 
   void warning(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.warning, message, context, error, stackTrace);
+  }) => _write(.warning, message, context, error, stackTrace);
 
   void error(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.error, message, context, error, stackTrace);
+  }) => _write(.error, message, context, error, stackTrace);
 
   void _write(
     LogLevel level,
@@ -116,7 +116,7 @@ class const ChannelLog(final NesdLog _log, final LogChannel channel) {
 
     _log.add(
       LogRecord(
-        time: DateTime.now(),
+        time: .now(),
         level: level,
         channel: channel,
         message: message,
@@ -132,9 +132,9 @@ class const ChannelLog(final NesdLog _log, final LogChannel channel) {
 class const TelemetryLog(final NesdLog _log) {
   void emit(String line) => _log.add(
     LogRecord(
-      time: DateTime.now(),
-      level: LogLevel.debug,
-      channel: LogChannel.telemetry,
+      time: .now(),
+      level: .debug,
+      channel: .telemetry,
       message: line,
       isolate: _log.isolate,
     ),

@@ -41,11 +41,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(
-      const FilesystemFile(
-        path: '/x',
-        name: 'x',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: '/x', name: 'x', type: .file),
     );
     registerFallbackValue(const EmulatorRoute());
   });
@@ -58,7 +54,7 @@ void main() {
     nes = _MockRemoteNes();
     router = _MockRouter();
     events = StreamController<NesIsolateEvent>.broadcast();
-    dir = Directory.systemTemp.createTempSync('nesd_soak_runner');
+    dir = .systemTemp.createTempSync('nesd_soak_runner');
     exitCodes = [];
     logged = [];
 

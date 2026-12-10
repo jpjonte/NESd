@@ -35,8 +35,8 @@ void main() {
         textureId: 1,
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.crt],
-        shaders: {VideoFilter.crt: shader},
+        filters: const [.crt],
+        shaders: {.crt: shader},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: true,
         imageFilterFactory: (shader) {
@@ -66,8 +66,8 @@ void main() {
       textureId: 1,
       imageWidth: 256,
       imageHeight: 240,
-      filters: const [VideoFilter.crt],
-      shaders: {VideoFilter.crt: shader},
+      filters: const [.crt],
+      shaders: {.crt: shader},
       crtFilter: crtFilter,
       shaderFilterSupported: true,
       imageFilterFactory: identityFilter,
@@ -87,14 +87,14 @@ void main() {
       imageWidth: 256,
       imageHeight: 240,
       filters: filters,
-      shaders: {VideoFilter.crt: shader, VideoFilter.smooth: smoothShader},
+      shaders: {.crt: shader, .smooth: smoothShader},
       crtFilter: const CrtFilterSettings(),
       shaderFilterSupported: true,
       imageFilterFactory: identityFilter,
     );
 
-    final oneFilter = layerFor(const [VideoFilter.crt]);
-    final twoFilters = layerFor(const [VideoFilter.smooth, VideoFilter.crt]);
+    final oneFilter = layerFor(const [.crt]);
+    final twoFilters = layerFor(const [.smooth, .crt]);
 
     expect(
       (oneFilter as ImageFiltered).key,
@@ -111,8 +111,8 @@ void main() {
         textureId: 1,
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.crt],
-        shaders: {VideoFilter.crt: shader},
+        filters: const [.crt],
+        shaders: {.crt: shader},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: false,
         imageFilterFactory: identityFilter,
@@ -129,7 +129,7 @@ void main() {
         textureId: 1,
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.crt],
+        filters: const [.crt],
         shaders: const {},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: true,
@@ -171,8 +171,8 @@ void main() {
         textureId: 1,
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.smooth, VideoFilter.crt],
-        shaders: {VideoFilter.smooth: smoothShader, VideoFilter.crt: crtShader},
+        filters: const [.smooth, .crt],
+        shaders: {.smooth: smoothShader, .crt: crtShader},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: true,
         imageFilterFactory: (shader) {
@@ -199,8 +199,8 @@ void main() {
         textureId: 1,
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.smooth, VideoFilter.crt],
-        shaders: {VideoFilter.crt: crtShader},
+        filters: const [.smooth, .crt],
+        shaders: {.crt: crtShader},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: true,
         imageFilterFactory: (shader) {
@@ -222,13 +222,13 @@ void main() {
 
     await tester.pumpWidget(
       Directionality(
-        textDirection: TextDirection.ltr,
+        textDirection: .ltr,
         child: frameTextureLayer(
           textureId: 1,
           imageWidth: 256,
           imageHeight: 240,
-          filters: const [VideoFilter.crt],
-          shaders: {VideoFilter.crt: shader},
+          filters: const [.crt],
+          shaders: {.crt: shader},
           crtFilter: const CrtFilterSettings(),
           shaderFilterSupported: true,
           imageFilterFactory: identityFilter,
@@ -251,7 +251,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       Directionality(
-        textDirection: TextDirection.ltr,
+        textDirection: .ltr,
         child: frameTextureLayer(
           textureId: 1,
           imageWidth: 256,

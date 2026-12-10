@@ -170,16 +170,14 @@ class NesdAudio._({required int capacity, required final bool _nullDevice})
   @override
   NesdAudioState get state {
     if (_nullDevice) {
-      return NesdAudioState.nullDevice;
+      return .nullDevice;
     }
 
     if (_fallback case final fallback?) {
       return fallback.state;
     }
 
-    return _context?.state == 'running'
-        ? NesdAudioState.realDevice
-        : NesdAudioState.nullFallback;
+    return _context?.state == 'running' ? .realDevice : .nullFallback;
   }
 
   @override

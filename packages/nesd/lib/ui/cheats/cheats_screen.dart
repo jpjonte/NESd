@@ -39,7 +39,7 @@ class const CheatsScreen({required final RomInfo romInfo, super.key})
       body: cheats.isEmpty
           ? Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   Icon(
                     Icons.code_off,
@@ -177,7 +177,7 @@ class const _CheatListItem({
             tileColor: focused ? colorScheme.primary : null,
             title: Text(cheat.name, style: TextStyle(color: textColor)),
             subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   'Code: ${cheat.code}',
@@ -208,7 +208,7 @@ class const _CheatListItem({
             ),
             onTap: onEdit,
             trailing: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 Switch(
                   value: cheat.enabled,
@@ -281,7 +281,7 @@ class const _AddEditCheatDialog({
       title: Text(cheat == null ? 'Add Cheat' : 'Edit Cheat'),
       content: SingleChildScrollView(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             TextField(
               controller: nameController,
@@ -303,7 +303,7 @@ class const _AddEditCheatDialog({
                 FilteringTextInputFormatter.allow(
                   RegExp('[APZLGITYEOXUKSVNapzlgityeoxuksvn]'),
                 ),
-                TextInputFormatter.withFunction((oldValue, newValue) {
+                .withFunction((oldValue, newValue) {
                   return TextEditingValue(
                     text: newValue.text.toUpperCase(),
                     selection: newValue.selection,

@@ -5,7 +5,6 @@ import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/input/keyboard/keyboard_input_handler.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
-import 'package:nesd/ui/settings/controls/input_combination.dart';
 
 void main() {
   late KeyboardInputHandler handler;
@@ -18,11 +17,7 @@ void main() {
 
     handler = KeyboardInputHandler(
       bindings: [
-        Binding(
-          index: 0,
-          action: inputLeft,
-          input: InputCombination.keyboard({LogicalKeyboardKey.arrowLeft}),
-        ),
+        Binding(index: 0, action: inputLeft, input: .keyboard({.arrowLeft})),
       ],
       actionStream: stream,
     );
@@ -63,7 +58,7 @@ void main() {
   }
 
   Binding key(InputAction action, LogicalKeyboardKey k) =>
-      Binding(index: 0, action: action, input: InputCombination.keyboard({k}));
+      Binding(index: 0, action: action, input: .keyboard({k}));
 
   Future<bool Function()> pumpTextField(
     WidgetTester tester,
@@ -76,9 +71,7 @@ void main() {
         home: Material(
           child: Focus(
             onKeyEvent: (node, event) {
-              last = h.handleKeyEvent(event)
-                  ? KeyEventResult.handled
-                  : KeyEventResult.ignored;
+              last = h.handleKeyEvent(event) ? .handled : .ignored;
 
               return last!;
             },
@@ -97,24 +90,24 @@ void main() {
   ) async {
     await pumpFocused(tester);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyRepeatEvent(.arrowLeft);
 
     expect(events, isEmpty);
   });
 
   testWidgets('in game a key repeat re-fires frame advance', (tester) async {
-    final h = handlerWith([key(nextFrame, LogicalKeyboardKey.keyF)]);
+    final h = handlerWith([key(nextFrame, .keyF)]);
 
     await pumpFocusedWith(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyDownEvent(.keyF);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyF);
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyRepeatEvent(.keyF);
+    await tester.sendKeyRepeatEvent(.keyF);
 
     expect(events, hasLength(2));
     expect(events.every((e) => e.action == nextFrame), isTrue);
@@ -124,21 +117,18 @@ void main() {
   testWidgets('in game other repeats stay swallowed and handled', (
     tester,
   ) async {
-    final h = handlerWith([
-      key(nextFrame, LogicalKeyboardKey.keyF),
-      key(controller1A, LogicalKeyboardKey.keyX),
-    ]);
+    final h = handlerWith([key(nextFrame, .keyF), key(controller1A, .keyX)]);
 
     await pumpFocusedWith(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyX);
+    await tester.sendKeyDownEvent(.keyX);
     events.clear();
 
     final handled = h.handleKeyEvent(
       const KeyRepeatEvent(
-        physicalKey: PhysicalKeyboardKey.keyX,
-        logicalKey: LogicalKeyboardKey.keyX,
-        timeStamp: Duration.zero,
+        physicalKey: .keyX,
+        logicalKey: .keyX,
+        timeStamp: .zero,
       ),
     );
 
@@ -147,15 +137,14 @@ void main() {
   });
 
   testWidgets('in a menu a frame advance repeat is swallowed', (tester) async {
-    final h = handlerWith([key(nextFrame, LogicalKeyboardKey.keyF)])
-      ..menuMode = true;
+    final h = handlerWith([key(nextFrame, .keyF)])..menuMode = true;
 
     await pumpFocusedWith(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyDownEvent(.keyF);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.keyF);
+    await tester.sendKeyRepeatEvent(.keyF);
 
     expect(events, isEmpty);
   });
@@ -167,11 +156,11 @@ void main() {
 
     await pumpFocused(tester);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyRepeatEvent(.arrowLeft);
+    await tester.sendKeyRepeatEvent(.arrowLeft);
 
     expect(events, hasLength(2));
     expect(events.every((e) => e.action == inputLeft), isTrue);
@@ -185,10 +174,10 @@ void main() {
 
     await pumpFocused(tester);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyRepeatEvent(.arrowLeft);
 
     expect(events, hasLength(1));
     expect(events.single.action, inputLeft);
@@ -197,8 +186,7 @@ void main() {
   testWidgets('in a menu a key repeat of a non-navigation action is dropped', (
     tester,
   ) async {
-    final h = handlerWith([key(confirm, LogicalKeyboardKey.enter)])
-      ..menuMode = true;
+    final h = handlerWith([key(confirm, .enter)])..menuMode = true;
 
     await tester.pumpWidget(
       MaterialApp(
@@ -207,7 +195,7 @@ void main() {
           onKeyEvent: (node, event) {
             h.handleKeyEvent(event);
 
-            return KeyEventResult.handled;
+            return .handled;
           },
           child: const SizedBox(),
         ),
@@ -215,10 +203,10 @@ void main() {
     );
     await tester.pump();
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(.enter);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.enter);
+    await tester.sendKeyRepeatEvent(.enter);
 
     expect(events, isEmpty);
   });
@@ -226,7 +214,7 @@ void main() {
   testWidgets('handleKeyEvent reports whether a binding consumed the key', (
     tester,
   ) async {
-    final h = handlerWith([key(inputLeft, LogicalKeyboardKey.arrowLeft)]);
+    final h = handlerWith([key(inputLeft, .arrowLeft)]);
     late bool consumed;
 
     await tester.pumpWidget(
@@ -236,7 +224,7 @@ void main() {
           onKeyEvent: (node, event) {
             consumed = h.handleKeyEvent(event);
 
-            return KeyEventResult.handled;
+            return .handled;
           },
           child: const SizedBox(),
         ),
@@ -244,10 +232,10 @@ void main() {
     );
     await tester.pump();
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
     expect(consumed, isTrue);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyQ);
+    await tester.sendKeyDownEvent(.keyQ);
     expect(consumed, isFalse);
   });
 
@@ -255,41 +243,41 @@ void main() {
     tester,
   ) async {
     final h = handlerWith([
-      key(cancel, LogicalKeyboardKey.backspace),
-      key(inputLeft, LogicalKeyboardKey.arrowLeft),
-      key(nextInput, LogicalKeyboardKey.arrowDown),
-      key(confirm, LogicalKeyboardKey.enter),
-      key(openMenu, LogicalKeyboardKey.escape),
+      key(cancel, .backspace),
+      key(inputLeft, .arrowLeft),
+      key(nextInput, .arrowDown),
+      key(confirm, .enter),
+      key(openMenu, .escape),
     ])..menuMode = true;
 
     final handled = await pumpTextField(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.backspace);
+    await tester.sendKeyDownEvent(.backspace);
     expect(events, isEmpty, reason: 'backspace belongs to the editor');
     expect(handled(), isFalse);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
     expect(events, isEmpty, reason: 'left moves the caret');
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyDownEvent(.arrowDown);
     expect(events.map((e) => e.action), [nextInput]);
     expect(handled(), isTrue);
 
     events.clear();
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.enter);
+    await tester.sendKeyDownEvent(.enter);
     expect(events.map((e) => e.action), [confirm]);
 
     events.clear();
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyDownEvent(.escape);
     expect(events.map((e) => e.action), [openMenu]);
   });
 
   testWidgets('the text field rule also applies in game', (tester) async {
-    final h = handlerWith([key(cancel, LogicalKeyboardKey.backspace)]);
+    final h = handlerWith([key(cancel, .backspace)]);
 
     await pumpTextField(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.backspace);
+    await tester.sendKeyDownEvent(.backspace);
 
     expect(events, isEmpty);
   });
@@ -298,29 +286,28 @@ void main() {
     tester,
   ) async {
     final h = handlerWith([
-      key(inputLeft, LogicalKeyboardKey.arrowLeft),
-      key(nextInput, LogicalKeyboardKey.arrowDown),
+      key(inputLeft, .arrowLeft),
+      key(nextInput, .arrowDown),
     ])..menuMode = true;
 
     await pumpTextField(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowLeft);
+    await tester.sendKeyRepeatEvent(.arrowLeft);
     expect(events, isEmpty, reason: 'left belongs to the caret, held or not');
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowLeft);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyUpEvent(.arrowLeft);
+    await tester.sendKeyDownEvent(.arrowDown);
     events.clear();
 
-    await tester.sendKeyRepeatEvent(LogicalKeyboardKey.arrowDown);
+    await tester.sendKeyRepeatEvent(.arrowDown);
     expect(events.map((e) => e.action), [nextInput]);
   });
 
   testWidgets('in a menu, keys bound only to in-game actions fall through', (
     tester,
   ) async {
-    final h = handlerWith([key(controller1A, LogicalKeyboardKey.keyZ)])
-      ..menuMode = true;
+    final h = handlerWith([key(controller1A, .keyZ)])..menuMode = true;
     late bool consumed;
 
     await tester.pumpWidget(
@@ -330,7 +317,7 @@ void main() {
           onKeyEvent: (node, event) {
             consumed = h.handleKeyEvent(event);
 
-            return KeyEventResult.handled;
+            return .handled;
           },
           child: const SizedBox(),
         ),
@@ -338,14 +325,14 @@ void main() {
     );
     await tester.pump();
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyDownEvent(.keyZ);
 
     expect(events, isEmpty);
     expect(consumed, isFalse);
 
     h.menuMode = false;
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.keyZ);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyUpEvent(.keyZ);
+    await tester.sendKeyDownEvent(.keyZ);
 
     expect(events.map((e) => e.action), [controller1A]);
   });
@@ -358,7 +345,7 @@ void main() {
           onKeyEvent: (node, event) {
             h.handleKeyEvent(event);
 
-            return KeyEventResult.handled;
+            return .handled;
           },
           child: const SizedBox(),
         ),
@@ -370,15 +357,14 @@ void main() {
   testWidgets('in a menu a bare modifier binding fires on release', (
     tester,
   ) async {
-    final h = handlerWith([key(secondaryAction, LogicalKeyboardKey.shift)])
-      ..menuMode = true;
+    final h = handlerWith([key(secondaryAction, .shift)])..menuMode = true;
 
     await pumpHandler(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
     expect(events, isEmpty);
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyUpEvent(.shift);
     expect(events.map((e) => (e.action, e.value)), [
       (secondaryAction, 1.0),
       (secondaryAction, 0.0),
@@ -389,31 +375,28 @@ void main() {
     'in a menu a modifier that completed a chord does not fire on its own',
     (tester) async {
       final h = handlerWith([
-        key(secondaryAction, LogicalKeyboardKey.shift),
+        key(secondaryAction, .shift),
         Binding(
           index: 0,
           action: previousTab,
-          input: InputCombination.keyboard({
-            LogicalKeyboardKey.shift,
-            LogicalKeyboardKey.tab,
-          }),
+          input: .keyboard({.shift, .tab}),
         ),
       ])..menuMode = true;
 
       await pumpHandler(tester, h);
 
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyDownEvent(.shift);
       expect(events, isEmpty);
 
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyDownEvent(.tab);
       expect(events.map((e) => (e.action, e.value)), [(previousTab, 1.0)]);
 
       events.clear();
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyUpEvent(.tab);
       expect(events.map((e) => (e.action, e.value)), [(previousTab, 0.0)]);
 
       events.clear();
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+      await tester.sendKeyUpEvent(.shift);
       expect(events, isEmpty);
     },
   );
@@ -422,20 +405,13 @@ void main() {
     tester,
   ) async {
     final h = handlerWith([
-      key(secondaryAction, LogicalKeyboardKey.shift),
-      Binding(
-        index: 0,
-        action: previousTab,
-        input: InputCombination.keyboard({
-          LogicalKeyboardKey.shift,
-          LogicalKeyboardKey.tab,
-        }),
-      ),
+      key(secondaryAction, .shift),
+      Binding(index: 0, action: previousTab, input: .keyboard({.shift, .tab})),
     ]);
 
     await pumpHandler(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
 
     expect(events.map((e) => (e.action, e.value)), [(secondaryAction, 1.0)]);
   });
@@ -443,21 +419,20 @@ void main() {
   testWidgets('a pending modifier survives the release of an unrelated key', (
     tester,
   ) async {
-    final h = handlerWith([key(secondaryAction, LogicalKeyboardKey.shift)])
-      ..menuMode = true;
+    final h = handlerWith([key(secondaryAction, .shift)])..menuMode = true;
 
     await pumpHandler(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
     expect(events, isEmpty);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyQ);
+    await tester.sendKeyDownEvent(.keyQ);
     expect(events, isEmpty);
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.keyQ);
+    await tester.sendKeyUpEvent(.keyQ);
     expect(events, isEmpty);
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyUpEvent(.shift);
     expect(events.map((e) => (e.action, e.value)), [
       (secondaryAction, 1.0),
       (secondaryAction, 0.0),
@@ -467,21 +442,20 @@ void main() {
   testWidgets('a second held modifier does not release a pending one', (
     tester,
   ) async {
-    final h = handlerWith([key(secondaryAction, LogicalKeyboardKey.shift)])
-      ..menuMode = true;
+    final h = handlerWith([key(secondaryAction, .shift)])..menuMode = true;
 
     await pumpHandler(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
     expect(events, isEmpty);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+    await tester.sendKeyDownEvent(.control);
     expect(events, isEmpty);
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+    await tester.sendKeyUpEvent(.control);
     expect(events, isEmpty);
 
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyUpEvent(.shift);
     expect(events.map((e) => (e.action, e.value)), [
       (secondaryAction, 1.0),
       (secondaryAction, 0.0),
@@ -492,17 +466,17 @@ void main() {
     tester,
   ) async {
     final h = handlerWith([
-      key(secondaryAction, LogicalKeyboardKey.shift),
-      key(secondaryAction, LogicalKeyboardKey.keyQ),
+      key(secondaryAction, .shift),
+      key(secondaryAction, .keyQ),
     ])..menuMode = true;
 
     await pumpHandler(tester, h);
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.keyQ);
+    await tester.sendKeyDownEvent(.keyQ);
     expect(events.map((e) => (e.action, e.value)), [(secondaryAction, 1.0)]);
 
     events.clear();
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.keyQ);
+    await tester.sendKeyUpEvent(.keyQ);
     expect(events.map((e) => (e.action, e.value)), [(secondaryAction, 0.0)]);
   });
 }

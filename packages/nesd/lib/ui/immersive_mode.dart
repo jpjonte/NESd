@@ -20,5 +20,5 @@ AppLifecycleListener? enableImmersiveMode() {
 }
 
 void _hideSystemBars() {
-  unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky));
+  unawaited(SystemChrome.setEnabledSystemUIMode(.immersiveSticky));
 }

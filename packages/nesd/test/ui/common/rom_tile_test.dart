@@ -19,11 +19,7 @@ void main() {
   late RomManager manager;
 
   const romInfo = RomInfo(
-    file: FilesystemFile(
-      path: '/roms/test.nes',
-      name: 'test.nes',
-      type: FilesystemFileType.file,
-    ),
+    file: FilesystemFile(path: '/roms/test.nes', name: 'test.nes', type: .file),
   );
 
   const storedTileData = RomTileData(
@@ -33,7 +29,7 @@ void main() {
   );
 
   setUp(() async {
-    tempDir = await Directory.systemTemp.createTemp('nesd_rom_tile');
+    tempDir = await .systemTemp.createTemp('nesd_rom_tile');
     storage = NativeStorageFilesystem();
     manager = RomManager(baseDirectory: tempDir.path, storage: storage);
   });
@@ -111,7 +107,7 @@ void main() {
     test('returns null for a file that cannot be decoded', () async {
       await storage.write(
         await manager.thumbnailPath(romInfo),
-        Uint8List.fromList([0, 1, 2, 3]),
+        .fromList([0, 1, 2, 3]),
       );
 
       expect(await loadStoredThumbnail(await thumbnailBytes()), isNull);

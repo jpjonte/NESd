@@ -35,7 +35,7 @@ class EmulatorOverlayPainter({
   required final bool rewind,
   required final bool frameStepping,
   required final int frame,
-  final Overscan overscan = Overscan.none,
+  final Overscan overscan = .none,
 
   /// Listenable so pointer moves repaint the crosshair directly (via
   /// `CustomPainter`'s `repaint` constructor parameter) — the widget tree
@@ -49,20 +49,20 @@ class EmulatorOverlayPainter({
   final Paint _iconPaint = Paint()..color = Colors.white;
   final Paint _outlinePaint = Paint()
     ..color = Colors.black
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 4;
   final Paint _textOutlinePaint = Paint()
     ..color = Colors.black
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 3;
   final Paint _borderPaint = Paint()
     ..strokeWidth = 1
     ..color = Colors.white
-    ..style = PaintingStyle.stroke;
+    ..style = .stroke;
   final Paint _crossHairPaint = Paint()
     ..color = Colors.white
-    ..style = PaintingStyle.stroke
-    ..blendMode = BlendMode.difference
+    ..style = .stroke
+    ..blendMode = .difference
     ..strokeWidth = 4;
 
   static const List<List<Offset>> _fastForwardTriangles = [
@@ -127,11 +127,11 @@ class EmulatorOverlayPainter({
           text: frameSteppingLabel(frame),
           style: TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontWeight: .bold,
             foreground: foreground,
           ),
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: .ltr,
       )..layout();
 
       painter

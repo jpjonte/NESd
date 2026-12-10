@@ -100,7 +100,7 @@ class ExecutionLogBackend({
       return;
     }
 
-    onLines(List.unmodifiable(_batch));
+    onLines(.unmodifiable(_batch));
 
     _batch.clear();
   }

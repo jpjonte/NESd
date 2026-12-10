@@ -11,8 +11,7 @@ ProviderContainer _container() {
   return container;
 }
 
-List<int> _grey(int value) =>
-    List.filled(64, (value << 16) | (value << 8) | value);
+List<int> _grey(int value) => .filled(64, (value << 16) | (value << 8) | value);
 
 void main() {
   test('the editor is closed until it is opened', () {
@@ -173,7 +172,7 @@ void main() {
       final container = _container();
       final notifier = container.read(paletteEditorProvider.notifier)
         ..open(name: 'Mine', colors: _grey(0x40), sourceHadEmphasis: false)
-        ..setColor(3, 0x102030, source: const EditSource.hex(3));
+        ..setColor(3, 0x102030, source: const .hex(3));
 
       expect(container.read(paletteEditorProvider)!.colors[3], 0x102030);
 
@@ -223,8 +222,8 @@ void main() {
       final container = _container();
       container.read(paletteEditorProvider.notifier)
         ..open(name: 'Mine', colors: _grey(0x40), sourceHadEmphasis: false)
-        ..setColor(3, 0x110000, source: const EditSource.channel(3, 0))
-        ..setColor(3, 0x112200, source: const EditSource.channel(3, 1))
+        ..setColor(3, 0x110000, source: const .channel(3, 0))
+        ..setColor(3, 0x112200, source: const .channel(3, 1))
         ..undo();
 
       expect(container.read(paletteEditorProvider)!.colors[3], 0x110000);
@@ -243,9 +242,9 @@ void main() {
       final container = _container();
       final notifier = container.read(paletteEditorProvider.notifier)
         ..open(name: 'Mine', colors: _grey(0x40), sourceHadEmphasis: false)
-        ..setColor(3, 0x110000, source: const EditSource.hex(3))
+        ..setColor(3, 0x110000, source: const .hex(3))
         ..undo()
-        ..setColor(4, 0x220000, source: const EditSource.hex(4));
+        ..setColor(4, 0x220000, source: const .hex(4));
 
       expect(notifier.canRedo, isFalse);
 
@@ -258,8 +257,8 @@ void main() {
       final container = _container();
       final notifier = container.read(paletteEditorProvider.notifier)
         ..open(name: 'Mine', colors: _grey(0x40), sourceHadEmphasis: false)
-        ..setColor(3, 0x110000, source: const EditSource.hex(3))
-        ..setColor(4, 0x220000, source: const EditSource.hex(4))
+        ..setColor(3, 0x110000, source: const .hex(3))
+        ..setColor(4, 0x220000, source: const .hex(4))
         ..setName('Renamed')
         ..resetColors();
 
@@ -280,7 +279,7 @@ void main() {
       final container = _container();
       final notifier = container.read(paletteEditorProvider.notifier)
         ..open(name: 'Mine', colors: _grey(0x40), sourceHadEmphasis: false)
-        ..setColor(3, 0x110000, source: const EditSource.hex(3));
+        ..setColor(3, 0x110000, source: const .hex(3));
 
       final saved = container.read(paletteEditorProvider)!;
 

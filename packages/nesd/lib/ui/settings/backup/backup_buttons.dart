@@ -39,12 +39,12 @@ class const ExportSettingsButton({super.key}) extends ConsumerWidget {
     } on Object catch (e, s) {
       log.settings.error('Failed to export settings', error: e, stackTrace: s);
 
-      toaster.send(Toast.error('Could not export settings'));
+      toaster.send(.error('Could not export settings'));
 
       return;
     }
 
-    toaster.send(Toast.info('Settings exported'));
+    toaster.send(.info('Settings exported'));
   }
 }
 
@@ -75,7 +75,7 @@ class const ImportSettingsButton({super.key}) extends ConsumerWidget {
         utf8.decode(await file.readAsBytes(), allowMalformed: true),
       );
     } on FormatException catch (e) {
-      toaster.send(Toast.error('Could not import ${file.name}: ${e.message}'));
+      toaster.send(.error('Could not import ${file.name}: ${e.message}'));
 
       return;
     } on Object catch (e, s) {
@@ -85,7 +85,7 @@ class const ImportSettingsButton({super.key}) extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not import ${file.name}'));
+      toaster.send(.error('Could not import ${file.name}'));
 
       return;
     }
@@ -111,13 +111,13 @@ class const ImportSettingsButton({super.key}) extends ConsumerWidget {
     final skipped = controller.importBackup(backup);
 
     if (skipped == 0) {
-      toaster.send(Toast.info('Settings imported'));
+      toaster.send(.info('Settings imported'));
 
       return;
     }
 
     toaster.send(
-      Toast.warning(
+      .warning(
         skipped == 1
             ? 'Settings imported; 1 entry could not be read and was skipped'
             : 'Settings imported; $skipped entries could not be read and '
@@ -163,6 +163,6 @@ class const ResetSettingsButton({super.key}) extends HookConsumerWidget {
 
     controller.resetToDefaults();
 
-    toaster.send(Toast.info('Settings reset to defaults'));
+    toaster.send(.info('Settings reset to defaults'));
   }
 }

@@ -22,7 +22,7 @@ class const EditorPopup({required final Orientation orientation, super.key})
         child: Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor.withAlpha(230),
-            borderRadius: const BorderRadius.all(Radius.circular(16)),
+            borderRadius: const BorderRadius.all(.circular(16)),
             border: Border.all(color: Colors.white, width: 2),
           ),
           padding: const EdgeInsets.only(

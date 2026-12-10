@@ -7,9 +7,7 @@ import 'package:nesd/ui/log/log_buffer_provider.dart';
 
 void main() {
   setUp(() {
-    NesdLog.install(
-      NesdLog(sinks: [LogBufferSink()], minimumLevel: LogLevel.debug),
-    );
+    NesdLog.install(NesdLog(sinks: [LogBufferSink()], minimumLevel: .debug));
   });
 
   tearDown(() => NesdLog.install(NesdLog()));

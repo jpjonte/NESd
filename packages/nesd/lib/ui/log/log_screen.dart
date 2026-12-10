@@ -51,7 +51,7 @@ class const LogScreen({super.key}) extends ConsumerWidget {
           'Log',
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
         actions: [

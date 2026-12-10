@@ -68,9 +68,7 @@ class const AndroidScreenshotWriter() {
   }
 
   Future<String> _appPicturesDirectory() async {
-    final directories = await getExternalStorageDirectories(
-      type: StorageDirectory.pictures,
-    );
+    final directories = await getExternalStorageDirectories(type: .pictures);
 
     if (directories == null || directories.isEmpty) {
       throw const FileSystemException('No external storage available');

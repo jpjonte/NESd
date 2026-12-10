@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/graphics/scaling.dart';
 import 'package:nesd/ui/settings/graphics/scaling_dropdown.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../helpers/focus.dart';
 import '../robot.dart';
@@ -13,7 +12,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     focusInto(tester, find.byType(ScalingDropdown));
     await tester.pumpAndSettle();

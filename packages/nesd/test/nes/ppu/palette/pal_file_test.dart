@@ -5,7 +5,7 @@ import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/pal_file.dart';
 
 Uint8List _bytes(int count, int Function(int) generator) =>
-    Uint8List.fromList(List.generate(count, generator));
+    .fromList(.generate(count, generator));
 
 void main() {
   test('parses a 1536-byte file straight through', () {
@@ -63,6 +63,6 @@ void main() {
   });
 
   test('write rejects a palette that is not 64 colors', () {
-    expect(() => writePalFile(List.filled(63, 0)), throwsArgumentError);
+    expect(() => writePalFile(.filled(63, 0)), throwsArgumentError);
   });
 }

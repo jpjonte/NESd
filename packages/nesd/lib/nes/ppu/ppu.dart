@@ -149,7 +149,7 @@ class PPU(this.bus) {
 
   Uint32List _systemPalette = defaultPalette;
 
-  Region _region = Region.ntsc;
+  Region _region = .ntsc;
 
   int _emphasisBase = 0;
 
@@ -510,10 +510,10 @@ class PPU(this.bus) {
     _region = region;
 
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _consoleCyclesPerCycle = ntscConsoleCyclesPerCycle;
         _preRenderScanline = ntscPreRenderScanline;
-      case Region.pal:
+      case .pal:
         _consoleCyclesPerCycle = palConsoleCyclesPerCycle;
         _preRenderScanline = palPreRenderScanline;
     }

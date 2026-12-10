@@ -8,11 +8,9 @@ import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
-import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 class _MockNesController extends Mock implements NesController;
@@ -57,13 +55,13 @@ void main() {
       toolFocusController: _MockToolFocusController(),
       scrubController: _MockRewindScrubController(),
       screenshotController: _MockScreenshotController(),
-      actionStream: const Stream.empty(),
+      actionStream: const .empty(),
     );
 
     logged = [];
 
     NesdLog.install(
-      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: LogLevel.debug),
+      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: .debug),
     );
 
     addTearDown(() async {
@@ -75,11 +73,8 @@ void main() {
     });
   });
 
-  InputActionEvent press(InputAction action) => InputActionEvent(
-    action: action,
-    value: 1.0,
-    bindingType: BindingType.hold,
-  );
+  InputActionEvent press(InputAction action) =>
+      InputActionEvent(action: action, value: 1.0, bindingType: .hold);
 
   test('logs an in-game action dropped outside the emulator route', () {
     // The handler starts with emulatorActive false, so this press is not
@@ -108,18 +103,18 @@ void main() {
         const InputActionEvent(
           action: toggleDebugger,
           value: 1.0,
-          bindingType: BindingType.toggle,
+          bindingType: .toggle,
         ),
       )
       ..handleAction(
         const InputActionEvent(
           action: toggleDebugger,
           value: 0.0,
-          bindingType: BindingType.toggle,
+          bindingType: .toggle,
         ),
       );
 
-    verify(() => toolsController.toggle(EmulatorTool.debugger)).called(1);
+    verify(() => toolsController.toggle(.debugger)).called(1);
     expect(logged, isEmpty);
   });
 }

@@ -15,9 +15,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:nesd/nes/bus.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
-import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/ui/common/rom_tile.dart';
 import 'package:nesd/ui/emulator/display.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_device_key.dart';
@@ -27,7 +24,6 @@ import 'package:nesd/ui/emulator/overscan.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_timeline_overlay.dart';
 import 'package:nesd/ui/emulator/video_filter/crt_filter_settings.dart';
-import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/file_picker/file_system/native_storage_filesystem.dart';
@@ -35,7 +31,6 @@ import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/router/router_observer.dart';
 import 'package:nesd/ui/save_states/save_states_screen.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:nesd/ui/toast/toast_overlay.dart';
 
 import '../ui/robot.dart';
@@ -193,7 +188,7 @@ Future<void> _startFromState(
           FilesystemFile(
             path: '/test/roms/$rom.nes',
             name: '$rom.nes',
-            type: FilesystemFileType.file,
+            type: .file,
           ),
           stateBytes: _state(state ?? rom),
           suspended: suspended,
@@ -407,10 +402,10 @@ void main() {
     );
 
     r.settings
-      ..toggleVideoFilter(VideoFilter.xbr, enabled: true)
-      ..toggleVideoFilter(VideoFilter.crt, enabled: true)
+      ..toggleVideoFilter(.xbr, enabled: true)
+      ..toggleVideoFilter(.crt, enabled: true)
       ..crtFilter = const CrtFilterSettings(curvature: 0.1)
-      ..paletteId = NesPaletteId.warm;
+      ..paletteId = .warm;
 
     await _startFromState(r, fixture);
 
@@ -418,7 +413,7 @@ void main() {
     await r.waitUntil(() {
       final shaders = r.container.read(videoFilterRegistryProvider);
 
-      return shaders.ready(VideoFilter.xbr) && shaders.ready(VideoFilter.crt);
+      return shaders.ready(.xbr) && shaders.ready(.crt);
     });
     await r.pumpFrames(const Duration(milliseconds: 200));
 
@@ -441,7 +436,7 @@ void main() {
       devicePixelRatio: _desktopRatio,
     );
 
-    r.settings.fastForwardSpeed = FastForwardSpeed.x4;
+    r.settings.fastForwardSpeed = .x4;
 
     await _startFromState(r, _fixKirby, suspended: false);
 
@@ -449,28 +444,28 @@ void main() {
 
     await r.pumpFrames(const Duration(milliseconds: 4200));
 
-    nes.buttonDown(0, NesButton.right);
+    nes.buttonDown(0, .right);
 
     await r.pumpFrames(const Duration(milliseconds: 33));
 
-    nes.buttonDown(0, NesButton.a);
+    nes.buttonDown(0, .a);
 
     await r.pumpFrames(const Duration(milliseconds: 8900));
 
     nes
-      ..buttonUp(0, NesButton.a)
-      ..buttonUp(0, NesButton.right)
-      ..buttonDown(0, NesButton.left);
+      ..buttonUp(0, .a)
+      ..buttonUp(0, .right)
+      ..buttonDown(0, .left);
 
     await r.pumpFrames(const Duration(milliseconds: 32));
 
-    nes.buttonDown(0, NesButton.a);
+    nes.buttonDown(0, .a);
 
     await r.pumpFrames(const Duration(seconds: 2));
 
     nes
-      ..buttonUp(0, NesButton.left)
-      ..buttonUp(0, NesButton.a)
+      ..buttonUp(0, .left)
+      ..buttonUp(0, .a)
       ..fastForward = false;
 
     await r.fixAsync();
@@ -503,7 +498,7 @@ void main() {
     await r.pumpApp(logicalSize: _desktopSize, devicePixelRatio: _desktopRatio);
 
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
 
     final registry = r.container.read(gamepadSlotRegistryProvider);
 
@@ -536,7 +531,7 @@ void main() {
 
     r.settings.showTouchControls = true;
 
-    await r.settings.resetTouchInputConfigs(Orientation.portrait);
+    await r.settings.resetTouchInputConfigs(.portrait);
 
     await _startFromState(r, _fixBattletoads);
     await _capture(r, 'android_tall', _phoneRatio);
@@ -560,7 +555,7 @@ void main() {
 
     r.settings.showTouchControls = true;
 
-    await r.settings.resetTouchInputConfigs(Orientation.landscape);
+    await r.settings.resetTouchInputConfigs(.landscape);
 
     await _startFromState(r, _fixSmb3);
     await _capture(r, 'android_wide', _phoneRatio);

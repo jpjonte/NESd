@@ -15,7 +15,7 @@ class LogBufferSink({
 
   bool _disposed = false;
 
-  List<LogRecord> get records => List.unmodifiable(_records);
+  List<LogRecord> get records => .unmodifiable(_records);
 
   @override
   void add(LogRecord record) {

@@ -31,7 +31,7 @@ class Zapper({required final Bus bus}) implements InputDevice {
 
   int _pulledAtFrame = _noPull;
 
-  Offset? position = Offset.zero;
+  Offset? position = .zero;
 
   @override
   int read(int address, {bool disableSideEffects = false}) {

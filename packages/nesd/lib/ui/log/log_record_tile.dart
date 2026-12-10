@@ -37,23 +37,23 @@ class const LogRecordTile({required final LogRecord record, super.key})
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Expanded(
                   child: MouseRegion(
                     cursor: record.hasDetails
                         ? SystemMouseCursors.click
-                        : MouseCursor.defer,
+                        : .defer,
                     child: GestureDetector(
                       onTap: record.hasDetails
                           ? () => expanded.value = !expanded.value
                           : null,
-                      behavior: HitTestBehavior.opaque,
+                      behavior: .opaque,
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: .start,
                         children: [
                           SizedBox(
                             width: _chevronSlot,
@@ -143,7 +143,7 @@ class const _CopyButton({
           timer.value?.cancel();
           timer.value = Timer(_copiedFeedback, () => copied.value = false);
         },
-        behavior: HitTestBehavior.opaque,
+        behavior: .opaque,
         child: Padding(
           padding: const EdgeInsets.only(left: 8, top: 1),
           child: Icon(

@@ -110,7 +110,7 @@ class const SaveStatesScreen({required final RomInfo romInfo, super.key})
             'Save States - ${p.basenameWithoutExtension(romInfo.file.name)}',
             style: TextStyle(
               color: Theme.of(context).colorScheme.primary,
-              fontVariations: const [FontVariation.weight(700)],
+              fontVariations: const [.weight(700)],
             ),
           ),
         ),

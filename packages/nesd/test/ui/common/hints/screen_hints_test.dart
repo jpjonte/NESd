@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
@@ -38,7 +37,7 @@ Future<void> _quitGame(Robot r) async {
   await r.waitUntil(() => r.container.read(nesStateProvider) == null);
 }
 
-Future<void> _useKeyboard(Robot r) => r.pressKey(LogicalKeyboardKey.shiftLeft);
+Future<void> _useKeyboard(Robot r) => r.pressKey(.shiftLeft);
 
 void main() {
   testWidgets('the in-game menu names the bound keys once a key is used', (
@@ -46,7 +45,7 @@ void main() {
   ) async {
     final r = await _startGame(tester);
 
-    await r.pressKey(LogicalKeyboardKey.escape);
+    await r.pressKey(.escape);
     r.menuScreen.expectMenuScreenFound();
 
     expect(find.text('Navigate'), findsOneWidget);

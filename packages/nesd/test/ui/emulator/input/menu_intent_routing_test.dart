@@ -11,7 +11,6 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 class _MockNesController extends Mock implements NesController;
@@ -59,14 +58,14 @@ void main() {
       toolFocusController: toolFocus,
       scrubController: _MockRewindScrubController(),
       screenshotController: _MockScreenshotController(),
-      actionStream: const Stream.empty(),
+      actionStream: const .empty(),
     )..emulatorActive = false;
 
     addTearDown(handler.dispose);
   });
 
   void press(InputAction action) => handler.handleAction(
-    InputActionEvent(action: action, value: 1, bindingType: BindingType.hold),
+    InputActionEvent(action: action, value: 1, bindingType: .hold),
   );
 
   CallbackAction<T> record<T extends Intent>() =>

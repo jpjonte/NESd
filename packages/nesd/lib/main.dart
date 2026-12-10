@@ -73,7 +73,7 @@ void main(List<String> arguments) async {
   final packageInfo = await PackageInfo.fromPlatform();
 
   if (!kIsWeb) {
-    attachLogFile(NesdLog.instance, applicationSupportPath);
+    attachLogFile(.instance, applicationSupportPath);
   }
 
   logAppStart(

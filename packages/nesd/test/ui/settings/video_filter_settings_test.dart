@@ -64,32 +64,23 @@ void main() {
       curvature: 0.03,
     );
 
-    expect(videoFilterUniforms(VideoFilter.crt, crt), [0.1, 0.2, 0.03]);
-    expect(videoFilterUniforms(VideoFilter.smooth, crt), isEmpty);
-    expect(videoFilterUniforms(VideoFilter.none, crt), isEmpty);
+    expect(videoFilterUniforms(.crt, crt), [0.1, 0.2, 0.03]);
+    expect(videoFilterUniforms(.smooth, crt), isEmpty);
+    expect(videoFilterUniforms(.none, crt), isEmpty);
   });
 
   test('normalizeVideoFilters enforces canonical order and drops '
       'duplicates and none', () {
-    expect(normalizeVideoFilters([VideoFilter.crt, VideoFilter.smooth]), [
+    expect(normalizeVideoFilters([.crt, .smooth]), [
       VideoFilter.smooth,
       VideoFilter.crt,
     ]);
-    expect(
-      normalizeVideoFilters([
-        VideoFilter.crt,
-        VideoFilter.crt,
-        VideoFilter.none,
-      ]),
-      [VideoFilter.crt],
-    );
+    expect(normalizeVideoFilters([.crt, .crt, .none]), [VideoFilter.crt]);
     expect(normalizeVideoFilters([]), isEmpty);
   });
 
   test('videoFilters survives a JSON round trip', () {
-    final settings = Settings(
-      videoFilters: const [VideoFilter.smooth, VideoFilter.crt],
-    );
+    final settings = Settings(videoFilters: const [.smooth, .crt]);
 
     final decoded = Settings.fromJson(settings.toJson());
 
@@ -106,12 +97,12 @@ void main() {
 
     // ignore: cascade_invocations
     controller
-      ..toggleVideoFilter(VideoFilter.crt, enabled: true)
-      ..toggleVideoFilter(VideoFilter.smooth, enabled: true);
+      ..toggleVideoFilter(.crt, enabled: true)
+      ..toggleVideoFilter(.smooth, enabled: true);
 
     expect(controller.videoFilters, [VideoFilter.smooth, VideoFilter.crt]);
 
-    controller.toggleVideoFilter(VideoFilter.smooth, enabled: false);
+    controller.toggleVideoFilter(.smooth, enabled: false);
 
     expect(controller.videoFilters, [VideoFilter.crt]);
   });

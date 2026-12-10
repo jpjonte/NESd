@@ -168,7 +168,7 @@ class APU(final Bus bus) {
     _dmcIrqAsserted = dmc.interrupt;
 
     if (dmc.interrupt) {
-      bus.triggerIrq(IrqSource.apuDmc);
+      bus.triggerIrq(.apuDmc);
     } else {
       bus.clearIrq(IrqSource.apuDmc);
     }
@@ -180,9 +180,9 @@ class APU(final Bus bus) {
     _frameCounter.region = region;
 
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _cpuFrequency = ntscCpuFrequency;
-      case Region.pal:
+      case .pal:
         _cpuFrequency = palCpuFrequency;
     }
   }
@@ -328,9 +328,9 @@ class APU(final Bus bus) {
       _dmcIrqAsserted = dmcInterrupt;
 
       if (dmcInterrupt) {
-        bus.triggerIrq(IrqSource.apuDmc);
+        bus.triggerIrq(.apuDmc);
       } else {
-        bus.clearIrq(IrqSource.apuDmc);
+        bus.clearIrq(.apuDmc);
       }
     }
 
@@ -345,7 +345,7 @@ class APU(final Bus bus) {
     triangle.status = value;
     noise.status = value;
     dmc.writeStatus(bus, value);
-    bus.clearIrq(IrqSource.apuDmc);
+    bus.clearIrq(.apuDmc);
     _dmcIrqAsserted = false;
   }
 
@@ -440,9 +440,9 @@ class APU(final Bus bus) {
 
   void _updateExpansionGain() {
     _expansionGain = switch (_expansion?.kind) {
-      ExpansionAudioKind.mmc5 => _mixer.mmc5,
-      ExpansionAudioKind.namco163 => _mixer.namco163,
-      ExpansionAudioKind.sunsoft5b => _mixer.sunsoft5b,
+      .mmc5 => _mixer.mmc5,
+      .namco163 => _mixer.namco163,
+      .sunsoft5b => _mixer.sunsoft5b,
       null => 1,
     };
   }

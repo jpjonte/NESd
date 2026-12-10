@@ -25,7 +25,7 @@ MMC5State buildState({
   ],
   int extendedAttributeOffset = 1023,
   int chrPageHigh = 2,
-  Mmc5AudioState audioState = const Mmc5AudioState.initial(),
+  Mmc5AudioState audioState = const .initial(),
 }) {
   return MMC5State(
     prgBankMode: 3,
@@ -34,10 +34,8 @@ MMC5State buildState({
     prgRegisters: const [0x80, 0x81, 0x82, 0x83, 0xff],
     chrBankMode: 3,
     chrRegisters: chrRegisters,
-    exram: Uint8List.fromList(List.generate(0x400, (i) => (i * 31) & 0xff)),
-    filledNametable: Uint8List.fromList(
-      List.generate(0x400, (i) => (i * 37) & 0xff),
-    ),
+    exram: .fromList(.generate(0x400, (i) => (i * 31) & 0xff)),
+    filledNametable: .fromList(.generate(0x400, (i) => (i * 37) & 0xff)),
     lastChrAddress: 0x5127,
     chrPageHigh: chrPageHigh,
     nametables: 0xe4,
@@ -57,7 +55,7 @@ MMC5State buildState({
     lastExtraChr: true,
     splitEnabled: true,
     splitActive: false,
-    splitSide: SplitSide.right,
+    splitSide: .right,
     splitTile: 16,
     splitTileAddress: 0x3f9,
     splitScroll: 0x77,

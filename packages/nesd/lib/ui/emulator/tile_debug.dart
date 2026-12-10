@@ -323,12 +323,12 @@ class const TileTooltip({
       decoration: BoxDecoration(
         color: Colors.black.withAlpha(200),
         border: Border.all(color: Colors.white),
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(.circular(8)),
       ),
       child: DefaultTextStyle(
         style: const TextStyle(fontFamily: 'Ubuntu Mono'),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             KeyValue('Address', address.toHex(width: 4, prefix: true)),
             KeyValue('Nametable', '$n'),
@@ -359,20 +359,20 @@ class TileDebugPainter({
 
   final _highlightFillPaint = Paint()
     ..color = Colors.black.withAlpha(50)
-    ..style = PaintingStyle.fill;
+    ..style = .fill;
   final _highlightBorderPaint = Paint()
     ..color = Colors.red
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 2;
 
   final _imagePaint = Paint();
   final _scrollStrokePaint = Paint()
     ..color = const Color(0xccff00ff)
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 2;
   final _scrollFillPaint = Paint()
     ..color = const Color(0x30ff00ff)
-    ..style = PaintingStyle.fill;
+    ..style = .fill;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -387,7 +387,7 @@ class TileDebugPainter({
       ..drawRect(Offset.zero & size, backgroundPaint)
       ..drawImageRect(
         image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        .fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
         _imagePaint,
       )

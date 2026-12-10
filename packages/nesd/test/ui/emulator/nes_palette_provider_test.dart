@@ -58,8 +58,7 @@ void main() {
       ],
     );
 
-    container.read(settingsControllerProvider.notifier).paletteId =
-        NesPaletteId.warm;
+    container.read(settingsControllerProvider.notifier).paletteId = .warm;
 
     final values = <Uint32List>[];
     final rebuilt = Completer<Uint32List>();

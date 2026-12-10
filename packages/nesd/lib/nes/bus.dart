@@ -36,7 +36,7 @@ class Bus(final Cartridge cartridge) {
 
   TurboSpeed turboSpeed = TurboSpeed.x1;
 
-  Region region = Region.ntsc;
+  Region region = .ntsc;
 
   late final Zapper _zapper = Zapper(bus: this);
 

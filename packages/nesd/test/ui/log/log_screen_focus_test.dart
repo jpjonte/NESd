@@ -23,9 +23,7 @@ Future<Robot> _openLog(WidgetTester tester) async {
 
 void main() {
   setUp(() {
-    NesdLog.install(
-      NesdLog(sinks: [LogBufferSink()], minimumLevel: LogLevel.debug),
-    );
+    NesdLog.install(NesdLog(sinks: [LogBufferSink()], minimumLevel: .debug));
   });
 
   tearDown(() => NesdLog.install(NesdLog()));

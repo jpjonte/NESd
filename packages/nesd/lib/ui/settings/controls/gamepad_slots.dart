@@ -39,7 +39,7 @@ class const GamepadSlotsSection({super.key}) extends ConsumerWidget {
                       title: Text('Gamepad ${assignment.slot + 1}'),
                       onTap: moveUp,
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: .spaceBetween,
                         children: [
                           Expanded(child: Text(assignment.key.name)),
                           IconButton(

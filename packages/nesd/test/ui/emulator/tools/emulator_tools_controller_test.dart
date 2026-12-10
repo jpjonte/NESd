@@ -31,9 +31,7 @@ void main() {
   });
 
   test('toggle opens a closed tool and writes through to the settings', () {
-    container
-        .read(emulatorToolsControllerProvider.notifier)
-        .toggle(EmulatorTool.debugger);
+    container.read(emulatorToolsControllerProvider.notifier).toggle(.debugger);
 
     expect(container.read(emulatorToolsControllerProvider), {
       EmulatorTool.debugger,
@@ -45,17 +43,17 @@ void main() {
 
   test('toggle closes an open tool', () {
     container.read(emulatorToolsControllerProvider.notifier)
-      ..toggle(EmulatorTool.debugger)
-      ..toggle(EmulatorTool.debugger);
+      ..toggle(.debugger)
+      ..toggle(.debugger);
 
     expect(container.read(emulatorToolsControllerProvider), isEmpty);
   });
 
   test('open and close are idempotent and independent per tool', () {
     final tools = container.read(emulatorToolsControllerProvider.notifier)
-      ..open(EmulatorTool.debugger)
-      ..open(EmulatorTool.debugger)
-      ..open(EmulatorTool.apuDebug);
+      ..open(.debugger)
+      ..open(.debugger)
+      ..open(.apuDebug);
 
     expect(container.read(emulatorToolsControllerProvider), {
       EmulatorTool.debugger,
@@ -63,19 +61,19 @@ void main() {
     });
 
     tools
-      ..close(EmulatorTool.debugger)
-      ..close(EmulatorTool.debugger);
+      ..close(.debugger)
+      ..close(.debugger);
 
     expect(container.read(emulatorToolsControllerProvider), {
       EmulatorTool.apuDebug,
     });
-    expect(tools.isOpen(EmulatorTool.apuDebug), isTrue);
-    expect(tools.isOpen(EmulatorTool.debugger), isFalse);
+    expect(tools.isOpen(.apuDebug), isTrue);
+    expect(tools.isOpen(.debugger), isFalse);
   });
 
   test('the state seeds from the persisted settings', () {
     container.read(settingsControllerProvider.notifier).openTools = {
-      EmulatorTool.tileViewer,
+      .tileViewer,
     };
 
     expect(container.read(emulatorToolsControllerProvider), {

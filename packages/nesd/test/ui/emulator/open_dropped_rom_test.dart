@@ -9,9 +9,7 @@ import 'package:nesd/exception/nesd_exception.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_importer.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
@@ -75,8 +73,8 @@ class _Harness._(
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
@@ -130,11 +128,7 @@ class _Harness._(
     controller.emulatorActive = true;
 
     final loaded = await controller.loadRom(
-      const FilesystemFile(
-        path: _romPath,
-        name: 'nestest.nes',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: _romPath, name: 'nestest.nes', type: .file),
     );
 
     expect(loaded, isTrue);
@@ -148,11 +142,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));

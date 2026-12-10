@@ -14,19 +14,16 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
 import 'package:nesd/nes/database/database.dart';
 import 'package:nesd/nes/isolate/local_nes_handle.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
-import 'package:nesd/ui/emulator/cartridge_info.dart';
 import 'package:nesd/ui/emulator/emulator_active.dart';
 import 'package:nesd/ui/emulator/nes_palette_provider.dart';
 import 'package:nesd/ui/emulator/remote_nes.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 import 'package:nesd/ui/emulator/rom_importer.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
-import 'package:nesd/ui/file_picker/file_picker_screen.dart';
 import 'package:nesd/ui/file_picker/file_system/archive_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/file_extensions.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
@@ -295,7 +292,7 @@ class NesController({
       } on Exception catch (e) {
         log.rom.error('Failed to load SRAM', error: e);
 
-        toaster.send(Toast.error('Failed to load SRAM: $e'));
+        toaster.send(.error('Failed to load SRAM: $e'));
       }
 
       if (hard) {
@@ -307,7 +304,7 @@ class NesController({
       if (data != null) {
         nes.loadSram(data);
 
-        toaster.send(Toast.info('SRAM save loaded'));
+        toaster.send(.info('SRAM save loaded'));
       }
     }
   }
@@ -338,7 +335,7 @@ class NesController({
           await romManager.save(nes.romInfo, sram);
 
           if (notify) {
-            toaster.send(Toast.info('SRAM saved'));
+            toaster.send(.info('SRAM saved'));
           }
         }
 
@@ -355,7 +352,7 @@ class NesController({
       } on Exception catch (e) {
         log.rom.error('Failed to save game data', error: e);
 
-        toaster.send(Toast.error('Failed to save game data: $e'));
+        toaster.send(.error('Failed to save game data: $e'));
       }
 
       if (settingsController.autoSave) {
@@ -374,7 +371,7 @@ class NesController({
     } on Exception catch (e) {
       log.rom.error('Failed to import picked ROM', error: e);
 
-      toaster.send(Toast.error('Failed to import ROM: $e'));
+      toaster.send(.error('Failed to import ROM: $e'));
 
       applyRunState();
 
@@ -404,7 +401,7 @@ class NesController({
     );
 
     if (dropped == null) {
-      toaster.send(Toast.warning('Unsupported file: ${files.first.name}'));
+      toaster.send(.warning('Unsupported file: ${files.first.name}'));
 
       return;
     }
@@ -418,7 +415,7 @@ class NesController({
     } on Exception catch (e) {
       log.rom.error('Failed to import dropped ROM', error: e);
 
-      toaster.send(Toast.error('Failed to import ROM: $e'));
+      toaster.send(.error('Failed to import ROM: $e'));
 
       applyRunState();
 
@@ -501,7 +498,7 @@ class NesController({
       FilePickerRoute(
         title: 'Select a ROM',
         initialDirectory: archive,
-        type: FilePickerType.file,
+        type: .file,
         allowedExtensions: romPickerExtensions,
         onSelect: (entry) async => started = await start(entry),
       ),
@@ -591,12 +588,12 @@ class NesController({
         isolate: isolate,
         romInfo: romInfo,
         hasZapper: databaseEntry?.hasZapper ?? false,
-        cartridgeInfo: CartridgeInfo.fromCartridge(cartridge),
+        cartridgeInfo: .fromCartridge(cartridge),
       );
 
       isolate.send(
         LoadRomCommand(
-          rom: NesBytes.fromList([rom]),
+          rom: .fromList([rom]),
           file: file,
           databaseEntry: databaseEntry,
           region: settingsController.region,
@@ -606,10 +603,8 @@ class NesController({
               : 1,
           cheats: cheats,
           breakpoints: breakpoints,
-          initialState: initialState == null
-              ? null
-              : NesBytes.fromList([initialState]),
-          sram: sram == null ? null : NesBytes.fromList([sram]),
+          initialState: initialState == null ? null : .fromList([initialState]),
+          sram: sram == null ? null : .fromList([sram]),
           suspended: suspended,
         ),
       );
@@ -621,7 +616,7 @@ class NesController({
           .timeout(romLoadTimeout);
 
       if (loaded case RomLoadFailedEvent(:final message)) {
-        toaster.send(Toast.error('Failed to load ROM: $message'));
+        toaster.send(.error('Failed to load ROM: $message'));
 
         remote.dispose();
         nesState.clear();
@@ -654,17 +649,17 @@ class NesController({
           null => 'Failed to load save state: $initialStateError',
         };
 
-        toaster.send(Toast.error(message));
+        toaster.send(.error(message));
       }
 
       final stateApplied = initialState != null && initialStateError == null;
 
       if (sram != null && !stateApplied) {
-        toaster.send(Toast.info('SRAM save loaded'));
+        toaster.send(.info('SRAM save loaded'));
       }
 
       if (stateApplied && stateBytes == null) {
-        toaster.send(Toast.info('Loaded latest save state'));
+        toaster.send(.info('Loaded latest save state'));
       }
 
       setAutoSave(
@@ -688,7 +683,7 @@ class NesController({
 
       await _teardownIsolate();
 
-      toaster.send(Toast.error('Emulator did not respond and was restarted'));
+      toaster.send(.error('Emulator did not respond and was restarted'));
 
       remote?.dispose();
       nesState.clear();
@@ -733,12 +728,12 @@ class NesController({
   void _reportLoadFailure(FilesystemFile file, Exception e) {
     log.rom.error('Failed to load ROM', context: {'path': file.path}, error: e);
 
-    toaster.send(Toast.error('Failed to load ROM: $e'));
+    toaster.send(.error('Failed to load ROM: $e'));
   }
 
   Future<NesIsolateHandle> _ensureIsolate() {
     if (_isolate case final isolate?) {
-      return Future.value(isolate);
+      return .value(isolate);
     }
 
     return _isolateFuture ??= _spawnIsolate();
@@ -773,7 +768,7 @@ class NesController({
       case ErrorEvent(:final message):
         log.emulator.error(message);
 
-        toaster.send(Toast.error(message));
+        toaster.send(.error(message));
       case LogEvent(:final record):
         NesdLog.instance.ingest(record);
       case BreakpointsEvent(:final romHash, :final breakpoints):
@@ -788,7 +783,7 @@ class NesController({
       final data = await nes.requestSaveState();
 
       if (data == null) {
-        toaster.send(Toast.error('Failed to save state'));
+        toaster.send(.error('Failed to save state'));
 
         return;
       }
@@ -798,12 +793,12 @@ class NesController({
       } on Exception catch (e) {
         log.emulator.error('Failed to save state', error: e);
 
-        toaster.send(Toast.error('Failed to save state: $e'));
+        toaster.send(.error('Failed to save state: $e'));
 
         return;
       }
 
-      toaster.send(Toast.info('Saved state to slot $slot'));
+      toaster.send(.info('Saved state to slot $slot'));
     }
   }
 
@@ -816,17 +811,17 @@ class NesController({
       } on Exception catch (e) {
         log.emulator.error('Failed to load state', error: e);
 
-        toaster.send(Toast.error('Failed to load state: $e'));
+        toaster.send(.error('Failed to load state: $e'));
 
         return;
       }
 
       if (saveState == null) {
-        toaster.send(Toast.warning('No save state found in slot $slot'));
+        toaster.send(.warning('No save state found in slot $slot'));
       } else {
         nes.loadState(saveState);
 
-        toaster.send(Toast.info('State loaded from slot $slot'));
+        toaster.send(.info('State loaded from slot $slot'));
       }
     }
   }
@@ -834,14 +829,14 @@ class NesController({
   void undoLoadState() {
     if (nes case final nes?) {
       if (!nes.canUndoLoadState) {
-        toaster.send(Toast.warning('Nothing to undo'));
+        toaster.send(.warning('Nothing to undo'));
 
         return;
       }
 
       nes.undoLoadState();
 
-      toaster.send(Toast.info('Load state undone'));
+      toaster.send(.info('Load state undone'));
     }
   }
 
@@ -857,7 +852,7 @@ class NesController({
     _autoSaveTimer = null;
 
     if (enabled && interval != null && !_scrubOpen) {
-      _autoSaveTimer = Timer.periodic(
+      _autoSaveTimer = .periodic(
         Duration(minutes: interval),
         (_) => unawaited(_autoSave()),
       );
@@ -968,7 +963,7 @@ class NesController({
       final data = await nes.requestSaveState();
 
       if (data == null) {
-        toaster.send(Toast.error('Failed to save state'));
+        toaster.send(.error('Failed to save state'));
 
         return;
       }
@@ -978,13 +973,13 @@ class NesController({
       } on Exception catch (e) {
         log.emulator.error('Auto-save failed', error: e);
 
-        toaster.send(Toast.error('Auto-save failed: $e'));
+        toaster.send(.error('Auto-save failed: $e'));
 
         return;
       }
 
       if (notify) {
-        toaster.send(Toast.info('Saved state to slot $autoSaveSlot'));
+        toaster.send(.info('Saved state to slot $autoSaveSlot'));
       }
     }
   }

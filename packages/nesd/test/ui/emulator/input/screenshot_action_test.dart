@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart' hide reset;
 import 'package:nesd/ui/emulator/input/action/all_actions.dart';
@@ -11,7 +10,6 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/input_combination.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
@@ -43,7 +41,7 @@ void main() {
     final binding = defaultBindings.firstWhere((b) => b.action == screenshot);
 
     expect(binding, defaultScreenshotBinding);
-    expect(binding.input, InputCombination.keyboard({LogicalKeyboardKey.f12}));
+    expect(binding.input, InputCombination.keyboard({.f12}));
   });
 
   test('pressing it in game takes a screenshot', () {
@@ -70,7 +68,7 @@ void main() {
       const InputActionEvent(
         action: screenshot,
         value: 1.0,
-        bindingType: BindingType.hold,
+        bindingType: .hold,
       ),
     );
 
@@ -80,7 +78,7 @@ void main() {
       const InputActionEvent(
         action: screenshot,
         value: 0.0,
-        bindingType: BindingType.hold,
+        bindingType: .hold,
       ),
     );
 

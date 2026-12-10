@@ -176,9 +176,7 @@ void main() {
       'OS theme', (tester) async {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-    final r = await start(tester, [
-      'display',
-    ], platformBrightness: Brightness.light);
+    final r = await start(tester, ['display'], platformBrightness: .light);
 
     final titleText = tester.widget<Text>(find.text('Smoothing'));
 

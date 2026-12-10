@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/action/all_actions.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
@@ -15,13 +14,7 @@ void main() {
       (b) => b.action == rewindTimeline,
     );
 
-    expect(
-      binding.input,
-      InputCombination.keyboard({
-        LogicalKeyboardKey.shift,
-        LogicalKeyboardKey.backspace,
-      }),
-    );
+    expect(binding.input, InputCombination.keyboard({.shift, .backspace}));
   });
 
   test('does not collide with the plain rewind binding', () {

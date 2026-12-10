@@ -26,7 +26,7 @@ void main() {
 
   test('setting the category keeps the expanded groups', () {
     notifier().toggleGroup('controls.bindings.menu');
-    notifier().category = SettingsCategory.video;
+    notifier().category = .video;
 
     expect(state().category, SettingsCategory.video);
     expect(state().expandedGroups, {'controls.bindings.menu'});
@@ -39,7 +39,7 @@ void main() {
   });
 
   test('step wraps around in both directions', () {
-    notifier().category = SettingsCategory.advanced;
+    notifier().category = .advanced;
     notifier().step(1);
 
     expect(state().category, SettingsCategory.general);
@@ -65,7 +65,7 @@ void main() {
 
   test('the query survives category changes and group toggles', () {
     notifier().query = 'start';
-    notifier().category = SettingsCategory.video;
+    notifier().category = .video;
     notifier().toggleGroup('controls.bindings.menu');
     notifier().step(1);
 
@@ -102,13 +102,13 @@ void main() {
   test('states with equal fields are equal', () {
     expect(
       const SettingsNavigationState(
-        category: SettingsCategory.audio,
+        category: .audio,
         expandedGroups: {'a'},
         query: 'q',
       ),
       equals(
         const SettingsNavigationState(
-          category: SettingsCategory.audio,
+          category: .audio,
           expandedGroups: {'a'},
           query: 'q',
         ),

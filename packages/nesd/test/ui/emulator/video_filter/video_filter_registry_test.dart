@@ -44,16 +44,14 @@ void main() {
 
     expect(container.read(videoFilterActiveProvider), isTrue);
 
-    container
-        .read(videoFilterRegistryProvider.notifier)
-        .ensureLoaded(VideoFilter.crt);
+    container.read(videoFilterRegistryProvider.notifier).ensureLoaded(.crt);
 
     await pumpEventQueue();
 
     final state = container.read(videoFilterRegistryProvider);
 
-    expect(state.hasFailed(VideoFilter.crt), isTrue);
-    expect(state.ready(VideoFilter.crt), isFalse);
+    expect(state.hasFailed(.crt), isTrue);
+    expect(state.ready(.crt), isFalse);
     expect(container.read(videoFilterActiveProvider), isFalse);
   });
 
@@ -67,9 +65,7 @@ void main() {
         loader: (asset) => completer.future,
       );
 
-      container
-          .read(videoFilterRegistryProvider.notifier)
-          .ensureLoaded(VideoFilter.crt);
+      container.read(videoFilterRegistryProvider.notifier).ensureLoaded(.crt);
 
       container.dispose();
 
@@ -91,14 +87,11 @@ void main() {
         settingsJson: '{"videoFilters":["crt"]}',
       );
 
-      container
-          .read(videoFilterRegistryProvider.notifier)
-          .ensureLoaded(VideoFilter.crt);
+      container.read(videoFilterRegistryProvider.notifier).ensureLoaded(.crt);
 
       for (
         var i = 0;
-        i < 100 &&
-            !container.read(videoFilterRegistryProvider).ready(VideoFilter.crt);
+        i < 100 && !container.read(videoFilterRegistryProvider).ready(.crt);
         i++
       ) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -106,7 +99,7 @@ void main() {
 
       final state = container.read(videoFilterRegistryProvider);
 
-      expect(state.ready(VideoFilter.crt), isTrue);
+      expect(state.ready(.crt), isTrue);
       expect(state.shaders[VideoFilter.crt], isA<ui.FragmentShader>());
       expect(container.read(videoFilterActiveProvider), isTrue);
     });
@@ -126,15 +119,15 @@ void main() {
     )..listen(videoFilterActiveProvider, (_, _) {});
 
     container.read(videoFilterRegistryProvider.notifier)
-      ..ensureLoaded(VideoFilter.smooth)
-      ..ensureLoaded(VideoFilter.crt);
+      ..ensureLoaded(.smooth)
+      ..ensureLoaded(.crt);
 
     await pumpEventQueue();
 
     final state = container.read(videoFilterRegistryProvider);
 
-    expect(state.hasFailed(VideoFilter.crt), isTrue);
-    expect(state.hasFailed(VideoFilter.smooth), isFalse);
+    expect(state.hasFailed(.crt), isTrue);
+    expect(state.hasFailed(.smooth), isFalse);
     expect(container.read(videoFilterActiveProvider), isTrue);
   });
 }

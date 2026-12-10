@@ -11,7 +11,7 @@ class const NINA003006State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => NINA003006State._version0(reader, id),
+      0 => ._version0(reader, id),
       _ => throw InvalidSerializationVersion('NINA-003-006', version),
     };
   }

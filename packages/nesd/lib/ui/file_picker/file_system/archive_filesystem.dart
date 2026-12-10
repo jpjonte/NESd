@@ -20,7 +20,7 @@ FilesystemFile? archiveParent(String path) {
     return FilesystemFile(
       path: split.archivePath,
       name: p.basename(split.archivePath),
-      type: FilesystemFileType.file,
+      type: .file,
     );
   }
 
@@ -29,7 +29,7 @@ FilesystemFile? archiveParent(String path) {
   return FilesystemFile(
     path: '${split.archivePath}$archiveSeparator$parentPath',
     name: parentPath.substring(parentPath.lastIndexOf(entryPathSeparator) + 1),
-    type: FilesystemFileType.directory,
+    type: .directory,
   );
 }
 
@@ -116,9 +116,7 @@ abstract class ArchiveFilesystem({required final String path})
         FilesystemFile(
           path: '${this.path}$archiveSeparator$prefix$name',
           name: name,
-          type: isDirectory
-              ? FilesystemFileType.directory
-              : FilesystemFileType.file,
+          type: isDirectory ? .directory : .file,
         ),
     ];
   }
@@ -143,11 +141,7 @@ abstract class ArchiveFilesystem({required final String path})
   Future<FilesystemFile?> parent(String path) async {
     final parentPath = p.dirname(path);
 
-    return FilesystemFile(
-      path: parentPath,
-      name: parentPath,
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: parentPath, name: parentPath, type: .directory);
   }
 
   @override

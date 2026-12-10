@@ -41,7 +41,7 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
           title,
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

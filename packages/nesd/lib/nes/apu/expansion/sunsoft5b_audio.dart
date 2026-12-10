@@ -33,14 +33,14 @@ class Sunsoft5BAudio implements ExpansionAudio {
 
   int _prescaler = 0;
 
-  final List<int> _debugOutputs = List.filled(3, 0);
+  final List<int> _debugOutputs = .filled(3, 0);
 
   Sunsoft5BAudioState get state => Sunsoft5BAudioState(
-    registers: Uint8List.fromList(registers),
+    registers: .fromList(registers),
     address: address,
     writesDisabled: writesDisabled,
-    toneCounters: List.of(_toneCounters),
-    toneOutputs: List.of(_toneOutputs),
+    toneCounters: .of(_toneCounters),
+    toneOutputs: .of(_toneOutputs),
     noiseCounter: _noiseCounter,
     noiseHalf: _noiseHalf,
     noiseShift: noiseShift,

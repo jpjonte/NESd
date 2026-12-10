@@ -92,7 +92,7 @@ void main() {
       nes.bus.ppuWrite(0x3f27, 0x15);
       nes.bus.ppuWrite(0x3fa7, 0x2a);
 
-      nes.ppu.systemPalette = expandRgbToPalette(List.filled(64, 0xff00ff));
+      nes.ppu.systemPalette = expandRgbToPalette(.filled(64, 0xff00ff));
 
       expect(nes.ppu.paletteLut[0x27], vtPalette[0x15 | (0x2a << 6)]);
     });

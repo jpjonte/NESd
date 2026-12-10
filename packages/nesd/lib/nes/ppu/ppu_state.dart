@@ -63,14 +63,14 @@ class PPUState({
 
     return switch (version) {
       0 => PPUState.version0(reader),
-      1 => PPUState.version1(reader),
-      2 => PPUState.version2(reader),
-      3 => PPUState.version3(reader),
-      4 => PPUState.version4(reader),
-      5 => PPUState.version5(reader),
-      6 => PPUState.version6(reader),
-      7 => PPUState._version7(reader, hasOamCorruptionSeed: false),
-      8 => PPUState._version7(reader, hasOamCorruptionSeed: true),
+      1 => .version1(reader),
+      2 => .version2(reader),
+      3 => .version3(reader),
+      4 => .version4(reader),
+      5 => .version5(reader),
+      6 => .version6(reader),
+      7 => ._version7(reader, hasOamCorruptionSeed: false),
+      8 => ._version7(reader, hasOamCorruptionSeed: true),
       _ => throw InvalidSerializationVersion('PPUState', version),
     };
   }
@@ -92,7 +92,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: 0,
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint8),
@@ -133,7 +133,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint8),
@@ -174,7 +174,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -203,8 +203,7 @@ class PPUState({
 
   factory version4(PayloadReader reader) => PPUState._widened(
     reader,
-    readFrame: (reader) =>
-        reader.get(uint8) == 1 ? FrameBuffer.deserialize(reader) : null,
+    readFrame: (reader) => reader.get(uint8) == 1 ? .deserialize(reader) : null,
   );
 
   factory _widened(
@@ -270,9 +269,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -314,9 +311,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -362,9 +357,7 @@ class PPUState({
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),

@@ -22,7 +22,7 @@ class const AddressDialog({
         controller: controller,
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'^[0-9a-fA-F]*')),
-          TextInputFormatter.withFunction(
+          .withFunction(
             (_, newValue) =>
                 newValue.copyWith(text: newValue.text.toUpperCase()),
           ),

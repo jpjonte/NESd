@@ -196,9 +196,9 @@ void main() {
     addTearDown(subscription.cancel);
 
     Future<void> pressDown() async {
-      await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyDownEvent(.arrowDown);
       await r.pumpFrames(const Duration(milliseconds: 50));
-      await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowDown);
+      await tester.sendKeyUpEvent(.arrowDown);
       await r.pumpFrames(const Duration(milliseconds: 50));
     }
 
@@ -278,7 +278,7 @@ void main() {
 
     await tester.sendKeyDownEvent(LogicalKeyboardKey.escape);
     await r.pumpFrames(const Duration(milliseconds: 500));
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyUpEvent(.escape);
     await r.pumpFrames(const Duration(milliseconds: 50));
 
     expect(find.byType(MainScreen), findsNothing);

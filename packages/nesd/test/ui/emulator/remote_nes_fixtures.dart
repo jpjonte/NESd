@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
@@ -31,27 +30,23 @@ class RecordingNesIsolateHandle implements NesIsolateHandle {
 }
 
 RomInfo testRomInfo() => const RomInfo(
-  file: FilesystemFile(
-    path: 'test.nes',
-    name: 'test.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: 'test.nes', name: 'test.nes', type: .file),
 );
 
 CartridgeInfo testCartridgeInfo() => const CartridgeInfo(
   filename: 'test.nes',
-  romFormat: RomFormat.iNes,
+  romFormat: .iNes,
   prgRomSize: 0,
   chrRomSize: 0,
-  nametableLayout: NametableLayout.horizontal,
+  nametableLayout: .horizontal,
   alternativeNametableLayout: false,
   hasBattery: false,
   hasTrainer: false,
-  consoleType: ConsoleType.nes,
+  consoleType: .nes,
   mapperName: 'NROM',
   mapperId: 0,
   subMapperId: 0,
   prgRamSize: 0,
   prgSaveRamSize: 0,
-  tvSystem: TvSystem.ntsc,
+  tvSystem: .ntsc,
 );

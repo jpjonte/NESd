@@ -146,6 +146,6 @@ Future<ArchiveFilesystem> _openImplicitZip() {
 
   return ArchiveFilesystem.open(
     path: _zip,
-    data: Uint8List.fromList(ZipEncoder().encode(archive)),
+    data: .fromList(ZipEncoder().encode(archive)),
   );
 }

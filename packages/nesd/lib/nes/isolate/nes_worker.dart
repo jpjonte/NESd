@@ -46,7 +46,7 @@ class const _FixedDatabase(final NesDatabaseEntry? entry)
   NesDatabaseEntry? find(RomInfo info) => entry;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 typedef _WorkerStatus = ({
@@ -406,7 +406,7 @@ class NesWorker({
     }
 
     try {
-      nes.state = NESState.fromBytes(state.materialize().asUint8List());
+      nes.state = .fromBytes(state.materialize().asUint8List());
 
       return null;
     } on Object catch (e, s) {
@@ -623,7 +623,7 @@ class NesWorker({
     }
 
     final oversized =
-        audioStatsInterval > Duration.zero &&
+        audioStatsInterval > .zero &&
         _audioStatsTimer.elapsedMicroseconds >
             2 * audioStatsInterval.inMicroseconds;
 
@@ -718,7 +718,7 @@ class NesWorker({
     send(
       SaveStateResponse(
         requestId: requestId,
-        state: data == null ? null : NesBytes.fromList([data]),
+        state: data == null ? null : .fromList([data]),
       ),
     );
   }
@@ -770,7 +770,7 @@ class NesWorker({
     final current = nes.state?.serialize();
 
     try {
-      nes.state = NESState.fromBytes(snapshot);
+      nes.state = .fromBytes(snapshot);
 
       _undoLoadState = current;
 
@@ -809,7 +809,7 @@ class NesWorker({
     send(
       SramResponse(
         requestId: requestId,
-        sram: data == null ? null : NesBytes.fromList([data]),
+        sram: data == null ? null : .fromList([data]),
       ),
     );
   }
@@ -867,7 +867,7 @@ class NesWorker({
         thumbnailSequences: [
           for (final thumbnail in timeline.thumbnails) thumbnail.sequence,
         ],
-        thumbnails: NesBytes.fromList([_packThumbnails(timeline)]),
+        thumbnails: .fromList([_packThumbnails(timeline)]),
         thumbnailWidth: timeline.thumbnailWidth,
         thumbnailHeight: timeline.thumbnailHeight,
       ),
@@ -885,7 +885,7 @@ class NesWorker({
         captureInterval: 1,
         frameRate: 60,
         thumbnailSequences: const [],
-        thumbnails: NesBytes.fromList([Uint8List(0)]),
+        thumbnails: .fromList([Uint8List(0)]),
         thumbnailWidth: 0,
         thumbnailHeight: 0,
       );
@@ -927,7 +927,7 @@ class NesWorker({
     send(
       ThumbnailResponse(
         requestId: requestId,
-        pixels: NesBytes.fromList([pixels]),
+        pixels: .fromList([pixels]),
         width: frameBuffer.width,
         height: frameBuffer.height,
       ),
@@ -960,7 +960,7 @@ class NesWorker({
     send(
       RepaintFrameResponse(
         requestId: requestId,
-        pixels: NesBytes.fromList([pixels]),
+        pixels: .fromList([pixels]),
         width: ppu.frameBuffer.width,
         height: ppu.frameBuffer.height,
       ),
@@ -983,7 +983,7 @@ class NesWorker({
     send(
       TileDebugResponse(
         requestId: requestId,
-        ppuMemory: NesBytes.fromList([memory]),
+        ppuMemory: .fromList([memory]),
         ppuCtrl: nes.ppu.PPUCTRL,
         v: nes.ppu.v,
         t: nes.ppu.t,
@@ -1033,9 +1033,8 @@ class NesWorker({
         nes: nes,
         eventBus: eventBus,
         disassembler: _disassembler!,
-        onState: (state, memory) => send(
-          DebuggerEvent(state: state, cpuMemory: NesBytes.fromList([memory])),
-        ),
+        onState: (state, memory) =>
+            send(DebuggerEvent(state: state, cpuMemory: .fromList([memory]))),
         onBreakpoints: (hash, breakpoints) =>
             send(BreakpointsEvent(romHash: hash, breakpoints: breakpoints)),
         initialBreakpoints: nes.breakpoints,
@@ -1100,11 +1099,11 @@ class NesWorker({
     final filename = cartridge.romInfo.file.name.toUpperCase();
 
     if (filename.containsAny(['(U)', '(USA)', '(J)', '(JU)', '(NTSC)'])) {
-      return Region.ntsc;
+      return .ntsc;
     }
 
     if (filename.containsAny(['(E)', '(EUR)', '(EUROPE)', '(PAL)'])) {
-      return Region.pal;
+      return .pal;
     }
 
     return null;

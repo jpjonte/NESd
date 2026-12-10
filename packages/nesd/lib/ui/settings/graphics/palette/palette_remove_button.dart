@@ -53,7 +53,7 @@ class const PaletteRemoveButton({super.key}) extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not remove $name'));
+      toaster.send(.error('Could not remove $name'));
     }
   }
 }

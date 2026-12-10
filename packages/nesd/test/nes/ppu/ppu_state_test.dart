@@ -11,7 +11,7 @@ import '../../test_roms/rom_robot.dart';
 
 FrameBuffer buildFrameBuffer() {
   return FrameBuffer(width: 4, height: 4)
-    ..setPixels(Uint8List.fromList(List.generate(64, (i) => (i * 7) & 0xff)));
+    ..setPixels(.fromList(List.generate(64, (i) => (i * 7) & 0xff)));
 }
 
 /// Adversarial fixture: every widened field holds a value the old uint8
@@ -39,12 +39,10 @@ PPUState buildState({
     t: 0x2def,
     x: 5,
     w: 1,
-    ram: Uint8List.fromList(List.generate(0x800, (i) => (i * 13) & 0xff)),
-    oam: Uint8List.fromList(List.generate(0x100, (i) => (i * 17) & 0xff)),
-    secondaryOam: Uint8List.fromList(
-      List.generate(0x20, (i) => (i * 19) & 0xff),
-    ),
-    palette: Uint8List.fromList(List.generate(0x20, (i) => (i * 23) & 0x3f)),
+    ram: .fromList(.generate(0x800, (i) => (i * 13) & 0xff)),
+    oam: .fromList(.generate(0x100, (i) => (i * 17) & 0xff)),
+    secondaryOam: .fromList(.generate(0x20, (i) => (i * 19) & 0xff)),
+    palette: .fromList(.generate(0x20, (i) => (i * 23) & 0x3f)),
     frameBuffer: buildFrameBuffer(),
     consoleCycles: 987654321,
     cycles: 123456789,
@@ -66,7 +64,7 @@ PPUState buildState({
       SpriteOutputState(patternLow: 1, patternHigh: 2, attribute: 3, x: 4),
       SpriteOutputState(patternLow: 5, patternHigh: 6, attribute: 7, x: 8),
     ],
-    bgWindow: Uint8List.fromList(List.generate(16, (i) => 0x60 | i)),
+    bgWindow: .fromList(.generate(16, (i) => 0x60 | i)),
     patternTableLow2Latch: 0xf0,
     patternTableHigh2Latch: 0x0f,
     oam2Address: oam2Address,
@@ -91,12 +89,10 @@ PPUState buildLegacyState({int consoleCycles = 987654321}) {
     t: 0x2def,
     x: 5,
     w: 1,
-    ram: Uint8List.fromList(List.generate(0x800, (i) => (i * 13) & 0xff)),
-    oam: Uint8List.fromList(List.generate(0x100, (i) => (i * 17) & 0xff)),
-    secondaryOam: Uint8List.fromList(
-      List.generate(0x20, (i) => (i * 19) & 0xff),
-    ),
-    palette: Uint8List.fromList(List.generate(0x20, (i) => (i * 23) & 0x3f)),
+    ram: .fromList(.generate(0x800, (i) => (i * 13) & 0xff)),
+    oam: .fromList(.generate(0x100, (i) => (i * 17) & 0xff)),
+    secondaryOam: .fromList(.generate(0x20, (i) => (i * 19) & 0xff)),
+    palette: .fromList(.generate(0x20, (i) => (i * 23) & 0x3f)),
     frameBuffer: buildFrameBuffer(),
     consoleCycles: consoleCycles,
     cycles: 123456789,

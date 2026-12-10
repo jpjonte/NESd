@@ -59,7 +59,7 @@ class const MenuScreen({super.key}) extends ConsumerWidget {
           'NESd',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

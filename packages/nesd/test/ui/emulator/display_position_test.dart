@@ -102,7 +102,7 @@ void main() {
     }
 
     test('maps the display origin to the top left of the visible area', () {
-      final position = map(Offset.zero);
+      final position = map(.zero);
 
       expect(position, isNotNull);
       expect(position!.dx, closeTo(4, 0.001));

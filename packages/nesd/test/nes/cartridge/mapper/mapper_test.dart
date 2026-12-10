@@ -37,7 +37,7 @@ class const _FixedSaveRamDatabase(final int prgSaveRamSize)
   );
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 Cartridge _buildCartridge(NesDatabase database) {
@@ -45,7 +45,7 @@ Cartridge _buildCartridge(NesDatabase database) {
     const FilesystemFile(
       path: 'mapper-test.nes',
       name: 'mapper-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _batteryRom(),
   )..databaseEntry = null;

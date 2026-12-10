@@ -64,7 +64,7 @@ void main() {
   });
 
   test('the bindings section lists every bindable action once, in order', () {
-    final bindings = sectionsOf(SettingsCategory.controls)
+    final bindings = sectionsOf(.controls)
         .singleWhere((s) => s.id == 'controls.bindings');
 
     final titles = [
@@ -82,7 +82,7 @@ void main() {
   });
 
   test('the palette section orders import before remove', () {
-    final palette = sectionsOf(SettingsCategory.video)
+    final palette = sectionsOf(.video)
         .singleWhere((s) => s.id == 'video.palette');
 
     final titles = [
@@ -116,29 +116,23 @@ void main() {
       AutoSaveSwitch.subtitle,
     );
     expect(
-      entry(SettingsCategory.general, 'Auto Save Interval').subtitle,
+      entry(.general, 'Auto Save Interval').subtitle,
       AutoSaveInterval.subtitle,
     );
 
     if (Features.rewind) {
-      expect(
-        entry(SettingsCategory.general, 'Enable Rewind').subtitle,
-        RewindSwitch.subtitle,
-      );
+      expect(entry(.general, 'Enable Rewind').subtitle, RewindSwitch.subtitle);
     }
 
     expect(
-      entry(SettingsCategory.audio, 'Low Pass Filter').subtitle,
+      entry(.audio, 'Low Pass Filter').subtitle,
       LowPassFilterSwitch.subtitle,
     );
     expect(
-      entry(SettingsCategory.audio, 'Swap Duty Cycles').subtitle,
+      entry(.audio, 'Swap Duty Cycles').subtitle,
       SwapDutyCyclesSwitch.subtitle,
     );
-    expect(
-      entry(SettingsCategory.advanced, 'Log level').subtitle,
-      LogLevelDropdown.subtitle,
-    );
+    expect(entry(.advanced, 'Log level').subtitle, LogLevelDropdown.subtitle);
   });
 
   test('the entry index lists every entry once with unique ids', () {

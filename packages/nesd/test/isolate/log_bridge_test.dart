@@ -12,7 +12,7 @@ void main() {
       lz4LibraryPath: rewindCodecLibraryPath,
       audioLibraryPath: NesdAudio.libraryPath,
       disableAudio: true,
-      logLevel: LogLevel.debug,
+      logLevel: .debug,
     );
 
     addTearDown(isolate.dispose);

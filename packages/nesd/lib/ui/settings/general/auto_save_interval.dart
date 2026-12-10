@@ -95,12 +95,12 @@ class const AutoSaveInterval({super.key}) extends HookConsumerWidget {
                 style: TextStyle(
                   color: focused.value ? colorScheme.onPrimary : null,
                 ),
-                textAlign: TextAlign.end,
-                keyboardType: TextInputType.number,
+                textAlign: .end,
+                keyboardType: .number,
                 controller: textEditingController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'^\d+$')),
-                  TextInputFormatter.withFunction((oldValue, newValue) {
+                  .withFunction((oldValue, newValue) {
                     if (newValue.text.isEmpty) {
                       return oldValue;
                     }

@@ -5,7 +5,7 @@ part 'filesystem_file.g.dart';
 enum FilesystemFileType { file, directory }
 
 DateTime? _modifiedFromJson(Object? json) =>
-    json is num ? DateTime.fromMillisecondsSinceEpoch(json.toInt()) : null;
+    json is num ? .fromMillisecondsSinceEpoch(json.toInt()) : null;
 
 @JsonSerializable()
 @immutable

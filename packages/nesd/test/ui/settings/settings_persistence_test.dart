@@ -40,7 +40,7 @@ void main() {
     logged = [];
 
     NesdLog.install(
-      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: LogLevel.debug),
+      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: .debug),
     );
 
     addTearDown(() async {

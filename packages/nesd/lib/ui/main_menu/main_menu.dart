@@ -15,7 +15,6 @@ import 'package:nesd/ui/common/paginated_grid_controller.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_link/rom_link_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
-import 'package:nesd/ui/file_picker/file_picker_screen.dart';
 import 'package:nesd/ui/file_picker/file_system/file_extensions.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
@@ -84,7 +83,7 @@ class const MainMenu({super.key}) extends HookConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   Flexible(
                     child: RecentRomList(
@@ -93,8 +92,8 @@ class const MainMenu({super.key}) extends HookConsumerWidget {
                     ),
                   ),
                   OverflowBar(
-                    alignment: MainAxisAlignment.center,
-                    overflowAlignment: OverflowBarAlignment.center,
+                    alignment: .center,
+                    overflowAlignment: .center,
                     spacing: 16,
                     overflowSpacing: 16,
                     children: [
@@ -120,11 +119,7 @@ class const MainMenu({super.key}) extends HookConsumerWidget {
         ref
             .read(nesControllerProvider)
             .startRom(
-              FilesystemFile(
-                path: path,
-                name: p.basename(path),
-                type: FilesystemFileType.file,
-              ),
+              FilesystemFile(path: path, name: p.basename(path), type: .file),
             ),
       InitialRomLink(:final page) =>
         ref.read(romLinkControllerProvider.notifier).open(page),
@@ -165,7 +160,7 @@ class const OpenRomButton({super.key}) extends ConsumerWidget {
           FilePickerRoute(
             title: 'Select a ROM',
             initialDirectory: directory,
-            type: FilePickerType.file,
+            type: .file,
             allowedExtensions: romPickerExtensions,
             onChangeDirectory: (directory) =>
                 settingsController.lastRomPath = directory,

@@ -68,10 +68,10 @@ class const LogChannelFilter({
                 Expanded(
                   child: Text(
                     _label,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                     style: DefaultTextStyle.of(context).style.copyWith(
                       color: color,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                 ),
@@ -126,7 +126,7 @@ class const _ChannelRow({
             margin: const EdgeInsets.only(right: 8),
             decoration: BoxDecoration(
               color: logChannelColor(channel),
-              shape: BoxShape.circle,
+              shape: .circle,
             ),
           ),
           SizedBox(width: 110, child: Text(channel.title)),

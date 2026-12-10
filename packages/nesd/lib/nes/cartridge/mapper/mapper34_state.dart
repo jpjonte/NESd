@@ -12,7 +12,7 @@ class const Mapper34State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mapper34State._version0(reader, id),
+      0 => ._version0(reader, id),
       _ => throw InvalidSerializationVersion('Mapper34', version),
     };
   }

@@ -89,11 +89,11 @@ class const SettingsGroup({
 
 List<SettingsSection> sectionsOf(SettingsCategory category) =>
     switch (category) {
-      SettingsCategory.general => _general,
-      SettingsCategory.video => _video,
-      SettingsCategory.audio => _audio,
-      SettingsCategory.controls => _controls,
-      SettingsCategory.advanced => _advanced,
+      .general => _general,
+      .video => _video,
+      .audio => _audio,
+      .controls => _controls,
+      .advanced => _advanced,
     };
 
 String settingsEntryId(String parentId, SettingsEntry entry) =>
@@ -121,7 +121,7 @@ class const SettingsEntryLocation({
   ].join(' ');
 }
 
-final List<SettingsEntryLocation> settingsEntryLocations = List.unmodifiable([
+final List<SettingsEntryLocation> settingsEntryLocations = .unmodifiable([
   for (final category in SettingsCategory.values)
     for (final section in sectionsOf(category))
       for (final item in section.items)

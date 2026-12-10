@@ -9,7 +9,7 @@ class const SinglePrgBankState({required super.id, required final int prgBank})
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => SinglePrgBankState._version0(reader, id),
+      0 => ._version0(reader, id),
       _ => throw InvalidSerializationVersion('SinglePrgBankState', version),
     };
   }

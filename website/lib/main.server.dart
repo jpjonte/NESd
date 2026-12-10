@@ -13,5 +13,5 @@ void main() {
     workingDirectory: Directory.current.path,
   );
 
-  runApp(App(content: SiteContent.load(inputs)));
+  runApp(App(content: .load(inputs)));
 }

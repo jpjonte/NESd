@@ -11,7 +11,7 @@ class const Mapper185State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mapper185State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Mapper185', version),
     };
   }

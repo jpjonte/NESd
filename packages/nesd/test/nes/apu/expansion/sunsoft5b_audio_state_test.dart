@@ -10,7 +10,7 @@ void main() {
 
     state.serialize(writer);
 
-    return Sunsoft5BAudioState.deserialize(Payload.read(binarize(writer)));
+    return .deserialize(Payload.read(binarize(writer)));
   }
 
   Sunsoft5BAudio playingChip() {

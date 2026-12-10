@@ -4,8 +4,8 @@ import 'package:nesd/ui/log/log_view_filter.dart';
 
 LogRecord _record({
   required String message,
-  LogLevel level = LogLevel.info,
-  LogChannel channel = LogChannel.app,
+  LogLevel level = .info,
+  LogChannel channel = .app,
   String? error,
 }) => LogRecord(
   time: DateTime(2026, 8, 18, 14, 3, 22, 145),
@@ -21,11 +21,11 @@ void main() {
   test('drops records below the minimum level', () {
     final filtered = filterLogRecords(
       [
-        _record(message: 'debug', level: LogLevel.debug),
-        _record(message: 'warning', level: LogLevel.warning),
-        _record(message: 'error', level: LogLevel.error),
+        _record(message: 'debug', level: .debug),
+        _record(message: 'warning', level: .warning),
+        _record(message: 'error', level: .error),
       ],
-      level: LogLevel.warning,
+      level: .warning,
       channels: everyChannel,
     );
 
@@ -39,11 +39,11 @@ void main() {
   test('drops records on unselected channels', () {
     final filtered = filterLogRecords(
       [
-        _record(message: 'rom', channel: LogChannel.rom),
-        _record(message: 'audio', channel: LogChannel.audio),
+        _record(message: 'rom', channel: .rom),
+        _record(message: 'audio', channel: .audio),
       ],
-      level: LogLevel.debug,
-      channels: {LogChannel.rom},
+      level: .debug,
+      channels: {.rom},
     );
 
     expect(filtered.map((r) => r.message), ['rom']);
@@ -52,20 +52,16 @@ void main() {
   test('applies both filters together, not one or the other', () {
     final filtered = filterLogRecords(
       [
-        _record(message: 'right channel wrong level', channel: LogChannel.rom),
+        _record(message: 'right channel wrong level', channel: .rom),
         _record(
           message: 'wrong channel right level',
-          channel: LogChannel.audio,
-          level: LogLevel.error,
+          channel: .audio,
+          level: .error,
         ),
-        _record(
-          message: 'both right',
-          channel: LogChannel.rom,
-          level: LogLevel.error,
-        ),
+        _record(message: 'both right', channel: .rom, level: .error),
       ],
-      level: LogLevel.error,
-      channels: {LogChannel.rom},
+      level: .error,
+      channels: {.rom},
     );
 
     expect(filtered.map((r) => r.message), ['both right']);
@@ -74,7 +70,7 @@ void main() {
   test('returns newest first', () {
     final filtered = filterLogRecords(
       [_record(message: 'older'), _record(message: 'newer')],
-      level: LogLevel.debug,
+      level: .debug,
       channels: everyChannel,
     );
 
@@ -93,7 +89,7 @@ void main() {
         _record(message: 'Audio device opened'),
         _record(message: 'frame dropped'),
       ],
-      level: LogLevel.debug,
+      level: .debug,
       channels: everyChannel,
       search: 'AUDIO',
     );
@@ -109,7 +105,7 @@ void main() {
         _record(message: 'load failed', error: 'FileSystemException: gone'),
         _record(message: 'load succeeded'),
       ],
-      level: LogLevel.debug,
+      level: .debug,
       channels: everyChannel,
       search: 'filesystem',
     );
@@ -120,7 +116,7 @@ void main() {
   test('records pass when no search is given', () {
     final filtered = filterLogRecords(
       [_record(message: 'anything')],
-      level: LogLevel.debug,
+      level: .debug,
       channels: everyChannel,
     );
 
@@ -129,8 +125,8 @@ void main() {
 
   test('selecting no channels yields nothing', () {
     final filtered = filterLogRecords(
-      [_record(message: 'rom', channel: LogChannel.rom)],
-      level: LogLevel.debug,
+      [_record(message: 'rom', channel: .rom)],
+      level: .debug,
       channels: const {},
     );
 

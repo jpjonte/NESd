@@ -52,7 +52,7 @@ class _LaneStyle._(final Color color, Color dimmed) {
   );
   final TextStyle dimmedNameStyle = monoStyle.copyWith(
     color: dimmed,
-    fontVariations: const [FontVariation.weight(700)],
+    fontVariations: const [.weight(700)],
   );
   final BoxDecoration decoration = BoxDecoration(
     color: Colors.black26,
@@ -311,10 +311,10 @@ class const _ApuLane({
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               Text(label, style: style.name(enabled: enabled)),
               Row(

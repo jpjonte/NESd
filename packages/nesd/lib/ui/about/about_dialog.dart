@@ -30,13 +30,12 @@ class const AboutDialog({super.key}) extends ConsumerWidget {
                 'GitHub',
                 style: baseTextStyle.copyWith(
                   color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                  decoration: .underline,
                   decorationColor: Colors.blue,
                 ),
               ),
             ),
-            onTap: () =>
-                launchUrl(Uri.parse('https://github.com/jpjonte/nesd')),
+            onTap: () => launchUrl(.parse('https://github.com/jpjonte/nesd')),
           ),
         ],
       ),

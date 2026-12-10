@@ -27,7 +27,7 @@ class const SettingsSearchResults({
     }
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         for (final match in matches)
           _ResultRow(
@@ -65,23 +65,23 @@ class const _ResultRow({
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Text(
                     title,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                     style: TextStyle(
                       color: color,
                       fontSize: 15,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     breadcrumb,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                     style: TextStyle(color: breadcrumbColor, fontSize: 13),
                   ),
                 ],

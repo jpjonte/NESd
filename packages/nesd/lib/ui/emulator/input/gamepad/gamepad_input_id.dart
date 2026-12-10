@@ -11,34 +11,34 @@ String axisInputId(GamepadAxis axis) => 'axis_${axis.name}';
 
 /// Human-readable label for a normalized button.
 String buttonLabel(GamepadButton button) => switch (button) {
-  GamepadButton.a => 'A',
-  GamepadButton.b => 'B',
-  GamepadButton.x => 'X',
-  GamepadButton.y => 'Y',
-  GamepadButton.leftBumper => 'LB',
-  GamepadButton.rightBumper => 'RB',
-  GamepadButton.leftTrigger => 'LT',
-  GamepadButton.rightTrigger => 'RT',
-  GamepadButton.back => 'Back',
-  GamepadButton.start => 'Start',
-  GamepadButton.home => 'Home',
-  GamepadButton.leftStick => 'L3',
-  GamepadButton.rightStick => 'R3',
-  GamepadButton.dpadUp => 'D-Pad Up',
-  GamepadButton.dpadDown => 'D-Pad Down',
-  GamepadButton.dpadLeft => 'D-Pad Left',
-  GamepadButton.dpadRight => 'D-Pad Right',
-  GamepadButton.touchpad => 'Touchpad',
+  .a => 'A',
+  .b => 'B',
+  .x => 'X',
+  .y => 'Y',
+  .leftBumper => 'LB',
+  .rightBumper => 'RB',
+  .leftTrigger => 'LT',
+  .rightTrigger => 'RT',
+  .back => 'Back',
+  .start => 'Start',
+  .home => 'Home',
+  .leftStick => 'L3',
+  .rightStick => 'R3',
+  .dpadUp => 'D-Pad Up',
+  .dpadDown => 'D-Pad Down',
+  .dpadLeft => 'D-Pad Left',
+  .dpadRight => 'D-Pad Right',
+  .touchpad => 'Touchpad',
 };
 
 /// Human-readable label for a normalized axis.
 String axisLabel(GamepadAxis axis) => switch (axis) {
-  GamepadAxis.leftStickX => 'Left Stick X',
-  GamepadAxis.leftStickY => 'Left Stick Y',
-  GamepadAxis.rightStickX => 'Right Stick X',
-  GamepadAxis.rightStickY => 'Right Stick Y',
-  GamepadAxis.leftTrigger => 'Left Trigger',
-  GamepadAxis.rightTrigger => 'Right Trigger',
+  .leftStickX => 'Left Stick X',
+  .leftStickY => 'Left Stick Y',
+  .rightStickX => 'Right Stick X',
+  .rightStickY => 'Right Stick Y',
+  .leftTrigger => 'Left Trigger',
+  .rightTrigger => 'Right Trigger',
 };
 
 GamepadInput gamepadButtonInput(GamepadButton button) => GamepadInput(

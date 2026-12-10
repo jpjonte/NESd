@@ -20,7 +20,7 @@ class const ScreenshotStrip({super.key}) extends StatelessComponent {
 
     return li(classes: shot.wide ? 'shot wide' : 'shot', [
       a(classes: 'shot-open', href: '#shot-$id', [
-        img(src: 'img/${shot.file}', alt: shot.alt, loading: MediaLoading.lazy),
+        img(src: 'img/${shot.file}', alt: shot.alt, loading: .lazy),
       ]),
       span(classes: 'screenshot-caption', [.text(shot.caption)]),
       div(id: 'shot-$id', classes: 'lightbox', [
@@ -30,7 +30,7 @@ class const ScreenshotStrip({super.key}) extends StatelessComponent {
           attributes: {'aria-label': 'Close'},
           [],
         ),
-        img(src: 'img/${shot.file}', alt: shot.alt, loading: MediaLoading.lazy),
+        img(src: 'img/${shot.file}', alt: shot.alt, loading: .lazy),
         const a(classes: 'lightbox-close', href: '#screenshots', [.text('×')]),
       ]),
     ]);

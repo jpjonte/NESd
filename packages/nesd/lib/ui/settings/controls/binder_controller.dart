@@ -77,17 +77,17 @@ class BinderController({
 
   KeyEventResult handleKeyEvent(FocusNode node, KeyEvent event) {
     if (!state.editing) {
-      return KeyEventResult.ignored;
+      return .ignored;
     }
 
     if (event is KeyRepeatEvent) {
-      return KeyEventResult.handled;
+      return .handled;
     }
 
     final updatedInput = state.input ?? const InputCombination.keyboard({});
 
     if (updatedInput is! KeyboardInputCombination) {
-      return KeyEventResult.ignored;
+      return .ignored;
     }
 
     if (event is KeyDownEvent) {
@@ -95,7 +95,7 @@ class BinderController({
         keys: {...updatedInput.keys, event.logicalKey},
       );
 
-      return KeyEventResult.handled;
+      return .handled;
     }
 
     if (event is KeyUpEvent) {
@@ -110,7 +110,7 @@ class BinderController({
       );
     }
 
-    return KeyEventResult.ignored;
+    return .ignored;
   }
 
   void _handleGamepadEvent(GamepadInputEvent event) {

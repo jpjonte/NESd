@@ -11,7 +11,7 @@ class const GxROMState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => GxROMState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('GxROM', version),
     };
   }

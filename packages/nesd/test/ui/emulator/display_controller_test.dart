@@ -38,7 +38,7 @@ class _FakeNesdTexturePlatform extends NesdTexturePlatform {
 class _ThrowingNesdTexturePlatform extends NesdTexturePlatform {
   @override
   Future<int> createTexture({required int width, required int height}) =>
-      Future.error(UnsupportedError('texture creation unavailable'));
+      .error(UnsupportedError('texture creation unavailable'));
 
   @override
   Future<void> updateTexture({
@@ -118,7 +118,7 @@ void main() {
   DisplayFrameController buildController() {
     final controller = DisplayFrameController(
       settingsController: _MockSettingsController(),
-    )..updateRendererPreference(RendererPreference.cpu);
+    )..updateRendererPreference(.cpu);
 
     addTearDown(controller.dispose);
 

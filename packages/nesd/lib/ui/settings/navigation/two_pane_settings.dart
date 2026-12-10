@@ -149,9 +149,9 @@ class const TwoPaneSettings({super.key}) extends HookConsumerWidget {
       }
 
       switch (direction) {
-        case TraversalDirection.left when contentScope.hasFocus:
+        case .left when contentScope.hasFocus:
           returnToNav();
-        case TraversalDirection.right when navScope.hasFocus:
+        case .right when navScope.hasFocus:
           enterContent();
         default:
         // the pane's wrap policy already handled up and down
@@ -199,7 +199,7 @@ class const TwoPaneSettings({super.key}) extends HookConsumerWidget {
             maxWidth: SettingsNavPane.width + contentMaxWidth,
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               FocusChild(
                 autofocus: false,

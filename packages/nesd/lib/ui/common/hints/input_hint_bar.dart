@@ -7,7 +7,7 @@ import 'package:nesd/ui/emulator/input/input_hint_resolver.dart';
 import 'package:nesd/ui/emulator/input/input_method.dart';
 import 'package:nesd/ui/settings/controls/input_combination.dart';
 
-const _borderRadius = BorderRadius.all(Radius.circular(6));
+const _borderRadius = BorderRadius.all(.circular(6));
 const _padding = EdgeInsets.symmetric(horizontal: 10, vertical: 4);
 const _minHeight = 32.0;
 const _touchMinHeight = 44.0;
@@ -16,7 +16,7 @@ const _spacing = 12.0;
 const _runSpacing = 6.0;
 const _fontSize = 11.0;
 
-const _capBorderRadius = BorderRadius.all(Radius.circular(4));
+const _capBorderRadius = BorderRadius.all(.circular(4));
 const _capPadding = EdgeInsets.symmetric(horizontal: 6, vertical: 1);
 const _capSpacing = 3.0;
 const _bindingSpacing = 4.0;
@@ -41,7 +41,7 @@ const backHint = InputHint(actions: [cancel], label: 'Back');
 class const InputHintBar({
   required final List<InputHint> hints,
   final Color? color,
-  final EdgeInsets padding = EdgeInsets.zero,
+  final EdgeInsets padding = .zero,
   super.key,
 }) extends ConsumerWidget {
   @override
@@ -59,8 +59,8 @@ class const InputHintBar({
       child: Padding(
         padding: padding,
         child: Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
+          alignment: .center,
+          crossAxisAlignment: .center,
           spacing: _spacing,
           runSpacing: _runSpacing,
           children: chips,
@@ -98,30 +98,22 @@ class const InputHintBar({
 }
 
 String keyCapLabel(LogicalKeyboardKey key) => switch (key) {
-  LogicalKeyboardKey.arrowLeft => '←',
-  LogicalKeyboardKey.arrowRight => '→',
-  LogicalKeyboardKey.arrowUp => '↑',
-  LogicalKeyboardKey.arrowDown => '↓',
-  LogicalKeyboardKey.escape => 'Esc',
-  LogicalKeyboardKey.space => 'Space',
-  LogicalKeyboardKey.control ||
-  LogicalKeyboardKey.controlLeft ||
-  LogicalKeyboardKey.controlRight => 'Ctrl',
-  LogicalKeyboardKey.shift ||
-  LogicalKeyboardKey.shiftLeft ||
-  LogicalKeyboardKey.shiftRight => 'Shift',
-  LogicalKeyboardKey.alt ||
-  LogicalKeyboardKey.altLeft ||
-  LogicalKeyboardKey.altRight => 'Alt',
-  LogicalKeyboardKey.meta ||
-  LogicalKeyboardKey.metaLeft ||
-  LogicalKeyboardKey.metaRight => _metaLabel(),
+  .arrowLeft => '←',
+  .arrowRight => '→',
+  .arrowUp => '↑',
+  .arrowDown => '↓',
+  .escape => 'Esc',
+  .space => 'Space',
+  .control || .controlLeft || .controlRight => 'Ctrl',
+  .shift || .shiftLeft || .shiftRight => 'Shift',
+  .alt || .altLeft || .altRight => 'Alt',
+  .meta || .metaLeft || .metaRight => _metaLabel(),
   _ => key.keyLabel,
 };
 
 String _metaLabel() => switch (defaultTargetPlatform) {
-  TargetPlatform.macOS => 'Cmd',
-  TargetPlatform.windows => 'Win',
+  .macOS => 'Cmd',
+  .windows => 'Win',
   _ => 'Meta',
 };
 
@@ -169,7 +161,7 @@ class const _HintChip({
           child: Padding(
             padding: _padding,
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 if (prompt case final prompt?) ...[
                   prompt,
@@ -204,7 +196,7 @@ class const _BindingPrompt(final List<InputCombination> bindings)
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       spacing: _bindingSpacing,
       children: [for (final binding in bindings) _Caps(_capLabels(binding))],
     );
@@ -222,7 +214,7 @@ class const _Caps(final List<String> labels) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       spacing: _capSpacing,
       children: [
         for (final (i, label) in labels.indexed) ...[
@@ -258,7 +250,7 @@ class const _CapText(final String text) extends StatelessWidget {
       style: TextStyle(
         color: _HintPaletteScope.of(context).text,
         fontSize: _fontSize,
-        fontVariations: const [FontVariation.weight(700)],
+        fontVariations: const [.weight(700)],
       ),
     );
   }

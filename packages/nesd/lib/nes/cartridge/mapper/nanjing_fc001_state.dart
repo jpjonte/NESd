@@ -15,7 +15,7 @@ class const NanjingFC001State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => NanjingFC001State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('NanjingFC001', version),
     };
   }

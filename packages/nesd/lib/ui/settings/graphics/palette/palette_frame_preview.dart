@@ -177,8 +177,8 @@ class const PaletteFramePreview({super.key}) extends HookConsumerWidget {
             child: RawImage(
               key: imageKey,
               image: image,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.none,
+              fit: .contain,
+              filterQuality: .none,
             ),
           ),
         );

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -54,12 +53,10 @@ class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
     // shortcuts are handled closer to the field and win.
     return Shortcuts(
       shortcuts: const {
-        SingleActivator(LogicalKeyboardKey.keyZ, meta: true): _UndoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, control: true): _UndoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, meta: true, shift: true):
-            _RedoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, control: true, shift: true):
-            _RedoIntent(),
+        SingleActivator(.keyZ, meta: true): _UndoIntent(),
+        SingleActivator(.keyZ, control: true): _UndoIntent(),
+        SingleActivator(.keyZ, meta: true, shift: true): _RedoIntent(),
+        SingleActivator(.keyZ, control: true, shift: true): _RedoIntent(),
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
@@ -147,7 +144,7 @@ class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
               onSelected: editor.select,
             );
             final controls = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: .stretch,
               children: [
                 PaletteColorEditor(state: state),
                 FocusOnHover(
@@ -164,7 +161,7 @@ class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
               return SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: .stretch,
                   children: [
                     nameField,
                     const SizedBox(height: 16),
@@ -183,11 +180,11 @@ class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
             return Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      crossAxisAlignment: .stretch,
                       children: [
                         nameField,
                         const SizedBox(height: 16),
@@ -235,12 +232,12 @@ class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not export $name'));
+      toaster.send(.error('Could not export $name'));
 
       return;
     }
 
-    toaster.send(Toast.info('Exported $name'));
+    toaster.send(.info('Exported $name'));
   }
 }
 

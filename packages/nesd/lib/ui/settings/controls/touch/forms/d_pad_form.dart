@@ -12,7 +12,7 @@ class const DPadForm({required final DPadConfig config, super.key})
     final controller = ref.watch(touchEditorStateProvider.notifier);
 
     return DividedColumn(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         SliderRow(
           label: 'Size',

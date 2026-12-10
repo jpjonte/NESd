@@ -29,7 +29,7 @@ class const _RecordingGovernor(final List<AudioBufferStatus?> audioArgs)
   }) {
     audioArgs.add(audio);
 
-    return Duration.zero;
+    return .zero;
   }
 }
 
@@ -55,11 +55,7 @@ void main() {
     final bytes = File(path).readAsBytesSync();
     const factory = CartridgeFactory(database: _NullDatabase());
     final cartridge = factory.fromFile(
-      const FilesystemFile(
-        path: path,
-        name: 'nestest.nes',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: path, name: 'nestest.nes', type: .file),
       bytes,
     )..databaseEntry = null;
 

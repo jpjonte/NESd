@@ -12,7 +12,7 @@ void main() {
   late Directory directory;
 
   setUp(() {
-    directory = Directory.systemTemp.createTempSync('nesd-log-setup');
+    directory = .systemTemp.createTempSync('nesd-log-setup');
   });
 
   tearDown(() async {
@@ -33,7 +33,7 @@ void main() {
   });
 
   test('replays buffered records into the file when it is attached', () {
-    final installed = installUiLog(minimumLevel: LogLevel.debug);
+    final installed = installUiLog(minimumLevel: .debug);
 
     installed.app.info('before the file existed');
 
@@ -71,7 +71,7 @@ void main() {
   });
 
   test('the startup banner records the CI build id', () {
-    final installed = installUiLog(minimumLevel: LogLevel.debug);
+    final installed = installUiLog(minimumLevel: .debug);
 
     logAppStart(
       version: '0.17.0',
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('the startup banner omits an empty build id', () {
-    final installed = installUiLog(minimumLevel: LogLevel.debug);
+    final installed = installUiLog(minimumLevel: .debug);
 
     logAppStart(
       version: '0.17.0',
@@ -110,7 +110,7 @@ void main() {
   });
 
   test('the startup banner omits an absent flavor', () {
-    final installed = installUiLog(minimumLevel: LogLevel.debug);
+    final installed = installUiLog(minimumLevel: .debug);
 
     logAppStart(
       version: '0.16.0',
@@ -128,7 +128,7 @@ void main() {
   });
 
   test('logs the resolved log file path so it can be quoted to users', () {
-    final installed = installUiLog(minimumLevel: LogLevel.debug);
+    final installed = installUiLog(minimumLevel: .debug);
 
     attachLogFile(installed, directory.path);
 

@@ -15,7 +15,7 @@ class RewindWalk({
     _reseed();
   }
 
-  final Uint8List _seedState = Uint8List.fromList(seedState);
+  final Uint8List _seedState = .fromList(seedState);
   RewindFrameLane? _lane;
 
   Uint8List _state = Uint8List(0);
@@ -31,7 +31,7 @@ class RewindWalk({
 
   Uint8List? get frame => _frame;
 
-  NESState buildState() => NESState.fromBytes(_state);
+  NESState buildState() => .fromBytes(_state);
 
   bool seekTo(int targetPosition, {required int budget}) {
     if (_disposed) {
@@ -80,7 +80,7 @@ class RewindWalk({
   static final _noTail = Uint8List(0);
 
   void _reseed() {
-    _state = Uint8List.fromList(_seedState);
+    _state = .fromList(_seedState);
     _position = 0;
 
     _lengthAt.clear();
@@ -131,7 +131,7 @@ class RewindWalk({
     }
 
     if (restored.length > length) {
-      return Uint8List.sublistView(restored, 0, length);
+      return .sublistView(restored, 0, length);
     }
 
     return Uint8List(length)
@@ -147,7 +147,7 @@ class RewindWalk({
 
     _lengthAt[_position] = state.length;
     _tailAt[_position] = state.length > diffLength
-        ? Uint8List.fromList(Uint8List.sublistView(state, diffLength))
+        ? .fromList(Uint8List.sublistView(state, diffLength))
         : _noTail;
   }
 

@@ -96,7 +96,7 @@ class BPL extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.N == 0);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class CLC extends Instruction {
@@ -115,7 +115,7 @@ class JSR extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.PC = cpu.address;
 
   @override
-  InstructionType get type => InstructionType.jump;
+  InstructionType get type => .jump;
 }
 
 class AND extends Instruction {
@@ -199,7 +199,7 @@ class BMI extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.N == 1);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class SEC extends Instruction {
@@ -276,7 +276,7 @@ class JMP extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.PC = cpu.address;
 
   @override
-  InstructionType get type => InstructionType.jump;
+  InstructionType get type => .jump;
 }
 
 class BVC extends Instruction {
@@ -287,7 +287,7 @@ class BVC extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.V == 0);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class CLI extends Instruction {
@@ -380,7 +380,7 @@ class BVS extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.V == 1);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class SEI extends Instruction {
@@ -454,7 +454,7 @@ class BCC extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.C == 0);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class TYA extends Instruction {
@@ -551,7 +551,7 @@ class BCS extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.C == 1);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class CLV extends Instruction {
@@ -656,7 +656,7 @@ class BNE extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.Z == 0);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class CLD extends Instruction {
@@ -750,7 +750,7 @@ class BEQ extends Instruction {
   void execute(CPU cpu, AddressMode _) => cpu.branch(doBranch: cpu.Z == 1);
 
   @override
-  InstructionType get type => InstructionType.branch;
+  InstructionType get type => .branch;
 }
 
 class SED extends Instruction {

@@ -10,7 +10,7 @@ import 'package:nesd/log/log.dart';
 /// second. An IO failure (e.g. disk full) logs once and disables the
 /// recorder instead of breaking audio output.
 class PcmRecorder({required final String path, int chunkSamples = 48000}) {
-  final RandomAccessFile _file = File(path).openSync(mode: FileMode.writeOnly);
+  final RandomAccessFile _file = File(path).openSync(mode: .writeOnly);
   final Float32List _chunk = Float32List(chunkSamples);
 
   int _index = 0;

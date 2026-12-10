@@ -37,9 +37,7 @@ class const SegmentedSettingsTile<T>({
                   label: Center(
                     child: Text(
                       label(candidate),
-                      style: const TextStyle(
-                        fontVariations: [FontVariation.weight(700)],
-                      ),
+                      style: const TextStyle(fontVariations: [.weight(700)]),
                     ),
                   ),
                   value: candidate,

@@ -21,7 +21,7 @@ void main() {
     expect(audio.restarts, 0);
 
     final samples = Float32List.fromList(
-      List.generate(2400, (i) => sin(2 * pi * 440 * i / 48000)),
+      .generate(2400, (i) => sin(2 * pi * 440 * i / 48000)),
     );
 
     expect(audio.push(samples), 2400);

@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/remote_nes.dart';
@@ -165,7 +164,7 @@ RewindScrubBeganResponse _response({
     captureInterval: captureInterval,
     frameRate: frameRate,
     thumbnailSequences: sequences,
-    thumbnails: NesBytes.fromList([packed]),
+    thumbnails: .fromList([packed]),
     thumbnailWidth: thumbnailWidth,
     thumbnailHeight: thumbnailHeight,
   );
@@ -182,9 +181,7 @@ Future<_Harness> _harnessFor(
   final container =
       ProviderContainer(
           overrides: [
-            sharedPreferencesProvider.overrideWithValue(
-              await SharedPreferences.getInstance(),
-            ),
+            sharedPreferencesProvider.overrideWithValue(await .getInstance()),
           ],
         )
         ..listen(nesStateProvider, (_, _) {})

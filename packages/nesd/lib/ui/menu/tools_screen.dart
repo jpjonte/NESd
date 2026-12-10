@@ -25,7 +25,7 @@ class const ToolsScreen({super.key}) extends ConsumerWidget {
           'Tools',
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

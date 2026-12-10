@@ -19,7 +19,7 @@ class const Eeprom24C02State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Eeprom24C02State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Eeprom24C02', version),
     };
   }
@@ -34,8 +34,8 @@ class const Eeprom24C02State({
       shift: reader.get(uint8),
       flush: reader.get(boolean),
       mode: reader.get(enumeration(Eeprom24C02Mode.values)),
-      buffer: Uint8List.fromList(reader.get(list(uint8))),
-      data: Uint8List.fromList(reader.get(list(uint8))),
+      buffer: .fromList(reader.get(list(uint8))),
+      data: .fromList(reader.get(list(uint8))),
       output: reader.get(uint8),
     );
   }

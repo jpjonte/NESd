@@ -32,7 +32,7 @@ void main() {
       await tester.enterText(field, 'nes');
       await tester.pump();
 
-      await r.pressKey(LogicalKeyboardKey.enter);
+      await r.pressKey(.enter);
 
       r.filePickerScreen.expectFilePickerScreenFound();
       expect(tester.widget<TextField>(field).controller!.text, 'nes');

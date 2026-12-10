@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../robot.dart';
 
@@ -9,7 +8,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
 
     expect(r.settings.touchVibration, isTrue);
 
@@ -28,7 +27,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
 
     await r.settingsScreen.controls.tapTouchVibrationSwitch();
 

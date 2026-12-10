@@ -110,7 +110,7 @@ class Record({
 
     return Record(
       commit: m['commit'] as String?,
-      ts: DateTime.parse(m['ts'] as String),
+      ts: .parse(m['ts'] as String),
       order: order,
       label: label,
       type: type,

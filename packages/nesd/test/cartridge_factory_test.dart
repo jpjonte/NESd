@@ -51,11 +51,7 @@ Uint8List _buildNes20Rom({
 
 Cartridge _load(Uint8List rom) =>
     CartridgeFactory(database: MockNesDatabase()).fromFile(
-      const FilesystemFile(
-        path: '/nes20.nes',
-        name: 'nes20.nes',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: '/nes20.nes', name: 'nes20.nes', type: .file),
       rom,
     )..databaseEntry = null;
 
@@ -67,7 +63,7 @@ void main() {
       const FilesystemFile(
         path: '/chr-ram.nes',
         name: 'chr-ram.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       _buildRom(chrBanks: 0),
     )..databaseEntry = null;
@@ -95,7 +91,7 @@ void main() {
       const FilesystemFile(
         path: '/chr-rom.nes',
         name: 'chr-rom.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       _buildRom(chrBanks: 1),
     )..databaseEntry = null;

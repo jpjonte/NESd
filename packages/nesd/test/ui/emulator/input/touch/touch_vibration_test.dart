@@ -129,7 +129,7 @@ void main() {
       ...directions,
     });
 
-    await _drag(tester, [_up, _up + const Offset(0, -10), Offset.zero, _right]);
+    await _drag(tester, [_up, _up + const Offset(0, -10), .zero, _right]);
 
     expect(haptics, [
       'HapticFeedbackType.lightImpact',

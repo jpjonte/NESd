@@ -17,12 +17,10 @@ void main() {
 
     test('is reversible: (a ^ b) ^ b == a', () {
       final original = Uint8List.fromList(
-        List.generate(1027, (i) => (i * 31) & 0xff),
+        .generate(1027, (i) => (i * 31) & 0xff),
       );
       final a = Uint8List.fromList(original);
-      final b = Uint8List.fromList(
-        List.generate(1027, (i) => (i * 7 + 3) & 0xff),
-      );
+      final b = Uint8List.fromList(.generate(1027, (i) => (i * 7 + 3) & 0xff));
 
       a.diffWith(b);
 
@@ -53,9 +51,9 @@ void main() {
 
     test('handles lengths around the word boundary', () {
       for (final length in [0, 1, 3, 4, 5, 7, 8, 9, 12, 13]) {
-        final a = Uint8List.fromList(List.generate(length, (i) => i & 0xff));
+        final a = Uint8List.fromList(.generate(length, (i) => i & 0xff));
         final b = Uint8List.fromList(
-          List.generate(length, (i) => (255 - i) & 0xff),
+          .generate(length, (i) => (255 - i) & 0xff),
         );
         final expected = List.generate(
           length,
@@ -67,9 +65,9 @@ void main() {
     });
 
     test('works on non-word-aligned views', () {
-      final backing = Uint8List.fromList(List.generate(21, (i) => i));
+      final backing = Uint8List.fromList(.generate(21, (i) => i));
       final a = Uint8List.sublistView(backing, 1, 17);
-      final b = Uint8List.fromList(List.filled(16, 0xff));
+      final b = Uint8List.fromList(.filled(16, 0xff));
 
       a.diffWith(b);
 
@@ -80,7 +78,7 @@ void main() {
   group('compress/decompress', () {
     test('round-trips bytes', () {
       final original = Uint8List.fromList(
-        List.generate(4096, (i) => (i ~/ 16) & 0xff),
+        .generate(4096, (i) => (i ~/ 16) & 0xff),
       );
 
       final compressed = original.compress();

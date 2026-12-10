@@ -59,7 +59,7 @@ class Mapper185(int subMapperId) extends Mapper {
     _latch = 0;
     _disabledReads = _enablingChipSelect == null ? _heuristicDisabledReads : 0;
 
-    mapCpu(0x8000, 0xffff, 0, type: CpuMemoryType.prgRom);
+    mapCpu(0x8000, 0xffff, 0, type: .prgRom);
 
     _updateChrPages();
   }

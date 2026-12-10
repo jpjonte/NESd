@@ -18,7 +18,7 @@ class const BandaiFCGState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => BandaiFCGState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Bandai FCG', version),
     };
   }
@@ -39,7 +39,7 @@ class const BandaiFCGState({
       irqEnabled: irqEnabled,
       irqCounter: irqCounter,
       irqLatch: irqLatch,
-      eeprom: hasEeprom ? Eeprom24C02State.deserialize(reader) : null,
+      eeprom: hasEeprom ? .deserialize(reader) : null,
     );
   }
 

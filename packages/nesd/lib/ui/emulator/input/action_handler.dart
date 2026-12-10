@@ -131,7 +131,7 @@ class ActionHandler({
 
   bool toolsFocused = false;
 
-  RewindScrubState scrubState = const RewindScrubState.closed();
+  RewindScrubState scrubState = const .closed();
 
   bool get _inGame => emulatorActive;
 
@@ -390,20 +390,16 @@ class ActionHandler({
   void _handleActionDownInMenu(InputAction action) {
     switch (action) {
       case PreviousInput() || InputUp():
-        _navigate(() => _moveFocus(TraversalDirection.up));
+        _navigate(() => _moveFocus(.up));
       case NextInput() || InputDown():
-        _navigate(() => _moveFocus(TraversalDirection.down));
+        _navigate(() => _moveFocus(.down));
       case InputLeft():
         _navigate(
-          () =>
-              _sendIntent(const DecreaseIntent()) ||
-              _moveFocus(TraversalDirection.left),
+          () => _sendIntent(const DecreaseIntent()) || _moveFocus(.left),
         );
       case InputRight():
         _navigate(
-          () =>
-              _sendIntent(const IncreaseIntent()) ||
-              _moveFocus(TraversalDirection.right),
+          () => _sendIntent(const IncreaseIntent()) || _moveFocus(.right),
         );
       case Confirm():
         _sendIntent(const ActivateIntent());

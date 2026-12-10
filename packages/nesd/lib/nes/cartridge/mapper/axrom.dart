@@ -65,7 +65,7 @@ class AxROM() extends Mapper {
 
   void _updateMirroring() {
     if (vramBank == 0) {
-      nametableLayout = NametableLayout.singleLower;
+      nametableLayout = .singleLower;
     } else {
       nametableLayout = NametableLayout.singleUpper;
     }

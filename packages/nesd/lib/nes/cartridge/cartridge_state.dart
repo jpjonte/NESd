@@ -13,9 +13,9 @@ class const CartridgeState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => CartridgeState._version0(reader),
-      1 => CartridgeState._version1(reader),
-      2 => CartridgeState._version2(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
       _ => throw InvalidSerializationVersion('CartridgeState', version),
     };
   }
@@ -26,7 +26,7 @@ class const CartridgeState({
       prgRam: Uint8List(0),
       prgSaveRam: reader.get(uint8List(lengthType: uint32)),
       mapperId: reader.get(uint8),
-      mapperState: MapperState.deserialize(reader),
+      mapperState: .deserialize(reader),
     );
   }
 
@@ -36,7 +36,7 @@ class const CartridgeState({
       prgRam: reader.get(uint8List(lengthType: uint32)),
       prgSaveRam: reader.get(uint8List(lengthType: uint16)),
       mapperId: reader.get(uint8),
-      mapperState: MapperState.deserialize(reader),
+      mapperState: .deserialize(reader),
     );
   }
 
@@ -46,7 +46,7 @@ class const CartridgeState({
       prgRam: reader.get(uint8List(lengthType: uint32)),
       prgSaveRam: reader.get(uint8List(lengthType: uint16)),
       mapperId: reader.get(uint16),
-      mapperState: MapperState.deserialize(reader),
+      mapperState: .deserialize(reader),
     );
   }
 

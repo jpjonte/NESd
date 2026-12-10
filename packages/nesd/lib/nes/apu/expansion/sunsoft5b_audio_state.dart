@@ -45,14 +45,14 @@ class Sunsoft5BAudioState {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Sunsoft5BAudioState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Sunsoft5BAudioState', version),
     };
   }
 
   factory _version0(PayloadReader reader) {
     return Sunsoft5BAudioState(
-      registers: Uint8List.fromList(reader.get(list(uint8))),
+      registers: .fromList(reader.get(list(uint8))),
       address: reader.get(uint8),
       writesDisabled: reader.get(boolean),
       toneCounters: [for (var i = 0; i < 3; i++) reader.get(uint16)],

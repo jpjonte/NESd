@@ -7,7 +7,7 @@ import 'package:nesd/nes/serialization/nes_state.dart';
 
 import '../../test_roms/rom_robot.dart';
 
-Future<void> flushMicrotasks() => Future<void>.delayed(Duration.zero);
+Future<void> flushMicrotasks() => Future<void>.delayed(.zero);
 
 class StateFactory(final NES nes) {
   /// Captures a state distinguishable by [marker], with a call stack of

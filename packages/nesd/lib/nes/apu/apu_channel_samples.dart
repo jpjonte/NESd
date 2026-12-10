@@ -14,7 +14,7 @@ class ApuChannelSamples(int length, [int expansionLanes = 0]) {
   final Uint8List noise = Uint8List(length);
   final Uint8List dmc = Uint8List(length);
 
-  final List<Uint8List> expansion = List.generate(
+  final List<Uint8List> expansion = .generate(
     expansionLanes,
     (_) => Uint8List(length),
     growable: false,

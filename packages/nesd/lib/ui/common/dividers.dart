@@ -10,11 +10,11 @@ class const NesdVerticalDivider({final double height = 16})
 
 class const DividedColumn({
   required final List<Widget> children,
-  final MainAxisAlignment mainAxisAlignment = MainAxisAlignment.start,
-  final MainAxisSize mainAxisSize = MainAxisSize.max,
-  final CrossAxisAlignment crossAxisAlignment = CrossAxisAlignment.center,
+  final MainAxisAlignment mainAxisAlignment = .start,
+  final MainAxisSize mainAxisSize = .max,
+  final CrossAxisAlignment crossAxisAlignment = .center,
   final TextDirection? textDirection,
-  final VerticalDirection verticalDirection = VerticalDirection.down,
+  final VerticalDirection verticalDirection = .down,
   final TextBaseline? textBaseline,
   final Widget divider = const NesdVerticalDivider(),
   super.key,

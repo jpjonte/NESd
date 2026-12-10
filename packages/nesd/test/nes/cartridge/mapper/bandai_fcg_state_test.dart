@@ -1,15 +1,13 @@
 import 'package:binarize/binarize.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/bandai_fcg_state.dart';
-import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
 BandaiFCGState _buildState({Eeprom24C02State? eeprom}) => BandaiFCGState(
   chrPages: const [7, 6, 5, 4, 3, 2, 1, 0],
   prgPage: 3,
-  nametableLayout: NametableLayout.singleUpper,
+  nametableLayout: .singleUpper,
   irqEnabled: true,
   irqCounter: 0x1234,
   irqLatch: 0xabcd,
@@ -24,9 +22,9 @@ Eeprom24C02State _buildEepromState() => Eeprom24C02State(
   control: 0xa0,
   shift: 0x55,
   flush: true,
-  mode: Eeprom24C02Mode.write,
-  buffer: Uint8List.fromList(List.generate(16, (i) => i)),
-  data: Uint8List.fromList(List.generate(256, (i) => (i * 3) & 0xff)),
+  mode: .write,
+  buffer: Uint8List.fromList(.generate(16, (i) => i)),
+  data: .fromList(.generate(256, (i) => (i * 3) & 0xff)),
   output: 0,
 );
 

@@ -84,7 +84,7 @@ void main() {
 
     final ntsc = ppu.paletteLut[0];
 
-    ppu.region = Region.pal;
+    ppu.region = .pal;
 
     expect(ppu.paletteLut[0], isNot(equals(ntsc)));
   });

@@ -227,7 +227,7 @@ void main() {
 
       final pixels = await _paintFilterMode(
         'shaders/crt.frag',
-        filter: VideoFilter.crt,
+        filter: .crt,
         crtFilter: const CrtFilterSettings(
           scanlineIntensity: 1,
           maskStrength: 0,
@@ -263,7 +263,7 @@ void main() {
 
       final pixels = await _paintFilterMode(
         'shaders/smooth.frag',
-        filter: VideoFilter.smooth,
+        filter: .smooth,
         crtFilter: const CrtFilterSettings(),
         image: image,
         sourceSize: const ui.Size(4, 2),
@@ -298,7 +298,7 @@ void main() {
 
       final smoothed = await _paintFilterMode(
         'shaders/smooth.frag',
-        filter: VideoFilter.smooth,
+        filter: .smooth,
         crtFilter: const CrtFilterSettings(),
         image: upscaled,
         sourceSize: const ui.Size(4, 2),
@@ -309,7 +309,7 @@ void main() {
 
       final chained = await _paintFilterMode(
         'shaders/crt.frag',
-        filter: VideoFilter.crt,
+        filter: .crt,
         crtFilter: const CrtFilterSettings(
           scanlineIntensity: 1,
           maskStrength: 0,

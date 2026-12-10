@@ -58,8 +58,8 @@ class Router({bool Function()? isNesRunning}) extends RootStackRouter {
       path: '/',
       initial: true,
       transitionsBuilder: TransitionsBuilders.noTransition,
-      duration: Duration.zero,
-      reverseDuration: Duration.zero,
+      duration: .zero,
+      reverseDuration: .zero,
     ),
     CustomRoute(
       page: EmulatorRoute.page,

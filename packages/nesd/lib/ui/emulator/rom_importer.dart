@@ -42,11 +42,8 @@ class NativeRomImporter({final PickFile pickFile = FilePicker.pickFile})
   @override
   Future<FilesystemFile> importDropped(XFile file) async => _fileAt(file.path);
 
-  FilesystemFile _fileAt(String path) => FilesystemFile(
-    path: path,
-    name: p.basename(path),
-    type: FilesystemFileType.file,
-  );
+  FilesystemFile _fileAt(String path) =>
+      FilesystemFile(path: path, name: p.basename(path), type: .file);
 }
 
 /// Copies the picked bytes into browser storage under [webRomsDirectory].
@@ -74,11 +71,7 @@ class WebRomImporter({
 
     await storage.write(path, bytes);
 
-    return FilesystemFile(
-      path: path,
-      name: name,
-      type: FilesystemFileType.file,
-    );
+    return FilesystemFile(path: path, name: name, type: .file);
   }
 }
 

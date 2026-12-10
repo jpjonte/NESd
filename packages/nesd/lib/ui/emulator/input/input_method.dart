@@ -47,15 +47,13 @@ class RecentInputMethod extends _$RecentInputMethod {
   }
 
   static InputMethod _initialMethod() => switch (defaultTargetPlatform) {
-    TargetPlatform.android ||
-    TargetPlatform.iOS ||
-    TargetPlatform.fuchsia => InputMethod.touch,
-    _ => InputMethod.keyboardMouse,
+    .android || .iOS || .fuchsia => .touch,
+    _ => .keyboardMouse,
   };
 
   bool _handleKeyEvent(KeyEvent event) {
     if (event is KeyDownEvent) {
-      _switchTo(InputMethod.keyboardMouse);
+      _switchTo(.keyboardMouse);
     }
 
     return false;
@@ -63,21 +61,19 @@ class RecentInputMethod extends _$RecentInputMethod {
 
   void _handleGamepadEvent(GamepadInputEvent event) {
     if (event.value.abs() > gamepadInputOnThreshold) {
-      _switchTo(InputMethod.gamepad, gamepadId: event.gamepadId);
+      _switchTo(.gamepad, gamepadId: event.gamepadId);
     }
   }
 
   void _handlePointerEvent(PointerEvent event) {
     switch (event.kind) {
-      case PointerDeviceKind.mouse || PointerDeviceKind.trackpad:
+      case .mouse || .trackpad:
         _handleMouseEvent(event);
-      case PointerDeviceKind.touch ||
-          PointerDeviceKind.stylus ||
-          PointerDeviceKind.invertedStylus:
+      case .touch || .stylus || .invertedStylus:
         if (event is PointerDownEvent) {
-          _switchTo(InputMethod.touch);
+          _switchTo(.touch);
         }
-      case PointerDeviceKind.unknown:
+      case .unknown:
         break;
     }
   }
@@ -86,7 +82,7 @@ class RecentInputMethod extends _$RecentInputMethod {
     if (event is PointerDownEvent ||
         event is PointerSignalEvent ||
         event is PointerPanZoomStartEvent) {
-      _switchTo(InputMethod.keyboardMouse);
+      _switchTo(.keyboardMouse);
 
       return;
     }
@@ -99,7 +95,7 @@ class RecentInputMethod extends _$RecentInputMethod {
       _mouseTravel += event.delta.distance;
 
       if (_mouseTravel >= mouseMoveThreshold) {
-        _switchTo(InputMethod.keyboardMouse);
+        _switchTo(.keyboardMouse);
       }
     }
   }

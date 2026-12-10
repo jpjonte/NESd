@@ -15,7 +15,7 @@ class const _NullDatabase() implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 NES _buildNes() {

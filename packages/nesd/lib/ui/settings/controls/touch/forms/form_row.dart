@@ -21,7 +21,7 @@ class const FormRow({
               label,
               style: const TextStyle(
                 fontSize: 16,
-                fontVariations: [FontVariation.weight(700)],
+                fontVariations: [.weight(700)],
               ),
             ),
           ),
@@ -108,7 +108,7 @@ class const ActionDropDownRow({
           child: DropdownButton<InputAction?>(
             value: action,
             onChanged: onChanged,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: .circular(8),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             items: [
               const DropdownMenuItem(child: Text('None')),

@@ -113,7 +113,7 @@ class RomManager({
 
   Future<void> _ensureInitialized() {
     if (_ready) {
-      return Future.value();
+      return .value();
     }
 
     return _initialized;
@@ -143,10 +143,7 @@ class RomManager({
   Future<void> saveState(RomInfo romInfo, int slot, List<int> data) async {
     await _ensureInitialized();
 
-    await storage.write(
-      await _stateFilename(romInfo, slot),
-      Uint8List.fromList(data),
-    );
+    await storage.write(await _stateFilename(romInfo, slot), .fromList(data));
   }
 
   Future<Uint8List?> loadState(RomInfo romInfo, int slot) async {
@@ -233,7 +230,7 @@ class RomManager({
     // PNG encode stays synchronous: one-shot at stop(), not a hot path
     final png = img.encodePng(image);
 
-    await storage.write(await thumbnailPath(romInfo), Uint8List.fromList(png));
+    await storage.write(await thumbnailPath(romInfo), .fromList(png));
 
     thumbnailRevision.value++;
   }
@@ -273,7 +270,7 @@ class RomManager({
     final NESState state;
 
     try {
-      state = NESState.fromBytes(data);
+      state = .fromBytes(data);
     } on Object catch (e, s) {
       log.rom.warning(
         'Unreadable save state slot',
@@ -325,7 +322,7 @@ class RomManager({
     } on Object catch (e, s) {
       log.rom.error('Storage initialization failed', error: e, stackTrace: s);
 
-      toaster?.send(Toast.error('Storage initialization failed: $e'));
+      toaster?.send(.error('Storage initialization failed: $e'));
     } finally {
       _ready = true;
     }

@@ -110,7 +110,7 @@ Eeprom24C02State _roundTrip(Eeprom24C02State state) {
 
   state.serialize(writer);
 
-  return Eeprom24C02State.deserialize(Payload.read(binarize(writer)));
+  return .deserialize(Payload.read(binarize(writer)));
 }
 
 void main() {

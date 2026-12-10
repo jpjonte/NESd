@@ -128,5 +128,5 @@ void main() {
     await r.pumpApp();
 
     expect(find.byType(DropTarget), findsNothing);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }, variant: TargetPlatformVariant.only(.android));
 }

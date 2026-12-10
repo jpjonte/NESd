@@ -93,7 +93,7 @@ class RewindScrubController extends _$RewindScrubController {
 
   Future<bool> open() {
     if (state.open) {
-      return Future.value(true);
+      return .value(true);
     }
 
     return _opening ??= _openSession().whenComplete(() => _opening = null);
@@ -186,7 +186,7 @@ class RewindScrubController extends _$RewindScrubController {
 
     log.emulator.info('Rewind timeline unavailable: $message');
 
-    ref.read(toasterProvider).send(Toast.info(message));
+    ref.read(toasterProvider).send(.info(message));
   }
 
   void moveBy(int captures) => _moveTo(state.cursorSequence + captures);
@@ -275,7 +275,7 @@ class RewindScrubController extends _$RewindScrubController {
 
     _disposeThumbnails();
 
-    state = const RewindScrubState.closed();
+    state = const .closed();
   }
 
   void _disposeThumbnails() {

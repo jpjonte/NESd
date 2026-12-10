@@ -5,12 +5,9 @@ import 'package:cross_file/cross_file.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_importer.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
@@ -34,7 +31,7 @@ const _corruptZipPath = '/test/roms/corrupt.zip';
 const _corrupt = FilesystemFile(
   path: _corruptPath,
   name: 'corrupt.nes',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 class _Harness._(
@@ -62,12 +59,12 @@ class _Harness._(
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
     when(() => settings.addRecentRom(any())).thenAnswer((_) {});
 
     final romManager = _MockRomManager();
@@ -93,8 +90,8 @@ class _Harness._(
         _runningPath,
         File('../../roms/test/nestest/nestest.nes').readAsBytesSync(),
       )
-      ..addFile(_corruptPath, Uint8List.fromList(('JUNK' * 8).codeUnits))
-      ..addFile(_corruptZipPath, Uint8List.fromList(('JUNK' * 8).codeUnits));
+      ..addFile(_corruptPath, .fromList(('JUNK' * 8).codeUnits))
+      ..addFile(_corruptZipPath, .fromList(('JUNK' * 8).codeUnits));
 
     final toaster = _MockToaster();
 
@@ -121,7 +118,7 @@ class _Harness._(
       const FilesystemFile(
         path: _runningPath,
         name: 'nestest.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 
@@ -139,11 +136,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));
@@ -198,7 +191,7 @@ void main() {
       const FilesystemFile(
         path: _corruptZipPath,
         name: 'corrupt.zip',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 

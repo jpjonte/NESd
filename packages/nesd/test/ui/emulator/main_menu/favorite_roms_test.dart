@@ -7,11 +7,7 @@ import 'package:nesd/ui/main_menu/recent_rom_list.dart';
 import '../../robot.dart';
 
 RomInfo _rom(String name, String hash) => RomInfo(
-  file: FilesystemFile(
-    path: '/test/roms/$name',
-    name: name,
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: '/test/roms/$name', name: name, type: .file),
   romHash: hash,
 );
 

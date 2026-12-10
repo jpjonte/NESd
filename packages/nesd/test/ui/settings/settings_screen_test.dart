@@ -40,7 +40,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     await r.expectSwitch(
       find.byType(RemoveSpriteLimitSwitch),
@@ -64,8 +64,8 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.video);
-    r.settingsScreen.expectCategoryShown(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
+    r.settingsScreen.expectCategoryShown(.video);
 
     expect(find.text('Display'), findsWidgets);
     expect(find.text('Aspect & Overscan'), findsWidgets);
@@ -78,7 +78,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.audio);
+    await r.settingsScreen.openCategory(.audio);
 
     await r.expectSwitch(
       find.byType(LowPassFilterSwitch),
@@ -99,7 +99,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
     r.settingsScreen.controls.expectControlsSettingsFound();
   });
 
@@ -108,7 +108,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.advanced);
+    await r.settingsScreen.openCategory(.advanced);
     r.settingsScreen.debug.expectDebugSettingsFound();
 
     await r.expectSwitch(

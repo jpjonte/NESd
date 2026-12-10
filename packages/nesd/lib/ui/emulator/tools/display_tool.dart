@@ -27,7 +27,7 @@ class const DisplayToolWidget({super.key}) extends ConsumerWidget {
     );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         const UpscalingFilterSwitch(),
         const SmoothingFilterSwitch(),

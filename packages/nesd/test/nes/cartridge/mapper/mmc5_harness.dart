@@ -22,7 +22,7 @@ MMC5 buildMmc5() {
     const FilesystemFile(
       path: 'mmc5-test.nes',
       name: 'mmc5-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

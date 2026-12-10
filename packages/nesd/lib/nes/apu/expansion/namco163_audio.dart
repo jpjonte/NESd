@@ -22,11 +22,11 @@ class Namco163Audio(final int subMapperId) implements ExpansionAudio {
 
   bool soundDisabled = false;
 
-  final List<int> _debugOutputs = List.filled(8, n163DebugBias);
+  final List<int> _debugOutputs = .filled(8, n163DebugBias);
 
   Namco163AudioState get state => Namco163AudioState(
-    ram: Uint8List.fromList(ram),
-    channelOutput: Int8List.fromList(channelOutput),
+    ram: .fromList(ram),
+    channelOutput: .fromList(channelOutput),
     address: address,
     autoIncrement: autoIncrement,
     soundDisabled: soundDisabled,

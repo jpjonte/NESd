@@ -130,7 +130,7 @@ class const RecentRomList({
                     'Remove ROM?',
                     style: TextStyle(
                       color: theme.colorScheme.onPrimary,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                   content: RichText(
@@ -140,7 +140,7 @@ class const RecentRomList({
                         TextSpan(
                           text: romTileData.romInfo.file.path,
                           style: DefaultTextStyle.of(context).style.copyWith(
-                            fontVariations: const [FontVariation.weight(900)],
+                            fontVariations: const [.weight(900)],
                             color: theme.colorScheme.onPrimary,
                           ),
                         ),

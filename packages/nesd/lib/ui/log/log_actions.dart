@@ -46,7 +46,7 @@ class const LogActions() {
     bytes: utf8.encode(
       formatRecordsForExport(records, includeContext: includeContext),
     ),
-    fileName: logExportFileName(DateTime.now()),
+    fileName: logExportFileName(.now()),
     allowedExtensions: ['log', 'txt'],
   );
 }

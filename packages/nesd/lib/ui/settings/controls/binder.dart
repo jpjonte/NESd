@@ -29,10 +29,10 @@ class const Binder({required final InputAction action, super.key})
       child: Center(
         child: Text(
           text,
-          textAlign: TextAlign.center,
+          textAlign: .center,
           style: TextStyle(
             color: theme.colorScheme.onPrimary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

@@ -25,9 +25,7 @@ class Lz4._(DynamicLibrary library) {
 
   static String? libraryPath;
 
-  static final Lz4 instance = Lz4._(
-    DynamicLibrary.open(libraryPath ?? defaultFileName),
-  );
+  static final Lz4 instance = ._(.open(libraryPath ?? defaultFileName));
 
   @visibleForTesting
   static String get defaultFileName {
@@ -90,7 +88,7 @@ class Lz4._(DynamicLibrary library) {
 
     final block = Uint8List(prefixLength + written);
 
-    ByteData.sublistView(block).setUint32(0, size, Endian.little);
+    ByteData.sublistView(block).setUint32(0, size, .little);
     block.setRange(prefixLength, block.length, _output.asTypedList(written));
 
     return block;
@@ -101,7 +99,7 @@ class Lz4._(DynamicLibrary library) {
       throw NesdException('LZ4 block is truncated');
     }
 
-    final length = ByteData.sublistView(block).getUint32(0, Endian.little);
+    final length = ByteData.sublistView(block).getUint32(0, .little);
     final compressedSize = block.length - prefixLength;
 
     if (length > dstCapacity) {
@@ -136,13 +134,13 @@ class Lz4._(DynamicLibrary library) {
       throw NesdException('LZ4 block is truncated');
     }
 
-    final length = ByteData.sublistView(block).getUint32(0, Endian.little);
+    final length = ByteData.sublistView(block).getUint32(0, .little);
 
     _ensureOutput(length);
 
     decompressInto(block, _output, length);
 
-    return Uint8List.fromList(_output.asTypedList(length));
+    return .fromList(_output.asTypedList(length));
   }
 
   void _ensureInput(int size) {

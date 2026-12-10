@@ -38,7 +38,7 @@ void main() {
       EmulatorTool.debugger,
     });
 
-    await r.tools.tapTool(EmulatorTool.debugger);
+    await r.tools.tapTool(.debugger);
 
     expect(r.container.read(emulatorToolsControllerProvider), isEmpty);
 
@@ -68,7 +68,7 @@ void main() {
     await r.emulator.tapMenu();
     await r.menuScreen.tapTools();
 
-    await r.tools.tapTool(EmulatorTool.display);
+    await r.tools.tapTool(.display);
 
     expect(r.container.read(emulatorToolsControllerProvider), {
       EmulatorTool.display,

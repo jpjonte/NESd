@@ -108,7 +108,7 @@ UNROM512 buildUnrom512({
     const FilesystemFile(
       path: 'unrom512-test.nes',
       name: 'unrom512-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

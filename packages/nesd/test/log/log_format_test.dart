@@ -9,7 +9,7 @@ void main() {
     final line = formatRecordForFile(
       LogRecord(
         time: time,
-        level: LogLevel.warning,
+        level: .warning,
         channel: LogChannel.rom,
         message: 'ROM load failed',
         isolate: 'emulator',
@@ -23,8 +23,8 @@ void main() {
     final line = formatRecordForFile(
       LogRecord(
         time: time,
-        level: LogLevel.info,
-        channel: LogChannel.rom,
+        level: .info,
+        channel: .rom,
         message: 'ROM loaded',
         context: const {'mapper': 4, 'name': 'smb3'},
       ),
@@ -37,8 +37,8 @@ void main() {
     final line = formatRecordForFile(
       LogRecord(
         time: time,
-        level: LogLevel.error,
-        channel: LogChannel.app,
+        level: .error,
+        channel: .app,
         message: 'boom',
         stackTrace: '#0 first\n#1 second',
       ),
@@ -55,8 +55,8 @@ void main() {
     final line = formatRecordForFile(
       LogRecord(
         time: time,
-        level: LogLevel.error,
-        channel: LogChannel.app,
+        level: .error,
+        channel: .app,
         message: 'boom',
         context: const {'a': 1},
         stackTrace: '#0 first',
@@ -71,8 +71,8 @@ void main() {
     final line = formatRecordForFile(
       LogRecord(
         time: time,
-        level: LogLevel.error,
-        channel: LogChannel.storage,
+        level: .error,
+        channel: .storage,
         message: 'write failed',
         error: 'FileSystemException: disk full',
       ),
@@ -85,8 +85,8 @@ void main() {
     final line = formatRecordForConsole(
       LogRecord(
         time: DateTime(2026, 8, 18, 14, 3, 22, 145),
-        level: LogLevel.info,
-        channel: LogChannel.audio,
+        level: .info,
+        channel: .audio,
         message: 'started',
       ),
     );
@@ -97,8 +97,8 @@ void main() {
   test('the viewer row is the console line without the detail tail', () {
     final record = LogRecord(
       time: DateTime(2026, 8, 18, 14, 3, 22, 145),
-      level: LogLevel.info,
-      channel: LogChannel.audio,
+      level: .info,
+      channel: .audio,
       message: 'started',
     );
 
@@ -108,8 +108,8 @@ void main() {
   test('the viewer row omits error, context and stack trace', () {
     final record = LogRecord(
       time: DateTime(2026, 8, 18, 14, 3, 22, 145),
-      level: LogLevel.error,
-      channel: LogChannel.rom,
+      level: .error,
+      channel: .rom,
       message: 'load failed',
       error: 'Bad header',
       context: const {'mapper': 4},
@@ -126,8 +126,8 @@ void main() {
   test('the console line still carries the detail tail', () {
     final record = LogRecord(
       time: DateTime(2026, 8, 18, 14, 3, 22, 145),
-      level: LogLevel.error,
-      channel: LogChannel.rom,
+      level: .error,
+      channel: .rom,
       message: 'load failed',
       error: 'Bad header',
       context: const {'mapper': 4},
@@ -148,8 +148,8 @@ void main() {
     final details = formatRecordDetails(
       LogRecord(
         time: time,
-        level: LogLevel.error,
-        channel: LogChannel.rom,
+        level: .error,
+        channel: .rom,
         message: 'load failed',
         error: 'Bad header',
         context: const {'mapper': 4},
@@ -170,8 +170,8 @@ void main() {
     final details = formatRecordDetails(
       LogRecord(
         time: time,
-        level: LogLevel.info,
-        channel: LogChannel.app,
+        level: .info,
+        channel: .app,
         message: 'plain',
         context: const {'a': 1},
       ),
@@ -182,12 +182,7 @@ void main() {
 
   test('details are empty for a record with nothing to show', () {
     final details = formatRecordDetails(
-      LogRecord(
-        time: time,
-        level: LogLevel.info,
-        channel: LogChannel.app,
-        message: 'plain',
-      ),
+      LogRecord(time: time, level: .info, channel: .app, message: 'plain'),
     );
 
     expect(details, isEmpty);

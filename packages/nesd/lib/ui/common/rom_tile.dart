@@ -130,7 +130,7 @@ class const RomTile({
                   padding: const EdgeInsets.all(2),
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(6),
+                      bottom: .circular(6),
                     ),
                     child: Align(
                       alignment: Alignment.bottomCenter,
@@ -144,12 +144,12 @@ class const RomTile({
                             romTileData.title,
                             style: baseTextStyle.copyWith(
                               fontSize: 15,
-                              fontVariations: const [FontVariation.weight(700)],
+                              fontVariations: const [.weight(700)],
                               color: Colors.white,
                             ),
                             strokeWidth: 2,
-                            textAlign: TextAlign.center,
-                            overflow: TextOverflow.ellipsis,
+                            textAlign: .center,
+                            overflow: .ellipsis,
                           ),
                         ),
                       ),
@@ -165,7 +165,7 @@ class const RomTile({
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: Colors.black.withAlpha(100),
-                            shape: BoxShape.circle,
+                            shape: .circle,
                           ),
                           child: IconButton(
                             key: starKey,
@@ -193,7 +193,7 @@ class const RomTile({
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: Colors.black.withAlpha(100),
-                            shape: BoxShape.circle,
+                            shape: .circle,
                           ),
                           child: IconButton(
                             iconSize: 20,
@@ -288,7 +288,7 @@ class const _StoredThumbnail({required final RomTileData romTileData})
 class const _Unreadable() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: .center,
     children: [
       Icon(
         Icons.warning_amber_rounded,
@@ -300,7 +300,7 @@ class const _Unreadable() extends StatelessWidget {
         'Unreadable',
         style: baseTextStyle.copyWith(
           fontSize: 15,
-          fontVariations: const [FontVariation.weight(700)],
+          fontVariations: const [.weight(700)],
           color: Colors.white,
         ),
       ),
@@ -317,7 +317,7 @@ class const _Thumbnail({final ui.Image? image}) extends StatelessWidget {
     child: RawImage(
       width: thumbnailWidth,
       height: thumbnailHeight,
-      filterQuality: FilterQuality.none,
+      filterQuality: .none,
       image: image,
     ),
   );

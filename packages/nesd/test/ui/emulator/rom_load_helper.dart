@@ -25,7 +25,7 @@ Uint8List zipOf(Map<String, Uint8List> entries) {
     archive.addFile(ArchiveFile(name, bytes.length, bytes));
   }
 
-  return Uint8List.fromList(ZipEncoder().encode(archive));
+  return .fromList(ZipEncoder().encode(archive));
 }
 
 Future<void> expectRomLoads(
@@ -37,9 +37,8 @@ Future<void> expectRomLoads(
   final controller = r.container.read(nesControllerProvider);
 
   final loaded = await tester.runAsync(
-    () => controller.loadRom(
-      FilesystemFile(path: path, name: name, type: FilesystemFileType.file),
-    ),
+    () =>
+        controller.loadRom(FilesystemFile(path: path, name: name, type: .file)),
   );
 
   await r.fixAsync();

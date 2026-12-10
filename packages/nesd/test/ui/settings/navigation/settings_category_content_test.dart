@@ -4,9 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/ui/common/settings_section_header.dart';
-import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/memory_storage_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
@@ -75,7 +73,7 @@ void main() {
   testWidgets('a multi-section category shows one header per section', (
     tester,
   ) async {
-    await pumpContent(tester, SettingsCategory.video);
+    await pumpContent(tester, .video);
 
     expect(find.byType(SettingsSectionHeader), findsNWidgets(4));
     expect(find.text('Display'), findsOneWidget);
@@ -85,7 +83,7 @@ void main() {
   });
 
   testWidgets('the advanced category shows its backup section', (tester) async {
-    await pumpContent(tester, SettingsCategory.advanced);
+    await pumpContent(tester, .advanced);
 
     expect(find.byType(SettingsSectionHeader), findsNWidgets(2));
     expect(find.byType(DebugOverlaySwitch), findsOneWidget);
@@ -93,25 +91,24 @@ void main() {
   });
 
   testWidgets('entries with visibleWhen follow the setting', (tester) async {
-    final container = await pumpContent(tester, SettingsCategory.video);
+    final container = await pumpContent(tester, .video);
 
     expect(find.byType(HueSlider), findsNothing);
 
-    container.read(settingsControllerProvider.notifier).paletteId =
-        NesPaletteId.generated;
+    container.read(settingsControllerProvider.notifier).paletteId = .generated;
     await tester.pumpAndSettle();
 
     expect(find.byType(HueSlider), findsOneWidget);
   });
 
   testWidgets('the CRT sliders follow the CRT filter', (tester) async {
-    final container = await pumpContent(tester, SettingsCategory.video);
+    final container = await pumpContent(tester, .video);
 
     expect(find.byType(ScanlineIntensitySlider), findsNothing);
 
     container
         .read(settingsControllerProvider.notifier)
-        .toggleVideoFilter(VideoFilter.crt, enabled: true);
+        .toggleVideoFilter(.crt, enabled: true);
     await tester.pumpAndSettle();
 
     expect(find.byType(ScanlineIntensitySlider), findsOneWidget);
@@ -120,7 +117,7 @@ void main() {
   testWidgets('binding groups start collapsed and expand on tap', (
     tester,
   ) async {
-    await pumpContent(tester, SettingsCategory.controls);
+    await pumpContent(tester, .controls);
 
     expect(find.byType(BindingTile), findsNothing);
     expect(find.text('Player 1 (10)'), findsOneWidget);
@@ -161,7 +158,7 @@ void main() {
     final entryKeys = createEntryKeys();
     final container = await pumpContent(
       tester,
-      SettingsCategory.controls,
+      .controls,
       entryKeys: entryKeys,
     );
 
@@ -188,7 +185,7 @@ void main() {
   ) async {
     final entryKeys = createEntryKeys();
 
-    await pumpContent(tester, SettingsCategory.controls, entryKeys: entryKeys);
+    await pumpContent(tester, .controls, entryKeys: entryKeys);
 
     final before = primaryFocus;
 

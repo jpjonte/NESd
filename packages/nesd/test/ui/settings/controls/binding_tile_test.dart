@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
@@ -16,7 +15,7 @@ void main() {
   Future<(BindingTile, Finder)> openControlsTab(Robot r) async {
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
     await r.settingsScreen.expandBindingGroup('controls.bindings.menu');
 
     final tileFinder = find.byType(BindingTile).first;
@@ -129,10 +128,10 @@ void main() {
     focusInto(tester, tileFinder);
     await tester.pumpAndSettle();
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shift);
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.tab);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.tab);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shift);
+    await tester.sendKeyDownEvent(.shift);
+    await tester.sendKeyDownEvent(.tab);
+    await tester.sendKeyUpEvent(.tab);
+    await tester.sendKeyUpEvent(.shift);
     await tester.pumpAndSettle();
 
     expect(r.settings.getBinding(tile.action, 0), isNotNull);
@@ -149,7 +148,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
-    await r.settingsScreen.openCategory(SettingsCategory.controls);
+    await r.settingsScreen.openCategory(.controls);
 
     focusInto(tester, find.byType(ProfileSelectionHeader));
     await tester.pumpAndSettle();

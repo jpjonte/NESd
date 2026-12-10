@@ -10,7 +10,7 @@ class CheatEngine {
   /// hash-map lookup per cartridge read when no cheats are active.
   bool hasCheats = false;
 
-  List<Cheat> get cheats => List.unmodifiable(_cheats);
+  List<Cheat> get cheats => .unmodifiable(_cheats);
 
   void addCheat(Cheat cheat) {
     _cheats.add(cheat);

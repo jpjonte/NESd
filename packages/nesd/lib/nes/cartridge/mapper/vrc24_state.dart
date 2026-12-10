@@ -21,7 +21,7 @@ class const VRC24State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => VRC24State._version0(reader, id),
+      0 => ._version0(reader, id),
       _ => throw InvalidSerializationVersion('VRC24', version),
     };
   }

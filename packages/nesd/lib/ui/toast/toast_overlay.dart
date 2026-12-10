@@ -19,7 +19,7 @@ class const ToastOverlay({super.key}) extends ConsumerWidget {
           child: child,
         ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             for (final toast in toasts)
               ToastWidget(toast, isFirst: toast == toasts.first),
@@ -40,19 +40,19 @@ class const ToastWidget(
     final themeData = Theme.of(context);
     final textStyle = themeData.textTheme.bodyLarge!.copyWith(
       fontSize: 18,
-      fontVariations: const [FontVariation.weight(700)],
+      fontVariations: const [.weight(700)],
     );
 
     final color = switch (toast.type) {
-      ToastType.info => Colors.blue[800]!,
-      ToastType.warning => Colors.orange[800]!,
-      ToastType.error => nesdRed[600]!,
+      .info => Colors.blue[800]!,
+      .warning => Colors.orange[800]!,
+      .error => nesdRed[600]!,
     };
 
     final outlineColor = switch (toast.type) {
-      ToastType.info => Colors.blue[100]!,
-      ToastType.warning => Colors.orange[100]!,
-      ToastType.error => nesdRed[200]!,
+      .info => Colors.blue[100]!,
+      .warning => Colors.orange[100]!,
+      .error => nesdRed[200]!,
     };
 
     return MouseRegion(

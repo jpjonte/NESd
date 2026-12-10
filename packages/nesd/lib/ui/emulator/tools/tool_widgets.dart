@@ -12,15 +12,15 @@ Widget emulatorToolWidget(EmulatorTool tool, CartridgeInfo? cartridgeInfo) =>
     ExcludeFocus(
       excluding: tool.pointerOnly,
       child: switch (tool) {
-        EmulatorTool.display => const DisplayToolWidget(),
-        EmulatorTool.audio => const AudioToolWidget(),
+        .display => const DisplayToolWidget(),
+        .audio => const AudioToolWidget(),
         EmulatorTool.tileViewer => const TileDebugWidget(),
-        EmulatorTool.cartridgeInfo =>
+        .cartridgeInfo =>
           cartridgeInfo != null
               ? CartridgeInfoWidget(info: cartridgeInfo)
               : const SizedBox.shrink(),
-        EmulatorTool.debugger => const DebuggerWidget(),
-        EmulatorTool.apuDebug => const ApuDebugWidget(),
-        EmulatorTool.executionLog => const ExecutionLogWidget(),
+        .debugger => const DebuggerWidget(),
+        .apuDebug => const ApuDebugWidget(),
+        .executionLog => const ExecutionLogWidget(),
       },
     );

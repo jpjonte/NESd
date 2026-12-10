@@ -10,12 +10,12 @@ enum NesPaletteId { defaultPalette, warm, cool, flat, generated, user }
 
 extension NesPaletteIdName on NesPaletteId {
   String get displayName => switch (this) {
-    NesPaletteId.defaultPalette => 'Default',
-    NesPaletteId.warm => 'Warm',
-    NesPaletteId.cool => 'Cool',
-    NesPaletteId.flat => 'Flat',
-    NesPaletteId.generated => 'Generated (NTSC)',
-    NesPaletteId.user => 'User',
+    .defaultPalette => 'Default',
+    .warm => 'Warm',
+    .cool => 'Cool',
+    .flat => 'Flat',
+    .generated => 'Generated (NTSC)',
+    .user => 'User',
   };
 }
 

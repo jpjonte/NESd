@@ -3,10 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
@@ -30,7 +28,7 @@ class _MockFilesystem extends Mock implements Filesystem;
 const _file = FilesystemFile(
   path: '/test/toast.nes',
   name: 'toast.nes',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 const _backupName = 'toast.0.20260904-183012.state.unreadable';
@@ -65,12 +63,12 @@ class _Harness._({
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
     when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(true);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
     when(() => settings.addRecentRom(any())).thenAnswer((_) {});
 
     final romManager = _MockRomManager();
@@ -143,11 +141,7 @@ void main() {
     registerFallbackValue(Toast.info('fallback'));
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));
@@ -188,7 +182,7 @@ void main() {
     final harness = _Harness();
 
     when(() => harness.romManager.loadLatestState(any()))
-        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+        .thenAnswer((_) async => _latest(.fromList([1, 2, 3, 4, 5])));
 
     final loaded = await harness.controller.loadRom(
       _file,
@@ -210,7 +204,7 @@ void main() {
     when(() => harness.romManager.load(any()))
         .thenAnswer((_) async => Uint8List(0x2000));
     when(() => harness.romManager.loadLatestState(any()))
-        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+        .thenAnswer((_) async => _latest(.fromList([1, 2, 3, 4, 5])));
 
     await harness.controller.loadRom(_file, data: minimalValidRom());
 
@@ -223,7 +217,7 @@ void main() {
     await harness.controller.loadRom(
       _file,
       data: minimalValidRom(),
-      stateBytes: Uint8List.fromList([1, 2, 3, 4, 5]),
+      stateBytes: .fromList([1, 2, 3, 4, 5]),
     );
 
     final messages = harness.takeMessages();
@@ -267,7 +261,7 @@ void main() {
     await harness.controller.loadRom(
       _file,
       data: minimalValidRom(),
-      stateBytes: Uint8List.fromList([1, 2, 3, 4, 5]),
+      stateBytes: .fromList([1, 2, 3, 4, 5]),
     );
 
     verifyNever(() => harness.romManager.backupUnreadableState(any(), any()));
@@ -277,7 +271,7 @@ void main() {
     final harness = _Harness();
 
     when(() => harness.romManager.loadLatestState(any()))
-        .thenAnswer((_) async => _latest(Uint8List.fromList([1, 2, 3, 4, 5])));
+        .thenAnswer((_) async => _latest(.fromList([1, 2, 3, 4, 5])));
     when(() => harness.romManager.backupUnreadableState(any(), any()))
         .thenAnswer((_) async => throw Exception('disk full'));
 

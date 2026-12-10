@@ -22,7 +22,7 @@ CPUState buildState({
     nmi: true,
     previousNmi: true,
     doNmi: false,
-    ram: Uint8List.fromList(List.generate(2048, (i) => (i * 13) & 0xff)),
+    ram: .fromList(.generate(2048, (i) => (i * 13) & 0xff)),
     oamDma: true,
     oamDmaStarted: false,
     oamDmaOffset: 0x45,

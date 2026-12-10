@@ -9,7 +9,7 @@ void main() {
   });
 
   test('the screenshot mode survives a JSON round trip', () {
-    final settings = Settings(screenshotMode: ScreenshotMode.displayed);
+    final settings = Settings(screenshotMode: .displayed);
 
     final decoded = Settings.fromJson(settings.toJson());
 

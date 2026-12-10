@@ -5,20 +5,17 @@ import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 void main() {
   test('built-in selections compare by id', () {
     expect(
-      const BuiltInPaletteSelection(NesPaletteId.warm),
-      equals(const BuiltInPaletteSelection(NesPaletteId.warm)),
+      const BuiltInPaletteSelection(.warm),
+      equals(const BuiltInPaletteSelection(.warm)),
     );
     expect(
-      const BuiltInPaletteSelection(NesPaletteId.warm),
-      isNot(equals(const BuiltInPaletteSelection(NesPaletteId.cool))),
+      const BuiltInPaletteSelection(.warm),
+      isNot(equals(const BuiltInPaletteSelection(.cool))),
     );
   });
 
   test('a built-in selection rejects the user id', () {
-    expect(
-      () => BuiltInPaletteSelection(NesPaletteId.user),
-      throwsAssertionError,
-    );
+    expect(() => BuiltInPaletteSelection(.user), throwsAssertionError);
   });
 
   test('user selections compare by name', () {
@@ -34,7 +31,7 @@ void main() {
 
   test('a built-in and a user selection never compare equal', () {
     expect(
-      const BuiltInPaletteSelection(NesPaletteId.defaultPalette),
+      const BuiltInPaletteSelection(.defaultPalette),
       isNot(equals(const UserPaletteSelection('Default'))),
     );
   });
@@ -45,8 +42,8 @@ void main() {
       equals(const UserPaletteSelection('Foo').hashCode),
     );
     expect(
-      const BuiltInPaletteSelection(NesPaletteId.flat).hashCode,
-      equals(const BuiltInPaletteSelection(NesPaletteId.flat).hashCode),
+      const BuiltInPaletteSelection(.flat).hashCode,
+      equals(const BuiltInPaletteSelection(.flat).hashCode),
     );
   });
 
@@ -59,7 +56,7 @@ void main() {
 
   group('effective', () {
     test('keeps built-ins regardless of what is loaded', () {
-      const selection = BuiltInPaletteSelection(NesPaletteId.warm);
+      const selection = BuiltInPaletteSelection(.warm);
 
       expect(selection.effective(const []), equals(selection));
     });

@@ -22,23 +22,13 @@ enum EmulatorTool(
   );
 
   bool get requiresDebugger => switch (this) {
-    EmulatorTool.debugger ||
-    EmulatorTool.apuDebug ||
-    EmulatorTool.executionLog => true,
-    EmulatorTool.display ||
-    EmulatorTool.audio ||
-    EmulatorTool.tileViewer ||
-    EmulatorTool.cartridgeInfo => false,
+    .debugger || .apuDebug || .executionLog => true,
+    .display || .audio || .tileViewer || .cartridgeInfo => false,
   };
 
   bool get pointerOnly => switch (this) {
-    EmulatorTool.debugger ||
-    EmulatorTool.apuDebug ||
-    EmulatorTool.executionLog => true,
-    EmulatorTool.display ||
-    EmulatorTool.audio ||
-    EmulatorTool.tileViewer ||
-    EmulatorTool.cartridgeInfo => false,
+    .debugger || .apuDebug || .executionLog => true,
+    .display || .audio || .tileViewer || .cartridgeInfo => false,
   };
 }
 

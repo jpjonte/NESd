@@ -69,11 +69,7 @@ void main() {
       r.container
           .read(nesControllerProvider)
           .startRom(
-            const FilesystemFile(
-              path: _archive,
-              name: 'dirs.7z',
-              type: FilesystemFileType.file,
-            ),
+            const FilesystemFile(path: _archive, name: 'dirs.7z', type: .file),
           ),
     );
 

@@ -8,7 +8,7 @@ class const Mapper87State({required final int chrBank, super.id = 87})
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mapper87State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('J87', version),
     };
   }

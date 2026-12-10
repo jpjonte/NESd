@@ -50,7 +50,7 @@ MMC3ChrRam buildMmc3ChrRam(int mapperId) {
     const FilesystemFile(
       path: 'mmc3-chr-ram-test.nes',
       name: 'mmc3-chr-ram-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

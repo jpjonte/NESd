@@ -152,23 +152,23 @@ Uint8List encodeWav(Float32List pcm) {
   final dataSize = pcm.length * 2;
 
   writeAscii(0, 'RIFF');
-  data.setUint32(4, 36 + dataSize, Endian.little);
+  data.setUint32(4, 36 + dataSize, .little);
   writeAscii(8, 'WAVE');
   writeAscii(12, 'fmt ');
-  data.setUint32(16, 16, Endian.little); // fmt chunk size
-  data.setUint16(20, 1, Endian.little); // PCM
-  data.setUint16(22, 1, Endian.little); // mono
-  data.setUint32(24, sampleRate, Endian.little);
-  data.setUint32(28, sampleRate * 2, Endian.little); // byte rate
-  data.setUint16(32, 2, Endian.little); // block align
-  data.setUint16(34, 16, Endian.little); // bits per sample
+  data.setUint32(16, 16, .little); // fmt chunk size
+  data.setUint16(20, 1, .little); // PCM
+  data.setUint16(22, 1, .little); // mono
+  data.setUint32(24, sampleRate, .little);
+  data.setUint32(28, sampleRate * 2, .little); // byte rate
+  data.setUint16(32, 2, .little); // block align
+  data.setUint16(34, 16, .little); // bits per sample
   writeAscii(36, 'data');
-  data.setUint32(40, dataSize, Endian.little);
+  data.setUint32(40, dataSize, .little);
 
   for (var i = 0; i < pcm.length; i++) {
     final clamped = pcm[i].clamp(-1.0, 1.0);
 
-    data.setInt16(44 + i * 2, (clamped * 32767).round(), Endian.little);
+    data.setInt16(44 + i * 2, (clamped * 32767).round(), .little);
   }
 
   return data.buffer.asUint8List();

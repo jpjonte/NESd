@@ -66,8 +66,8 @@ class const SpriteOutputState({
 
     return switch (version) {
       0 => SpriteOutputState._version0(reader),
-      1 => SpriteOutputState._version1(reader),
-      2 => SpriteOutputState._version2(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
       _ => throw InvalidSerializationVersion('SpriteOutputState', version),
     };
   }
@@ -108,7 +108,7 @@ class const SpriteOutputState({
   static List<SpriteOutputState> deserializeList(PayloadReader reader) {
     final length = reader.get(uint8);
 
-    return List.generate(length, (_) => SpriteOutputState.deserialize(reader));
+    return .generate(length, (_) => .deserialize(reader));
   }
 
   static void serializeList(

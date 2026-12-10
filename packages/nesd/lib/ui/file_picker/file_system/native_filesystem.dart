@@ -18,8 +18,8 @@ class NativeFilesystem extends Filesystem {
           path: entity.path,
           name: p.basename(entity.path),
           type: switch (entity) {
-            File() => FilesystemFileType.file,
-            Directory() || Link() => FilesystemFileType.directory,
+            File() => .file,
+            Directory() || Link() => .directory,
             _ => throw UnimplementedError(),
           },
           modified: entity is File ? entity.lastModifiedSync() : null,
@@ -59,11 +59,7 @@ class NativeFilesystem extends Filesystem {
 
     final path = p.normalize(uri.toFilePath());
 
-    return FilesystemFile(
-      path: path,
-      name: path,
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: path, name: path, type: .directory);
   }
 
   @override
@@ -75,11 +71,7 @@ class NativeFilesystem extends Filesystem {
   Future<FilesystemFile?> parent(String path) async {
     final parentPath = Directory(path).parent.path;
 
-    return FilesystemFile(
-      path: parentPath,
-      name: parentPath,
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: parentPath, name: parentPath, type: .directory);
   }
 
   @override
@@ -89,7 +81,7 @@ class NativeFilesystem extends Filesystem {
     return FilesystemFile(
       path: directory.path,
       name: directory.path,
-      type: FilesystemFileType.directory,
+      type: .directory,
     );
   }
 }

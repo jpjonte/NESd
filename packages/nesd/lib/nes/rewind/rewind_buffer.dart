@@ -54,9 +54,8 @@ class RewindBuffer({
 
   RewindFrameLane? _frameLane;
 
-  Uint8List? get _currentView => _hasCurrent
-      ? Uint8List.view(_currentPool.buffer, 0, _currentLength)
-      : null;
+  Uint8List? get _currentView =>
+      _hasCurrent ? .view(_currentPool.buffer, 0, _currentLength) : null;
 
   int _bytes = 0;
 
@@ -169,7 +168,7 @@ class RewindBuffer({
       itemCount: _buffer.current,
       seedState: current,
       seedFrame: lane != null && lane.hasCurrent
-          ? Uint8List.fromList(lane.current)
+          ? .fromList(lane.current)
           : null,
     );
   }

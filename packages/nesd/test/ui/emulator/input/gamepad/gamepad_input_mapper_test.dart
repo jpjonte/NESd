@@ -18,7 +18,7 @@ void main() {
 
   GamepadEvent event(
     String key, {
-    KeyType type = KeyType.button,
+    KeyType type = .button,
     double value = 1.0,
     String gamepadId = '0',
   }) => GamepadEvent(
@@ -36,7 +36,7 @@ void main() {
   }) {
     final mapper = GamepadInputMapper(
       events: events.stream,
-      normalizer: GamepadNormalizer.forPlatform(platform),
+      normalizer: .forPlatform(platform),
       directory: GamepadDeviceDirectory(lookup: deviceLookup ?? () async => {}),
       scaleAnalogFallback: scaleAnalogFallback,
     );
@@ -63,9 +63,7 @@ void main() {
 
   group('normalized events', () {
     test('maps Android buttons to normalized ids', () async {
-      final result = await emit(mapper(GamepadPlatform.android), [
-        event('KEYCODE_BUTTON_A'),
-      ]);
+      final result = await emit(mapper(.android), [event('KEYCODE_BUTTON_A')]);
 
       expect(result.single.inputId, 'button_a');
       expect(result.single.value, 1.0);
@@ -73,8 +71,8 @@ void main() {
     });
 
     test('maps Android sticks to normalized axes', () async {
-      final result = await emit(mapper(GamepadPlatform.android), [
-        event('AXIS_Y', type: KeyType.analog, value: 0.5),
+      final result = await emit(mapper(.android), [
+        event('AXIS_Y', type: .analog, value: 0.5),
       ]);
 
       expect(result.single.inputId, 'axis_leftStickY');
@@ -82,8 +80,8 @@ void main() {
     });
 
     test('maps macOS sticks to normalized axes', () async {
-      final result = await emit(mapper(GamepadPlatform.macos), [
-        event('l.joystick - xAxis', type: KeyType.analog, value: 0.7),
+      final result = await emit(mapper(.macos), [
+        event('l.joystick - xAxis', type: .analog, value: 0.7),
       ]);
 
       expect(result.single.inputId, 'axis_leftStickX');
@@ -91,9 +89,9 @@ void main() {
     });
 
     test('maps Windows GameInput keys to normalized ids', () async {
-      final result = await emit(mapper(GamepadPlatform.windows), [
+      final result = await emit(mapper(.windows), [
         event('view'),
-        event('leftThumbstickX', type: KeyType.analog, value: 0.5),
+        event('leftThumbstickX', type: .analog, value: 0.5),
       ]);
 
       expect(result, hasLength(2));
@@ -105,9 +103,9 @@ void main() {
 
   group('d-pad regression guard (#118)', () {
     test('Android hat axes produce discrete directions', () async {
-      final result = await emit(mapper(GamepadPlatform.android), [
-        event('AXIS_HAT_X', type: KeyType.analog, value: -1),
-        event('AXIS_HAT_Y', type: KeyType.analog),
+      final result = await emit(mapper(.android), [
+        event('AXIS_HAT_X', type: .analog, value: -1),
+        event('AXIS_HAT_Y', type: .analog),
       ]);
 
       final pressed = result.where((e) => e.value == 1.0);
@@ -119,9 +117,9 @@ void main() {
     });
 
     test('macOS d-pad axes produce discrete directions', () async {
-      final result = await emit(mapper(GamepadPlatform.macos), [
-        event('dpad - xAxis', type: KeyType.analog),
-        event('dpad - yAxis', type: KeyType.analog),
+      final result = await emit(mapper(.macos), [
+        event('dpad - xAxis', type: .analog),
+        event('dpad - yAxis', type: .analog),
       ]);
 
       final pressed = result.where((e) => e.value == 1.0);
@@ -133,9 +131,9 @@ void main() {
     });
 
     test('Linux hat axes produce discrete directions', () async {
-      final result = await emit(mapper(GamepadPlatform.linux), [
-        event('6', type: KeyType.analog, value: -32767),
-        event('7', type: KeyType.analog, value: 32767),
+      final result = await emit(mapper(.linux), [
+        event('6', type: .analog, value: -32767),
+        event('7', type: .analog, value: 32767),
       ]);
 
       final pressed = result.where((e) => e.value == 1.0);
@@ -147,7 +145,7 @@ void main() {
     });
 
     test('Windows d-pad buttons keep discrete directions', () async {
-      final result = await emit(mapper(GamepadPlatform.windows), [
+      final result = await emit(mapper(.windows), [
         event('dpadUp'),
         event('dpadLeft'),
       ]);
@@ -161,7 +159,7 @@ void main() {
 
   group('raw fallback', () {
     test('keeps raw ids for unmapped buttons', () async {
-      final result = await emit(mapper(GamepadPlatform.linux), [event('11')]);
+      final result = await emit(mapper(.linux), [event('11')]);
 
       expect(result.single.inputId, 'button_11');
       expect(result.single.value, 1.0);
@@ -169,20 +167,18 @@ void main() {
     });
 
     test('scales unmapped analog values when enabled', () async {
-      final result = await emit(
-        mapper(GamepadPlatform.linux, scaleAnalogFallback: true),
-        [event('8', type: KeyType.analog, value: 16384)],
-      );
+      final result = await emit(mapper(.linux, scaleAnalogFallback: true), [
+        event('8', type: .analog, value: 16384),
+      ]);
 
       expect(result.single.inputId, 'analog_8');
       expect(result.single.value, closeTo(0.5, 0.001));
     });
 
     test('does not scale unmapped button values', () async {
-      final result = await emit(
-        mapper(GamepadPlatform.linux, scaleAnalogFallback: true),
-        [event('11')],
-      );
+      final result = await emit(mapper(.linux, scaleAnalogFallback: true), [
+        event('11'),
+      ]);
 
       expect(result.single.value, 1.0);
     });
@@ -191,7 +187,7 @@ void main() {
   group('gamepad names', () {
     test('resolves names asynchronously', () async {
       final gamepadMapper = mapper(
-        GamepadPlatform.android,
+        .android,
         deviceLookup: () async => {
           '0': const GamepadDeviceKey(name: 'Test Pad'),
         },
@@ -206,7 +202,7 @@ void main() {
 
     test('keeps emitting events when the names lookup fails', () async {
       final gamepadMapper = mapper(
-        GamepadPlatform.android,
+        .android,
         deviceLookup: () async => throw Exception('no permission'),
       );
 
@@ -219,7 +215,7 @@ void main() {
   group('sensor devices', () {
     test('drops events from motion-sensor devices', () async {
       final gamepadMapper = mapper(
-        GamepadPlatform.linux,
+        .linux,
         deviceLookup: () async => {
           '0': const GamepadDeviceKey(name: 'DualSense Wireless Controller'),
           '1': const GamepadDeviceKey(
@@ -232,7 +228,7 @@ void main() {
       await emit(gamepadMapper, [event('0')]);
 
       final result = await emit(gamepadMapper, [
-        event('3', type: KeyType.analog, value: 128, gamepadId: '1'),
+        event('3', type: .analog, value: 128, gamepadId: '1'),
         event('1'),
       ]);
 
@@ -241,7 +237,7 @@ void main() {
 
     test('keeps devices whose name merely contains a sensor word', () async {
       final gamepadMapper = mapper(
-        GamepadPlatform.linux,
+        .linux,
         deviceLookup: () async => {
           '0': const GamepadDeviceKey(name: 'Optimus Pad'),
         },
@@ -258,13 +254,13 @@ void main() {
 
   group('device info', () {
     test('forwards vendor and product ids onto emitted events', () async {
-      final m = mapper(GamepadPlatform.linux);
+      final m = mapper(.linux);
 
       final emitted = await emit(m, [
         GamepadEvent(
           gamepadId: '0',
           timestamp: 0,
-          type: KeyType.button,
+          type: .button,
           key: '0',
           value: 1,
           vendorId: 1356,
@@ -278,7 +274,7 @@ void main() {
 
     test('builds a device key from the event and the lookup name', () async {
       final m = mapper(
-        GamepadPlatform.linux,
+        .linux,
         deviceLookup: () async => {
           '0': const GamepadDeviceKey(name: 'Test Pad'),
         },
@@ -291,7 +287,7 @@ void main() {
         GamepadEvent(
           gamepadId: '0',
           timestamp: 0,
-          type: KeyType.button,
+          type: .button,
           key: '0',
           value: 1,
           vendorId: 1356,

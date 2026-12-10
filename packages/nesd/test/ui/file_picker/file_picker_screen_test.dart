@@ -182,7 +182,7 @@ void main() {
       (_) async => const FilesystemFile(
         path: '/test/other',
         name: '/test/other',
-        type: FilesystemFileType.directory,
+        type: .directory,
       ),
     );
 

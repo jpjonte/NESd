@@ -26,8 +26,8 @@ class PaletteLibrary() {
   final _loaded = <NesPaletteId, Uint32List>{};
 
   Uint32List resolve(NesPaletteId id, NtscPaletteSettings ntsc) => switch (id) {
-    NesPaletteId.defaultPalette => defaultPalette,
-    NesPaletteId.generated => generateNtscPalette(ntsc),
+    .defaultPalette => defaultPalette,
+    .generated => generateNtscPalette(ntsc),
     _ => _loaded[id] ?? defaultPalette,
   };
 

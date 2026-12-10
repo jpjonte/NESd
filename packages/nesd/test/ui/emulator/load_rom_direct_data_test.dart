@@ -21,7 +21,7 @@ void main() {
         const FilesystemFile(
           path: '/not/on/any/filesystem.nes',
           name: 'direct.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         data: minimalValidRom(),
       ),

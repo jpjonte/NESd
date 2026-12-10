@@ -6,7 +6,6 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/bandai_fcg_state.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
 class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
   this : super(16, subMapperId) {
@@ -18,7 +17,7 @@ class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
 
   @override
   BandaiFCGState get state => BandaiFCGState(
-    chrPages: List.of(_chrPages),
+    chrPages: .of(_chrPages),
     prgPage: _prgPage,
     nametableLayout: _nametableLayout ?? cartridge.nametableLayout,
     irqEnabled: _irqEnabled,
@@ -115,7 +114,7 @@ class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
       _irqCounter = (_irqCounter - 1) & 0xffff;
 
       if (_irqCounter == 0) {
-        bus.triggerIrq(IrqSource.mapper);
+        bus.triggerIrq(.mapper);
       }
     }
   }
@@ -204,10 +203,10 @@ class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
       case 0xa:
         _irqEnabled = (value & 1) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
 
         if (_irqEnabled && _irqCounter == 0) {
-          bus.triggerIrq(IrqSource.mapper);
+          bus.triggerIrq(.mapper);
         }
       case 0xb:
         _irqCounter = (_irqCounter & 0xff00) | (value & 0xff);
@@ -229,10 +228,10 @@ class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
       case 0xa:
         _irqEnabled = (value & 1) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
 
         if (_irqEnabled && _irqCounter == 0) {
-          bus.triggerIrq(IrqSource.mapper);
+          bus.triggerIrq(.mapper);
         }
 
         _irqCounter = _irqLatch;

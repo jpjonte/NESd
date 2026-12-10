@@ -16,13 +16,13 @@ class const RegionSelector({super.key}) extends ConsumerWidget {
     return FocusOnHover(
       child: SegmentedSettingsTile<Region?>(
         title: const Text('Console Region'),
-        values: const [null, Region.ntsc, Region.pal],
+        values: const [null, Region.ntsc, .pal],
         value: setting,
         onChanged: (value) => controller.region = value,
         label: (value) => switch (value) {
           null => 'Auto',
-          Region.ntsc => 'NTSC',
-          Region.pal => 'PAL',
+          .ntsc => 'NTSC',
+          .pal => 'PAL',
         },
       ),
     );

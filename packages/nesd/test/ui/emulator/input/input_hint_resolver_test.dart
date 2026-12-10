@@ -20,11 +20,7 @@ Binding _keyboard(
   InputAction action,
   Set<LogicalKeyboardKey> keys, {
   int index = 0,
-}) => Binding(
-  index: index,
-  action: action,
-  input: InputCombination.keyboard(keys),
-);
+}) => Binding(index: index, action: action, input: .keyboard(keys));
 
 Binding _gamepad(
   InputAction action,
@@ -34,19 +30,16 @@ Binding _gamepad(
 }) => Binding(
   index: index,
   action: action,
-  input: InputCombination.gamepad(
-    slot: slot,
-    inputs: {gamepadButtonInput(button)},
-  ),
+  input: .gamepad(slot: slot, inputs: {gamepadButtonInput(button)}),
 );
 
 final _bindings = [
-  _keyboard(confirm, {LogicalKeyboardKey.space}, index: 3),
-  _keyboard(confirm, {LogicalKeyboardKey.enter}),
-  _gamepad(confirm, GamepadButton.a),
-  _gamepad(confirm, GamepadButton.b, slot: 1),
-  _keyboard(cancel, {LogicalKeyboardKey.escape}),
-  _gamepad(openMenu, GamepadButton.start),
+  _keyboard(confirm, {.space}, index: 3),
+  _keyboard(confirm, {.enter}),
+  _gamepad(confirm, .a),
+  _gamepad(confirm, .b, slot: 1),
+  _keyboard(cancel, {.escape}),
+  _gamepad(openMenu, .start),
 ];
 
 class _FixedRecentInput(final RecentInput value) extends RecentInputMethod {
@@ -58,19 +51,16 @@ void main() {
   group('bindingFor', () {
     test('keyboard picks the keyboard binding with the lowest index', () {
       final resolver = InputHintResolver(
-        method: InputMethod.keyboardMouse,
+        method: .keyboardMouse,
         bindings: _bindings,
       );
 
-      expect(
-        resolver.bindingFor(confirm),
-        InputCombination.keyboard({LogicalKeyboardKey.enter}),
-      );
+      expect(resolver.bindingFor(confirm), InputCombination.keyboard({.enter}));
     });
 
     test('keyboard ignores actions bound only on a gamepad', () {
       final resolver = InputHintResolver(
-        method: InputMethod.keyboardMouse,
+        method: .keyboardMouse,
         bindings: _bindings,
       );
 
@@ -78,35 +68,26 @@ void main() {
     });
 
     test('gamepad picks the binding on the slot of the gamepad used last', () {
-      final slot0 = InputHintResolver(
-        method: InputMethod.gamepad,
-        bindings: _bindings,
-      );
+      final slot0 = InputHintResolver(method: .gamepad, bindings: _bindings);
       final slot1 = InputHintResolver(
-        method: InputMethod.gamepad,
+        method: .gamepad,
         bindings: _bindings,
         gamepadSlot: 1,
       );
 
       expect(
         slot0.bindingFor(confirm),
-        InputCombination.gamepad(
-          slot: 0,
-          inputs: {gamepadButtonInput(GamepadButton.a)},
-        ),
+        InputCombination.gamepad(slot: 0, inputs: {gamepadButtonInput(.a)}),
       );
       expect(
         slot1.bindingFor(confirm),
-        InputCombination.gamepad(
-          slot: 1,
-          inputs: {gamepadButtonInput(GamepadButton.b)},
-        ),
+        InputCombination.gamepad(slot: 1, inputs: {gamepadButtonInput(.b)}),
       );
     });
 
     test('gamepad has nothing for an action unbound on that slot', () {
       final resolver = InputHintResolver(
-        method: InputMethod.gamepad,
+        method: .gamepad,
         bindings: _bindings,
         gamepadSlot: 1,
       );
@@ -115,17 +96,14 @@ void main() {
     });
 
     test('touch has no prompt', () {
-      final resolver = InputHintResolver(
-        method: InputMethod.touch,
-        bindings: _bindings,
-      );
+      final resolver = InputHintResolver(method: .touch, bindings: _bindings);
 
       expect(resolver.bindingFor(confirm), isNull);
     });
 
     test('an unbound action has no prompt', () {
       final resolver = InputHintResolver(
-        method: InputMethod.keyboardMouse,
+        method: .keyboardMouse,
         bindings: _bindings,
       );
 
@@ -157,10 +135,7 @@ void main() {
           gamepadSlotRegistryProvider.overrideWith((_) => registry),
           recentInputMethodProvider.overrideWith(
             () => _FixedRecentInput(
-              const RecentInput(
-                method: InputMethod.gamepad,
-                gamepadId: 'pad-2',
-              ),
+              const RecentInput(method: .gamepad, gamepadId: 'pad-2'),
             ),
           ),
         ],

@@ -88,10 +88,7 @@ void main() {
     expect(find.text('Saves · Emulation · Appearance'), findsOneWidget);
     expect(find.byType(SettingsCategoryPage), findsNothing);
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsCategoryList.rowKey(SettingsCategory.general)),
-      ),
+      focusInside(tester, find.byKey(SettingsCategoryList.rowKey(.general))),
       isTrue,
     );
   });
@@ -101,10 +98,10 @@ void main() {
   ) async {
     final container = await pumpStacked(tester);
 
-    await openCategory(tester, SettingsCategory.video);
+    await openCategory(tester, .video);
 
     expect(find.byType(SettingsCategoryList), findsNothing);
-    expect(content(SettingsCategory.video), findsOneWidget);
+    expect(content(.video), findsOneWidget);
     expect(
       find.byKey(SettingsCategoryPage.chipKey('video.palette')),
       findsOneWidget,
@@ -114,7 +111,7 @@ void main() {
       SettingsCategory.video,
     );
     expect(
-      focusInside(tester, content(SettingsCategory.video)),
+      focusInside(tester, content(.video)),
       isTrue,
       reason: 'the page autofocuses its first tile',
     );
@@ -123,14 +120,14 @@ void main() {
   testWidgets('the advanced category has a chip per section', (tester) async {
     await pumpStacked(tester);
 
-    await openCategory(tester, SettingsCategory.advanced);
+    await openCategory(tester, .advanced);
 
     expect(find.byType(ActionChip), findsNWidgets(2));
     expect(
       find.byKey(SettingsCategoryPage.chipKey('advanced.backup')),
       findsOneWidget,
     );
-    expect(content(SettingsCategory.advanced), findsOneWidget);
+    expect(content(.advanced), findsOneWidget);
   });
 
   testWidgets('a chip scrolls its section into view and focuses it', (
@@ -138,7 +135,7 @@ void main() {
   ) async {
     await pumpStacked(tester);
 
-    await openCategory(tester, SettingsCategory.video);
+    await openCategory(tester, .video);
 
     final chip = find.byKey(SettingsCategoryPage.chipKey('video.palette'));
 
@@ -160,7 +157,7 @@ void main() {
   ) async {
     final container = await pumpStacked(tester);
 
-    await openCategory(tester, SettingsCategory.video);
+    await openCategory(tester, .video);
 
     final popped = await Navigator.of(
       tester.element(find.byType(SettingsCategoryPage)),
@@ -171,10 +168,7 @@ void main() {
     expect(find.byType(SettingsCategoryList), findsOneWidget);
     expect(container.read(settingsNavigationProvider).category, isNull);
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsCategoryList.rowKey(SettingsCategory.video)),
-      ),
+      focusInside(tester, find.byKey(SettingsCategoryList.rowKey(.video))),
       isTrue,
     );
   });
@@ -184,7 +178,7 @@ void main() {
   ) async {
     await pumpStacked(tester);
 
-    await openCategory(tester, SettingsCategory.video);
+    await openCategory(tester, .video);
 
     final page = tester.element(find.byType(SettingsCategoryPage));
 
@@ -200,7 +194,7 @@ void main() {
       isNull,
       reason: 'the outgoing page must not share section keys with the new one',
     );
-    expect(content(SettingsCategory.video), findsOneWidget);
+    expect(content(.video), findsOneWidget);
   });
 
   testWidgets('tab intents switch category pages but not the list', (
@@ -209,24 +203,19 @@ void main() {
     final container = await pumpStacked(tester);
 
     Actions.maybeInvoke(
-      tester.element(
-        find.byKey(SettingsCategoryList.rowKey(SettingsCategory.general)),
-      ),
+      tester.element(find.byKey(SettingsCategoryList.rowKey(.general))),
       const NextTabIntent(),
     );
     await tester.pumpAndSettle();
 
     expect(container.read(settingsNavigationProvider).category, isNull);
 
-    await openCategory(tester, SettingsCategory.general);
+    await openCategory(tester, .general);
 
-    Actions.invoke(
-      tester.element(content(SettingsCategory.general)),
-      const NextTabIntent(),
-    );
+    Actions.invoke(tester.element(content(.general)), const NextTabIntent());
     await tester.pumpAndSettle();
 
-    expect(content(SettingsCategory.video), findsOneWidget);
+    expect(content(.video), findsOneWidget);
   });
 
   const startId = 'controls.bindings.player2/Controller 2 Start';
@@ -248,18 +237,12 @@ void main() {
     await search(tester, 'player 2 start');
 
     expect(find.byKey(SettingsSearchResults.rowKey(startId)), findsOneWidget);
-    expect(
-      find.byKey(SettingsCategoryList.rowKey(SettingsCategory.general)),
-      findsNothing,
-    );
+    expect(find.byKey(SettingsCategoryList.rowKey(.general)), findsNothing);
 
     await tester.tap(find.byKey(SettingsSearchField.clearKey));
     await tester.pumpAndSettle();
 
-    expect(
-      find.byKey(SettingsCategoryList.rowKey(SettingsCategory.general)),
-      findsOneWidget,
-    );
+    expect(find.byKey(SettingsCategoryList.rowKey(.general)), findsOneWidget);
   });
 
   testWidgets('a result opens the page with the entry visible and focused', (
@@ -291,7 +274,7 @@ void main() {
 
     await search(tester, 'player 2 start');
 
-    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.testTextInput.receiveAction(.search);
     await tester.pumpAndSettle();
 
     expect(find.byType(SettingsCategoryPage), findsOneWidget);
@@ -346,9 +329,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(content(SettingsCategory.controls), findsOneWidget);
+    expect(content(.controls), findsOneWidget);
     expect(
-      focusInside(tester, content(SettingsCategory.controls)),
+      focusInside(tester, content(.controls)),
       isTrue,
       reason: 'a re-entered page focuses its first tile like before',
     );
@@ -371,10 +354,7 @@ void main() {
     expect(container.read(settingsNavigationProvider).query, isEmpty);
     expect(find.byType(SettingsSearchResults), findsNothing);
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsCategoryList.rowKey(SettingsCategory.general)),
-      ),
+      focusInside(tester, find.byKey(SettingsCategoryList.rowKey(.general))),
       isTrue,
     );
   });

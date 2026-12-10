@@ -33,7 +33,7 @@ class const VideoFilterDefinition({
 /// Parameter order defines the shader uniform order and must match both the
 /// uniform declarations in the .frag files and [videoFilterUniforms].
 const videoFilterDefinitions = <VideoFilter, VideoFilterDefinition>{
-  VideoFilter.crt: VideoFilterDefinition(
+  .crt: VideoFilterDefinition(
     asset: 'shaders/crt.frag',
     parameters: [
       VideoFilterParameter(
@@ -56,14 +56,14 @@ const videoFilterDefinitions = <VideoFilter, VideoFilterDefinition>{
       ),
     ],
   ),
-  VideoFilter.smooth: VideoFilterDefinition(asset: 'shaders/smooth.frag'),
-  VideoFilter.xbr: VideoFilterDefinition(asset: 'shaders/xbr.frag'),
+  .smooth: VideoFilterDefinition(asset: 'shaders/smooth.frag'),
+  .xbr: VideoFilterDefinition(asset: 'shaders/xbr.frag'),
 };
 
 List<double> videoFilterUniforms(VideoFilter filter, CrtFilterSettings crt) {
   return switch (filter) {
-    VideoFilter.none || VideoFilter.smooth || VideoFilter.xbr => const [],
-    VideoFilter.crt => [crt.scanlineIntensity, crt.maskStrength, crt.curvature],
+    .none || .smooth || .xbr => const [],
+    .crt => [crt.scanlineIntensity, crt.maskStrength, crt.curvature],
   };
 }
 

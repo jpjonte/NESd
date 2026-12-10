@@ -38,12 +38,12 @@ class const CPUState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => CPUState._version0(reader),
-      1 => CPUState._version1(reader),
-      2 => CPUState._version2(reader),
-      3 => CPUState._version3(reader),
-      4 => CPUState._version4(reader),
-      5 => CPUState._version5(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
+      3 => ._version3(reader),
+      4 => ._version4(reader),
+      5 => ._version5(reader),
       _ => throw InvalidSerializationVersion('CPUState', version),
     };
   }
@@ -91,7 +91,7 @@ class const CPUState({
       nmi: reader.get(boolean),
       previousNmi: reader.get(boolean),
       doNmi: reader.get(boolean),
-      ram: Uint8List.fromList(reader.get(list(uint8))),
+      ram: .fromList(reader.get(list(uint8))),
       oamDma: reader.get(boolean),
       oamDmaStarted: reader.get(boolean),
       oamDmaOffset: reader.get(uint8),
@@ -120,7 +120,7 @@ class const CPUState({
       nmi: reader.get(boolean),
       previousNmi: reader.get(boolean),
       doNmi: reader.get(boolean),
-      ram: Uint8List.fromList(reader.get(list(uint8))),
+      ram: .fromList(reader.get(list(uint8))),
       oamDma: reader.get(boolean),
       oamDmaStarted: reader.get(boolean),
       oamDmaOffset: reader.get(uint8),

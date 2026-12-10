@@ -34,8 +34,7 @@ class const InputHintResolver({
 
   bool _matches(InputCombination input) => switch ((method, input)) {
     (InputMethod.keyboardMouse, KeyboardInputCombination()) => true,
-    (InputMethod.gamepad, GamepadInputCombination(:final slot)) =>
-      slot == gamepadSlot,
+    (.gamepad, GamepadInputCombination(:final slot)) => slot == gamepadSlot,
     _ => false,
   };
 }

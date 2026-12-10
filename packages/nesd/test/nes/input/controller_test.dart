@@ -23,78 +23,78 @@ void main() {
     }
 
     test('reports a held button as pressed', () {
-      controller.buttonDown(NesButton.a);
+      controller.buttonDown(.a);
 
-      expect(isPressed(NesButton.a), isTrue);
+      expect(isPressed(.a), isTrue);
     });
 
     test('reports a turbo button as pressed while the pulse is on', () {
       controller
         ..turboPhase = true
-        ..buttonDown(NesButton.a, turbo: true);
+        ..buttonDown(.a, turbo: true);
 
-      expect(isPressed(NesButton.a), isTrue);
+      expect(isPressed(.a), isTrue);
     });
 
     test('reports a turbo button as released while the pulse is off', () {
       controller
         ..turboPhase = false
-        ..buttonDown(NesButton.a, turbo: true);
+        ..buttonDown(.a, turbo: true);
 
-      expect(isPressed(NesButton.a), isFalse);
+      expect(isPressed(.a), isFalse);
     });
 
     test('keeps a normally held button pressed while the pulse is off', () {
       controller
         ..turboPhase = false
-        ..buttonDown(NesButton.a)
-        ..buttonDown(NesButton.a, turbo: true);
+        ..buttonDown(.a)
+        ..buttonDown(.a, turbo: true);
 
-      expect(isPressed(NesButton.a), isTrue);
+      expect(isPressed(.a), isTrue);
     });
 
     test('releasing turbo leaves the normal press untouched', () {
       controller
         ..turboPhase = true
-        ..buttonDown(NesButton.a)
-        ..buttonDown(NesButton.a, turbo: true)
-        ..buttonUp(NesButton.a, turbo: true);
+        ..buttonDown(.a)
+        ..buttonDown(.a, turbo: true)
+        ..buttonUp(.a, turbo: true);
 
-      expect(isPressed(NesButton.a), isTrue);
+      expect(isPressed(.a), isTrue);
     });
 
     test('releasing the normal press leaves turbo pulsing', () {
       controller
         ..turboPhase = true
-        ..buttonDown(NesButton.a)
-        ..buttonDown(NesButton.a, turbo: true)
-        ..buttonUp(NesButton.a);
+        ..buttonDown(.a)
+        ..buttonDown(.a, turbo: true)
+        ..buttonUp(.a);
 
-      expect(isPressed(NesButton.a), isTrue);
+      expect(isPressed(.a), isTrue);
 
       controller.turboPhase = false;
 
-      expect(isPressed(NesButton.a), isFalse);
+      expect(isPressed(.a), isFalse);
     });
 
     test('toggles turbo independently of the normal press', () {
       controller
         ..turboPhase = true
-        ..buttonToggle(NesButton.b, turbo: true);
+        ..buttonToggle(.b, turbo: true);
 
-      expect(isPressed(NesButton.b), isTrue);
+      expect(isPressed(.b), isTrue);
 
-      controller.buttonToggle(NesButton.b, turbo: true);
+      controller.buttonToggle(.b, turbo: true);
 
-      expect(isPressed(NesButton.b), isFalse);
+      expect(isPressed(.b), isFalse);
     });
 
     test('leaves other buttons unaffected by a turbo press', () {
       controller
         ..turboPhase = true
-        ..buttonDown(NesButton.a, turbo: true);
+        ..buttonDown(.a, turbo: true);
 
-      expect(isPressed(NesButton.b), isFalse);
+      expect(isPressed(.b), isFalse);
     });
   });
 }

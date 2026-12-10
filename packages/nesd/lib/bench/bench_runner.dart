@@ -18,7 +18,7 @@ class const _BenchDatabase() implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 class const BenchResult({
@@ -83,11 +83,7 @@ BenchResult runBench({
   const factory = CartridgeFactory(database: _BenchDatabase());
 
   final cartridge = factory.fromFile(
-    FilesystemFile(
-      path: romPath,
-      name: p.basename(romPath),
-      type: FilesystemFileType.file,
-    ),
+    FilesystemFile(path: romPath, name: p.basename(romPath), type: .file),
     bytes,
   )..databaseEntry = null;
 

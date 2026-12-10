@@ -12,7 +12,7 @@ class const UNROM512State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => UNROM512State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('UNROM512State', version),
     };
   }

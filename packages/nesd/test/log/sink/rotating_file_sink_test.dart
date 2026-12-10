@@ -8,9 +8,9 @@ import 'package:nesd/log/sink/rotating_file_sink.dart';
 import 'package:path/path.dart' as p;
 
 LogRecord _record(String message) => LogRecord(
-  time: DateTime.utc(2026, 8, 18, 14, 3, 22, 145),
-  level: LogLevel.info,
-  channel: LogChannel.app,
+  time: .utc(2026, 8, 18, 14, 3, 22, 145),
+  level: .info,
+  channel: .app,
   message: message,
 );
 
@@ -18,7 +18,7 @@ void main() {
   late Directory directory;
 
   setUp(() {
-    directory = Directory.systemTemp.createTempSync('nesd-log-test');
+    directory = .systemTemp.createTempSync('nesd-log-test');
   });
 
   tearDown(() => directory.deleteSync(recursive: true));
@@ -109,7 +109,7 @@ void main() {
     final reported = <LogRecord>[];
 
     NesdLog.install(
-      NesdLog(sinks: [_CollectingSink(reported)], minimumLevel: LogLevel.debug),
+      NesdLog(sinks: [_CollectingSink(reported)], minimumLevel: .debug),
     );
 
     addTearDown(() => NesdLog.install(NesdLog()));

@@ -47,7 +47,7 @@ void main() {
     robot.container.read(routerProvider).navigate(const SettingsRoute());
     await tester.pumpAndSettle();
 
-    await robot.settingsScreen.openCategory(SettingsCategory.video);
+    await robot.settingsScreen.openCategory(.video);
     await robot.settingsScreen.tapEditPalette();
 
     await tester.tap(find.byKey(PaletteSwatchGrid.swatchKey(5)));

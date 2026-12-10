@@ -80,18 +80,18 @@ class KeyboardInputHandler({
   bool menuMode = false;
 
   static final _modifierKeys = <LogicalKeyboardKey>{
-    LogicalKeyboardKey.shift,
-    LogicalKeyboardKey.shiftLeft,
+    .shift,
+    .shiftLeft,
     LogicalKeyboardKey.shiftRight,
-    LogicalKeyboardKey.control,
-    LogicalKeyboardKey.controlLeft,
-    LogicalKeyboardKey.controlRight,
-    LogicalKeyboardKey.alt,
-    LogicalKeyboardKey.altLeft,
-    LogicalKeyboardKey.altRight,
-    LogicalKeyboardKey.meta,
-    LogicalKeyboardKey.metaLeft,
-    LogicalKeyboardKey.metaRight,
+    .control,
+    .controlLeft,
+    .controlRight,
+    .alt,
+    .altLeft,
+    .altRight,
+    .meta,
+    .metaLeft,
+    .metaRight,
   };
 
   static const _repeatingMenuActions = <InputAction>{

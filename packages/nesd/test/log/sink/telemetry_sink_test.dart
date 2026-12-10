@@ -29,14 +29,14 @@ void main() {
 
   for (final line in wireFormats) {
     test('emits "${line.split(' ').first}" verbatim, with no prefix', () {
-      NesdLog(sinks: [sink], minimumLevel: LogLevel.error).telemetry.emit(line);
+      NesdLog(sinks: [sink], minimumLevel: .error).telemetry.emit(line);
 
       expect(written, [line]);
     });
   }
 
   test('ignores records on every other channel', () {
-    final log = NesdLog(sinks: [sink], minimumLevel: LogLevel.debug);
+    final log = NesdLog(sinks: [sink], minimumLevel: .debug);
 
     for (final channel in LogChannel.values) {
       if (channel == LogChannel.telemetry) {
@@ -46,7 +46,7 @@ void main() {
       log.add(
         LogRecord(
           time: DateTime(2026, 8, 18),
-          level: LogLevel.error,
+          level: .error,
           channel: channel,
           message: 'human message',
         ),
@@ -65,7 +65,7 @@ void main() {
 
     NesdLog(
         sinks: [ConsoleSink(write: console.add)],
-        minimumLevel: LogLevel.debug,
+        minimumLevel: .debug,
       )
       ..telemetry.emit('NESD_AUDIO ts=1')
       ..app.info('human message');

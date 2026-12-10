@@ -33,10 +33,8 @@ Future<void> main(List<String> args) async {
   const jsonlPath = 'bin/perf/results/results.jsonl';
   await Directory('bin/perf/results').create(recursive: true);
 
-  await File(jsonlPath).writeAsString(
-    '${results.map(jsonEncode).join('\n')}\n',
-    mode: FileMode.append,
-  );
+  await File(jsonlPath)
+      .writeAsString('${results.map(jsonEncode).join('\n')}\n', mode: .append);
 
   final countMsg = 'Appended ${results.length} runs to $jsonlPath;';
   final medianMsg = ' median fps=${median['fps']}';

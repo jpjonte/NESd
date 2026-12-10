@@ -191,10 +191,10 @@ class CPU({required final EventBus eventBus, required final Bus bus}) {
   // ignore: avoid_setters_without_getters
   set region(Region region) {
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _consoleCyclesPerCycle = ntscConsoleCyclesPerCycle;
         _consoleCyclesPerDot = ntscConsoleCyclesPerDot;
-      case Region.pal:
+      case .pal:
         _consoleCyclesPerCycle = palConsoleCyclesPerCycle;
         _consoleCyclesPerDot = palConsoleCyclesPerDot;
     }

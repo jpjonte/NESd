@@ -48,7 +48,7 @@ Uint8List _buildRom(int mapperId) {
     FilesystemFile(
       path: 'bandai-discrete-$mapperId-test.nes',
       name: 'bandai-discrete-$mapperId-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(mapperId),
   )..databaseEntry = null;

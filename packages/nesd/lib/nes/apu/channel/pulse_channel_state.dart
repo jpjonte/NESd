@@ -20,7 +20,7 @@ class const PulseChannelState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => PulseChannelState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('PulseChannelState', version),
     };
   }
@@ -34,9 +34,9 @@ class const PulseChannelState({
       dutyIndex: reader.get(uint8),
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
-      sweepState: SweepUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
+      sweepState: .deserialize(reader),
     );
   }
 

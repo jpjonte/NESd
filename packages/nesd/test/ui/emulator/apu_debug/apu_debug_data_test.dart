@@ -2,7 +2,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/isolate/apu_debug_state.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/ui/emulator/apu_debug/apu_debug_data.dart';
 
@@ -38,12 +37,12 @@ ApuDebugEvent _event({bool mmc5 = false}) {
   const count = 4;
   final laneCount = 5 + (mmc5 ? 3 : 0);
 
-  final packed = Uint8List.fromList(List.generate(laneCount * count, (i) => i));
+  final packed = Uint8List.fromList(.generate(laneCount * count, (i) => i));
   final mix = Float32List.fromList([0.1, 0.2, 0.3, 0.4]);
 
   return ApuDebugEvent(
-    channelSamples: NesBytes.fromList([packed]),
-    mixSamples: NesBytes.fromList([mix]),
+    channelSamples: .fromList([packed]),
+    mixSamples: .fromList([mix]),
     sampleCount: count,
     pulse1: _pulse,
     pulse2: _pulse,
@@ -69,8 +68,8 @@ ApuDebugEvent _eventWith({
   final mix = Float32List(mixLength);
 
   return ApuDebugEvent(
-    channelSamples: NesBytes.fromList([packed]),
-    mixSamples: NesBytes.fromList([mix]),
+    channelSamples: .fromList([packed]),
+    mixSamples: .fromList([mix]),
     sampleCount: sampleCount,
     pulse1: _pulse,
     pulse2: _pulse,

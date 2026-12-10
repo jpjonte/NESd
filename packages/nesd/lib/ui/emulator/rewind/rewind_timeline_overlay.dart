@@ -146,8 +146,8 @@ class const RewindDragPreview({
                       child: RawImage(
                         key: imageKey,
                         image: image,
-                        fit: BoxFit.fill,
-                        filterQuality: FilterQuality.low,
+                        fit: .fill,
+                        filterQuality: .low,
                       ),
                     ),
                   ),
@@ -248,7 +248,7 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
             .copyWith(color: _labelColor, fontSize: _labelFontSize);
 
         return GestureDetector(
-          behavior: HitTestBehavior.opaque,
+          behavior: .opaque,
           onHorizontalDragStart: (_) => _pendingCaptures = 0,
           onHorizontalDragUpdate: (details) =>
               _scrub(details.delta.dx, filmHeight),
@@ -265,14 +265,14 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
                   style: DefaultTextStyle.of(context).style
                       .copyWith(color: _textColor),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         '-${seconds}s',
                         style: const TextStyle(
                           color: _textColor,
                           fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: .bold,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -282,7 +282,7 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
                         child: LayoutBuilder(
                           builder: (context, filmConstraints) =>
                               GestureDetector(
-                                behavior: HitTestBehavior.opaque,
+                                behavior: .opaque,
                                 onTapUp: (details) => _jumpTo(
                                   details.localPosition.dx,
                                   filmConstraints.maxWidth,
@@ -400,7 +400,7 @@ class const _HintBar({
     }
 
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         const Text(
           'Drag the strip to scrub · Tap a frame to jump there',

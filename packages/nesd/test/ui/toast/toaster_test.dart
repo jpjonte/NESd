@@ -22,30 +22,30 @@ void main() {
     test('ignores a toast identical to one already queued', () {
       toaster
         ..send(Toast.error('boom'))
-        ..send(Toast.error('boom'));
+        ..send(.error('boom'));
 
       expect(toasts(), hasLength(1));
     });
 
     test('queues toasts with different messages separately', () {
       toaster
-        ..send(Toast.error('boom'))
-        ..send(Toast.error('bang'));
+        ..send(.error('boom'))
+        ..send(.error('bang'));
 
       expect(toasts(), hasLength(2));
     });
 
     test('queues toasts with the same message but different types', () {
       toaster
-        ..send(Toast.error('boom'))
-        ..send(Toast.warning('boom'));
+        ..send(.error('boom'))
+        ..send(.warning('boom'));
 
       expect(toasts(), hasLength(2));
     });
 
     test('drops the oldest toast when the queue is full', () {
       for (var i = 0; i < 7; i++) {
-        toaster.send(Toast.info('toast $i'));
+        toaster.send(.info('toast $i'));
       }
 
       expect(toasts(), hasLength(5));

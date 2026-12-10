@@ -36,12 +36,12 @@ class _FakeNesdAudio implements NesdAudio {
   int get restarts => 0;
 
   @override
-  NesdAudioState get state => NesdAudioState.nullDevice;
+  NesdAudioState get state => .nullDevice;
 
   @override
   int push(Float32List samples) {
     // copy: the caller reuses its flush buffer between pushes
-    pushed.add(Float32List.fromList(samples));
+    pushed.add(.fromList(samples));
 
     return samples.length;
   }
@@ -236,7 +236,7 @@ void main() {
     output
       ..volume = 0.5
       ..pcmRecorder = PcmRecorder(path: path)
-      ..processSamples(Float32List.fromList([1.0, -1.0]));
+      ..processSamples(.fromList([1.0, -1.0]));
 
     output.pcmRecorder!.close();
 

@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:material_ui/material_ui.dart';
 
 class const StrokeText(
@@ -20,11 +18,11 @@ class const StrokeText(
           overflow: overflow,
           style: (style ?? const TextStyle()).copyWith(
             foreground: Paint()
-              ..imageFilter = ImageFilter.dilate(
+              ..imageFilter = .dilate(
                 radiusX: strokeWidth,
                 radiusY: strokeWidth,
               )
-              ..filterQuality = FilterQuality.high
+              ..filterQuality = .high
               ..isAntiAlias = true
               ..color = strokeColor,
           ),

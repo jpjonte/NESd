@@ -18,20 +18,14 @@ class const UpscalingFilterSwitch({super.key}) extends StatelessWidget {
 class const SmoothingFilterSwitch({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const _VideoFilterSwitch(
-      filter: VideoFilter.smooth,
-      title: 'Smoothing',
-    );
+    return const _VideoFilterSwitch(filter: .smooth, title: 'Smoothing');
   }
 }
 
 class const CrtFilterSwitch({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const _VideoFilterSwitch(
-      filter: VideoFilter.crt,
-      title: 'CRT effect',
-    );
+    return const _VideoFilterSwitch(filter: .crt, title: 'CRT effect');
   }
 }
 

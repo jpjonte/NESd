@@ -34,7 +34,7 @@ class _NesdAppState extends ConsumerState<NesdApp> {
       dismissSplash();
 
       if (ref.read(startupWarningProvider) case final warning?) {
-        ref.read(toasterProvider).send(Toast.warning(warning));
+        ref.read(toasterProvider).send(.warning(warning));
       }
     });
   }

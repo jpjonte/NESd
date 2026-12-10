@@ -20,8 +20,8 @@ class const ThemeModeSelector({super.key}) extends ConsumerWidget {
         onChanged: (value) => controller.themeMode = value,
         label: (value) => switch (value) {
           ThemeMode.system => 'System',
-          ThemeMode.light => 'Light',
-          ThemeMode.dark => 'Dark',
+          .light => 'Light',
+          .dark => 'Dark',
         },
       ),
     );

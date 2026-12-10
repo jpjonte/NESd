@@ -79,14 +79,14 @@ sealed class const TouchInputConfig._() with _$TouchInputConfig {
   }) = DPadConfig;
 
   Offset center(Size viewport) {
-    final center = viewport.center(Offset.zero);
+    final center = viewport.center(.zero);
     final relative = Offset(x * center.dx, y * center.dy);
 
     return center + relative;
   }
 
   Rect boundingBox(Size viewport) =>
-      Rect.fromCenter(center: center(viewport), width: width, height: height);
+      .fromCenter(center: center(viewport), width: width, height: height);
 
   double get height => switch (this) {
     RectangleButtonConfig(:final height) => height,

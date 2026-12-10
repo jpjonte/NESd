@@ -54,7 +54,7 @@ class const RomResult({required final int status, required final String text}) {
 
 String _collapse(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
-class RomRobot(final String path, {Region region = Region.ntsc}) {
+class RomRobot(final String path, {Region region = .ntsc}) {
   static const _statusAddress = 0x6000;
   static const _statusRunning = 0x80;
   static const _statusNeedsReset = 0x81;

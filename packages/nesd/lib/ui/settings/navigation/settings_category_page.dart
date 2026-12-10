@@ -52,7 +52,7 @@ class const SettingsCategoryPage({
             SizedBox(
               height: 56,
               child: ListView(
-                scrollDirection: Axis.horizontal,
+                scrollDirection: .horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 children: [
                   for (final section in sections)

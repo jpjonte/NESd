@@ -15,14 +15,14 @@ class const EditingHint({super.key}) extends ConsumerWidget {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface.withAlpha(200),
-        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        borderRadius: const BorderRadius.all(.circular(16)),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) => GestureDetector(
           onTap: () => controller.hideHint(),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: .spaceBetween,
+            mainAxisSize: .min,
             children: [
               const BackButton(),
               if (state.showHint) const Expanded(child: HintText()),
@@ -73,8 +73,6 @@ class BoldSpan(String text) extends TextSpan {
   this
     : super(
         text: text,
-        style: baseTextStyle.copyWith(
-          fontVariations: const [FontVariation.weight(700)],
-        ),
+        style: baseTextStyle.copyWith(fontVariations: const [.weight(700)]),
       );
 }

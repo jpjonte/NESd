@@ -57,12 +57,10 @@ class const Dropdown<T>({
           focusNode: focusNode,
           value: value,
           onChanged: onChanged,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: .circular(8),
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          style: DefaultTextStyle.of(context).style.copyWith(
-            color: color,
-            fontVariations: const [FontVariation.weight(700)],
-          ),
+          style: DefaultTextStyle.of(context).style
+              .copyWith(color: color, fontVariations: const [.weight(700)]),
           items: items,
         ),
       ),

@@ -15,8 +15,8 @@ class const LengthCounterUnitState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => LengthCounterUnitState._version0(reader),
-      1 => LengthCounterUnitState._version1(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
       _ => throw InvalidSerializationVersion('LengthCounterUnitState', version),
     };
   }

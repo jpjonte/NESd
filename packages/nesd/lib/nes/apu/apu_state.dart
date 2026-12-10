@@ -30,9 +30,9 @@ class const APUState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => APUState._version0(reader),
-      1 => APUState._version1(reader),
-      2 => APUState._version2(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
       _ => throw InvalidSerializationVersion('APUState', version),
     };
   }
@@ -41,19 +41,19 @@ class const APUState({
     return APUState(
       cycles: reader.get(nesdUint64),
       sampleIndex: reader.get(nesdUint64),
-      sampleBuffer: Float32List.fromList(reader.get(list(float32))),
+      sampleBuffer: .fromList(reader.get(list(float32))),
       pulse1Samples: reader.get(nesdUint64),
       pulse2Samples: reader.get(nesdUint64),
       triangleSamples: reader.get(nesdUint64),
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: 0,
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
       pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
 
@@ -68,12 +68,12 @@ class const APUState({
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: 0,
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
-      pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
 
@@ -88,12 +88,12 @@ class const APUState({
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: reader.get(float64),
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
-      pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
 

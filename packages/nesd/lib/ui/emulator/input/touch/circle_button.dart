@@ -18,7 +18,7 @@ class const CircleButton({required final CircleButtonConfig config, super.key})
         action: config.action,
         config: config,
         decorationBuilder: (color) =>
-            BoxDecoration(shape: BoxShape.circle, color: color),
+            BoxDecoration(shape: .circle, color: color),
       ),
     );
   }

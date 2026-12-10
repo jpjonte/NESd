@@ -56,24 +56,24 @@ int compareFiles(
   }
 
   final byKey = switch (order) {
-    FileSortOrder.nameAscending => byName,
-    FileSortOrder.nameDescending => -byName,
-    FileSortOrder.lastPlayedNewest => _compareKnownFirst(
+    .nameAscending => byName,
+    .nameDescending => -byName,
+    .lastPlayedNewest => _compareKnownFirst(
       playedRank[a.path],
       playedRank[b.path],
       (x, y) => x.compareTo(y),
     ),
-    FileSortOrder.lastPlayedOldest => _compareKnownFirst(
+    .lastPlayedOldest => _compareKnownFirst(
       playedRank[a.path],
       playedRank[b.path],
       (x, y) => y.compareTo(x),
     ),
-    FileSortOrder.modifiedNewest => _compareKnownFirst(
+    .modifiedNewest => _compareKnownFirst(
       a.modified,
       b.modified,
       (x, y) => y.compareTo(x),
     ),
-    FileSortOrder.modifiedOldest => _compareKnownFirst(
+    .modifiedOldest => _compareKnownFirst(
       a.modified,
       b.modified,
       (x, y) => x.compareTo(y),

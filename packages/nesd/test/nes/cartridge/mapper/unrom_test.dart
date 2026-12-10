@@ -29,7 +29,7 @@ UNROM _buildUnrom() {
     const FilesystemFile(
       path: 'unrom-test.nes',
       name: 'unrom-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(),
   )..databaseEntry = null;
@@ -58,7 +58,7 @@ void main() {
         const FilesystemFile(
           path: 'unrom-test.nes',
           name: 'unrom-test.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         _buildRom(),
       )..databaseEntry = null;

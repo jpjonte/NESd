@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/router/router.dart';
@@ -57,7 +56,7 @@ void main() {
 
     robot.container
         .read(paletteEditorProvider.notifier)
-        .setColor(0, 0x102030, source: const EditSource.hex(0));
+        .setColor(0, 0x102030, source: const .hex(0));
     await tester.pumpAndSettle();
 
     await _pressUndo(tester);
@@ -75,7 +74,7 @@ void main() {
 
     final before = _state(robot).colors[0];
     final notifier = robot.container.read(paletteEditorProvider.notifier)
-      ..setColor(0, 0x102030, source: const EditSource.hex(0))
+      ..setColor(0, 0x102030, source: const .hex(0))
       ..setName('Something else');
 
     await tester.pumpAndSettle();
@@ -101,14 +100,14 @@ void main() {
 
     robot.container
         .read(paletteEditorProvider.notifier)
-        .setColor(0, 0x102030, source: const EditSource.hex(0));
+        .setColor(0, 0x102030, source: const .hex(0));
     await tester.pumpAndSettle();
 
     await robot.expectAndFocus(find.byKey(PaletteSwatchGrid.swatchKey(0)));
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.meta);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.meta);
+    await tester.sendKeyDownEvent(.meta);
+    await tester.sendKeyEvent(.keyZ);
+    await tester.sendKeyUpEvent(.meta);
     await tester.pumpAndSettle();
 
     expect(_state(robot).colors[0], equals(before));
@@ -121,15 +120,15 @@ void main() {
 
     robot.container
         .read(paletteEditorProvider.notifier)
-        .setColor(0, 0x102030, source: const EditSource.hex(0));
+        .setColor(0, 0x102030, source: const .hex(0));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(PaletteColorEditor.hexKey));
     await tester.pumpAndSettle();
 
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.meta);
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.meta);
+    await tester.sendKeyDownEvent(.meta);
+    await tester.sendKeyEvent(.keyZ);
+    await tester.sendKeyUpEvent(.meta);
     await tester.pumpAndSettle();
 
     expect(_state(robot).colors[0], equals(0x102030));

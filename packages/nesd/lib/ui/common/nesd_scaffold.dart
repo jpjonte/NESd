@@ -28,10 +28,10 @@ class const NesdScaffold({
         final consumed = keyboardInputHandler.handleKeyEvent(event);
 
         if (inGame || consumed) {
-          return KeyEventResult.handled;
+          return .handled;
         }
 
-        return KeyEventResult.ignored;
+        return .ignored;
       },
       child: FocusChild(
         autofocus: false,
@@ -55,7 +55,7 @@ class const NesdScaffold({
                     child: InputHintBar(
                       hints: hints,
                       color: hintColor,
-                      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+                      padding: const .fromLTRB(8, 4, 8, 8),
                     ),
                   ),
                 ),

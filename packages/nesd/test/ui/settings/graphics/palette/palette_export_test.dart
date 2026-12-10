@@ -7,7 +7,6 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_actions.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_editor_screen.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_editor_state.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../../robot.dart';
 
@@ -38,7 +37,7 @@ void main() {
     robot.container.read(routerProvider).navigate(const SettingsRoute());
     await tester.pumpAndSettle();
 
-    await robot.settingsScreen.openCategory(SettingsCategory.video);
+    await robot.settingsScreen.openCategory(.video);
     await robot.settingsScreen.tapEditPalette();
 
     robot.container.read(paletteEditorProvider.notifier).setColor(0, 0x102030);

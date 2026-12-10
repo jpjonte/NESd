@@ -11,12 +11,9 @@ class const KeyValue(
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4.0),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: .spaceBetween,
         children: [
-          Text(
-            label,
-            style: const TextStyle(fontVariations: [FontVariation.weight(700)]),
-          ),
+          Text(label, style: const TextStyle(fontVariations: [.weight(700)])),
           Text(value, style: TextStyle(color: color)),
         ],
       ),

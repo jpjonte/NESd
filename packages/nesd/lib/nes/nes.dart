@@ -71,7 +71,7 @@ class NES({
 
   bool fastForward = false;
 
-  FastForwardSpeed fastForwardSpeed = FastForwardSpeed.x2;
+  FastForwardSpeed fastForwardSpeed = .x2;
 
   TurboSpeed get turboSpeed => bus.turboSpeed;
 
@@ -176,9 +176,7 @@ class NES({
     _scrubTarget = _scrubNewestSequence;
     _scrubSettled = true;
     _scrubPresentedPosition = -1;
-    _scrubEntryFrame = entryFrame == null
-        ? null
-        : Uint8List.fromList(entryFrame);
+    _scrubEntryFrame = entryFrame == null ? null : .fromList(entryFrame);
 
     return RewindTimeline(
       oldestSequence: _rewindBuffer.oldestSequence,
@@ -316,7 +314,7 @@ class NES({
   /// (what the debug overlay reports as frame time / fps).
   int _lastEventMarkMicros = 0;
 
-  Duration _frameTime = Duration.zero;
+  Duration _frameTime = .zero;
 
   static final Float32List _emptySamples = Float32List(0);
 
@@ -401,8 +399,8 @@ class NES({
     bus.region = region;
 
     frameRate = switch (region) {
-      Region.ntsc => 60,
-      Region.pal => 50,
+      .ntsc => 60,
+      .pal => 50,
     };
   }
 
@@ -493,7 +491,7 @@ class NES({
 
     _resetPacing();
 
-    _frameTime = Duration.zero;
+    _frameTime = .zero;
 
     try {
       while (on) {
@@ -592,12 +590,12 @@ class NES({
 
     eventBus.add(
       FrameNesEvent(
-        samples: Float32List.fromList(
+        samples: .fromList(
           apu.sampleBuffer.sublist(0, apu.sampleIndex).reversed.toList(),
         ),
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -639,7 +637,7 @@ class NES({
         samples: samples,
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -663,7 +661,7 @@ class NES({
         samples: samples,
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -689,12 +687,12 @@ class NES({
 
     if (factor == null) {
       samples = _emptySamples;
-      sleepTime = Duration.zero;
+      sleepTime = .zero;
     } else {
       samples = factor == 1
           ? apu.sampleBuffer.sublist(0, apu.sampleIndex)
           : _fastForwardDecimator.decimate(
-              Float32List.sublistView(apu.sampleBuffer, 0, apu.sampleIndex),
+              .sublistView(apu.sampleBuffer, 0, apu.sampleIndex),
               factor,
             );
 

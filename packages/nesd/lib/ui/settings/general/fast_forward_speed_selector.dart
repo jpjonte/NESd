@@ -7,10 +7,10 @@ import 'package:nesd/ui/settings/settings.dart';
 
 extension on FastForwardSpeed {
   String get label => switch (this) {
-    FastForwardSpeed.x2 => '2×',
-    FastForwardSpeed.x3 => '3×',
-    FastForwardSpeed.x4 => '4×',
-    FastForwardSpeed.max => 'Max',
+    .x2 => '2×',
+    .x3 => '3×',
+    .x4 => '4×',
+    .max => 'Max',
   };
 }
 

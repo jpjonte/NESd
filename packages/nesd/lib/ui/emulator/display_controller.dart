@@ -69,13 +69,13 @@ class const TextureDisplayFrameState({
   required final int height,
 }) extends DisplayFrameState {
   @override
-  FrameDelivery get delivery => FrameDelivery.gpu;
+  FrameDelivery get delivery => .gpu;
 }
 
 class const ImageDisplayFrameState(final ui.Image image)
     extends DisplayFrameState {
   @override
-  FrameDelivery get delivery => FrameDelivery.cpu;
+  FrameDelivery get delivery => .cpu;
 }
 
 class DisplayFrameController({
@@ -86,7 +86,7 @@ class DisplayFrameController({
       shaderFilterSupported ?? ui.ImageFilter.isShaderFilterSupported;
 
   FrameSource? _frameSource;
-  RendererPreference _rendererPreference = RendererPreference.auto;
+  RendererPreference _rendererPreference = .auto;
   bool _videoFilterActive = false;
 
   StreamSubscription<NesIsolateEvent>? _eventSubscription;
@@ -312,7 +312,7 @@ class DisplayFrameController({
     }
 
     try {
-      _texture = await NesdTexture.create(width: width, height: height);
+      _texture = await .create(width: width, height: height);
 
       log.video.info(
         'GPU renderer active',
@@ -402,7 +402,7 @@ class DisplayFrameController({
 
     _revertingRenderer = true;
 
-    settingsController.rendererPreference = RendererPreference.auto;
+    settingsController.rendererPreference = .auto;
   }
 
   void updateRendererPreference(RendererPreference preference) {

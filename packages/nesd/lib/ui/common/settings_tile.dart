@@ -33,7 +33,7 @@ class const SettingsTile({
       style: defaultTextStyle.style.copyWith(
         color: titleColor,
         fontSize: 15,
-        fontVariations: const [FontVariation.weight(700)],
+        fontVariations: const [.weight(700)],
       ),
       child: title ?? const SizedBox(),
     );
@@ -84,8 +84,8 @@ class const SettingsTile({
                   maxWidth: constraints.maxWidth * 2 / 3,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: .center,
+                  crossAxisAlignment: .start,
                   children: titles,
                 ),
               );
@@ -110,15 +110,15 @@ class const SettingsTile({
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: column
                       ? Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: .min,
+                          mainAxisAlignment: .spaceEvenly,
+                          crossAxisAlignment: .start,
                           children: children,
                         )
                       : Row(
                           mainAxisAlignment: title != null
-                              ? MainAxisAlignment.spaceBetween
-                              : MainAxisAlignment.center,
+                              ? .spaceBetween
+                              : .center,
                           children: children,
                         ),
                 ),

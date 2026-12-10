@@ -24,7 +24,7 @@ class const OverscanCrop({
 
           return Stack(
             alignment: Alignment.topLeft,
-            clipBehavior: Clip.none,
+            clipBehavior: .none,
             children: [
               Positioned(
                 left: -overscan.left * scaleX,

@@ -14,7 +14,7 @@ class const SweepUnitState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => SweepUnitState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('SweepUnitState', version),
     };
   }

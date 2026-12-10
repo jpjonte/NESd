@@ -49,8 +49,8 @@ class const MMC5State({
 
     return switch (version) {
       0 => MMC5State._version0(reader),
-      1 => MMC5State._version1(reader),
-      2 => MMC5State._version2(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
       _ => throw InvalidSerializationVersion('MMC5', version),
     };
   }
@@ -63,8 +63,8 @@ class const MMC5State({
       prgRegisters: reader.get(list(uint8)),
       chrBankMode: reader.get(uint8),
       chrRegisters: reader.get(list(uint8)),
-      exram: Uint8List.fromList(reader.get(list(uint8))),
-      filledNametable: Uint8List.fromList(reader.get(list(uint8))),
+      exram: .fromList(reader.get(list(uint8))),
+      filledNametable: .fromList(reader.get(list(uint8))),
       lastChrAddress: reader.get(uint16),
       chrPageHigh: reader.get(uint8),
       nametables: reader.get(uint8),
@@ -93,7 +93,7 @@ class const MMC5State({
       extendedAttributeOffset: reader.get(uint8),
       extendedAttributeFetchCountdown: reader.get(uint8),
       extendedAttributeChrBank: reader.get(uint8),
-      audioState: const Mmc5AudioState.initial(),
+      audioState: const .initial(),
     );
   }
 
@@ -105,8 +105,8 @@ class const MMC5State({
       prgRegisters: reader.get(list(uint8)),
       chrBankMode: reader.get(uint8),
       chrRegisters: reader.get(list(uint16)),
-      exram: Uint8List.fromList(reader.get(list(uint8))),
-      filledNametable: Uint8List.fromList(reader.get(list(uint8))),
+      exram: .fromList(reader.get(list(uint8))),
+      filledNametable: .fromList(reader.get(list(uint8))),
       lastChrAddress: reader.get(uint16),
       chrPageHigh: reader.get(uint8),
       nametables: reader.get(uint8),
@@ -135,7 +135,7 @@ class const MMC5State({
       extendedAttributeOffset: reader.get(uint16),
       extendedAttributeFetchCountdown: reader.get(uint8),
       extendedAttributeChrBank: reader.get(uint8),
-      audioState: const Mmc5AudioState.initial(),
+      audioState: const .initial(),
     );
   }
 
@@ -147,8 +147,8 @@ class const MMC5State({
       prgRegisters: reader.get(list(uint8)),
       chrBankMode: reader.get(uint8),
       chrRegisters: reader.get(list(uint16)),
-      exram: Uint8List.fromList(reader.get(list(uint8))),
-      filledNametable: Uint8List.fromList(reader.get(list(uint8))),
+      exram: .fromList(reader.get(list(uint8))),
+      filledNametable: .fromList(reader.get(list(uint8))),
       lastChrAddress: reader.get(uint16),
       chrPageHigh: reader.get(uint8),
       nametables: reader.get(uint8),
@@ -177,7 +177,7 @@ class const MMC5State({
       extendedAttributeOffset: reader.get(uint16),
       extendedAttributeFetchCountdown: reader.get(uint8),
       extendedAttributeChrBank: reader.get(uint8),
-      audioState: Mmc5AudioState.deserialize(reader),
+      audioState: .deserialize(reader),
     );
   }
 

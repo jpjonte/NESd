@@ -75,7 +75,7 @@ class const CompactToolHost({super.key}) extends HookConsumerWidget {
           child: Theme(
             data: nesdThemeDark,
             child: Material(
-              type: MaterialType.transparency,
+              type: .transparency,
               child: Column(
                 children: [
                   ExcludeFocus(
@@ -83,7 +83,7 @@ class const CompactToolHost({super.key}) extends HookConsumerWidget {
                       children: [
                         Expanded(
                           child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
+                            scrollDirection: .horizontal,
                             child: Row(
                               children: [
                                 for (final tool in ordered)
@@ -126,24 +126,21 @@ class const CompactToolHost({super.key}) extends HookConsumerWidget {
     final content = emulatorToolWidget(tool, cartridgeInfo);
 
     return switch (tool) {
-      EmulatorTool.debugger || EmulatorTool.executionLog => _panned(
+      .debugger || .executionLog => _panned(
         tool,
         Column(children: [Expanded(child: content)]),
       ),
 
-      EmulatorTool.display ||
-      EmulatorTool.audio ||
-      EmulatorTool.tileViewer ||
-      EmulatorTool.cartridgeInfo ||
-      EmulatorTool.apuDebug => _panned(
-        tool,
-        SingleChildScrollView(child: content),
-      ),
+      .display ||
+      .audio ||
+      .tileViewer ||
+      .cartridgeInfo ||
+      .apuDebug => _panned(tool, SingleChildScrollView(child: content)),
     };
   }
 
   Widget _panned(EmulatorTool tool, Widget child) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
+    scrollDirection: .horizontal,
     child: SizedBox(width: tool.contentWidth, child: child),
   );
 }

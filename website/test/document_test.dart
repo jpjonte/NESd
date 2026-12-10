@@ -10,12 +10,12 @@ import 'render.dart';
 final _content = SiteContent(
   release: ReleaseManifest(
     version: '1.2.3',
-    releaseUrl: Uri.parse('https://github.com/jpjonte/NESd/releases/tag/1.2.3'),
+    releaseUrl: .parse('https://github.com/jpjonte/NESd/releases/tag/1.2.3'),
     assets: [
       DownloadAsset(
-        platform: DownloadPlatform.macos,
+        platform: .macos,
         label: '.dmg',
-        url: Uri.parse('https://example.com/dmg'),
+        url: .parse('https://example.com/dmg'),
       ),
     ],
   ),

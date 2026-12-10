@@ -19,8 +19,8 @@ class const _FileRecord({
       bytes: bytes is Uint8List
           ? bytes
           // IndexedDB may return a plain list, so cast it back to Uint8List
-          : Uint8List.fromList((bytes as List).cast<int>()),
-      modified: DateTime.fromMillisecondsSinceEpoch(map['modified'] as int),
+          : .fromList((bytes as List).cast<int>()),
+      modified: .fromMillisecondsSinceEpoch(map['modified'] as int),
     );
   }
 
@@ -65,9 +65,8 @@ class WebStorageFilesystem._(final Database _db) implements StorageFilesystem {
   @override
   Future<void> write(String path, Uint8List data) async {
     try {
-      await _files(
-        idbModeReadWrite,
-      ).put(_FileRecord(bytes: data, modified: DateTime.now()).toMap(), path);
+      await _files(idbModeReadWrite)
+          .put(_FileRecord(bytes: data, modified: .now()).toMap(), path);
     } on Object catch (e) {
       throw NesdException('Failed to write $path to browser storage: $e');
     }

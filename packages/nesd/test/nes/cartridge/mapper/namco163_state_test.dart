@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:binarize/binarize.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/apu/expansion/namco163_audio_state.dart';
@@ -54,7 +52,7 @@ void main() {
 
     final audioState = Namco163AudioState(
       ram: ram,
-      channelOutput: Int8List.fromList(const [-120, -8, 0, 7, 105, 0, 0, -1]),
+      channelOutput: .fromList(const [-120, -8, 0, 7, 105, 0, 0, -1]),
       address: 0x42,
       autoIncrement: true,
       soundDisabled: false,

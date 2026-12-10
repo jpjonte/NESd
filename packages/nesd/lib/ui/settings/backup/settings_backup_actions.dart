@@ -12,7 +12,7 @@ class const SettingsBackupActions() {
       );
 
   Future<PlatformFile?> pickBackup() =>
-      FilePicker.pickFile(type: FileType.custom, allowedExtensions: ['json']);
+      FilePicker.pickFile(type: .custom, allowedExtensions: ['json']);
 }
 
 final settingsBackupActionsProvider = Provider<SettingsBackupActions>(

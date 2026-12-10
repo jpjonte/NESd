@@ -26,17 +26,14 @@ class const TouchInputForm({
     return SingleChildScrollView(
       child: DividedColumn(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               const Text(
                 'Edit Input',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontVariations: [FontVariation.weight(700)],
-                ),
+                style: TextStyle(fontSize: 20, fontVariations: [.weight(700)]),
               ),
               IconButton(
                 onPressed: () => controller.close(),
@@ -53,7 +50,7 @@ class const TouchInputForm({
                   border: OutlineInputBorder(),
                 ),
                 child: DropdownButton<TouchInputType>(
-                  value: TouchInputType.forTouchInputConfig(config),
+                  value: .forTouchInputConfig(config),
                   onChanged: (value) {
                     if (value == null) {
                       return;
@@ -67,25 +64,22 @@ class const TouchInputForm({
 
                     controller.update(newConfig);
                   },
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: .circular(8),
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   items: const [
                     DropdownMenuItem(
-                      value: TouchInputType.rectangleButton,
+                      value: .rectangleButton,
                       child: Text('Rectangle Button'),
                     ),
                     DropdownMenuItem(
-                      value: TouchInputType.circleButton,
+                      value: .circleButton,
                       child: Text('Circle Button'),
                     ),
                     DropdownMenuItem(
-                      value: TouchInputType.joyStick,
+                      value: .joyStick,
                       child: Text('Joy Stick'),
                     ),
-                    DropdownMenuItem(
-                      value: TouchInputType.dPad,
-                      child: Text('D-Pad'),
-                    ),
+                    DropdownMenuItem(value: .dPad, child: Text('D-Pad')),
                   ],
                 ),
               ),
@@ -117,11 +111,8 @@ class const TouchInputForm({
                 config.copyWith(bindingType: value ?? config.bindingType),
               ),
               items: const [
-                DropdownMenuItem(value: BindingType.hold, child: Text('Hold')),
-                DropdownMenuItem(
-                  value: BindingType.toggle,
-                  child: Text('Toggle'),
-                ),
+                DropdownMenuItem(value: .hold, child: Text('Hold')),
+                DropdownMenuItem(value: .toggle, child: Text('Toggle')),
               ],
             ),
           ),
@@ -151,10 +142,10 @@ class const TouchInputForm({
 
   TouchInputConfig _switchType(TouchInputConfig config, TouchInputType type) {
     return switch (type) {
-      TouchInputType.rectangleButton => _toRectangleButton(config),
-      TouchInputType.circleButton => _toCircleButton(config),
-      TouchInputType.joyStick => _toJoyStick(config),
-      TouchInputType.dPad => _toDPad(config),
+      .rectangleButton => _toRectangleButton(config),
+      .circleButton => _toCircleButton(config),
+      .joyStick => _toJoyStick(config),
+      .dPad => _toDPad(config),
     };
   }
 

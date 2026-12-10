@@ -22,10 +22,10 @@ const _directory = FilesystemFile(
 );
 
 FilesystemFile _file(String name) =>
-    FilesystemFile(path: name, name: name, type: FilesystemFileType.file);
+    FilesystemFile(path: name, name: name, type: .file);
 
 FilesystemFile _subDirectory(String name) =>
-    FilesystemFile(path: name, name: name, type: FilesystemFileType.directory);
+    FilesystemFile(path: name, name: name, type: .directory);
 
 void main() {
   late _MockFilesystem filesystem;
@@ -53,7 +53,7 @@ void main() {
     );
 
     when(() => filesystem.isDirectory('/roms')).thenAnswer((_) async => true);
-    when(() => settings.fileSortOrder).thenReturn(FileSortOrder.nameAscending);
+    when(() => settings.fileSortOrder).thenReturn(.nameAscending);
     when(() => settings.recentRoms).thenReturn(const []);
   });
 
@@ -143,12 +143,12 @@ void main() {
           const FilesystemFile(
             path: '/roms/pack.zip:Mario.nes',
             name: 'Mario.nes',
-            type: FilesystemFileType.file,
+            type: .file,
           ),
           const FilesystemFile(
             path: '/roms/pack.zip:Tetris.nes',
             name: 'Tetris.nes',
-            type: FilesystemFileType.file,
+            type: .file,
           ),
         ],
       );
@@ -164,7 +164,7 @@ void main() {
     const other = FilesystemFile(
       path: '/other',
       name: '/other',
-      type: FilesystemFileType.directory,
+      type: .directory,
     );
 
     setUp(() {
@@ -202,7 +202,7 @@ void main() {
       when(() => filesystem.list('/roms'))
           .thenAnswer((_) => answers.removeAt(0));
 
-      answers.add(Future.value([_file('a.nes'), _file('alpha.nes')]));
+      answers.add(.value([_file('a.nes'), _file('alpha.nes')]));
 
       await controller.go(_directory);
 
@@ -210,7 +210,7 @@ void main() {
 
       answers
         ..add(slowReload.future)
-        ..add(Future.value([_file('a.nes')]));
+        ..add(.value([_file('a.nes')]));
 
       final reload = controller.go(_directory);
 
@@ -225,11 +225,7 @@ void main() {
   });
 
   group('goUp', () {
-    const root = FilesystemFile(
-      path: '/',
-      name: '/',
-      type: FilesystemFileType.directory,
-    );
+    const root = FilesystemFile(path: '/', name: '/', type: .directory);
 
     setUp(() {
       when(() => filesystem.list('/roms'))
@@ -322,22 +318,18 @@ void main() {
   });
 
   group('insideEntryDirectory', () {
-    const root = FilesystemFile(
-      path: '/',
-      name: '/',
-      type: FilesystemFileType.directory,
-    );
+    const root = FilesystemFile(path: '/', name: '/', type: .directory);
 
     const sub = FilesystemFile(
       path: '/roms/sub',
       name: '/roms/sub',
-      type: FilesystemFileType.directory,
+      type: .directory,
     );
 
     const deep = FilesystemFile(
       path: '/roms/sub/deep',
       name: '/roms/sub/deep',
-      type: FilesystemFileType.directory,
+      type: .directory,
     );
 
     setUp(() {
@@ -431,7 +423,7 @@ void main() {
   });
 
   test('lists files in the stored sort order', () async {
-    when(() => settings.fileSortOrder).thenReturn(FileSortOrder.nameDescending);
+    when(() => settings.fileSortOrder).thenReturn(.nameDescending);
     when(() => filesystem.list('/roms'))
         .thenAnswer((_) async => [_file('a.nes'), _file('b.nes')]);
 
@@ -460,7 +452,7 @@ void main() {
   });
 
   test('with a filter, score ranks first and the order breaks ties', () async {
-    when(() => settings.fileSortOrder).thenReturn(FileSortOrder.nameDescending);
+    when(() => settings.fileSortOrder).thenReturn(.nameDescending);
     when(() => filesystem.list('/roms')).thenAnswer(
       (_) async => [
         _file('mario 1.nes'),

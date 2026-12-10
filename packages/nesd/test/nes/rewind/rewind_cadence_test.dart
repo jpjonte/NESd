@@ -15,7 +15,7 @@ class const _NullDatabase() implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 NES _buildNes() {
@@ -24,11 +24,7 @@ NES _buildNes() {
   const factory = CartridgeFactory(database: _NullDatabase());
 
   final cartridge = factory.fromFile(
-    const FilesystemFile(
-      path: path,
-      name: 'nestest.nes',
-      type: FilesystemFileType.file,
-    ),
+    const FilesystemFile(path: path, name: 'nestest.nes', type: .file),
     bytes,
   )..databaseEntry = null;
 

@@ -15,17 +15,13 @@ class const RendererSelector({super.key}) extends ConsumerWidget {
     return FocusOnHover(
       child: SegmentedSettingsTile<RendererPreference>(
         title: const Text('Renderer'),
-        values: const [
-          RendererPreference.auto,
-          RendererPreference.gpu,
-          RendererPreference.cpu,
-        ],
+        values: const [.auto, .gpu, .cpu],
         value: setting,
         onChanged: (value) => controller.rendererPreference = value,
         label: (value) => switch (value) {
-          RendererPreference.auto => 'Auto',
-          RendererPreference.gpu => 'GPU',
-          RendererPreference.cpu => 'CPU',
+          .auto => 'Auto',
+          .gpu => 'GPU',
+          .cpu => 'CPU',
         },
       ),
     );

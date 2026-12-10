@@ -3,10 +3,8 @@ import 'dart:typed_data';
 import 'package:nesd/extension/bit_extension.dart';
 import 'package:nesd/nes/apu/expansion/expansion_audio.dart';
 import 'package:nesd/nes/apu/expansion/sunsoft5b_audio.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/fme7_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
 class FME7() extends Mapper {
   this : super(69);
@@ -48,7 +46,7 @@ class FME7() extends Mapper {
   @override
   FME7State get state => FME7State(
     command: _command,
-    prgBanks: List.of(_prgBanks),
+    prgBanks: .of(_prgBanks),
     chrBanks: List.of(_chrBanks),
     workRamBank: _workRamBank,
     workRamSelected: _workRamSelected,
@@ -99,10 +97,10 @@ class FME7() extends Mapper {
     _workRamEnabled = false;
 
     _arrangement = switch (cartridge.nametableLayout) {
-      NametableLayout.vertical => 1,
-      NametableLayout.singleLower => 2,
-      NametableLayout.singleUpper => 3,
-      NametableLayout.horizontal || NametableLayout.four => 0,
+      .vertical => 1,
+      .singleLower => 2,
+      .singleUpper => 3,
+      .horizontal || .four => 0,
     };
 
     _irqCounter = 0;
@@ -130,7 +128,7 @@ class FME7() extends Mapper {
     _irqCounter = (_irqCounter - 1) & 0xffff;
 
     if (_irqCounter == 0xffff && _irqEnabled) {
-      bus.triggerIrq(IrqSource.mapper);
+      bus.triggerIrq(.mapper);
     }
   }
 
@@ -182,7 +180,7 @@ class FME7() extends Mapper {
         _irqEnabled = value.bit(0) == 1;
         _irqCounterEnabled = value.bit(7) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
       case 0xe:
         _irqCounter = (_irqCounter & 0xff00) | value;
       case 0xf:
@@ -218,15 +216,15 @@ class FME7() extends Mapper {
 
   CpuMemoryType get _workRamType =>
       cartridge.hasBattery && cartridge.prgSaveRam.isNotEmpty
-      ? CpuMemoryType.prgSaveRam
-      : CpuMemoryType.prgRam;
+      ? .prgSaveRam
+      : .prgRam;
 
   void _updateArrangement() {
     nametableLayout = switch (_arrangement) {
-      0 => NametableLayout.horizontal,
-      1 => NametableLayout.vertical,
-      2 => NametableLayout.singleLower,
-      _ => NametableLayout.singleUpper,
+      0 => .horizontal,
+      1 => .vertical,
+      2 => .singleLower,
+      _ => .singleUpper,
     };
   }
 

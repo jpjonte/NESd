@@ -53,11 +53,11 @@ void main() {
     expect(find.byType(TwoPaneSettings), findsNothing);
     expect(appBarTitle('Settings'), findsOneWidget);
 
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     expect(find.byType(SettingsCategoryPage), findsOneWidget);
     expect(appBarTitle('Video'), findsOneWidget);
-    r.settingsScreen.expectCategoryShown(SettingsCategory.video);
+    r.settingsScreen.expectCategoryShown(.video);
 
     await r.settingsScreen.tapSectionChip('video.palette');
 
@@ -75,7 +75,7 @@ void main() {
   ) async {
     final r = await openSettings(tester, _phone);
 
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     r.sendInputAction(cancel);
     await tester.pumpAndSettle();
@@ -95,12 +95,9 @@ void main() {
     r.sendInputAction(nextTab);
     await tester.pumpAndSettle();
 
-    r.settingsScreen.expectCategoryShown(SettingsCategory.video);
+    r.settingsScreen.expectCategoryShown(.video);
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.video)),
-      ),
+      focusInside(tester, find.byKey(SettingsNavPane.itemKey(.video))),
       isTrue,
     );
 
@@ -109,7 +106,7 @@ void main() {
       ..sendInputAction(previousTab);
     await tester.pumpAndSettle();
 
-    r.settingsScreen.expectCategoryShown(SettingsCategory.advanced);
+    r.settingsScreen.expectCategoryShown(.advanced);
   });
 
   testWidgets('bumpers switch pages on a stacked layout', (tester) async {
@@ -124,12 +121,12 @@ void main() {
       reason: 'bumpers do nothing on the list',
     );
 
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     r.sendInputAction(nextTab);
     await tester.pumpAndSettle();
 
-    r.settingsScreen.expectCategoryShown(SettingsCategory.audio);
+    r.settingsScreen.expectCategoryShown(.audio);
     expect(appBarTitle('Audio'), findsOneWidget);
   });
 
@@ -138,23 +135,23 @@ void main() {
   ) async {
     final r = await openSettings(tester, _desktop);
 
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     await resize(tester, _phone);
 
     expect(find.byType(SettingsCategoryPage), findsOneWidget);
-    r.settingsScreen.expectCategoryShown(SettingsCategory.video);
+    r.settingsScreen.expectCategoryShown(.video);
 
     await resize(tester, _desktop);
 
     expect(find.byType(TwoPaneSettings), findsOneWidget);
-    r.settingsScreen.expectCategoryShown(SettingsCategory.video);
+    r.settingsScreen.expectCategoryShown(.video);
   });
 
   testWidgets('reopening settings starts fresh', (tester) async {
     final r = await openSettings(tester, _phone);
 
-    await r.settingsScreen.openCategory(SettingsCategory.video);
+    await r.settingsScreen.openCategory(.video);
 
     r.sendInputAction(cancel);
     await tester.pumpAndSettle();
@@ -180,7 +177,7 @@ void main() {
   ) async {
     final r = await openSettings(tester, _desktop);
 
-    await r.settingsScreen.openCategory(SettingsCategory.general);
+    await r.settingsScreen.openCategory(.general);
 
     expect(
       focusInside(tester, find.byType(TwoPaneSettings)),

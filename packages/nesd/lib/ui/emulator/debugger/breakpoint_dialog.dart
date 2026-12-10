@@ -184,7 +184,7 @@ class const AddBreakpointWidget({super.key}) extends HookConsumerWidget {
 
               controller
                 ..value = TextEditingValue(text: text.toUpperCase())
-                ..selection = TextSelection.collapsed(offset: text.length);
+                ..selection = .collapsed(offset: text.length);
             },
             onSubmitted: (_) => submit(),
             decoration: const InputDecoration(

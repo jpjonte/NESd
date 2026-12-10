@@ -32,8 +32,8 @@ class const BindingTypeDropdown({required final InputAction action, super.key})
             .updateBinding(binding.copyWith(type: value));
       },
       items: const [
-        DropdownMenuItem(value: BindingType.hold, child: Text('Hold')),
-        DropdownMenuItem(value: BindingType.toggle, child: Text('Toggle')),
+        DropdownMenuItem(value: .hold, child: Text('Hold')),
+        DropdownMenuItem(value: .toggle, child: Text('Toggle')),
       ],
     );
   }

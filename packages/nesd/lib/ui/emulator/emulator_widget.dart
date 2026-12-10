@@ -34,9 +34,7 @@ class const EmulatorWidget({super.key}) extends ConsumerWidget {
                 data: theme.copyWith(
                   iconButtonTheme: IconButtonThemeData(
                     style: theme.iconButtonTheme.style!.copyWith(
-                      backgroundColor: WidgetStateProperty.all(
-                        Colors.black.withAlpha(150),
-                      ),
+                      backgroundColor: .all(Colors.black.withAlpha(150)),
                     ),
                   ),
                 ),

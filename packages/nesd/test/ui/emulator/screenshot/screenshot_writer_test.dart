@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/screenshot/screenshot_writer.dart';
@@ -9,7 +8,7 @@ void main() {
   late Directory temp;
 
   setUp(() {
-    temp = Directory.systemTemp.createTempSync('nesd_screenshots');
+    temp = .systemTemp.createTempSync('nesd_screenshots');
 
     addTearDown(() => temp.deleteSync(recursive: true));
   });
@@ -18,10 +17,7 @@ void main() {
     final directory = p.join(temp.path, 'Pictures', 'NESd');
     final writer = NativeScreenshotWriter(directory: () async => directory);
 
-    final location = await writer.write(
-      'game.png',
-      Uint8List.fromList([1, 2, 3]),
-    );
+    final location = await writer.write('game.png', .fromList([1, 2, 3]));
 
     expect(File(p.join(directory, 'game.png')).readAsBytesSync(), [1, 2, 3]);
     expect(location, endsWith(p.join('Pictures', 'NESd', 'game.png')));
@@ -31,7 +27,7 @@ void main() {
     final writer = NativeScreenshotWriter(directory: () async => temp.path);
 
     for (var i = 0; i < 3; i++) {
-      await writer.write('game.png', Uint8List.fromList([i]));
+      await writer.write('game.png', .fromList([i]));
     }
 
     expect(File(p.join(temp.path, 'game.png')).readAsBytesSync(), [0]);

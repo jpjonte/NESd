@@ -113,10 +113,7 @@ void main() {
         ShaderFramePainter(
           image: image,
           shader: program.fragmentShader(),
-          parameters: videoFilterUniforms(
-            VideoFilter.smooth,
-            const CrtFilterSettings(),
-          ),
+          parameters: videoFilterUniforms(.smooth, const CrtFilterSettings()),
           sourceRect: overscan.visibleRect(256, 240),
         ),
         visible,
@@ -138,7 +135,7 @@ void main() {
           image: image,
           shader: program.fragmentShader(),
           parameters: videoFilterUniforms(
-            VideoFilter.crt,
+            .crt,
             const CrtFilterSettings(curvature: 0.25),
           ),
           sourceRect: overscan.visibleRect(256, 240),

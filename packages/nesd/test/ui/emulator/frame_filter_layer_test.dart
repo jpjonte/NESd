@@ -8,7 +8,6 @@ import 'package:nesd/ui/emulator/display.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 import 'package:nesd/ui/emulator/overscan_crop.dart';
 import 'package:nesd/ui/emulator/video_filter/crt_filter_settings.dart';
-import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 
 void main() {
   ui.ImageFilter identityFilter(ui.FragmentShader shader) =>
@@ -57,8 +56,8 @@ void main() {
         child: RawImage(image: image),
         imageWidth: 256,
         imageHeight: 240,
-        filters: const [VideoFilter.crt],
-        shaders: {VideoFilter.crt: shader},
+        filters: const [.crt],
+        shaders: {.crt: shader},
         crtFilter: const CrtFilterSettings(),
         shaderFilterSupported: true,
         imageFilterFactory: identityFilter,

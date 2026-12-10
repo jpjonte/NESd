@@ -20,8 +20,8 @@ class const Namco163State({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Namco163State._version0(reader),
-      1 => Namco163State._version1(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
       _ => throw InvalidSerializationVersion('Namco 163', version),
     };
   }
@@ -37,7 +37,7 @@ class const Namco163State({
       disableNametables1: reader.get(boolean),
       irqCounter: reader.get(uint16),
       irqEnabled: reader.get(boolean),
-      audioState: Namco163AudioState.initial(),
+      audioState: .initial(),
     );
   }
 
@@ -52,7 +52,7 @@ class const Namco163State({
       disableNametables1: reader.get(boolean),
       irqCounter: reader.get(uint16),
       irqEnabled: reader.get(boolean),
-      audioState: Namco163AudioState.deserialize(reader),
+      audioState: .deserialize(reader),
     );
   }
 

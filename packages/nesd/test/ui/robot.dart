@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -19,7 +18,6 @@ import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/native_storage_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:nesd/ui/nesd_app.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -40,8 +38,7 @@ import 'settings/settings_robot.dart';
 
 class Robot(super.tester) extends BaseRobot {
   this {
-    tester.binding.platformDispatcher.platformBrightnessTestValue =
-        Brightness.dark;
+    tester.binding.platformDispatcher.platformBrightnessTestValue = .dark;
 
     initSettings({});
   }
@@ -73,13 +70,7 @@ class Robot(super.tester) extends BaseRobot {
   void sendInputAction(InputAction action) {
     container
         .read(actionStreamProvider)
-        .add(
-          InputActionEvent(
-            action: action,
-            value: 1,
-            bindingType: BindingType.hold,
-          ),
-        );
+        .add(InputActionEvent(action: action, value: 1, bindingType: .hold));
   }
 
   Future<void> pumpApp({
@@ -203,7 +194,7 @@ class Robot(super.tester) extends BaseRobot {
         pixelRatio: pixelRatio,
       );
 
-      final bytes = await image.toByteData(format: ImageByteFormat.png);
+      final bytes = await image.toByteData(format: .png);
 
       if (bytes != null) {
         File(filename).writeAsBytesSync(bytes.buffer.asUint8List());

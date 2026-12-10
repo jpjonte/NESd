@@ -11,11 +11,11 @@ void main() {
     int visibleWidth = 256,
     int visibleHeight = 240,
     double pixelAspectRatio = 1,
-    Scaling scaling = Scaling.autoSmooth,
+    Scaling scaling = .autoSmooth,
     bool showTouchControls = false,
   }) {
     return calculateDisplayGeometry(
-      constraints: BoxConstraints.tight(box),
+      constraints: .tight(box),
       visibleWidth: visibleWidth,
       visibleHeight: visibleHeight,
       pixelAspectRatio: pixelAspectRatio,
@@ -54,7 +54,7 @@ void main() {
     final result = geometry(
       box: const Size(1000, 900),
       visibleHeight: 224,
-      scaling: Scaling.autoInteger,
+      scaling: .autoInteger,
     );
 
     expect(result.scale, 3);
@@ -65,7 +65,7 @@ void main() {
     final result = geometry(
       box: const Size(512, 448),
       visibleHeight: 224,
-      scaling: Scaling.x4,
+      scaling: .x4,
     );
 
     expect(result.scale, 2);
@@ -102,15 +102,15 @@ void main() {
           pixelAspectRatio: setting,
           customPixelAspectRatio: 1.5,
           region: region,
-          constraints: BoxConstraints.tight(const Size(400, 200)),
+          constraints: .tight(const Size(400, 200)),
         );
 
-    expect(ratio(PixelAspectRatio.auto), 8 / 7);
-    expect(ratio(PixelAspectRatio.auto, region: Region.pal), 11 / 8);
-    expect(ratio(PixelAspectRatio.ntsc), 8 / 7);
-    expect(ratio(PixelAspectRatio.pal), 11 / 8);
-    expect(ratio(PixelAspectRatio.square), 1);
-    expect(ratio(PixelAspectRatio.stretch), 2);
-    expect(ratio(PixelAspectRatio.custom), 1.5);
+    expect(ratio(.auto), 8 / 7);
+    expect(ratio(.auto, region: .pal), 11 / 8);
+    expect(ratio(.ntsc), 8 / 7);
+    expect(ratio(.pal), 11 / 8);
+    expect(ratio(.square), 1);
+    expect(ratio(.stretch), 2);
+    expect(ratio(.custom), 1.5);
   });
 }

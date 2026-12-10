@@ -158,7 +158,7 @@ class const DebugOverlay({super.key}) extends ConsumerWidget {
             style: DefaultTextStyle.of(context).style
                 .copyWith(color: Colors.white),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: .end,
               children: [
                 KeyValue(
                   'Frame Time',
@@ -183,9 +183,9 @@ class const DebugOverlay({super.key}) extends ConsumerWidget {
                 ),
                 KeyValue('Fill Min', '${fillMinMs.toStringAsFixed(1)} ms'),
                 KeyValue('Renderer', switch (state.frameDelivery) {
-                  FrameDelivery.gpu => 'GPU',
-                  FrameDelivery.cpu => 'CPU',
-                  FrameDelivery.none => 'Unknown',
+                  .gpu => 'GPU',
+                  .cpu => 'CPU',
+                  .none => 'Unknown',
                 }),
                 FrameGraph(history: controller.history),
               ],

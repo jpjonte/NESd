@@ -48,7 +48,7 @@ class FavoriteToggler({
     try {
       rom = await nesController.identifyRom(file);
     } on TooManyRoms {
-      toaster.send(Toast.info('Open the archive to star a game inside it'));
+      toaster.send(.info('Open the archive to star a game inside it'));
 
       return;
     } on Object catch (e) {
@@ -58,7 +58,7 @@ class FavoriteToggler({
         error: e,
       );
 
-      toaster.send(Toast.error('Could not read ${file.name}'));
+      toaster.send(.error('Could not read ${file.name}'));
 
       return;
     }

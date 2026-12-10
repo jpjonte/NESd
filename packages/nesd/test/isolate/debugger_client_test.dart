@@ -3,11 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
 import 'package:nesd/nes/debugger/debugger.dart';
 import 'package:nesd/nes/debugger/debugger_state.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
@@ -54,20 +52,20 @@ RomInfo _testRomInfo() => const RomInfo(
 
 CartridgeInfo _testCartridgeInfo() => const CartridgeInfo(
   filename: 'test.nes',
-  romFormat: RomFormat.iNes,
+  romFormat: .iNes,
   prgRomSize: 0,
   chrRomSize: 0,
-  nametableLayout: NametableLayout.horizontal,
+  nametableLayout: .horizontal,
   alternativeNametableLayout: false,
   hasBattery: false,
   hasTrainer: false,
-  consoleType: ConsoleType.nes,
+  consoleType: .nes,
   mapperName: 'NROM',
   mapperId: 0,
   subMapperId: 0,
   prgRamSize: 0,
   prgSaveRamSize: 0,
-  tvSystem: TvSystem.ntsc,
+  tvSystem: .ntsc,
 );
 
 DebuggerEvent _debuggerEvent({
@@ -75,7 +73,7 @@ DebuggerEvent _debuggerEvent({
   Uint8List? cpuMemory,
 }) => DebuggerEvent(
   state: state,
-  cpuMemory: NesBytes.fromList([cpuMemory ?? Uint8List(0x10000)]),
+  cpuMemory: .fromList([cpuMemory ?? Uint8List(0x10000)]),
 );
 
 void main() {

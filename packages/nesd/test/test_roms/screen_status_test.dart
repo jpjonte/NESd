@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/nes/region.dart';
 
 import 'rom_robot.dart';
 
@@ -82,7 +81,7 @@ void main() {
       test(rom, () {
         final result = RomRobot(
           '$_base/$rom',
-          region: Region.pal,
+          region: .pal,
         ).runUntilScreenResult();
 
         expect(result.passed, isTrue, reason: result.toString());

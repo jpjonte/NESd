@@ -61,7 +61,7 @@ final _roms = <(int, int, int), Uint8List>{};
     const FilesystemFile(
       path: 'vt02-test.nes',
       name: 'vt02-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

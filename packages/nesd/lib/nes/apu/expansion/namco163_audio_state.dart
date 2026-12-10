@@ -28,15 +28,15 @@ class Namco163AudioState {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Namco163AudioState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Namco163AudioState', version),
     };
   }
 
   factory _version0(PayloadReader reader) {
     return Namco163AudioState(
-      ram: Uint8List.fromList(reader.get(list(uint8))),
-      channelOutput: Int8List.fromList(reader.get(list(int8))),
+      ram: .fromList(reader.get(list(uint8))),
+      channelOutput: .fromList(reader.get(list(int8))),
       address: reader.get(uint8),
       autoIncrement: reader.get(boolean),
       soundDisabled: reader.get(boolean),

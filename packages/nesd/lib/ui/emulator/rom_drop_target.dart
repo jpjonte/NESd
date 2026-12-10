@@ -53,8 +53,6 @@ class const RomDropTarget({required final Widget child, super.key})
 bool get _dropSupported =>
     kIsWeb ||
     switch (defaultTargetPlatform) {
-      TargetPlatform.macOS ||
-      TargetPlatform.windows ||
-      TargetPlatform.linux => true,
+      .macOS || .windows || .linux => true,
       _ => false,
     };

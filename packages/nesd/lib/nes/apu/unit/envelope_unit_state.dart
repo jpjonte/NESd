@@ -12,7 +12,7 @@ class const EnvelopeUnitState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => EnvelopeUnitState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('EnvelopeUnitState', version),
     };
   }

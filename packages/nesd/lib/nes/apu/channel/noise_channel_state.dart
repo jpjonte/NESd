@@ -18,9 +18,9 @@ class const NoiseChannelState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      2 => NoiseChannelState._version2(reader),
-      1 => NoiseChannelState._version1(reader),
-      0 => NoiseChannelState._version0(reader),
+      2 => ._version2(reader),
+      1 => ._version1(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('NoiseChannelState', version),
     };
   }
@@ -34,8 +34,8 @@ class const NoiseChannelState({
       timer: reader.get(uint8),
       shiftRegister: reader.get(uint8),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
@@ -48,8 +48,8 @@ class const NoiseChannelState({
       timer: reader.get(uint16),
       shiftRegister: reader.get(uint16),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
@@ -68,8 +68,8 @@ class const NoiseChannelState({
       timer: reader.get(uint8),
       shiftRegister: reader.get(uint8),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 

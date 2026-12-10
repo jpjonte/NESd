@@ -132,9 +132,7 @@ class const CartridgeFactory({required final NesDatabase database}) {
   }
 
   NametableLayout _parseNametableLayout(Uint8List rom) {
-    return (rom[6] & 0x01) == 0
-        ? NametableLayout.vertical
-        : NametableLayout.horizontal;
+    return (rom[6] & 0x01) == 0 ? .vertical : NametableLayout.horizontal;
   }
 
   bool _parseAlternativeNametableLayout(Uint8List rom) {
@@ -221,16 +219,16 @@ class const CartridgeFactory({required final NesDatabase database}) {
     // Default unknowns to NTSC for stability in tools/tests.
     switch (v) {
       case 0:
-        return TvSystem.ntsc;
+        return .ntsc;
       case 1:
-        return TvSystem.pal;
+        return .pal;
       default:
-        return TvSystem.ntsc;
+        return .ntsc;
     }
   }
 
   RomFormat _parseRomFormat(Uint8List rom) {
-    return (rom[7] & 0x0C) == 0x08 ? RomFormat.nes20 : RomFormat.iNes;
+    return (rom[7] & 0x0C) == 0x08 ? .nes20 : .iNes;
   }
 }
 

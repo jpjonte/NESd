@@ -16,7 +16,7 @@ import '../../test_roms/rom_robot.dart';
 
 const _romPath = '../../roms/test/spritecans-2011/spritecans.nes';
 
-Future<void> flushMicrotasks() => Future<void>.delayed(Duration.zero);
+Future<void> flushMicrotasks() => Future<void>.delayed(.zero);
 
 Future<void> waitUntil(
   bool Function() condition,

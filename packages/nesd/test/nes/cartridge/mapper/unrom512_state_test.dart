@@ -8,8 +8,8 @@ void main() {
     final original = UNROM512State(
       latch: 0xa5,
       flashSectors: {
-        2: Uint8List.fromList(List.filled(0x1000, 0x11)),
-        7: Uint8List.fromList(List.filled(0x1000, 0x22)),
+        2: .fromList(.filled(0x1000, 0x11)),
+        7: .fromList(.filled(0x1000, 0x22)),
       },
     );
 

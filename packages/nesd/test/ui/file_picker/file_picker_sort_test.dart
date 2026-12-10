@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/file_picker/file_sort_order.dart';
@@ -53,7 +52,7 @@ void main() {
     await r.mainMenu.tapOpenRomButton();
     await r.filePickerScreen.focusSearchBar();
 
-    await r.pressKey(LogicalKeyboardKey.keyS);
+    await r.pressKey(.keyS);
 
     r.filePickerScreen.expectSortLabel('Name ↑');
   });
@@ -63,7 +62,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapOpenRomButton();
-    await r.pressKey(LogicalKeyboardKey.arrowDown);
+    await r.pressKey(.arrowDown);
 
     expect(find.text('Favorite'), findsOneWidget);
     expect(find.text('Sort: Name ↑'), findsOneWidget);
@@ -79,7 +78,7 @@ void main() {
 
     await r.pumpApp();
     await r.mainMenu.tapOpenRomButton();
-    await r.pressKey(LogicalKeyboardKey.arrowDown);
+    await r.pressKey(.arrowDown);
 
     expect(find.text('Sort: Modified ↓'), findsOneWidget);
     expect(find.text('Jump by letter'), findsNothing);

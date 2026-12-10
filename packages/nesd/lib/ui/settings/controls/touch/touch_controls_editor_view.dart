@@ -10,7 +10,7 @@ class const TouchControlsEditorView({
 }) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final offset = useState<Offset>(Offset.zero);
+    final offset = useState<Offset>(.zero);
 
     final editorController = ref.watch(touchEditorStateProvider.notifier);
 

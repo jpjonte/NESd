@@ -86,7 +86,7 @@ class NesIsolate._(
     String? lz4LibraryPath,
     String? audioLibraryPath,
     bool disableAudio = false,
-    LogLevel logLevel = LogLevel.info,
+    LogLevel logLevel = .info,
   }) async {
     final receivePort = ReceivePort();
     final errorPort = ReceivePort();

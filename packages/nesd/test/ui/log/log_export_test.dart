@@ -9,9 +9,9 @@ import 'package:nesd/ui/router/router.dart';
 import '../robot.dart';
 
 LogRecord _record(String message) => LogRecord(
-  time: DateTime.utc(2026, 8, 18, 14, 3, 22, 145),
+  time: .utc(2026, 8, 18, 14, 3, 22, 145),
   level: LogLevel.warning,
-  channel: LogChannel.rom,
+  channel: .rom,
   message: message,
   context: const {'mapper': 4},
 );
@@ -66,9 +66,7 @@ void main() {
       ),
     );
 
-    NesdLog.install(
-      NesdLog(sinks: [LogBufferSink()], minimumLevel: LogLevel.debug),
-    );
+    NesdLog.install(NesdLog(sinks: [LogBufferSink()], minimumLevel: .debug));
 
     addTearDown(() => NesdLog.install(NesdLog()));
 

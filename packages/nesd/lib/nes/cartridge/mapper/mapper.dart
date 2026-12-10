@@ -59,7 +59,7 @@ const _ppuBlockCount = 0x4000 ~/ _ppuBlockSize;
 class MemoryMapping({
   required final Uint8List source,
   required final int offset,
-  final MemoryAccess access = MemoryAccess.read,
+  final MemoryAccess access = .read,
 }) {
   final bool readable = (access.value & MemoryAccess.read.value) != 0;
   final bool writable = (access.value & MemoryAccess.write.value) != 0;
@@ -108,15 +108,15 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
   // ignore: avoid_setters_without_getters
   set nametableLayout(NametableLayout layout) {
     switch (layout) {
-      case NametableLayout.vertical:
+      case .vertical:
         setNametables(0, 0, 1, 1);
-      case NametableLayout.horizontal:
+      case .horizontal:
         setNametables(0, 1, 0, 1);
-      case NametableLayout.singleLower:
+      case .singleLower:
         setNametables(0, 0, 0, 0);
-      case NametableLayout.singleUpper:
+      case .singleUpper:
         setNametables(1, 1, 1, 1);
-      case NametableLayout.four:
+      case .four:
         setNametables(0, 1, 2, 3);
     }
   }
@@ -136,12 +136,7 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
   void setNametable(int index, int page) {
     final offset = index * 0x400;
 
-    mapPpu(
-      0x2000 + offset,
-      0x23ff + offset,
-      page,
-      type: PpuMemoryType.nametable,
-    );
+    mapPpu(0x2000 + offset, 0x23ff + offset, page, type: .nametable);
   }
 
   MapperState get state;
@@ -162,20 +157,17 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
 
   void load(Uint8List save) {}
 
-  final List<MemoryMapping?> _cpuMapping = List.filled(_cpuBlockCount, null);
+  final List<MemoryMapping?> _cpuMapping = .filled(_cpuBlockCount, null);
 
   int get chrPageSize => 0x2000;
 
-  final List<MemoryMapping?> _ppuMapping = List.filled(_ppuBlockCount, null);
+  final List<MemoryMapping?> _ppuMapping = .filled(_ppuBlockCount, null);
 
-  final List<MemoryMapping?> _ppuFourBppMapping = List.filled(
-    _ppuBlockCount,
-    null,
-  );
+  final List<MemoryMapping?> _ppuFourBppMapping = .filled(_ppuBlockCount, null);
 
-  final List<MemoryMapping?> _ppuEva2bppMapping = List.filled(64, null);
+  final List<MemoryMapping?> _ppuEva2bppMapping = .filled(64, null);
 
-  final List<MemoryMapping?> _ppuEva4bppMapping = List.filled(128, null);
+  final List<MemoryMapping?> _ppuEva4bppMapping = .filled(128, null);
 
   final _mappingCache = _MappingCache();
 
@@ -196,9 +188,9 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     nametableLayout = cartridge.nametableLayout;
 
     if (cartridge.hasBattery && cartridge.prgSaveRam.isNotEmpty) {
-      mapCpu(0x6000, 0x7fff, 0, type: CpuMemoryType.prgSaveRam);
+      mapCpu(0x6000, 0x7fff, 0, type: .prgSaveRam);
     } else if (cartridge.prgRam.isNotEmpty) {
-      mapCpu(0x6000, 0x7fff, 0, type: CpuMemoryType.prgRam);
+      mapCpu(0x6000, 0x7fff, 0, type: .prgRam);
     }
 
     mapPpu(0x0000, 0x1fff, 0);
@@ -318,25 +310,25 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     final resolvedSource =
         source ??
         switch (resolvedType) {
-          CpuMemoryType.prgRom => cartridge.prgRom,
-          CpuMemoryType.prgRam => cartridge.prgRam,
-          CpuMemoryType.prgSaveRam => cartridge.prgSaveRam,
+          .prgRom => cartridge.prgRom,
+          .prgRam => cartridge.prgRam,
+          .prgSaveRam => cartridge.prgSaveRam,
         };
 
     final resolvedPageSize =
         pageSize ??
         switch (resolvedType) {
-          CpuMemoryType.prgRom => prgRomPageSize,
-          CpuMemoryType.prgRam => prgRamPageSize,
-          CpuMemoryType.prgSaveRam => prgRamPageSize,
+          .prgRom => prgRomPageSize,
+          .prgRam => prgRamPageSize,
+          .prgSaveRam => prgRamPageSize,
         };
 
     final resolvedAccess =
         access ??
         switch (resolvedType) {
-          CpuMemoryType.prgRom => MemoryAccess.read,
-          CpuMemoryType.prgRam => MemoryAccess.readWrite,
-          CpuMemoryType.prgSaveRam => MemoryAccess.readWrite,
+          .prgRom => MemoryAccess.read,
+          .prgRam => MemoryAccess.readWrite,
+          .prgSaveRam => MemoryAccess.readWrite,
         };
 
     for (
@@ -384,25 +376,25 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     final resolvedSource =
         source ??
         switch (resolvedType) {
-          PpuMemoryType.chrRom => cartridge.chrRom,
-          PpuMemoryType.chrRam => cartridge.chrRam,
-          PpuMemoryType.nametable => bus.ppu.ram,
+          .chrRom => cartridge.chrRom,
+          .chrRam => cartridge.chrRam,
+          .nametable => bus.ppu.ram,
         };
 
     final resolvedPageSize =
         pageSize ??
         switch (resolvedType) {
-          PpuMemoryType.chrRom => chrPageSize,
-          PpuMemoryType.chrRam => chrPageSize,
-          PpuMemoryType.nametable => 0x400,
+          .chrRom => chrPageSize,
+          .chrRam => chrPageSize,
+          .nametable => 0x400,
         };
 
     final resolvedAccess =
         access ??
         switch (resolvedType) {
-          PpuMemoryType.chrRom => MemoryAccess.read,
-          PpuMemoryType.chrRam => MemoryAccess.readWrite,
-          PpuMemoryType.nametable => MemoryAccess.readWrite,
+          .chrRom => MemoryAccess.read,
+          .chrRam => MemoryAccess.readWrite,
+          .nametable => MemoryAccess.readWrite,
         };
 
     for (
@@ -452,7 +444,7 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     int page, {
     required Uint8List source,
     int? pageSize,
-    MemoryAccess access = MemoryAccess.read,
+    MemoryAccess access = .read,
   }) {
     final resolvedPageSize = pageSize ?? 2 * chrPageSize;
 
@@ -516,7 +508,7 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     int page, {
     required Uint8List source,
     int? pageSize,
-    MemoryAccess access = MemoryAccess.read,
+    MemoryAccess access = .read,
   }) {
     final resolvedPageSize = pageSize ?? chrPageSize;
 
@@ -556,7 +548,7 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
     int page, {
     required Uint8List source,
     int? pageSize,
-    MemoryAccess access = MemoryAccess.read,
+    MemoryAccess access = .read,
   }) {
     final resolvedPageSize = pageSize ?? 2 * chrPageSize;
 
@@ -591,7 +583,7 @@ abstract class Mapper(final int id, [final int subMapperId = 0]) {
 }
 
 class _MappingCache {
-  final Map<Uint8List, List<MemoryMapping?>> _blocksBySource = Map.identity();
+  final Map<Uint8List, List<MemoryMapping?>> _blocksBySource = .identity();
 
   Uint8List? _lastSource;
   List<MemoryMapping?> _lastBlocks = const [];
@@ -603,7 +595,7 @@ class _MappingCache {
 
     if (!identical(source, _lastSource)) {
       _lastSource = source;
-      _lastBlocks = _blocksBySource[source] ??= List.filled(
+      _lastBlocks = _blocksBySource[source] ??= .filled(
         ((source.length + _ppuBlockSize - 1) >> _ppuBlockAddressWidth) << 2,
         null,
       );

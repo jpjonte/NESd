@@ -5,13 +5,10 @@ import 'package:ffi/ffi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_sink.dart';
-import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
 import 'package:nesd/nes/fast_forward_speed.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
-import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/emulator/frame_source.dart';
 import 'package:nesd/ui/emulator/remote_nes.dart';
 
@@ -277,7 +274,7 @@ void main() {
     });
 
     test('fastForwardSpeed setter sends SetFastForwardSpeedCommand', () {
-      final remote = build()..fastForwardSpeed = FastForwardSpeed.x3;
+      final remote = build()..fastForwardSpeed = .x3;
 
       expect(
         handle.commands.whereType<SetFastForwardSpeedCommand>().single.speed,
@@ -365,7 +362,7 @@ void main() {
       handle.emit(
         SaveStateResponse(
           requestId: request.requestId,
-          state: NesBytes.fromList([bytes]),
+          state: .fromList([bytes]),
         ),
       );
 
@@ -386,7 +383,7 @@ void main() {
       final logged = <LogRecord>[];
 
       NesdLog.install(
-        NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: LogLevel.debug),
+        NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: .debug),
       );
 
       addTearDown(() => NesdLog.install(NesdLog()));
@@ -421,7 +418,7 @@ void main() {
       handle.emit(
         SaveStateResponse(
           requestId: request.requestId,
-          state: NesBytes.fromList([Uint8List(0)]),
+          state: .fromList([Uint8List(0)]),
         ),
       );
 
@@ -441,10 +438,7 @@ void main() {
       final bytes = Uint8List.fromList([4, 5, 6]);
 
       handle.emit(
-        SramResponse(
-          requestId: request.requestId,
-          sram: NesBytes.fromList([bytes]),
-        ),
+        SramResponse(requestId: request.requestId, sram: .fromList([bytes])),
       );
 
       expect(await future, bytes);
@@ -462,7 +456,7 @@ void main() {
       handle.emit(
         ThumbnailResponse(
           requestId: request.requestId,
-          pixels: NesBytes.fromList([pixels]),
+          pixels: .fromList([pixels]),
           width: 1,
           height: 1,
         ),
@@ -487,7 +481,7 @@ void main() {
       handle.emit(
         TileDebugResponse(
           requestId: request.requestId,
-          ppuMemory: NesBytes.fromList([Uint8List(0x4000)]),
+          ppuMemory: .fromList([Uint8List(0x4000)]),
           ppuCtrl: 1,
           v: 2,
           t: 3,
@@ -508,9 +502,9 @@ void main() {
 
     test('fire-and-forget commands send expected messages', () {
       final remote = build()
-        ..buttonDown(0, NesButton.a)
-        ..buttonUp(0, NesButton.a)
-        ..buttonToggle(1, NesButton.start)
+        ..buttonDown(0, .a)
+        ..buttonUp(0, .a)
+        ..buttonToggle(1, .start)
         ..pause()
         ..unpause()
         ..togglePause()
@@ -525,7 +519,7 @@ void main() {
         ..stepOut()
         ..nextFrame()
         ..rewindEnabled = true
-        ..region = Region.pal
+        ..region = .pal
         ..cheats = const []
         ..volume = 0.5
         ..lowPassFilter = true
@@ -540,9 +534,9 @@ void main() {
         ..setZapperPosition(const Offset(1, 2))
         ..zapperPull()
         ..zapperRelease()
-        ..loadState(Uint8List.fromList([1]))
+        ..loadState(.fromList([1]))
         ..undoLoadState()
-        ..loadSram(Uint8List.fromList([2]));
+        ..loadSram(.fromList([2]));
 
       expect(remote.zapperPosition.value, const Offset(1, 2));
 
@@ -693,7 +687,7 @@ void main() {
           captureInterval: 1,
           frameRate: 60,
           thumbnailSequences: const [5],
-          thumbnails: NesBytes.fromList([Uint8List(4)]),
+          thumbnails: .fromList([Uint8List(4)]),
           thumbnailWidth: 1,
           thumbnailHeight: 1,
         ),
@@ -724,7 +718,7 @@ void main() {
           captureInterval: 1,
           frameRate: 60,
           thumbnailSequences: const [5],
-          thumbnails: NesBytes.fromList([Uint8List(4)]),
+          thumbnails: .fromList([Uint8List(4)]),
           thumbnailWidth: 1,
           thumbnailHeight: 1,
         ),

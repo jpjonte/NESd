@@ -11,7 +11,7 @@ class const ColorDreamsState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => ColorDreamsState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('ColorDreams', version),
     };
   }

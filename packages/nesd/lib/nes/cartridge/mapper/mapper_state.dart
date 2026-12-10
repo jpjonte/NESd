@@ -33,7 +33,7 @@ abstract class const MapperState({required final int id}) {
 
     return switch (version) {
       0 => MapperState._fromId(reader, reader.get(uint8)),
-      1 => MapperState._fromId(reader, reader.get(uint16)),
+      1 => ._fromId(reader, reader.get(uint16)),
       _ => throw InvalidSerializationVersion('MapperState', version),
     };
   }

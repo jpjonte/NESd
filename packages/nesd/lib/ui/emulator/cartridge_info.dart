@@ -52,7 +52,7 @@ class const CartridgeInfoWidget({required final CartridgeInfo info, super.key})
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           KeyValue('Filename', info.filename),
           KeyValue('ROM format', info.romFormat.toString()),

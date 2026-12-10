@@ -1,1 +1,1 @@
-Future<void> wait(Duration duration) => Future.delayed(duration);
+Future<void> wait(Duration duration) => .delayed(duration);

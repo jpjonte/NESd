@@ -13,10 +13,10 @@ class const FrameCounterState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => FrameCounterState._version0(reader),
-      1 => FrameCounterState._version1(reader),
-      2 => FrameCounterState._version2(reader),
-      3 => FrameCounterState._version3(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
+      3 => ._version3(reader),
       _ => throw InvalidSerializationVersion('FrameCounterState', version),
     };
   }

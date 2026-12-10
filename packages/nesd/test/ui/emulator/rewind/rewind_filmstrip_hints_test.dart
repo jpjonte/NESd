@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,7 +26,7 @@ final _defaultBindings = [...defaultBindings, ...defaultGamepadBindings];
 Future<void> _pump(
   WidgetTester tester, {
   RewindScrubState? state,
-  InputMethod method = InputMethod.keyboardMouse,
+  InputMethod method = .keyboardMouse,
   Bindings? bindings,
   VoidCallback? onCommit,
   VoidCallback? onCancel,
@@ -90,7 +89,7 @@ void main() {
   testWidgets('swaps the key hints for drag and tap hints on touch', (
     tester,
   ) async {
-    await _pump(tester, method: InputMethod.touch);
+    await _pump(tester, method: .touch);
 
     expect(
       find.text('Drag the strip to scrub · Tap a frame to jump there'),
@@ -105,7 +104,7 @@ void main() {
   });
 
   testWidgets('gives the touch buttons a finger-sized target', (tester) async {
-    await _pump(tester, method: InputMethod.touch);
+    await _pump(tester, method: .touch);
 
     expect(_chipHeight(tester, 'Resume here'), greaterThanOrEqualTo(44));
     expect(_chipHeight(tester, 'Back to live'), greaterThanOrEqualTo(44));
@@ -131,7 +130,7 @@ void main() {
   testWidgets('shows gamepad button labels after gamepad input', (
     tester,
   ) async {
-    await _pump(tester, method: InputMethod.gamepad);
+    await _pump(tester, method: .gamepad);
 
     expect(find.text('D-Pad Left'), findsOneWidget);
     expect(find.text('D-Pad Right'), findsOneWidget);
@@ -146,11 +145,7 @@ void main() {
     final bindings = [
       for (final binding in _defaultBindings)
         if (binding.action != cancel) binding,
-      Binding(
-        index: 0,
-        action: cancel,
-        input: InputCombination.keyboard({LogicalKeyboardKey.escape}),
-      ),
+      Binding(index: 0, action: cancel, input: .keyboard({.escape})),
     ];
 
     await _pump(tester, bindings: bindings);

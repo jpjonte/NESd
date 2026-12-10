@@ -21,7 +21,7 @@ void main() {
       final fetcher = FakeRomFetcher.bytes(bytes);
 
       final rom = await downloader(fetcher)
-          .download(Uri.parse('https://example.com/roms/My%20Game.nes?v=2'));
+          .download(.parse('https://example.com/roms/My%20Game.nes?v=2'));
 
       expect(rom.name, 'My Game.nes');
       expect(rom.bytes, bytes);
@@ -35,7 +35,7 @@ void main() {
 
       for (final name in ['game.zip', 'game.7z', 'GAME.NES']) {
         final rom = await downloader(fetcher)
-            .download(Uri.parse('https://example.com/$name'));
+            .download(.parse('https://example.com/$name'));
 
         expect(rom.name, name);
       }
@@ -45,7 +45,7 @@ void main() {
       final fetcher = FakeRomFetcher.bytes(bytes);
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/a.txt')),
+        downloader(fetcher).download(.parse('https://example.com/a.txt')),
         throwsA(isA<UnsupportedFileType>()),
       );
 
@@ -56,7 +56,7 @@ void main() {
       final fetcher = FakeRomFetcher.bytes(bytes);
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/')),
+        downloader(fetcher).download(.parse('https://example.com/')),
         throwsA(isA<InvalidRomLink>()),
       );
 
@@ -69,7 +69,7 @@ void main() {
       );
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/a.nes')),
+        downloader(fetcher).download(.parse('https://example.com/a.nes')),
         throwsA(
           isA<RomDownloadFailed>().having(
             (e) => e.message,
@@ -96,7 +96,7 @@ void main() {
       );
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/a.nes')),
+        downloader(fetcher).download(.parse('https://example.com/a.nes')),
         throwsA(isA<RomTooLarge>()),
       );
 
@@ -107,7 +107,7 @@ void main() {
       final fetcher = FakeRomFetcher.bytes(Uint8List(9));
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/a.nes')),
+        downloader(fetcher).download(.parse('https://example.com/a.nes')),
         throwsA(isA<RomTooLarge>()),
       );
     });
@@ -118,7 +118,7 @@ void main() {
       );
 
       await expectLater(
-        downloader(fetcher).download(Uri.parse('https://example.com/a.nes')),
+        downloader(fetcher).download(.parse('https://example.com/a.nes')),
         throwsA(isA<RomDownloadFailed>()),
       );
     });

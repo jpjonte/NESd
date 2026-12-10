@@ -25,9 +25,9 @@ class const DMCChannelState({
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => DMCChannelState._read(reader, wide: false, hasReloadPeriod: false),
-      1 => DMCChannelState._read(reader, wide: true, hasReloadPeriod: false),
-      2 => DMCChannelState._read(reader, wide: true, hasReloadPeriod: true),
+      0 => ._read(reader, wide: false, hasReloadPeriod: false),
+      1 => ._read(reader, wide: true, hasReloadPeriod: false),
+      2 => ._read(reader, wide: true, hasReloadPeriod: true),
       _ => throw InvalidSerializationVersion('DMCChannelState', version),
     };
   }

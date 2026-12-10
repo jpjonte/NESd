@@ -72,7 +72,7 @@ class const PaginatedGrid({
         return PaginatedGridActions(
           controller: pageController,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               SizedBox(
                 width: gutter,
@@ -89,13 +89,10 @@ class const PaginatedGrid({
                 canRequestFocus: false,
                 skipTraversal: true,
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: .min,
                   children: [
                     for (final row in visibleRows)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: row,
-                      ),
+                      Row(mainAxisAlignment: .center, children: row),
                   ],
                 ),
               ),

@@ -42,7 +42,7 @@ void main() {
 
     final robot = RomRobot(_romPath);
 
-    robot.nes.state = NESState.fromBytes(bytes);
+    robot.nes.state = .fromBytes(bytes);
 
     robot.runFrames(1);
 

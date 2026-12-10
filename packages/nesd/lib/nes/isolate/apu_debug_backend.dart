@@ -85,7 +85,7 @@ class ApuDebugBackend({
     final n163 = expansion is Namco163Audio
         ? Namco163DebugState(
             enabledChannels: expansion.enabledChannels,
-            channels: List.generate(
+            channels: .generate(
               expansion.enabledChannels,
               (i) => Namco163ChannelDebugState(
                 volume: expansion.volumeOf(7 - i),
@@ -114,7 +114,7 @@ class ApuDebugBackend({
         : null;
 
     onEvent(
-      ApuDebugEvent.pack(
+      .pack(
         channels: channels,
         mix: mix,
         sampleCount: sampleCount,

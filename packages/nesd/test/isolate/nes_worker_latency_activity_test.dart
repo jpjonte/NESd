@@ -3,10 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/nes/isolate/latency_activity.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_worker.dart';
-import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
 import '../ui/mocks.dart';
@@ -46,14 +44,14 @@ LoadRomCommand _loadRomCommand({Uint8List? rom}) {
   final bytes = rom ?? File(_romPath).readAsBytesSync();
 
   return LoadRomCommand(
-    rom: NesBytes.fromList([bytes]),
+    rom: .fromList([bytes]),
     file: const FilesystemFile(
       path: _romPath,
       name: 'nestest.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     databaseEntry: null,
-    region: Region.ntsc,
+    region: .ntsc,
     rewindEnabled: false,
     cheats: const [],
     breakpoints: const [],
@@ -87,9 +85,7 @@ void main() {
   });
 
   test('a failed ROM load holds no activity', () async {
-    await worker.handleCommand(
-      _loadRomCommand(rom: Uint8List.fromList([1, 2, 3, 4])),
-    );
+    await worker.handleCommand(_loadRomCommand(rom: .fromList([1, 2, 3, 4])));
 
     expect(activity.active, isFalse);
   });

@@ -55,7 +55,7 @@ class const DisplayBuilder._({
   super.key,
 }) extends ConsumerWidget {
   factory image({required ui.Image image, Key? key}) {
-    return DisplayBuilder._(
+    return ._(
       key: key,
       image: image,
       textureId: null,
@@ -70,7 +70,7 @@ class const DisplayBuilder._({
     required int imageHeight,
     Key? key,
   }) {
-    return DisplayBuilder._(
+    return ._(
       key: key,
       image: null,
       textureId: textureId,
@@ -167,7 +167,7 @@ class const DisplayBuilder._({
           width: scaledSize.width,
           height: scaledSize.height,
           child: Stack(
-            fit: StackFit.expand,
+            fit: .expand,
             children: [
               Positioned.fill(
                 child: RepaintBoundary(
@@ -181,7 +181,7 @@ class const DisplayBuilder._({
         );
 
         final child = Stack(
-          clipBehavior: Clip.none,
+          clipBehavior: .none,
           children: [
             const Positioned.fill(child: ColoredBox(color: Colors.black)),
             Positioned(
@@ -240,7 +240,7 @@ Widget frameTextureLayer({
   required CrtFilterSettings crtFilter,
   required bool shaderFilterSupported,
   required ui.ImageFilter Function(ui.FragmentShader shader) imageFilterFactory,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   return frameFilterLayer(
     imageWidth: imageWidth,
@@ -252,7 +252,7 @@ Widget frameTextureLayer({
     imageFilterFactory: imageFilterFactory,
     overscan: overscan,
     child: SizedBox.expand(
-      child: Texture(textureId: textureId, filterQuality: FilterQuality.none),
+      child: Texture(textureId: textureId, filterQuality: .none),
     ),
   );
 }
@@ -266,7 +266,7 @@ Widget frameFilterLayer({
   required CrtFilterSettings crtFilter,
   required bool shaderFilterSupported,
   required ui.ImageFilter Function(ui.FragmentShader shader) imageFilterFactory,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   final cropped = OverscanCrop(
     overscan: overscan,
@@ -301,7 +301,7 @@ CustomPainter frameBasePainter({
   required List<VideoFilter> filters,
   required Map<VideoFilter, ui.FragmentShader> shaders,
   required CrtFilterSettings crtFilter,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   final sourceRect = overscan.visibleRect(image.width, image.height);
 

@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:nesd/nes/bus.dart';
 
 import 'rom_robot.dart';
 
@@ -23,14 +22,14 @@ class const AccuracyCoinResult({
 }) {
   AccuracyCoinStatus get status {
     if (value == 0xff) {
-      return AccuracyCoinStatus.skipped;
+      return .skipped;
     }
 
     return switch (value & 3) {
-      1 => AccuracyCoinStatus.passed,
-      2 => AccuracyCoinStatus.failed,
-      3 => AccuracyCoinStatus.running,
-      _ => AccuracyCoinStatus.notRun,
+      1 => .passed,
+      2 => .failed,
+      3 => .running,
+      _ => .notRun,
     };
   }
 
@@ -42,12 +41,12 @@ class const AccuracyCoinResult({
 
   @override
   String toString() => switch (status) {
-    AccuracyCoinStatus.passed when code != 0 => 'PASS $_codeDigit',
-    AccuracyCoinStatus.passed => 'PASS',
-    AccuracyCoinStatus.failed => 'FAIL $_codeDigit',
-    AccuracyCoinStatus.running => 'HUNG',
-    AccuracyCoinStatus.skipped => 'SKIP',
-    AccuracyCoinStatus.notRun => 'NOT RUN',
+    .passed when code != 0 => 'PASS $_codeDigit',
+    .passed => 'PASS',
+    .failed => 'FAIL $_codeDigit',
+    .running => 'HUNG',
+    .skipped => 'SKIP',
+    .notRun => 'NOT RUN',
   };
 }
 
@@ -126,11 +125,11 @@ class AccuracyCoinRobot(final String path) {
       robot.nes.bus.cpuWrite(test.resultAddress, 0);
     }
 
-    robot.buttonDown(0, NesButton.start);
+    robot.buttonDown(0, .start);
 
     _runUntil(robot, () => _peek(robot, _runningAllTests) != 0, 120);
 
-    robot.buttonUp(0, NesButton.start);
+    robot.buttonUp(0, .start);
 
     for (final test in pending) {
       final finished = _runUntil(
