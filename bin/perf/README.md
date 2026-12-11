@@ -6,7 +6,9 @@ release build running the 14 ROMs in `suite.json`. It runs 60 warmup frames and
 
 Results are stored in the local `perf-data` branch and are plotted by commit.
 
-Requirements: `fvm`, `jq` and `perl`; `adb` for Android.
+Requirements: `fvm`, `jq` and `perl`; `adb` for Android. Linux also needs
+Flutter's Linux build dependencies (`clang`, `cmake`, `ninja-build`,
+`pkg-config`, `libgtk-3-dev`).
 
 ## ROMs
 
@@ -16,13 +18,17 @@ they are missing. To use your own ROMs, write a suite file in the same format
 (paths may be absolute) and set `NESD_PERF_SUITE` to it. Keep the labels
 stable: each label is one series on the chart.
 
-## Benchmark a commit (macOS)
+## Benchmark a commit (macOS, Linux)
 
     bin/perf/benchmark_commit.sh [--force] [<rev>]
 
 Builds `<rev>` (default `origin/main`) in a temporary worktree, runs the suite, records
 the points, and then regenerates and opens the chart. A commit already recorded 
 for the machine is skipped unless `--force` is set.
+
+On Linux without a display (`DISPLAY` and `WAYLAND_DISPLAY` unset), the app
+runs under `Xvfb`, recorded as `display=xvfb`. The OS version is recorded as
+the distribution and its version, e.g. `ubuntu-24.04`.
 
 - `NESD_PERF_MACHINE`: machine name stored with the points (default: the CPU
   name, e.g. `Apple M1 Pro`)

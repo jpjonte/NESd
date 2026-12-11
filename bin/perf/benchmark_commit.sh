@@ -9,6 +9,8 @@
 #   NESD_PERF_TIMEOUT  seconds allowed per launch (default: 900)
 #   NESD_PERF_MACHINE  machine name recorded with the points (default: the CPU
 #                      name, e.g. "Apple M1 Pro")
+#
+# Runs on macOS and Linux. On Linux without a display, the app runs under Xvfb.
 
 set -euo pipefail
 
@@ -21,11 +23,6 @@ source "$script_dir/benchmark_lib.sh"
 
 force=0
 rev=""
-
-if [ "$(uname)" != Darwin ]; then
-  echo "benchmark_commit.sh runs on macOS; use device_benchmark.sh for Android" >&2
-  exit 1
-fi
 
 for arg in "$@"; do
   case "$arg" in
@@ -43,13 +40,60 @@ if [ -z "$rev" ]; then
   rev="origin/main"
 fi
 
-machine="${NESD_PERF_MACHINE:-$(sysctl -n machdep.cpu.brand_string)}"
+linux_cpu_name() {
+  local name
+
+  name="$(sed -n 's/^model name[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo | head -n 1)"
+
+  if [ -z "$name" ] && command -v lscpu >/dev/null; then
+    name="$(lscpu | sed -n 's/^Model name:[[:space:]]*//p' | head -n 1)"
+  fi
+
+  if { [ -z "$name" ] || [ "$name" = - ]; } && [ -r /sys/firmware/devicetree/base/model ]; then
+    name="$(tr -d '\0' </sys/firmware/devicetree/base/model)"
+  fi
+
+  if [ -z "$name" ] || [ "$name" = - ]; then
+    name="$(uname -m)"
+  fi
+
+  printf '%s\n' "$name"
+}
+
+linux_os_version() {
+  (
+    # shellcheck source=/dev/null
+    . /etc/os-release
+    printf '%s-%s\n' "$ID" "${VERSION_ID:-rolling}"
+  )
+}
+
+case "$(uname)" in
+  Darwin)
+    os=macos
+    os_version="$(sw_vers -productVersion | cut -d. -f1)"
+    default_machine="$(sysctl -n machdep.cpu.brand_string)"
+    bench_dir="$HOME/Library/Application Support/dev.jpj.nesd.dev/bench"
+    ;;
+  Linux)
+    os=linux
+    os_version="$(linux_os_version)"
+    default_machine="$(linux_cpu_name)"
+    bench_dir="${XDG_DATA_HOME:-$HOME/.local/share}/dev.jpj.nesd.dev/bench"
+    ;;
+  *)
+    echo "benchmark_commit.sh runs on macOS and Linux; use device_benchmark.sh for Android" >&2
+    exit 1
+    ;;
+esac
+
+machine="${NESD_PERF_MACHINE:-$default_machine}"
 timeout_seconds="${NESD_PERF_TIMEOUT:-900}"
 runs="${NESD_PERF_RUNS:-$(suite_runs)}"
 root="$(git rev-parse --show-toplevel)"
-bench_dir="$HOME/Library/Application Support/dev.jpj.nesd.dev/bench"
+display_params=()
+xvfb_pid=""
 
-os_version="$(sw_vers -productVersion | cut -d. -f1)"
 sha="$(git rev-parse --verify "$rev^{commit}")"
 short="${sha:0:8}"
 commit_time="$(git show -s --format=%cI "$sha")"
@@ -76,6 +120,10 @@ roms_copied=0
 cleanup() {
   set +e
 
+  if [ -n "$xvfb_pid" ]; then
+    kill "$xvfb_pid" 2>/dev/null
+  fi
+
   rm -f "$bench_dir/bench.json"
 
   if [ "$roms_copied" -eq 1 ]; then
@@ -96,19 +144,60 @@ suite_prepare "$tmp/suite.json"
 worktree="$(bench_worktree "$sha")"
 flutter_version="$(flutter_version_for "$worktree")"
 
+start_xvfb() {
+  if ! command -v Xvfb >/dev/null; then
+    echo "No display and no Xvfb: set DISPLAY or install Xvfb" >&2
+    return 1
+  fi
+
+  Xvfb -displayfd 3 -screen 0 1280x800x24 -nolisten tcp 3>"$tmp/display" >/dev/null 2>&1 &
+  xvfb_pid=$!
+
+  for _ in $(seq 1 50); do
+    if [ -s "$tmp/display" ]; then
+      DISPLAY=":$(cat "$tmp/display")"
+      export DISPLAY
+      unset WAYLAND_DISPLAY
+      display_params=(--param display=xvfb)
+      return 0
+    fi
+
+    sleep 0.1
+  done
+
+  echo "Xvfb did not start" >&2
+  return 1
+}
+
+find_executable() {
+  local build="$worktree/packages/nesd/build" app exe_name
+
+  if [ "$os" = linux ]; then
+    find "$build/linux" -path '*/release/bundle/nesd' -type f | head -n 1
+    return
+  fi
+
+  app="$(find "$build/macos/Build/Products" -maxdepth 2 -name '*.app' -path '*Release*' | head -n 1)"
+
+  if [ -n "$app" ]; then
+    exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+    printf '%s\n' "$app/Contents/MacOS/$exe_name"
+  fi
+}
+
 echo "Building $short with Flutter $flutter_version"
-build_in_worktree "$worktree" macos --release --flavor dev
+build_in_worktree "$worktree" "$os" --release --flavor dev
 
-app=""
-read -r app < <(find "$worktree/packages/nesd/build/macos/Build/Products" -maxdepth 2 -name '*.app' -path '*Release*') || true
+exe="$(find_executable)"
 
-if [ -z "$app" ]; then
-  echo "No release .app found for $short" >&2
+if [ -z "$exe" ]; then
+  echo "No release build found for $short" >&2
   exit 1
 fi
 
-exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-exe="$app/Contents/MacOS/$exe_name"
+if [ "$os" = linux ] && [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+  start_xvfb
+fi
 
 mkdir -p "$bench_dir"
 roms_copied=1
@@ -145,11 +234,12 @@ done
     --expect "$(suite_size)" \
     --param bench=suite \
     --param "machine=$machine" \
-    --param os=macos \
+    --param "os=$os" \
     --param "os_version=$os_version" \
     --param build=aot-release \
     --param flavor=dev \
     --param "flutter=$flutter_version" \
+    ${display_params[@]+"${display_params[@]}"} \
     "$tmp"/run-*.log
 )
 
