@@ -9,7 +9,8 @@ Results are stored in the local `perf-data` branch and are plotted by commit.
 Requirements: `fvm`, `jq`, `perl`. `adb` for Android.
 
 Linux also needs Flutter's Linux build dependencies (`clang`, `cmake`,
-`ninja-build`, `pkg-config`, `libgtk-3-dev`).
+`ninja-build`, `pkg-config`, `libgtk-3-dev`), plus `lld` and `llvm` for the Flutter
+versions whose native-asset builds need them.
 
 ## ROMs
 
@@ -65,6 +66,14 @@ branch, it starts from `origin/perf-data` when that exists.
 
 Writes `bin/perf/results/chart.html`. The benchmark scripts call it themselves.
 
-## Known limit
+A change in the recorded setup (Flutter minor version, OS version, CPU pin,
+display, harness) starts a new line segment.
 
-For now, only commits that contain the benchmark code can be benchmarked.
+## Backfill older commits
+
+    bin/perf/backfill.sh [--force] (--tags | --all | <rev>...)
+
+Benchmarks old commits and regenerates the chart once at the end. With `--tags`,
+it benchmarks every release tag on `main`. With `--all`, it benchmarks every
+commit on `main`'s first-parent history that changes emulator code. Commits
+already recorded for the machine are skipped.
