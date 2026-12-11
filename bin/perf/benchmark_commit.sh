@@ -4,9 +4,11 @@
 #   --force  bench even if the commit is already recorded for this machine
 #
 # Environment:
-#   NESD_PERF_RUNS     number of launches per commit (default: runs in suite.json)
+#   NESD_PERF_SUITE    suite file (default: bin/perf/suite.json)
+#   NESD_PERF_RUNS     number of launches per commit (default: runs in the suite)
 #   NESD_PERF_TIMEOUT  seconds allowed per launch (default: 900)
-#   NESD_PERF_MACHINE  machine name recorded with the points (default: bud-mbp)
+#   NESD_PERF_MACHINE  machine name recorded with the points (default: the CPU
+#                      name, e.g. "Apple M1 Pro")
 
 set -euo pipefail
 
@@ -19,6 +21,11 @@ source "$script_dir/benchmark_lib.sh"
 
 force=0
 rev=""
+
+if [ "$(uname)" != Darwin ]; then
+  echo "benchmark_commit.sh runs on macOS; use device_benchmark.sh for Android" >&2
+  exit 1
+fi
 
 for arg in "$@"; do
   case "$arg" in
@@ -36,7 +43,7 @@ if [ -z "$rev" ]; then
   rev="origin/main"
 fi
 
-machine="${NESD_PERF_MACHINE:-machine}"
+machine="${NESD_PERF_MACHINE:-$(sysctl -n machdep.cpu.brand_string)}"
 timeout_seconds="${NESD_PERF_TIMEOUT:-900}"
 runs="${NESD_PERF_RUNS:-$(suite_runs)}"
 root="$(git rev-parse --show-toplevel)"
@@ -84,18 +91,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
+suite_prepare "$tmp/suite.json"
+
 worktree="$(bench_worktree "$sha")"
-flutter="$(flutter_for "$worktree")"
 flutter_version="$(flutter_version_for "$worktree")"
 
 echo "Building $short with Flutter $flutter_version"
-(
-  cd "$worktree"
-  "$flutter" pub get
-  cd packages/nesd
-  "$flutter" clean
-  "$flutter" build macos --release --flavor dev
-)
+build_in_worktree "$worktree" macos --release --flavor dev
 
 app=""
 read -r app < <(find "$worktree/packages/nesd/build/macos/Build/Products" -maxdepth 2 -name '*.app' -path '*Release*') || true
@@ -155,5 +157,5 @@ perf_data_commit "Bench $short on $machine"
 
 (
   cd "$root"
-  fvm dart run bin/perf/plot.dart && open bin/perf/results/chart.html
+  fvm dart run bin/perf/plot.dart && open_chart bin/perf/results/chart.html
 )

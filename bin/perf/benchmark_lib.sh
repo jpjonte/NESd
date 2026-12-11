@@ -4,8 +4,39 @@ _bench_root() {
   git rev-parse --show-toplevel
 }
 
-_bench_suite_file() {
-  printf '%s/bin/perf/suite.json\n' "$(_bench_root)"
+BENCH_SUITE="${NESD_PERF_SUITE:-$(_bench_root)/bin/perf/suite.json}"
+
+case "$BENCH_SUITE" in
+  /*) ;;
+  *) BENCH_SUITE="$PWD/$BENCH_SUITE" ;;
+esac
+
+suite_prepare() {
+  local out="$1" root label rom path items="[]"
+
+  root="$(_bench_root)" || return 1
+
+  while IFS=$'\t' read -r label rom; do
+    case "$rom" in
+      /*) path="$rom" ;;
+      *) path="$root/$rom" ;;
+    esac
+
+    if [ ! -f "$path" ]; then
+      echo "Skipping $label: $path not found" >&2
+      continue
+    fi
+
+    items="$(jq -c --arg label "$label" --arg rom "$path" '. + [{label: $label, rom: $rom}]' <<<"$items")" || return 1
+  done < <(jq -r '.items[] | [.label, .rom] | @tsv' "$BENCH_SUITE")
+
+  if [ "$(jq length <<<"$items")" -eq 0 ]; then
+    echo "None of the ROMs in $BENCH_SUITE were found" >&2
+    return 1
+  fi
+
+  jq --argjson items "$items" '.items = $items' "$BENCH_SUITE" >"$out" || return 1
+  BENCH_SUITE="$out"
 }
 
 suite_marker_json() {
@@ -13,34 +44,25 @@ suite_marker_json() {
     suite: [.items[] | {label: .label, rom: (.label + ".nes")}],
     frames: .defaults.frames,
     warmup: .defaults.warmup
-  }' "$(_bench_suite_file)"
+  }' "$BENCH_SUITE"
 }
 
 suite_size() {
-  jq '.items | length' "$(_bench_suite_file)"
+  jq '.items | length' "$BENCH_SUITE"
 }
 
 suite_runs() {
-  jq '.defaults.runs' "$(_bench_suite_file)"
+  jq '.defaults.runs' "$BENCH_SUITE"
 }
 
 suite_copy_roms() {
-  local dest="$1" root label rom missing=0
+  local dest="$1" label rom
 
-  root="$(_bench_root)" || return 1
   mkdir -p "$dest" || return 1
 
   while IFS=$'\t' read -r label rom; do
-    if [ ! -f "$root/$rom" ]; then
-      echo "Missing ROM for $label: $root/$rom" >&2
-      missing=1
-      continue
-    fi
-
-    cp "$root/$rom" "$dest/$label.nes" || return 1
-  done < <(jq -r '.items[] | [.label, .rom] | @tsv' "$(_bench_suite_file)")
-
-  return "$missing"
+    cp "$rom" "$dest/$label.nes" || return 1
+  done < <(jq -r '.items[] | [.label, .rom] | @tsv' "$BENCH_SUITE")
 }
 
 suite_remove_roms() {
@@ -48,7 +70,7 @@ suite_remove_roms() {
 
   while read -r label; do
     rm -f "$dest/$label.nes"
-  done < <(jq -r '.items[].label' "$(_bench_suite_file)")
+  done < <(jq -r '.items[].label' "$BENCH_SUITE")
 }
 
 bench_worktree() {
@@ -69,17 +91,30 @@ flutter_version_for() {
   jq -r '.flutter' "$1/.fvmrc"
 }
 
-flutter_for() {
-  local version flutter
+build_in_worktree() {
+  local worktree="$1"
+  shift
 
-  version="$(flutter_version_for "$1")" || return 1
-  flutter="$HOME/fvm/versions/$version/bin/flutter"
+  (
+    cd "$worktree"
+    fvm install >&2
+    fvm flutter pub get
+    cd packages/nesd
+    fvm flutter clean
+    fvm flutter build "$@"
+  )
+}
 
-  if [ ! -x "$flutter" ]; then
-    fvm install "$version" >&2 || return 1
+open_chart() {
+  local chart="$1"
+
+  if command -v open >/dev/null; then
+    open "$chart"
+  elif command -v xdg-open >/dev/null; then
+    xdg-open "$chart"
+  else
+    echo "Chart written to $chart"
   fi
-
-  printf '%s\n' "$flutter"
 }
 
 run_with_timeout() {

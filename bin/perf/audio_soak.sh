@@ -19,8 +19,14 @@ case "$ROM_NAME" in
     ;;
 esac
 
-FREQ=$(adb shell cat /sys/devices/system/cpu/cpufreq/policy6/scaling_cur_freq | tr -d '\r')
-echo "big-cluster cur_freq: $FREQ (expect 1996800 when pinned)"
+MODEL=$(adb shell getprop ro.product.model | tr -d '\r')
+POLICY=$(jq -r --arg m "$MODEL" '.[$m].policy // empty' bin/perf/devices.json)
+FREQ=unknown
+
+if [ -n "$POLICY" ]; then
+  FREQ=$(adb shell cat "/sys/devices/system/cpu/cpufreq/$POLICY/scaling_cur_freq" | tr -d '\r')
+  echo "$POLICY cur_freq: $FREQ (pinned: $(jq -r --arg m "$MODEL" '.[$m].freq' bin/perf/devices.json))"
+fi
 
 FREE_KB=$(adb shell df /sdcard | awk 'NR==2 {print $4}' | tr -d '\r')
 if [ "$PCM" = "true" ]; then

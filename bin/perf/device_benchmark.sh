@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Usage: bin/perf/device_benchmark.sh [--force] [-s <serial>] [<rev>]
+# Usage: bin/perf/device_benchmark.sh [--force] [--no-pin] [-s <serial>] [<rev>]
 #   <rev>        commit to benchmark (default: origin/main, fetched first)
 #   --force      benchmark even if the commit is already recorded for this device
+#   --no-pin     do not pin the CPU frequency, even if the device supports it
 #   -s <serial>  adb serial (default: the single attached device)
 #
 # Environment:
-#   NESD_PERF_RUNS     number of launches per commit (default: runs in suite.json)
+#   NESD_PERF_SUITE    suite file (default: bin/perf/suite.json)
+#   NESD_PERF_RUNS     number of launches per commit (default: runs in the suite)
 #   NESD_PERF_TIMEOUT  seconds allowed per launch (default: 900)
 
 set -euo pipefail
@@ -22,12 +24,14 @@ bench_dir="/sdcard/Android/data/$pkg/files/bench"
 cpufreq="/sys/devices/system/cpu/cpufreq"
 
 force=0
+pin=1
 serial=""
 rev=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --force) force=1 ;;
+    --no-pin) pin=0 ;;
     -s)
       if [ $# -lt 2 ]; then
         echo "-s needs a serial" >&2
@@ -58,9 +62,36 @@ adb_s() {
 
 root_sh() {
   case "$root_mode" in
-    adb-root) adb_s shell "$1" ;;
     su) adb_s shell "su -c '$1'" ;;
+    *) adb_s shell "$1" ;;
   esac
+}
+
+detect_root() {
+  local su_uid
+
+  if [ "$(adb_s shell id -u | tr -d '\r')" = 0 ]; then
+    root_mode=shell
+    return 0
+  fi
+
+  su_uid="$(run_with_timeout 20 adb -s "$serial" shell "su -c 'id -u'" 2>/dev/null | tr -d '\r')" || true
+
+  if [ "$su_uid" = 0 ]; then
+    root_mode=su
+    return 0
+  fi
+
+  adb_s root >/dev/null 2>&1 || return 1
+  adb_s wait-for-device
+
+  if [ "$(adb_s shell id -u | tr -d '\r')" = 0 ]; then
+    root_mode=adb-root
+    rooted=1
+    return 0
+  fi
+
+  return 1
 }
 
 read_sys() {
@@ -69,6 +100,30 @@ read_sys() {
 
 write_sys() {
   root_sh "echo $2 > $policy_dir/$1"
+}
+
+use_signing_key() {
+  local dest="$1/packages/nesd/android/key.properties"
+  local own="$root/packages/nesd/android/key.properties"
+  local debug_keystore="$HOME/.android/debug.keystore"
+
+  if [ -f "$own" ]; then
+    cp "$own" "$dest"
+    return 0
+  fi
+
+  if [ ! -f "$debug_keystore" ]; then
+    mkdir -p "$(dirname "$debug_keystore")"
+    keytool -genkeypair -keystore "$debug_keystore" -storepass android \
+      -alias androiddebugkey -keypass android -keyalg RSA -validity 10000 \
+      -dname "CN=Android Debug,O=Android,C=US" >/dev/null
+  fi
+
+  printf '%s\n' \
+    "storeFile=$debug_keystore" \
+    storePassword=android \
+    keyAlias=androiddebugkey \
+    keyPassword=android >"$dest"
 }
 
 if [ -z "$serial" ]; then
@@ -96,24 +151,20 @@ fi
 model="$(adb_s shell getprop ro.product.model | tr -d '\r')"
 os_version="$(adb_s shell getprop ro.build.version.release | tr -d '\r' | cut -d. -f1)"
 device_json="$(jq -c --arg m "$model" '.[$m] // empty' "$script_dir/devices.json")"
+policy=""
+freq=""
 
-if [ -z "$device_json" ]; then
-  echo "Device model '$model' is not in $script_dir/devices.json" >&2
-  exit 1
+if [ "$pin" -eq 1 ] && [ -z "$device_json" ]; then
+  echo "No CPU profile for '$model' in devices.json; running unpinned"
+  pin=0
 fi
 
-policy="$(jq -r '.policy' <<<"$device_json")"
-freq="$(jq -r '.freq' <<<"$device_json")"
-root_mode="$(jq -r '.root' <<<"$device_json")"
-policy_dir="$cpufreq/$policy"
+if [ "$pin" -eq 1 ]; then
+  policy="$(jq -r '.policy' <<<"$device_json")"
+  freq="$(jq -r '.freq' <<<"$device_json")"
+fi
 
-case "$root_mode" in
-  adb-root | su) ;;
-  *)
-    echo "Unknown root mode '$root_mode' for $model in devices.json" >&2
-    exit 1
-    ;;
-esac
+policy_dir="$cpufreq/$policy"
 
 if [ -z "$rev" ]; then
   git fetch origin
@@ -138,15 +189,9 @@ fi
 require_suite_mode "$sha" || exit 1
 warn_if_off_main "$sha"
 
-key_properties="$root/packages/nesd/android/key.properties"
-
-if [ ! -f "$key_properties" ]; then
-  echo "Missing $key_properties (needed for the signed release build)" >&2
-  exit 1
-fi
-
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/nesd-bench.XXXXXX")"
 worktree=""
+root_mode=""
 rooted=0
 pin_saved=0
 saved_min=""
@@ -197,20 +242,15 @@ cleanup() {
 }
 trap cleanup EXIT
 
+suite_prepare "$tmp/suite.json"
+
 worktree="$(bench_worktree "$sha")"
-flutter="$(flutter_for "$worktree")"
 flutter_version="$(flutter_version_for "$worktree")"
 
-cp "$key_properties" "$worktree/packages/nesd/android/key.properties"
+use_signing_key "$worktree"
 
 echo "Building $short with Flutter $flutter_version"
-(
-  cd "$worktree"
-  "$flutter" pub get
-  cd packages/nesd
-  "$flutter" clean
-  "$flutter" build apk --release --flavor dev
-)
+build_in_worktree "$worktree" apk --release --flavor dev
 
 apk=""
 read -r apk < <(find "$worktree/packages/nesd/build/app/outputs/flutter-apk" -name '*dev-release*.apk' 2>/dev/null) || true
@@ -220,34 +260,38 @@ if [ -z "$apk" ]; then
   exit 1
 fi
 
-if [ "$root_mode" = "adb-root" ]; then
-  rooted=1
-  adb_s root >/dev/null
-  adb_s wait-for-device
+if [ "$pin" -eq 1 ] && ! detect_root; then
+  echo "No root access on $model; running unpinned"
+  pin=0
 fi
 
-adb_s install -r -d "$apk"
-
-saved_min="$(read_sys scaling_min_freq)"
-saved_max="$(read_sys scaling_max_freq)"
-available="$(read_sys scaling_available_frequencies)"
-lowest="$(tr ' ' '\n' <<<"$available" | grep -v '^$' | sort -n | head -n 1)"
-
-if ! tr ' ' '\n' <<<"$available" | grep -qx "$freq"; then
-  echo "$freq is not an available frequency on $model $policy ($available)" >&2
+if ! adb_s install -r -d "$apk"; then
+  echo "Install failed. If the installed $pkg is signed with another key, uninstall it first (this deletes its data)" >&2
   exit 1
 fi
 
-pin_saved=1
-write_sys scaling_min_freq "$lowest"
-write_sys scaling_max_freq "$freq"
-write_sys scaling_min_freq "$freq"
+if [ "$pin" -eq 1 ]; then
+  saved_min="$(read_sys scaling_min_freq)"
+  saved_max="$(read_sys scaling_max_freq)"
+  available="$(read_sys scaling_available_frequencies)"
+  lowest="$(tr ' ' '\n' <<<"$available" | grep -v '^$' | sort -n | head -n 1)"
 
-pinned="$(read_sys scaling_cur_freq)"
+  if ! grep -qx "$freq" < <(tr ' ' '\n' <<<"$available"); then
+    echo "$freq is not an available frequency on $model $policy ($available)" >&2
+    exit 1
+  fi
 
-if [ "$pinned" != "$freq" ]; then
-  echo "Could not pin $model $policy to $freq (scaling_cur_freq is $pinned)" >&2
-  exit 1
+  pin_saved=1
+  write_sys scaling_min_freq "$lowest"
+  write_sys scaling_max_freq "$freq"
+  write_sys scaling_min_freq "$freq"
+
+  pinned="$(read_sys scaling_cur_freq)"
+
+  if [ "$pinned" != "$freq" ]; then
+    echo "Could not pin $model $policy to $freq (scaling_cur_freq is $pinned)" >&2
+    exit 1
+  fi
 fi
 
 mkdir -p "$tmp/roms"
@@ -302,11 +346,13 @@ for i in $(seq 1 "$runs"); do
   fi
 done
 
-after="$(read_sys scaling_cur_freq)"
+if [ "$pin" -eq 1 ]; then
+  after="$(read_sys scaling_cur_freq)"
 
-if [ "$after" != "$freq" ]; then
-  echo "CPU left its pin during the run (scaling_cur_freq is $after, expected $freq)" >&2
-  exit 1
+  if [ "$after" != "$freq" ]; then
+    echo "CPU left its pin during the run (scaling_cur_freq is $after, expected $freq)" >&2
+    exit 1
+  fi
 fi
 
 (
@@ -320,7 +366,7 @@ fi
     --param "machine=$model" \
     --param os=android \
     --param "os_version=$os_version" \
-    --param "cpu_freq=$freq" \
+    --param "cpu_freq=${freq:-unpinned}" \
     --param build=aot-release \
     --param flavor=dev \
     --param "flutter=$flutter_version" \
@@ -331,5 +377,5 @@ perf_data_commit "Bench $short on $model"
 
 (
   cd "$root"
-  fvm dart run bin/perf/plot.dart && open bin/perf/results/chart.html
+  fvm dart run bin/perf/plot.dart && open_chart bin/perf/results/chart.html
 )
