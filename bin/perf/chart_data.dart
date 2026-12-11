@@ -133,6 +133,22 @@ Map<String, String> parseTags(String refs) {
   return tags;
 }
 
+final _remoteUrl = RegExp(
+  r'^(?:https?://|ssh://)?(?:[^@/]+@)?([^/:]+)[:/](?:\d+/)?(.+?)(?:\.git)?/?$',
+);
+
+final _hostName = RegExp(r'^[a-z0-9-]+(\.[a-z0-9-]+)+$', caseSensitive: false);
+
+String? commitUrlBase(String remote) {
+  final match = _remoteUrl.firstMatch(remote.trim());
+
+  if (match == null || !_hostName.hasMatch(match.group(1)!)) {
+    return null;
+  }
+
+  return 'https://${match.group(1)}/${match.group(2)}/commit/';
+}
+
 List<BenchmarkPoint> parsePoints(String jsonl) => [
   for (final line in const LineSplitter().convert(jsonl))
     if (line.trim().isNotEmpty)
@@ -140,9 +156,9 @@ List<BenchmarkPoint> parsePoints(String jsonl) => [
 ];
 
 String embedChartData(String template, Map<String, Object?> data) {
-  final json = jsonEncode(
-    data,
-  ).replaceAll('</', r'<\/').replaceAll('<!--', r'\u003c!--');
+  final json = jsonEncode(data)
+      .replaceAll('</', r'<\/')
+      .replaceAll('<!--', r'\u003c!--');
 
   return template.replaceFirst(dataPlaceholder, json);
 }

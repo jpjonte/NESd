@@ -71,7 +71,7 @@
 <script>
 (() => {
   const DATA = /*__DATA__*/;
-  const COMMIT_URL = 'https://github.com/jpjonte/nesd/commit/';
+  const COMMIT_URL = DATA.commitUrl;
   const PALETTE = ['#74b9ff', '#e6a23c', '#67c23a', '#e84393', '#a29bfe', '#00cec9', '#fdcb6e', '#ff7675'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
@@ -367,7 +367,7 @@
     };
     big.onclick = e => {
       const k = e.target.dataset && e.target.dataset.k;
-      if (k != null) window.open(COMMIT_URL + tips[+k].sha, '_blank', 'noopener');
+      if (k != null && COMMIT_URL) window.open(COMMIT_URL + tips[+k].sha, '_blank', 'noopener');
     };
 
     $('legend').innerHTML = series.map((s, n) =>

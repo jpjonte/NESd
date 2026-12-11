@@ -137,4 +137,26 @@ void main() {
 
     expect(points.map((p) => p.commit), [_c1, _c2]);
   });
+
+  group('commitUrlBase', () {
+    test('handles SSH, HTTPS and ssh:// remotes', () {
+      for (final remote in [
+        'git@github.com:someone/nesd.git',
+        'https://github.com/someone/nesd.git',
+        'https://github.com/someone/nesd',
+        'ssh://git@github.com/someone/nesd.git',
+      ]) {
+        expect(
+          commitUrlBase(remote),
+          'https://github.com/someone/nesd/commit/',
+          reason: remote,
+        );
+      }
+    });
+
+    test('returns null for local paths', () {
+      expect(commitUrlBase('/srv/git/nesd.git'), isNull);
+      expect(commitUrlBase('../nesd'), isNull);
+    });
+  });
 }

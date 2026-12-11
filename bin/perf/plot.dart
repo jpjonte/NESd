@@ -51,6 +51,10 @@ void main(List<String> args) {
   );
 
   data['ref'] = ref;
+  data['commitUrl'] = switch (_git(['remote', 'get-url', 'origin'])) {
+    final remote? => commitUrlBase(remote),
+    null => null,
+  };
 
   final offAxis = data['offAxis']! as int;
 
@@ -61,9 +65,8 @@ void main(List<String> args) {
     );
   }
 
-  final template = File(
-    '$root/bin/perf/chart_template.html',
-  ).readAsStringSync();
+  final template = File('$root/bin/perf/chart_template.html')
+      .readAsStringSync();
 
   File(outPath)
     ..parent.createSync(recursive: true)
