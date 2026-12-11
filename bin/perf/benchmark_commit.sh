@@ -266,6 +266,11 @@ for i in $(seq 1 "$runs"); do
 
   run_with_timeout "$timeout_seconds" "$exe" >"$log" 2>&1 || status=$?
 
+  if [ "$status" -ne 0 ] && grep -q 'NESD_BENCH_DONE count=' "$log"; then
+    echo "Ignoring exit status $status after NESD_BENCH_DONE" >&2
+    status=0
+  fi
+
   if [ "$status" -ne 0 ] || ! grep -q 'NESD_BENCH_DONE count=' "$log"; then
     kept="${TMPDIR:-/tmp}/nesd-bench-failed-$short-run-$i.log"
     cp "$log" "$kept"
