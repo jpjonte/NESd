@@ -12,3 +12,4 @@ workspace:
   - packages/nesd
   - packages/nesd_audio
   - packages/nesd_texture
+  - bin/perf
