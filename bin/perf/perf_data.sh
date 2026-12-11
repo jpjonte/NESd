@@ -1,22 +1,18 @@
 #!/usr/bin/env bash
 
 _perf_data_branch="perf-data"
-_perf_data_legacy_path="bin/perf/results/results.jsonl"
 
 _perf_data_create_branch() {
-  local empty root_tree commit
-  empty="$(git hash-object -w --stdin </dev/null)" || return 1
+  local empty tree commit
 
-  if git cat-file -e "main:$_perf_data_legacy_path" 2>/dev/null; then
-    local legacy_blob legacy_tree
-    legacy_blob="$(git show "main:$_perf_data_legacy_path" | git hash-object -w --stdin)" || return 1
-    legacy_tree="$(printf '100644 blob %s\tresults.jsonl\n' "$legacy_blob" | git mktree)" || return 1
-    root_tree="$(printf '100644 blob %s\tresults.jsonl\n040000 tree %s\tlegacy\n' "$empty" "$legacy_tree" | git mktree)" || return 1
-  else
-    root_tree="$(printf '100644 blob %s\tresults.jsonl\n' "$empty" | git mktree)" || return 1
+  if git rev-parse -q --verify "refs/remotes/origin/$_perf_data_branch" >/dev/null; then
+    git branch -q --no-track "$_perf_data_branch" "origin/$_perf_data_branch"
+    return
   fi
 
-  commit="$(git commit-tree "$root_tree" -m "Initialize perf-data")" || return 1
+  empty="$(git hash-object -w --stdin </dev/null)" || return 1
+  tree="$(printf '100644 blob %s\tresults.jsonl\n' "$empty" | git mktree)" || return 1
+  commit="$(git commit-tree "$tree" -m "Initialize perf-data")" || return 1
   git update-ref "refs/heads/$_perf_data_branch" "$commit"
 }
 

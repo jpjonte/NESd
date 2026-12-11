@@ -18,9 +18,7 @@ new_repo() {
   git -C "$dir" config user.name test
   git -C "$dir" config commit.gpgsign false
   printf 'bin/perf/results/*\n' >"$dir/.gitignore"
-  printf 'line one\nline two\n' >"$dir/bin/perf/results/results.jsonl"
   git -C "$dir" add .gitignore
-  git -C "$dir" add -f bin/perf/results/results.jsonl
   git -C "$dir" commit -q -m init
 }
 
@@ -39,8 +37,6 @@ perf_data_init || fail "perf_data_init failed"
 
 git rev-parse -q --verify refs/heads/perf-data >/dev/null || fail "perf-data branch missing"
 [ -z "$(git log -1 --format=%P perf-data)" ] || fail "perf-data is not an orphan"
-[ "$(git show perf-data:legacy/results.jsonl)" = "$(printf 'line one\nline two')" ] ||
-  fail "legacy/results.jsonl content differs"
 [ -z "$(git show perf-data:results.jsonl)" ] || fail "results.jsonl not empty"
 [ "$(git rev-parse main)" = "$head_before" ] || fail "main HEAD moved"
 [ -z "$(git status --porcelain)" ] || fail "main working tree not clean"
@@ -74,5 +70,15 @@ git worktree add -q "$other" perf-data || fail "could not add other worktree"
 perf_data_init || fail "init with external worktree failed"
 [ "$(perf_data_file)" = "$other/results.jsonl" ] || fail "perf_data_file not in external worktree: $(perf_data_file)"
 [ ! -d "$repo2/bin/perf/results/perf-data" ] || fail "created a second worktree"
+
+clone="$tmp/clone"
+git clone -q "$repo" "$clone" || fail "clone failed"
+cd "$clone" || exit 1
+git config user.email test@example.com
+git config user.name test
+perf_data_init || fail "init in clone failed"
+[ "$(git rev-parse perf-data)" = "$(git rev-parse origin/perf-data)" ] ||
+  fail "perf-data in clone does not start from origin/perf-data"
+perf_data_has "$sha_a" mbp || fail "clone does not see origin's rows"
 
 echo PASS
