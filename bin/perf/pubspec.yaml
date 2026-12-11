@@ -9,3 +9,5 @@ resolution: workspace
 dependencies:
   nesd: any
   path: ^1.9.1
+  yaml: ^3.1.4
+  yaml_edit: ^2.2.4
