@@ -27,7 +27,7 @@ suite_prepare() {
       continue
     fi
 
-    items="$(jq -c --arg label "$label" --arg rom "$path" '. + [{label: $label, rom: $rom}]' <<<"$items")" || return 1
+    items="$(jq -c --arg l "$label" --arg r "$path" '. + [{"label": $l, "rom": $r}]' <<<"$items")" || return 1
   done < <(jq -r '.items[] | [.label, .rom] | @tsv' "$BENCH_SUITE")
 
   if [ "$(jq length <<<"$items")" -eq 0 ]; then
@@ -41,7 +41,7 @@ suite_prepare() {
 
 suite_marker_json() {
   jq -c '{
-    suite: [.items[] | {label: .label, rom: (.label + ".nes")}],
+    suite: [.items[] | {"label": .label, "rom": (.label + ".nes")}],
     frames: .defaults.frames,
     warmup: .defaults.warmup
   }' "$BENCH_SUITE"
