@@ -267,6 +267,9 @@ jobs:
       - run: ci/1-build/windows/prepare.ps1
       - id: env
         uses: ./.github/actions/env
+      - name: Install unzip
+        shell: bash
+        run: command -v unzip || choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
