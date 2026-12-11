@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/common/confirmation_dialog.dart';
@@ -35,7 +35,7 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
   final error = paletteNameError(state.name);
 
   if (error != null) {
-    toaster.send(Toast.error(error));
+    toaster.send(.error(error));
 
     return;
   }
@@ -77,7 +77,7 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
       stackTrace: s,
     );
 
-    toaster.send(Toast.error('Could not save $saveName'));
+    toaster.send(.error('Could not save $saveName'));
 
     return;
   }
@@ -86,5 +86,5 @@ Future<void> savePalette(BuildContext context, WidgetRef ref) async {
 
   editor.markSaved(saveName, state.colors);
 
-  toaster.send(Toast.info('Saved $saveName'));
+  toaster.send(.info('Saved $saveName'));
 }

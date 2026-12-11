@@ -29,17 +29,11 @@ FavoriteToggler favoriteToggler(Ref ref) => FavoriteToggler(
   toaster: ref.watch(toasterProvider),
 );
 
-class FavoriteToggler {
-  FavoriteToggler({
-    required this.nesController,
-    required this.settingsController,
-    required this.toaster,
-  });
-
-  final NesController nesController;
-  final SettingsController settingsController;
-  final Toaster toaster;
-
+class FavoriteToggler({
+  required final NesController nesController,
+  required final SettingsController settingsController,
+  required final Toaster toaster,
+}) {
   Future<void> toggle(FilesystemFile file) async {
     final existing = _favoriteAt(settingsController.favoriteRoms, file.path);
 
@@ -54,7 +48,7 @@ class FavoriteToggler {
     try {
       rom = await nesController.identifyRom(file);
     } on TooManyRoms {
-      toaster.send(Toast.info('Open the archive to star a game inside it'));
+      toaster.send(.info('Open the archive to star a game inside it'));
 
       return;
     } on Object catch (e) {
@@ -64,7 +58,7 @@ class FavoriteToggler {
         error: e,
       );
 
-      toaster.send(Toast.error('Could not read ${file.name}'));
+      toaster.send(.error('Could not read ${file.name}'));
 
       return;
     }

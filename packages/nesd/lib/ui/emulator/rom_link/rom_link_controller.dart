@@ -13,12 +13,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'rom_link_controller.g.dart';
 
 @immutable
-class UnsavedRom {
-  const UnsavedRom({required this.file, required this.bytes});
-
-  final FilesystemFile file;
-  final Uint8List bytes;
-}
+class const UnsavedRom({
+  required final FilesystemFile file,
+  required final Uint8List bytes,
+});
 
 @Riverpod(keepAlive: true)
 class RomLinkController extends _$RomLinkController {
@@ -40,9 +38,9 @@ class RomLinkController extends _$RomLinkController {
     final DownloadedRom rom;
 
     try {
-      link = RomLink.fromPage(page);
+      link = .fromPage(page);
 
-      toaster.send(Toast.info('Downloading ${link.url}'));
+      toaster.send(.info('Downloading ${link.url}'));
 
       rom = await ref.read(romDownloaderProvider).download(link.url);
     } on Exception catch (e) {
@@ -52,7 +50,7 @@ class RomLinkController extends _$RomLinkController {
         error: e,
       );
 
-      toaster.send(Toast.error('Failed to load ROM: $e'));
+      toaster.send(.error('Failed to load ROM: $e'));
 
       return false;
     }
@@ -68,7 +66,7 @@ class RomLinkController extends _$RomLinkController {
     final file = FilesystemFile(
       path: link.url.toString(),
       name: rom.name,
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     final nesController = ref.read(nesControllerProvider);
@@ -107,7 +105,7 @@ class RomLinkController extends _$RomLinkController {
     final file = FilesystemFile(
       path: '$webRomsDirectory/$name',
       name: name,
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     try {
@@ -119,7 +117,7 @@ class RomLinkController extends _$RomLinkController {
         error: e,
       );
 
-      toaster.send(Toast.error('Failed to save ROM: $e'));
+      toaster.send(.error('Failed to save ROM: $e'));
 
       return;
     }
@@ -138,6 +136,6 @@ class RomLinkController extends _$RomLinkController {
 
     state = null;
 
-    toaster.send(Toast.info('Saved $name to browser storage'));
+    toaster.send(.info('Saved $name to browser storage'));
   }
 }

@@ -46,16 +46,16 @@ void main() {
     r.emulator.expectEmulatorWidgetFound();
 
     // Escape opens the in-game menu.
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     r.menuScreen.expectMenuScreenFound();
 
     // Enter activates the autofocused Resume button.
-    await pressKey(r, LogicalKeyboardKey.enter);
+    await pressKey(r, .enter);
     expect(find.byType(MenuScreen), findsNothing);
     r.emulator.expectEmulatorWidgetFound();
 
     // Escape must reopen the in-game menu, not quit to the main menu.
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     expect(find.byType(MainScreen), findsNothing);
     r.menuScreen.expectMenuScreenFound();
 
@@ -69,10 +69,10 @@ void main() {
     await r.pumpApp();
     await r.mainMenu.tapFirstRomTile();
 
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     r.menuScreen.expectMenuScreenFound();
 
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     expect(find.byType(MenuScreen), findsNothing);
     r.emulator.expectEmulatorWidgetFound();
     expect(find.byType(MainScreen), findsNothing);
@@ -96,7 +96,7 @@ void main() {
 
     // Escape must be swallowed, not fall through to the default
     // DismissIntent shortcut that would pop back to the main menu.
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     expect(find.byType(MainScreen), findsNothing);
     expect(find.byType(MenuScreen), findsNothing);
     r.emulator.expectEmulatorWidgetFound();
@@ -125,7 +125,7 @@ void main() {
     Focus.of(icon).requestFocus();
     await r.pumpFrames(const Duration(milliseconds: 50));
 
-    await pressKey(r, LogicalKeyboardKey.escape);
+    await pressKey(r, .escape);
     expect(find.byType(MainScreen), findsNothing);
     r.menuScreen.expectMenuScreenFound();
 

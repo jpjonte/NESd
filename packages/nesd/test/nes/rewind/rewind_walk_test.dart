@@ -10,11 +10,7 @@ import '../../test_roms/rom_robot.dart';
 
 Future<void> flushMicrotasks() => Future<void>.delayed(Duration.zero);
 
-class StateFactory {
-  StateFactory(this.nes);
-
-  final NES nes;
-
+class StateFactory(final NES nes) {
   NESState capture(int marker, {int callStackDepth = 0}) {
     nes.cpu.ram[0] = marker;
 

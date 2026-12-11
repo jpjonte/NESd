@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/touch/align_touch_control.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_button.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 
-class RectangleButton extends StatelessWidget {
-  const RectangleButton({required this.config, super.key});
-
-  final RectangleButtonConfig config;
-
+class const RectangleButton({
+  required final RectangleButtonConfig config,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlignTouchControl(

@@ -12,7 +12,7 @@ void main() {
 
     robot.nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     final apu = robot.nes.apu;
 

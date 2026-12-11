@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/common/dropdown.dart';
@@ -10,11 +10,8 @@ import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/user_palettes.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class PaletteDropdown extends HookConsumerWidget {
-  const PaletteDropdown({this.expand = false, super.key});
-
-  final bool expand;
-
+class const PaletteDropdown({final bool expand = false, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selection = ref.watch(

@@ -8,7 +8,7 @@ Future<RomRobot> stoppedRobot(String path) async {
 
   robot.nes.stop();
 
-  await Future<void>.delayed(Duration.zero);
+  await Future<void>.delayed(.zero);
 
   return robot;
 }

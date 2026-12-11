@@ -43,24 +43,16 @@ SoakRunner? soakRunner(Ref ref) {
   return runner;
 }
 
-class SoakRunner {
-  SoakRunner({
-    required this.config,
-    required this.controller,
-    required this.appController,
-    required this.router,
-    Future<void> Function()? waitForFirstFrame,
-    this.exitApp = exit,
-  }) : _waitForFirstFrame =
-           waitForFirstFrame ?? (() => WidgetsBinding.instance.endOfFrame);
-
-  final SoakConfig config;
-  final NesController controller;
-  final AppController appController;
-  final Router router;
-  final void Function(int) exitApp;
-
-  final Future<void> Function() _waitForFirstFrame;
+class SoakRunner({
+  required final SoakConfig config,
+  required final NesController controller,
+  required final AppController appController,
+  required final Router router,
+  Future<void> Function()? waitForFirstFrame,
+  final void Function(int) exitApp = exit,
+}) {
+  final Future<void> Function() _waitForFirstFrame =
+      waitForFirstFrame ?? (() => WidgetsBinding.instance.endOfFrame);
 
   final List<AudioStatsEvent> _samples = [];
 
@@ -98,7 +90,7 @@ class SoakRunner {
         FilesystemFile(
           path: config.romPath,
           name: p.basename(config.romPath),
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         data: bytes,
       );

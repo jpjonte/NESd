@@ -16,8 +16,8 @@ const _assets = {
   NesPaletteId.flat: 'assets/palettes/flat.pal',
 };
 
-class PaletteLibrary {
-  PaletteLibrary() {
+class PaletteLibrary() {
+  this {
     ready = _load();
   }
 
@@ -26,8 +26,8 @@ class PaletteLibrary {
   final _loaded = <NesPaletteId, Uint32List>{};
 
   Uint32List resolve(NesPaletteId id, NtscPaletteSettings ntsc) => switch (id) {
-    NesPaletteId.defaultPalette => defaultPalette,
-    NesPaletteId.generated => generateNtscPalette(ntsc),
+    .defaultPalette => defaultPalette,
+    .generated => generateNtscPalette(ntsc),
     _ => _loaded[id] ?? defaultPalette,
   };
 

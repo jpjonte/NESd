@@ -1,13 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
@@ -18,21 +15,19 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockFilesystem extends Mock implements Filesystem {}
+class _MockFilesystem extends Mock implements Filesystem;
 
 /// A [NesController] wired to a [FakeNesIsolateHandle] with a ROM loaded.
-class _Harness {
-  _Harness._({required this.handle, required this.toaster});
-
-  final FakeNesIsolateHandle handle;
-  final _MockToaster toaster;
-
+class _Harness._({
+  required final FakeNesIsolateHandle handle,
+  required final _MockToaster toaster,
+}) {
   static Future<_Harness> load() async {
     final container = ProviderContainer();
     addTearDown(container.dispose);
@@ -51,12 +46,12 @@ class _Harness {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
 
     final romManager = _MockRomManager();
 
@@ -86,7 +81,7 @@ class _Harness {
     const file = FilesystemFile(
       path: '/test/error.nes',
       name: 'error.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     await controller.loadRom(file, data: minimalValidRom());
@@ -102,11 +97,7 @@ void main() {
     registerFallbackValue(Toast.info('fallback'));
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
   });

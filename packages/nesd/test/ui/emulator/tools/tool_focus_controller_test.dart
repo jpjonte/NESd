@@ -10,7 +10,7 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -41,7 +41,7 @@ void main() {
       container.read(currentRouteProvider.notifier).update(EmulatorRoute.name);
 
   test('enter is a no-op with no navigable tool open', () {
-    openTools({EmulatorTool.debugger});
+    openTools({.debugger});
     enterEmulator();
 
     container.read(toolFocusControllerProvider.notifier).enter();
@@ -50,7 +50,7 @@ void main() {
   });
 
   test('enter focuses the panel when a navigable tool is open', () {
-    openTools({EmulatorTool.audio});
+    openTools({.audio});
     enterEmulator();
 
     container.read(toolFocusControllerProvider.notifier).enter();
@@ -59,7 +59,7 @@ void main() {
   });
 
   test('toggle leaves the panel once focused', () {
-    openTools({EmulatorTool.audio});
+    openTools({.audio});
     enterEmulator();
 
     final controller = container.read(toolFocusControllerProvider.notifier)
@@ -73,29 +73,29 @@ void main() {
   });
 
   test('opening a second tool while focused keeps focus in the panel', () {
-    openTools({EmulatorTool.audio});
+    openTools({.audio});
     enterEmulator();
 
     container.read(toolFocusControllerProvider.notifier).enter();
 
-    openTools({EmulatorTool.audio, EmulatorTool.display});
+    openTools({.audio, .display});
 
     expect(container.read(toolFocusControllerProvider), isTrue);
   });
 
   test('closing the last navigable tool exits', () {
-    openTools({EmulatorTool.audio});
+    openTools({.audio});
     enterEmulator();
 
     container.read(toolFocusControllerProvider.notifier).enter();
 
-    openTools({EmulatorTool.debugger});
+    openTools({.debugger});
 
     expect(container.read(toolFocusControllerProvider), isFalse);
   });
 
   test('leaving the emulator route exits', () {
-    openTools({EmulatorTool.audio});
+    openTools({.audio});
     enterEmulator();
 
     container.read(toolFocusControllerProvider.notifier).enter();

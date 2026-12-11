@@ -16,7 +16,7 @@ void main() {
     await r.pumpApp();
 
     final settings = r.container.read(settingsControllerProvider.notifier)
-      ..turboSpeed = TurboSpeed.x3;
+      ..turboSpeed = .x3;
 
     final controller = r.container.read(nesControllerProvider);
 
@@ -25,7 +25,7 @@ void main() {
         const FilesystemFile(
           path: '/not/on/any/filesystem.nes',
           name: 'direct.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         data: minimalValidRom(),
       ),
@@ -41,7 +41,7 @@ void main() {
 
     expect(sent().last.speed, TurboSpeed.x3);
 
-    settings.turboSpeed = TurboSpeed.x2;
+    settings.turboSpeed = .x2;
 
     await r.fixAsync();
 

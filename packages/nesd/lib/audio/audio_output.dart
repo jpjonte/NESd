@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:nesd/audio/pcm_recorder.dart';
 import 'package:nesd/nes/apu/apu.dart';
-import 'package:nesd/nes/apu/filter/filter.dart';
 import 'package:nesd/nes/apu/filter/filter_chain.dart';
 import 'package:nesd/nes/pacing_governor.dart';
 import 'package:nesd/util/ring_buffer.dart';
@@ -35,11 +34,7 @@ NesdAudio defaultNesdAudio({bool nullDevice = false}) => NesdAudio.open(
   nullDevice: nullDevice,
 );
 
-class AudioOutput {
-  AudioOutput({required this.audio});
-
-  final NesdAudio audio;
-
+class AudioOutput({required final NesdAudio audio}) {
   final _audioBuffer = RingBuffer(
     buffer: Float32List(2400), // 50 ms
   );
@@ -49,7 +44,7 @@ class AudioOutput {
   double _volume = 1.0;
 
   final _lowPassFilter = FilterChain([
-    Filter.lowPass(apuSampleRate.toDouble(), lowPassCutoff),
+    .lowPass(apuSampleRate.toDouble(), lowPassCutoff),
   ])..enabled = false;
 
   PcmRecorder? pcmRecorder;
@@ -118,7 +113,7 @@ class AudioOutput {
 
     final count = _audioBuffer.readInto(_flushBuffer, flushSize);
 
-    audio.push(Float32List.sublistView(_flushBuffer, 0, count));
+    audio.push(.sublistView(_flushBuffer, 0, count));
   }
 
   AudioStats takeStats() {

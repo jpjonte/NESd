@@ -4,11 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/exception/nesd_exception.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
@@ -18,11 +15,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import '../mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 /// Minimal battery-backed NROM with an idle loop and vectors at $c000.
 Uint8List _batteryRom() {
@@ -38,11 +35,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Toast.info('fallback'));
@@ -71,12 +64,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
     when(() => settings.addRecentRom(any())).thenAnswer((_) {});
 
     romManager = _MockRomManager();
@@ -106,7 +99,7 @@ void main() {
       const FilesystemFile(
         path: '/test/roms/battery.nes',
         name: 'battery.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       data: _batteryRom(),
     );
@@ -136,9 +129,8 @@ void main() {
       verify(() => toaster.send(captureAny())).captured.whereType<Toast>();
 
   test('stop() with a failing save still tears the emulator down', () async {
-    when(
-      () => romManager.save(any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.save(any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.stop();
 
@@ -153,9 +145,8 @@ void main() {
   });
 
   test('saveState surfaces storage failures as a toast', () async {
-    when(
-      () => romManager.saveState(any(), any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.saveState(1);
 
@@ -170,9 +161,8 @@ void main() {
   });
 
   test('loadState surfaces storage failures as a toast', () async {
-    when(
-      () => romManager.loadState(any(), any()),
-    ).thenThrow(NesdException('backend gone'));
+    when(() => romManager.loadState(any(), any()))
+        .thenThrow(NesdException('backend gone'));
 
     await controller.loadState(1);
 

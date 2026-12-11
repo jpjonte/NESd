@@ -5,19 +5,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'settings_navigation.g.dart';
 
 @immutable
-class SettingsNavigationState {
-  const SettingsNavigationState({
-    this.category,
-    this.expandedGroups = const {},
-    this.query = '',
-  });
-
-  final SettingsCategory? category;
-
-  final Set<String> expandedGroups;
-
-  final String query;
-
+class const SettingsNavigationState({
+  final SettingsCategory? category,
+  final Set<String> expandedGroups = const {},
+  final String query = '',
+}) {
   @override
   bool operator ==(Object other) =>
       other is SettingsNavigationState &&
@@ -27,7 +19,7 @@ class SettingsNavigationState {
 
   @override
   int get hashCode =>
-      Object.hash(category, Object.hashAllUnordered(expandedGroups), query);
+      Object.hash(category, .hashAllUnordered(expandedGroups), query);
 }
 
 @riverpod

@@ -68,10 +68,10 @@ void _buildHostAudioLibrary(String buildDir, String library) {
   const sourceDir = '../nesd_audio/src';
 
   final lockFile = File('$buildDir.lock')..createSync(recursive: true);
-  final lock = lockFile.openSync(mode: FileMode.write);
+  final lock = lockFile.openSync(mode: .write);
 
   try {
-    lock.lockSync(FileLock.blockingExclusive);
+    lock.lockSync(.blockingExclusive);
 
     if (File(library).existsSync()) {
       return;

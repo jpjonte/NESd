@@ -16,7 +16,7 @@ import '../../test_roms/rom_robot.dart';
 
 const _romPath = '../../roms/test/spritecans-2011/spritecans.nes';
 
-Future<void> flushMicrotasks() => Future<void>.delayed(Duration.zero);
+Future<void> flushMicrotasks() => Future<void>.delayed(.zero);
 
 Future<void> waitUntil(
   bool Function() condition,
@@ -44,12 +44,10 @@ int checksum(Uint8List pixels) {
   return hash;
 }
 
-class ScrubSession {
-  ScrubSession(this.nes) {
+class ScrubSession(final NES nes) {
+  this {
     _subscription = nes.eventBus.stream.listen(_onEvent);
   }
-
-  final NES nes;
 
   late final StreamSubscription<NesEvent> _subscription;
 
@@ -156,8 +154,8 @@ Future<void> fillHistory(NES nes, int count) async {
   nes.replaceRewindBuffer(buffer);
 }
 
-class UnreadableRewindBuffer extends RewindBuffer {
-  UnreadableRewindBuffer() : super(size: 2);
+class UnreadableRewindBuffer() extends RewindBuffer {
+  this : super(size: 2);
 
   int clearCount = 0;
 
@@ -181,8 +179,8 @@ class UnreadableRewindBuffer extends RewindBuffer {
   }
 }
 
-class UnreadableWalk extends RewindWalk {
-  UnreadableWalk()
+class UnreadableWalk() extends RewindWalk {
+  this
     : super(
         itemAt: _noItem,
         itemCount: 1,

@@ -3,31 +3,29 @@ import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/apu/unit/envelope_unit_state.dart';
 import 'package:nesd/nes/apu/unit/length_counter_unit_state.dart';
 
-class NoiseChannelState {
-  const NoiseChannelState({
-    required this.enabled,
-    required this.constantVolume,
-    required this.volume,
-    required this.timerPeriod,
-    required this.timer,
-    required this.shiftRegister,
-    required this.mode,
-    required this.envelopeState,
-    required this.lengthCounterState,
-  });
-
-  factory NoiseChannelState.deserialize(PayloadReader reader) {
+class const NoiseChannelState({
+  required final bool enabled,
+  required final bool constantVolume,
+  required final int volume,
+  required final int timerPeriod,
+  required final int timer,
+  required final int shiftRegister,
+  required final bool mode,
+  required final EnvelopeUnitState envelopeState,
+  required final LengthCounterUnitState lengthCounterState,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      2 => NoiseChannelState._version2(reader),
-      1 => NoiseChannelState._version1(reader),
-      0 => NoiseChannelState._version0(reader),
+      2 => ._version2(reader),
+      1 => ._version1(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('NoiseChannelState', version),
     };
   }
 
-  factory NoiseChannelState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return NoiseChannelState(
       enabled: reader.get(boolean),
       constantVolume: reader.get(boolean),
@@ -36,12 +34,12 @@ class NoiseChannelState {
       timer: reader.get(uint8),
       shiftRegister: reader.get(uint8),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
-  factory NoiseChannelState._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return NoiseChannelState(
       enabled: reader.get(boolean),
       constantVolume: reader.get(boolean),
@@ -50,12 +48,12 @@ class NoiseChannelState {
       timer: reader.get(uint16),
       shiftRegister: reader.get(uint16),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
-  factory NoiseChannelState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     final enabled = reader.get(boolean);
     final constantVolume = reader.get(boolean);
     final volume = reader.get(uint8);
@@ -70,25 +68,10 @@ class NoiseChannelState {
       timer: reader.get(uint8),
       shiftRegister: reader.get(uint8),
       mode: reader.get(boolean),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
-
-  final bool enabled;
-
-  final bool constantVolume;
-  final int volume;
-
-  final int timerPeriod;
-  final int timer;
-
-  final int shiftRegister;
-
-  final bool mode;
-
-  final EnvelopeUnitState envelopeState;
-  final LengthCounterUnitState lengthCounterState;
 
   void serialize(PayloadWriter writer) {
     writer

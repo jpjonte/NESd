@@ -61,7 +61,7 @@ void main() {
     // ignored.
     final sleep = governor.sleepFor(
       samplesProduced: 800,
-      elapsed: Duration.zero,
+      elapsed: .zero,
       audio: (fill: 2160, capacity: 2400),
     );
 
@@ -72,7 +72,7 @@ void main() {
     // error 4800 => 100000us, clamped to 50ms.
     final sleep = governor.sleepFor(
       samplesProduced: 800,
-      elapsed: Duration.zero,
+      elapsed: .zero,
       audio: (fill: 9600, capacity: 9600),
     );
 

@@ -1,9 +1,9 @@
 import 'dart:async';
+
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/ui/common/confirmation_dialog.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
@@ -19,9 +19,7 @@ import 'package:nesd/ui/settings/graphics/palette/palette_swatch_grid.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
 @RoutePage()
-class PaletteEditorScreen extends HookConsumerWidget {
-  const PaletteEditorScreen({super.key});
-
+class const PaletteEditorScreen({super.key}) extends HookConsumerWidget {
   static const saveKey = Key('paletteEditorSave');
 
   static const exportKey = Key('paletteEditorExport');
@@ -55,12 +53,10 @@ class PaletteEditorScreen extends HookConsumerWidget {
     // shortcuts are handled closer to the field and win.
     return Shortcuts(
       shortcuts: const {
-        SingleActivator(LogicalKeyboardKey.keyZ, meta: true): _UndoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, control: true): _UndoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, meta: true, shift: true):
-            _RedoIntent(),
-        SingleActivator(LogicalKeyboardKey.keyZ, control: true, shift: true):
-            _RedoIntent(),
+        SingleActivator(.keyZ, meta: true): _UndoIntent(),
+        SingleActivator(.keyZ, control: true): _UndoIntent(),
+        SingleActivator(.keyZ, meta: true, shift: true): _RedoIntent(),
+        SingleActivator(.keyZ, control: true, shift: true): _RedoIntent(),
       },
       child: Actions(
         actions: <Type, Action<Intent>>{
@@ -148,7 +144,7 @@ class PaletteEditorScreen extends HookConsumerWidget {
               onSelected: editor.select,
             );
             final controls = Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: .stretch,
               children: [
                 PaletteColorEditor(state: state),
                 FocusOnHover(
@@ -165,7 +161,7 @@ class PaletteEditorScreen extends HookConsumerWidget {
               return SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: .stretch,
                   children: [
                     nameField,
                     const SizedBox(height: 16),
@@ -184,11 +180,11 @@ class PaletteEditorScreen extends HookConsumerWidget {
             return Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      crossAxisAlignment: .stretch,
                       children: [
                         nameField,
                         const SizedBox(height: 16),
@@ -236,18 +232,16 @@ class PaletteEditorScreen extends HookConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not export $name'));
+      toaster.send(.error('Could not export $name'));
 
       return;
     }
 
-    toaster.send(Toast.info('Exported $name'));
+    toaster.send(.info('Exported $name'));
   }
 }
 
-class _EmphasisWarning extends StatelessWidget {
-  const _EmphasisWarning({required super.key});
-
+class const _EmphasisWarning({required super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -269,11 +263,8 @@ class _EmphasisWarning extends StatelessWidget {
   }
 }
 
-class _HistoryAction<T extends Intent> extends Action<T> {
-  _HistoryAction(this.step);
-
-  final void Function() step;
-
+class _HistoryAction<T extends Intent>(final void Function() step)
+    extends Action<T> {
   @override
   bool isEnabled(T intent) => !_editingText();
 
@@ -292,10 +283,6 @@ class _HistoryAction<T extends Intent> extends Action<T> {
   }
 }
 
-class _UndoIntent extends Intent {
-  const _UndoIntent();
-}
+class const _UndoIntent() extends Intent;
 
-class _RedoIntent extends Intent {
-  const _RedoIntent();
-}
+class const _RedoIntent() extends Intent;

@@ -53,7 +53,7 @@ void main() {
     late Directory temp;
 
     setUp(() {
-      temp = Directory.systemTemp.createTempSync('nesd_storage_test');
+      temp = .systemTemp.createTempSync('nesd_storage_test');
       storage = NativeStorageFilesystem();
     });
 
@@ -64,7 +64,7 @@ void main() {
     test('write leaves no temporary file behind', () async {
       final target = '${temp.path}/saves/a.sav';
 
-      await storage.write(target, Uint8List.fromList([1, 2, 3]));
+      await storage.write(target, .fromList([1, 2, 3]));
 
       expect(File('$target.tmp').existsSync(), isFalse);
     });

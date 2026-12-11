@@ -11,8 +11,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'video_filter_registry.g.dart';
 
-typedef FragmentProgramLoader =
-    Future<ui.FragmentProgram> Function(String assetKey);
+typedef FragmentProgramLoader = Future<ui.FragmentProgram> Function(
+  String assetKey,
+);
 
 @Riverpod(keepAlive: true)
 FragmentProgramLoader fragmentProgramLoader(Ref ref) {
@@ -20,15 +21,10 @@ FragmentProgramLoader fragmentProgramLoader(Ref ref) {
 }
 
 @immutable
-class VideoFilterShaderState {
-  const VideoFilterShaderState({
-    this.shaders = const {},
-    this.failed = const {},
-  });
-
-  final Map<VideoFilter, ui.FragmentShader> shaders;
-  final Set<VideoFilter> failed;
-
+class const VideoFilterShaderState({
+  final Map<VideoFilter, ui.FragmentShader> shaders = const {},
+  final Set<VideoFilter> failed = const {},
+}) {
   bool ready(VideoFilter filter) => shaders.containsKey(filter);
 
   bool hasFailed(VideoFilter filter) => failed.contains(filter);

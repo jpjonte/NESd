@@ -2,31 +2,26 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class ColorDreamsState extends MapperState {
-  const ColorDreamsState({
-    required this.prgBank,
-    required this.chrBank,
-    super.id = 11,
-  });
-
-  factory ColorDreamsState.deserialize(PayloadReader reader) {
+class const ColorDreamsState({
+  required final int prgBank,
+  required final int chrBank,
+  super.id = 11,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => ColorDreamsState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('ColorDreams', version),
     };
   }
 
-  factory ColorDreamsState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return ColorDreamsState(
       prgBank: reader.get(uint8),
       chrBank: reader.get(uint8),
     );
   }
-
-  final int prgBank;
-  final int chrBank;
 
   @override
   void serialize(PayloadWriter writer) {

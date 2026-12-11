@@ -2,12 +2,11 @@
 library;
 
 import 'dart:io';
-import 'dart:ui' hide Color, Size;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/theme/base.dart';
 
 import '../helpers/fonts.dart';
@@ -38,10 +37,7 @@ void main() {
     await tester.pumpWidget(
       const MediaQuery(
         data: MediaQueryData(size: Size(1024, 500)),
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: _FeatureGraphic(),
-        ),
+        child: Directionality(textDirection: .ltr, child: _FeatureGraphic()),
       ),
     );
 
@@ -68,7 +64,7 @@ void main() {
 
       final layer = renderObject.debugLayer! as OffsetLayer;
       final image = await layer.toImage(renderObject.paintBounds);
-      final bytes = await image.toByteData(format: ImageByteFormat.png);
+      final bytes = await image.toByteData(format: .png);
 
       file.writeAsBytesSync(bytes!.buffer.asUint8List());
     });
@@ -107,9 +103,7 @@ Future<void> _waitUntil(
   );
 }
 
-class _FeatureGraphic extends StatelessWidget {
-  const _FeatureGraphic();
-
+class const _FeatureGraphic() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
@@ -128,8 +122,8 @@ class _FeatureGraphic extends StatelessWidget {
             const SizedBox(width: 56),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: .start,
+                mainAxisAlignment: .center,
                 children: [
                   const Text(
                     'NESd',
@@ -138,7 +132,7 @@ class _FeatureGraphic extends StatelessWidget {
                       color: Colors.white,
                       fontSize: 96,
                       height: 1,
-                      fontVariations: [FontVariation.weight(700)],
+                      fontVariations: [.weight(700)],
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -157,7 +151,7 @@ class _FeatureGraphic extends StatelessWidget {
                       fontFamily: 'Inter',
                       color: Colors.white70,
                       fontSize: 32,
-                      fontVariations: [FontVariation.weight(500)],
+                      fontVariations: [.weight(500)],
                     ),
                   ),
                 ],

@@ -1,37 +1,24 @@
 import 'dart:typed_data';
 
-class RewindThumbnail {
-  const RewindThumbnail({required this.sequence, required this.pixels});
+class const RewindThumbnail({
+  required final int sequence,
+  required final Uint8List pixels,
+});
 
-  final int sequence;
+class RewindThumbnails({
+  required final int capacity,
+  required final int sourceWidth,
+  required final int sourceHeight,
+  final int scale = 4,
+}) {
+  final int width = sourceWidth ~/ scale;
+  final int height = sourceHeight ~/ scale;
 
-  final Uint8List pixels;
-}
-
-class RewindThumbnails {
-  RewindThumbnails({
-    required this.capacity,
-    required this.sourceWidth,
-    required this.sourceHeight,
-    this.scale = 4,
-  }) : width = sourceWidth ~/ scale,
-       height = sourceHeight ~/ scale,
-       _sequences = Int64List(capacity),
-       _entries = List<Uint8List>.generate(
-         capacity,
-         (_) => Uint8List(sourceWidth ~/ scale * (sourceHeight ~/ scale) * 4),
-       );
-
-  final int capacity;
-  final int sourceWidth;
-  final int sourceHeight;
-  final int scale;
-
-  final int width;
-  final int height;
-
-  final Int64List _sequences;
-  final List<Uint8List> _entries;
+  final Int64List _sequences = Int64List(capacity);
+  final List<Uint8List> _entries = List<Uint8List>.generate(
+    capacity,
+    (_) => Uint8List(sourceWidth ~/ scale * (sourceHeight ~/ scale) * 4),
+  );
 
   int _start = 0;
   int _length = 0;

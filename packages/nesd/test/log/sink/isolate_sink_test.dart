@@ -9,7 +9,7 @@ void main() {
 
     NesdLog(
         sinks: [IsolateSink(send: sent.add)],
-        minimumLevel: LogLevel.debug,
+        minimumLevel: .debug,
         isolate: 'emulator',
       )
       ..rom.info('ROM loaded')

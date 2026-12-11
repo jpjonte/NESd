@@ -1,14 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/debugger/execution_log.dart';
 import 'package:nesd/nes/debugger/execution_log_state.dart';
 import 'package:nesd/ui/emulator/debugger/debugger_widget.dart';
 import 'package:nesd/ui/emulator/execution_log/action_bar.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 
-class ExecutionLogWidget extends ConsumerWidget {
-  const ExecutionLogWidget({super.key});
-
+class const ExecutionLogWidget({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final log = ref.watch(executionLogProvider);
@@ -40,11 +38,8 @@ class ExecutionLogWidget extends ConsumerWidget {
   }
 }
 
-class ExecutionLogLineWidget extends StatelessWidget {
-  const ExecutionLogLineWidget({required this.line, super.key});
-
-  final String line;
-
+class const ExecutionLogLineWidget({required final String line, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(height: 20, child: Text(line));

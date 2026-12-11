@@ -2,20 +2,18 @@ import 'dart:typed_data';
 
 import 'package:nesd/exception/unsupported_mapper.dart';
 import 'package:nesd/extension/bit_extension.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/vrc24_state.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
-class VRC24Variant {
-  const VRC24Variant({
-    required this.line0,
-    required this.line1,
-    this.vrc2 = false,
-    this.chrShift = 0,
-  });
+class const VRC24Variant({
+  required final int line0,
+  required final int line1,
+  final bool vrc2 = false,
 
-  factory VRC24Variant.fromIds(int mapperId, int subMapperId) {
+  /// VRC2a ignores the low bit of every CHR bank number.
+  final int chrShift = 0,
+}) {
+  factory fromIds(int mapperId, int subMapperId) {
     return switch ((mapperId, subMapperId)) {
       (21, 1) => const VRC24Variant(line0: 0x02, line1: 0x04), // VRC4a
       (21, 2) => const VRC24Variant(line0: 0x40, line1: 0x80), // VRC4c
@@ -38,14 +36,6 @@ class VRC24Variant {
     };
   }
 
-  final int line0;
-  final int line1;
-
-  final bool vrc2;
-
-  /// VRC2a ignores the low bit of every CHR bank number.
-  final int chrShift;
-
   int registerIndex(int address) =>
       (address & line0 != 0 ? 1 : 0) | (address & line1 != 0 ? 2 : 0);
 
@@ -53,10 +43,8 @@ class VRC24Variant {
       (index & 1 != 0 ? line0 : 0) | (index & 2 != 0 ? line1 : 0);
 }
 
-class VRC24 extends Mapper {
-  VRC24(super.id, super.subMapperId);
-
-  late final VRC24Variant variant = VRC24Variant.fromIds(id, subMapperId);
+class VRC24(super.id, super.subMapperId) extends Mapper {
+  late final VRC24Variant variant = .fromIds(id, subMapperId);
 
   @override
   String get name => variant.vrc2 ? 'Konami VRC2' : 'Konami VRC4';
@@ -94,7 +82,7 @@ class VRC24 extends Mapper {
   @override
   VRC24State get state => VRC24State(
     id: id,
-    prgBanks: List.of(_prgBanks),
+    prgBanks: .of(_prgBanks),
     chrBanks: List.of(_chrBanks),
     mirroring: _mirroring,
     swapMode: _swapMode,
@@ -139,10 +127,10 @@ class VRC24 extends Mapper {
     _chrBanks.fillRange(0, _chrBanks.length, 0);
 
     _mirroring = switch (cartridge.nametableLayout) {
-      NametableLayout.vertical => 1,
-      NametableLayout.singleLower => 2,
-      NametableLayout.singleUpper => 3,
-      NametableLayout.horizontal || NametableLayout.four => 0,
+      .vertical => 1,
+      .singleLower => 2,
+      .singleUpper => 3,
+      .horizontal || .four => 0,
     };
 
     _swapMode = false;
@@ -193,7 +181,7 @@ class VRC24 extends Mapper {
 
     _irqCounter = _irqLatch;
 
-    bus.triggerIrq(IrqSource.mapper);
+    bus.triggerIrq(.mapper);
   }
 
   @override
@@ -300,11 +288,11 @@ class VRC24 extends Mapper {
           _irqCounter = _irqLatch;
         }
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
       case 3:
         _irqEnabled = _irqEnableAfterAck;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
     }
   }
 
@@ -329,10 +317,10 @@ class VRC24 extends Mapper {
 
   void _updateMirroring() {
     nametableLayout = switch (_mirroring) {
-      0 => NametableLayout.horizontal,
-      1 => NametableLayout.vertical,
-      2 => NametableLayout.singleLower,
-      _ => NametableLayout.singleUpper,
+      0 => .horizontal,
+      1 => .vertical,
+      2 => .singleLower,
+      _ => .singleUpper,
     };
   }
 
@@ -352,6 +340,6 @@ class VRC24 extends Mapper {
 
   CpuMemoryType get _workRamType =>
       cartridge.hasBattery && cartridge.prgSaveRam.isNotEmpty
-      ? CpuMemoryType.prgSaveRam
-      : CpuMemoryType.prgRam;
+      ? .prgSaveRam
+      : .prgRam;
 }

@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/features.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/nesd_app_bar.dart';
@@ -11,9 +11,7 @@ import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 
 @RoutePage()
-class ToolsScreen extends ConsumerWidget {
-  const ToolsScreen({super.key});
-
+class const ToolsScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final openTools = ref.watch(emulatorToolsControllerProvider);
@@ -27,7 +25,7 @@ class ToolsScreen extends ConsumerWidget {
           'Tools',
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

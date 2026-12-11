@@ -7,12 +7,10 @@ const endMarker = '// generated:end';
 
 const unverifiedFiles = {'index.html'};
 
-class BuildFile {
-  const BuildFile({required this.path, required this.bytes});
-
-  final String path;
-  final List<int> bytes;
-}
+class const BuildFile({
+  required final String path,
+  required final List<int> bytes,
+});
 
 bool isCachedFile(String path) {
   final segments = path.split('/');
@@ -31,17 +29,12 @@ bool isCachedFile(String path) {
 bool isEngineFile(String path) =>
     path.startsWith('main.dart.') || path.startsWith('canvaskit/');
 
-class ServiceWorkerManifest {
-  const ServiceWorkerManifest({
-    required this.cacheName,
-    required this.shell,
-    required this.engine,
-  });
-
-  factory ServiceWorkerManifest.fromFiles(
-    Iterable<BuildFile> files, {
-    required String version,
-  }) {
+class const ServiceWorkerManifest({
+  required final String cacheName,
+  required final Map<String, String?> shell,
+  required final Map<String, String> engine,
+}) {
+  factory fromFiles(Iterable<BuildFile> files, {required String version}) {
     final shell = <String, String?>{};
     final engine = <String, String>{};
 
@@ -73,10 +66,6 @@ class ServiceWorkerManifest {
       engine: _sorted(engine),
     );
   }
-
-  final String cacheName;
-  final Map<String, String?> shell;
-  final Map<String, String> engine;
 
   String render() {
     final buffer = StringBuffer()

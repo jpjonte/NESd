@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/common/hints/input_hint_bar.dart';
 import 'package:nesd/ui/emulator/display_geometry.dart';
@@ -33,9 +33,7 @@ const _frameHeight = 240;
 
 const _dragPreviewFadeDuration = Duration(milliseconds: 200);
 
-class RewindTimelineOverlay extends ConsumerStatefulWidget {
-  const RewindTimelineOverlay({super.key});
-
+class const RewindTimelineOverlay({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<RewindTimelineOverlay> createState() =>
       _RewindTimelineOverlayState();
@@ -90,22 +88,15 @@ class _RewindTimelineOverlayState extends ConsumerState<RewindTimelineOverlay> {
   }
 }
 
-class RewindDragPreview extends ConsumerWidget {
-  const RewindDragPreview({
-    required this.state,
-    this.shaderFilterSupported,
-    this.imageFilterFactory,
-    super.key,
-  });
-
+class const RewindDragPreview({
+  required final RewindScrubState state,
+  final bool? shaderFilterSupported,
+  final ui.ImageFilter Function(ui.FragmentShader shader)? imageFilterFactory,
+  super.key,
+}) extends ConsumerWidget {
   static const previewKey = Key('rewind-drag-preview');
 
   static const imageKey = Key('rewind-drag-preview-image');
-
-  final RewindScrubState state;
-
-  final bool? shaderFilterSupported;
-  final ui.ImageFilter Function(ui.FragmentShader shader)? imageFilterFactory;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -155,8 +146,8 @@ class RewindDragPreview extends ConsumerWidget {
                       child: RawImage(
                         key: imageKey,
                         image: image,
-                        fit: BoxFit.fill,
-                        filterQuality: FilterQuality.low,
+                        fit: .fill,
+                        filterQuality: .low,
                       ),
                     ),
                   ),
@@ -221,24 +212,14 @@ class RewindDragPreview extends ConsumerWidget {
   }
 }
 
-class RewindFilmstrip extends StatefulWidget {
-  const RewindFilmstrip({
-    required this.state,
-    required this.secondsBack,
-    required this.onScrubBy,
-    required this.onCommit,
-    required this.onCancel,
-    super.key,
-  });
-
-  final RewindScrubState state;
-  final double Function(int sequence) secondsBack;
-
-  final ValueChanged<int> onScrubBy;
-
-  final VoidCallback onCommit;
-  final VoidCallback onCancel;
-
+class const RewindFilmstrip({
+  required final RewindScrubState state,
+  required final double Function(int sequence) secondsBack,
+  required final ValueChanged<int> onScrubBy,
+  required final VoidCallback onCommit,
+  required final VoidCallback onCancel,
+  super.key,
+}) extends StatefulWidget {
   @override
   State<RewindFilmstrip> createState() => _RewindFilmstripState();
 }
@@ -263,12 +244,11 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
             .secondsBack(state.cursorSequence)
             .toStringAsFixed(1);
 
-        final labelStyle = DefaultTextStyle.of(
-          context,
-        ).style.copyWith(color: _labelColor, fontSize: _labelFontSize);
+        final labelStyle = DefaultTextStyle.of(context).style
+            .copyWith(color: _labelColor, fontSize: _labelFontSize);
 
         return GestureDetector(
-          behavior: HitTestBehavior.opaque,
+          behavior: .opaque,
           onHorizontalDragStart: (_) => _pendingCaptures = 0,
           onHorizontalDragUpdate: (details) =>
               _scrub(details.delta.dx, filmHeight),
@@ -282,18 +262,17 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: DefaultTextStyle(
-                  style: DefaultTextStyle.of(
-                    context,
-                  ).style.copyWith(color: _textColor),
+                  style: DefaultTextStyle.of(context).style
+                      .copyWith(color: _textColor),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: .min,
                     children: [
                       Text(
                         '-${seconds}s',
                         style: const TextStyle(
                           color: _textColor,
                           fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: .bold,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -303,7 +282,7 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
                         child: LayoutBuilder(
                           builder: (context, filmConstraints) =>
                               GestureDetector(
-                                behavior: HitTestBehavior.opaque,
+                                behavior: .opaque,
                                 onTapUp: (details) => _jumpTo(
                                   details.localPosition.dx,
                                   filmConstraints.maxWidth,
@@ -380,17 +359,11 @@ class _RewindFilmstripState extends State<RewindFilmstrip> {
   }
 }
 
-class _HintBar extends ConsumerWidget {
-  const _HintBar({
-    required this.captureInterval,
-    required this.onCommit,
-    required this.onCancel,
-  });
-
-  final int captureInterval;
-  final VoidCallback onCommit;
-  final VoidCallback onCancel;
-
+class const _HintBar({
+  required final int captureInterval,
+  required final VoidCallback onCommit,
+  required final VoidCallback onCancel,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final touch = ref.watch(
@@ -427,7 +400,7 @@ class _HintBar extends ConsumerWidget {
     }
 
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         const Text(
           'Drag the strip to scrub · Tap a frame to jump there',

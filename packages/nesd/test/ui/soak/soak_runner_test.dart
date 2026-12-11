@@ -16,19 +16,15 @@ import 'package:nesd/ui/soak/soak_runner.dart';
 
 import '../mocks.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockAppController extends Mock implements AppController {}
+class _MockAppController extends Mock implements AppController;
 
-class _MockRemoteNes extends Mock implements RemoteNes {}
+class _MockRemoteNes extends Mock implements RemoteNes;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _RecordingSink extends LogSink {
-  _RecordingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _RecordingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }
@@ -45,11 +41,7 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(
-      const FilesystemFile(
-        path: '/x',
-        name: 'x',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: '/x', name: 'x', type: .file),
     );
     registerFallbackValue(const EmulatorRoute());
   });
@@ -62,7 +54,7 @@ void main() {
     nes = _MockRemoteNes();
     router = _MockRouter();
     events = StreamController<NesIsolateEvent>.broadcast();
-    dir = Directory.systemTemp.createTempSync('nesd_soak_runner');
+    dir = .systemTemp.createTempSync('nesd_soak_runner');
     exitCodes = [];
     logged = [];
 
@@ -70,9 +62,8 @@ void main() {
 
     File('${dir.path}/test.nes').writeAsBytesSync(minimalValidRom());
 
-    when(
-      () => controller.loadRom(any(), data: any(named: 'data')),
-    ).thenAnswer((_) async => true);
+    when(() => controller.loadRom(any(), data: any(named: 'data')))
+        .thenAnswer((_) async => true);
     when(() => controller.nes).thenReturn(nes);
     when(() => controller.stop()).thenAnswer((_) async {});
     when(() => nes.events).thenAnswer((_) => events.stream);
@@ -183,9 +174,8 @@ void main() {
   });
 
   test('failed ROM load prints NESD_SOAK_FAILED and exits 1', () async {
-    when(
-      () => controller.loadRom(any(), data: any(named: 'data')),
-    ).thenAnswer((_) async => false);
+    when(() => controller.loadRom(any(), data: any(named: 'data')))
+        .thenAnswer((_) async => false);
 
     await runner().run();
 

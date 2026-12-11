@@ -1,18 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/hooks/use_context_menu_controller.dart';
 import 'package:nesd/ui/common/focus_child.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
 
 typedef ContextMenuBuilder = List<Widget> Function(BuildContext, VoidCallback);
 
-class ContextMenu extends HookWidget {
-  const ContextMenu({required this.contextMenuBuilder, this.child});
-
-  final ContextMenuBuilder? contextMenuBuilder;
-
-  final Widget? child;
-
+class const ContextMenu({
+  required final ContextMenuBuilder? contextMenuBuilder,
+  final Widget? child,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final controller = useContextMenuController();
@@ -54,8 +51,8 @@ class ContextMenu extends HookWidget {
                       child: FocusChild(
                         autofocus: true,
                         child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: .min,
+                          crossAxisAlignment: .start,
                           children: contextMenuBuilder!(context, close),
                         ),
                       ),
@@ -91,7 +88,7 @@ class ContextMenu extends HookWidget {
         ),
       },
       child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
+        behavior: .translucent,
         onLongPressStart: (details) => offset.value = details.globalPosition,
         onLongPress: () => open(offset.value),
         onSecondaryTapUp: (details) => open(details.globalPosition),

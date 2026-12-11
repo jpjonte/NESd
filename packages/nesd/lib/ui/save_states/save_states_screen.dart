@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/confirmation_dialog.dart';
 import 'package:nesd/ui/common/focus_child.dart';
 import 'package:nesd/ui/common/nesd_app_bar.dart';
@@ -19,11 +19,8 @@ import 'package:nesd/ui/save_states/save_states_screen_controller.dart';
 import 'package:path/path.dart' as p;
 
 @RoutePage()
-class SaveStatesScreen extends HookConsumerWidget {
-  const SaveStatesScreen({required this.romInfo, super.key});
-
-  final RomInfo romInfo;
-
+class const SaveStatesScreen({required final RomInfo romInfo, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nesController = ref.watch(nesControllerProvider);
@@ -113,7 +110,7 @@ class SaveStatesScreen extends HookConsumerWidget {
             'Save States - ${p.basenameWithoutExtension(romInfo.file.name)}',
             style: TextStyle(
               color: Theme.of(context).colorScheme.primary,
-              fontVariations: const [FontVariation.weight(700)],
+              fontVariations: const [.weight(700)],
             ),
           ),
         ),

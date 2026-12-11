@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
@@ -22,7 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helpers/fonts.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 void main() {
   late _MockSharedPreferences prefs;

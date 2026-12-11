@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/nes/ppu/frame_buffer.dart';
 import 'package:nesd/ui/common/key_value.dart';
@@ -46,14 +46,12 @@ int getChrAddress(int patternTableIndex, int nametableByte) {
 ///
 /// Guards against overlapping requests (a tick is skipped if the previous
 /// request is still in flight) and against updating [data] after [dispose].
-class TileDebugController extends ChangeNotifier {
-  TileDebugController(this._nes) {
+class TileDebugController(final RemoteNes? _nes) extends ChangeNotifier {
+  this {
     if (_nes != null) {
       _timer = Timer.periodic(_pollInterval, (_) => unawaited(_poll()));
     }
   }
-
-  final RemoteNes? _nes;
 
   Timer? _timer;
   bool _requestInFlight = false;
@@ -100,9 +98,7 @@ class TileDebugController extends ChangeNotifier {
   }
 }
 
-class TileDebugWidget extends HookConsumerWidget {
-  const TileDebugWidget({super.key});
-
+class const TileDebugWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nes = ref.watch(nesStateProvider);
@@ -195,12 +191,11 @@ class TileDebugWidget extends HookConsumerWidget {
   }
 }
 
-class TileDebugContent extends HookWidget {
-  const TileDebugContent({required this.image, required this.data, super.key});
-
-  final ui.Image image;
-  final TileDebugData data;
-
+class const TileDebugContent({
+  required final ui.Image image,
+  required final TileDebugData data,
+  super.key,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final locked = useState(false);
@@ -291,18 +286,12 @@ class TileDebugContent extends HookWidget {
   }
 }
 
-class TileTooltip extends StatelessWidget {
-  const TileTooltip({
-    required this.data,
-    required this.position,
-    required this.locked,
-    super.key,
-  });
-
-  final TileDebugData data;
-  final Offset position;
-  final bool locked;
-
+class const TileTooltip({
+  required final TileDebugData data,
+  required final Offset position,
+  required final bool locked,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final x = position.dx.round();
@@ -334,12 +323,12 @@ class TileTooltip extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.black.withAlpha(200),
         border: Border.all(color: Colors.white),
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(.circular(8)),
       ),
       child: DefaultTextStyle(
         style: const TextStyle(fontFamily: 'Ubuntu Mono'),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             KeyValue('Address', address.toHex(width: 4, prefix: true)),
             KeyValue('Nametable', '$n'),
@@ -361,35 +350,29 @@ class TileTooltip extends StatelessWidget {
   }
 }
 
-class TileDebugPainter extends CustomPainter {
-  TileDebugPainter({
-    required this.image,
-    required this.data,
-    required this.highlight,
-  });
-
-  final ui.Image image;
-  final TileDebugData data;
-  final Offset? highlight;
-
+class TileDebugPainter({
+  required final ui.Image image,
+  required final TileDebugData data,
+  required final Offset? highlight,
+}) extends CustomPainter {
   final Paint backgroundPaint = Paint()..color = Colors.black;
 
   final _highlightFillPaint = Paint()
     ..color = Colors.black.withAlpha(50)
-    ..style = PaintingStyle.fill;
+    ..style = .fill;
   final _highlightBorderPaint = Paint()
     ..color = Colors.red
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 2;
 
   final _imagePaint = Paint();
   final _scrollStrokePaint = Paint()
     ..color = const Color(0xccff00ff)
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 2;
   final _scrollFillPaint = Paint()
     ..color = const Color(0x30ff00ff)
-    ..style = PaintingStyle.fill;
+    ..style = .fill;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -404,7 +387,7 @@ class TileDebugPainter extends CustomPainter {
       ..drawRect(Offset.zero & size, backgroundPaint)
       ..drawImageRect(
         image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        .fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         Offset.zero & Size(image.width.toDouble(), image.height.toDouble()),
         _imagePaint,
       )

@@ -192,7 +192,7 @@ void main() {
     // Restore into a fresh NES and continue identically.
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     robot2.runFrames(2);
 
@@ -217,7 +217,7 @@ void main() {
 
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     robot2.runFrames(2);
 
@@ -271,8 +271,8 @@ void main() {
 
     nes.ppu.w = 0;
 
-    _writeVram(nes, 0x20a0, List.filled(32, tile));
-    _writeVram(nes, 0x23c0, List.filled(64, 0x55)); // attribute 1
+    _writeVram(nes, 0x20a0, .filled(32, tile));
+    _writeVram(nes, 0x23c0, .filled(64, 0x55)); // attribute 1
     _writeVram(nes, 0x3f05, const [0x16, 0x27, 0x18]);
 
     // The ROM's own NMI handler restores scroll; render a full frame
@@ -314,7 +314,7 @@ void main() {
 
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     // Both must render the rest of the in-flight frame identically —
     // compare before the next frame repaints the divergent scanline.
@@ -343,7 +343,7 @@ void main() {
 
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     expect(robot2.nes.ppu.scanline, savedScanline);
 
@@ -372,7 +372,7 @@ void main() {
 
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     expect(robot2.nes.ppu.cycle, savedCycle);
 
@@ -398,7 +398,7 @@ void main() {
 
     final robot2 = RomRobot(_romPath);
 
-    robot2.nes.state = NESState.fromBytes(state);
+    robot2.nes.state = .fromBytes(state);
 
     expect(robot2.nes.ppu.frames, savedFrames);
 

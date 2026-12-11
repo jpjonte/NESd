@@ -10,9 +10,8 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import '../test_roms/rom_robot.dart';
 import '../ui/mocks.dart';
 
-class _ThrowingNes extends NES {
-  _ThrowingNes({required super.cartridge, required super.eventBus});
-
+class _ThrowingNes({required super.cartridge, required super.eventBus})
+    extends NES {
   @override
   void step() => throw StateError('unexpected emulation error');
 }
@@ -58,7 +57,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(events.last.rewindSize, greaterThan(0));
   });
@@ -78,7 +77,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(events.every((event) => event.rewindSize == 0), isTrue);
   });
@@ -98,7 +97,7 @@ void main() {
 
     nes.stop();
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
   });
 
   test('run loop clears inLoop when an unexpected error escapes', () async {
@@ -109,7 +108,7 @@ void main() {
       const FilesystemFile(
         path: 'nrom-test.nes',
         name: 'nrom-test.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       rom,
     )..databaseEntry = null;

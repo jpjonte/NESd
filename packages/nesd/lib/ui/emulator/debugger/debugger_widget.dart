@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/extension/num_extension.dart';
 import 'package:nesd/nes/debugger/debugger_state.dart';
@@ -37,9 +37,7 @@ int _addressIndex(DebuggerState state, int address) =>
 
 const monoStyle = TextStyle(fontFamily: 'Ubuntu Mono', fontSize: 13);
 
-class DebuggerWidget extends HookConsumerWidget {
-  const DebuggerWidget({super.key});
-
+class const DebuggerWidget({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scrollController = useScrollController();
@@ -95,7 +93,7 @@ class DebuggerWidget extends HookConsumerWidget {
         child: Stack(
           children: [
             Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: .center,
               children: [
                 ActionBar(scrollController: scrollController),
                 const StatusBar(),
@@ -117,11 +115,8 @@ class DebuggerWidget extends HookConsumerWidget {
   }
 }
 
-class StackTooltip extends StatelessWidget {
-  const StackTooltip({required this.stack, super.key});
-
-  final List<int> stack;
-
+class const StackTooltip({required final List<int> stack, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -130,7 +125,7 @@ class StackTooltip extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.black.withAlpha(200),
         border: Border.all(color: Colors.white),
-        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        borderRadius: const BorderRadius.all(.circular(8)),
       ),
       child: DefaultTextStyle(
         style: monoStyle,
@@ -142,7 +137,7 @@ class StackTooltip extends StatelessWidget {
                 'Empty',
                 style: TextStyle(
                   color: Colors.grey,
-                  fontVariations: [FontVariation.italic(1.0)],
+                  fontVariations: [.italic(1.0)],
                 ),
               ),
           ],

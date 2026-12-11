@@ -1,21 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 
-class SettingsSearchField extends HookWidget {
-  const SettingsSearchField({
-    required this.value,
-    required this.onChanged,
-    required this.onSubmitted,
-    super.key,
-  });
-
+class const SettingsSearchField({
+  required final String value,
+  required final ValueChanged<String> onChanged,
+  required final VoidCallback onSubmitted,
+  super.key,
+}) extends HookWidget {
   static const fieldKey = Key('settings-search-field');
   static const clearKey = Key('settings-search-clear');
-
-  final String value;
-  final ValueChanged<String> onChanged;
-  final VoidCallback onSubmitted;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +64,7 @@ class SettingsSearchField extends HookWidget {
             controller: controller,
             onChanged: onChanged,
             onSubmitted: (_) => onSubmitted(),
-            textInputAction: TextInputAction.search,
+            textInputAction: .search,
             cursorColor: foreground,
             style: TextStyle(color: foreground),
             decoration: InputDecoration(

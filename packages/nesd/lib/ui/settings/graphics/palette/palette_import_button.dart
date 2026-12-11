@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
@@ -17,9 +17,7 @@ part 'palette_import_button.g.dart';
 @riverpod
 PickFile palettePicker(Ref ref) => FilePicker.pickFile;
 
-class PaletteImportButton extends ConsumerWidget {
-  const PaletteImportButton({super.key});
-
+class const PaletteImportButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(
@@ -35,7 +33,7 @@ class PaletteImportButton extends ConsumerWidget {
     final toaster = ref.read(toasterProvider);
 
     final file = await pickFile(
-      type: FileType.custom,
+      type: .custom,
       allowedExtensions: const ['pal'],
     );
 
@@ -46,7 +44,7 @@ class PaletteImportButton extends ConsumerWidget {
     final name = p.basenameWithoutExtension(file.name).trim();
 
     if (name.isEmpty) {
-      toaster.send(Toast.error('The palette file needs a name'));
+      toaster.send(.error('The palette file needs a name'));
 
       return;
     }
@@ -54,7 +52,7 @@ class PaletteImportButton extends ConsumerWidget {
     try {
       await palettes.import(name, await file.readAsBytes());
     } on FormatException catch (e) {
-      toaster.send(Toast.error('Could not import $name: ${e.message}'));
+      toaster.send(.error('Could not import $name: ${e.message}'));
 
       return;
     } on Object catch (e, s) {
@@ -64,13 +62,13 @@ class PaletteImportButton extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not import $name'));
+      toaster.send(.error('Could not import $name'));
 
       return;
     }
 
     settings.paletteSelection = UserPaletteSelection(name);
 
-    toaster.send(Toast.info('Imported $name'));
+    toaster.send(.info('Imported $name'));
   }
 }

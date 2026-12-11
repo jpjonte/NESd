@@ -37,7 +37,7 @@ void main() {
     eventBus.add(DebuggerNesEvent());
 
     // async broadcast stream delivers in a microtask
-    return Future<void>.delayed(Duration.zero).then((_) {
+    return Future<void>.delayed(.zero).then((_) {
       expect(states, hasLength(1));
       expect(states.single.PC, robot.nes.cpu.PC);
       expect(dumps.single, 0x10000);

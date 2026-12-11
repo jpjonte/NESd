@@ -2,20 +2,22 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class UNROM512State extends MapperState {
-  const UNROM512State({required this.latch, required this.flashSectors})
-    : super(id: 30);
+class const UNROM512State({
+  required final int latch,
+  required final Map<int, Uint8List> flashSectors,
+}) extends MapperState {
+  this : super(id: 30);
 
-  factory UNROM512State.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => UNROM512State._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('UNROM512State', version),
     };
   }
 
-  factory UNROM512State._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     final latch = reader.get(uint8);
     final sectors = reader.get(list(uint16));
 
@@ -27,10 +29,6 @@ class UNROM512State extends MapperState {
       },
     );
   }
-
-  final int latch;
-
-  final Map<int, Uint8List> flashSectors;
 
   @override
   void serialize(PayloadWriter writer) {

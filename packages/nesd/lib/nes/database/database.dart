@@ -18,10 +18,10 @@ part 'database.g.dart';
 @riverpod
 NesDatabase database(Ref ref) => NesDatabase();
 
-class NesDatabase {
+class NesDatabase() {
   static const _chunkSize = 64 * 1024;
 
-  NesDatabase() {
+  this {
     _ready = _load();
   }
 
@@ -123,14 +123,14 @@ class NesDatabase {
       mapper: mapper,
       submapper: submapper,
       region: switch (region) {
-        0 => Region.ntsc,
-        1 => Region.pal,
+        0 => .ntsc,
+        1 => .pal,
         _ => null,
       },
       expansion: int.parse(_getAttribute(game, 'expansion', 'type')!),
       nametableLayout: switch (_getAttribute(game, 'pcb', 'mirroring')) {
-        'H' => NametableLayout.vertical,
-        'V' => NametableLayout.horizontal,
+        'H' => .vertical,
+        'V' => .horizontal,
         _ => null,
       },
     );
@@ -149,37 +149,20 @@ class NesDatabase {
   }
 }
 
-class NesDatabaseEntry {
-  const NesDatabaseEntry({
-    required this.name,
-    required this.romHash,
-    required this.chrHash,
-    required this.prgHash,
-    required this.chrRamSize,
-    required this.prgRamSize,
-    required this.prgSaveRamSize,
-    required this.hasBattery,
-    required this.mapper,
-    required this.submapper,
-    required this.expansion,
-    this.region,
-    this.nametableLayout,
-  });
-
-  final String name;
-  final String romHash;
-  final String? chrHash;
-  final String prgHash;
-  final int chrRamSize;
-  final int prgRamSize;
-  final int prgSaveRamSize;
-  final bool hasBattery;
-  final int mapper;
-  final int submapper;
-  final int expansion;
-  final Region? region;
-
-  final NametableLayout? nametableLayout;
-
+class const NesDatabaseEntry({
+  required final String name,
+  required final String romHash,
+  required final String? chrHash,
+  required final String prgHash,
+  required final int chrRamSize,
+  required final int prgRamSize,
+  required final int prgSaveRamSize,
+  required final bool hasBattery,
+  required final int mapper,
+  required final int submapper,
+  required final int expansion,
+  final Region? region,
+  final NametableLayout? nametableLayout,
+}) {
   bool get hasZapper => expansion == 0x08 || expansion == 0x09;
 }

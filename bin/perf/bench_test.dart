@@ -25,7 +25,7 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
-  test('perf_suite', timeout: Timeout.none, () async {
+  test('perf_suite', timeout: .none, () async {
     final envRom = Platform.environment['NESD_BENCH_ROM'];
 
     if (envRom != null && envRom.isNotEmpty) {
@@ -84,10 +84,9 @@ Future<void> _appendResults(List<Map<String, dynamic>> results) async {
   await Directory(_workspacePath('bin/perf/results')).create(recursive: true);
 
   // append runs to JSONL only (one consolidated artifact)
-  File(_workspacePath('bin/perf/results/results.jsonl')).writeAsStringSync(
-    '${results.map(jsonEncode).join('\n')}\n',
-    mode: FileMode.append,
-  );
+  File(
+    _workspacePath('bin/perf/results/results.jsonl'),
+  ).writeAsStringSync('${results.map(jsonEncode).join('\n')}\n', mode: .append);
 
   final median = _median(results.map((r) => r['fps'] as num).toList());
 
@@ -133,11 +132,7 @@ Future<Map<String, dynamic>> _runOne(
 ) async {
   final bytes = await File(romPath).readAsBytes();
   final factory = CartridgeFactory(database: _NullDb());
-  final file = FilesystemFile(
-    path: romPath,
-    name: romPath,
-    type: FilesystemFileType.file,
-  );
+  final file = FilesystemFile(path: romPath, name: romPath, type: .file);
   final cart = factory.fromFile(file, bytes)..databaseEntry = null;
   final nes = NES(cartridge: cart, eventBus: EventBus());
 
@@ -257,5 +252,5 @@ class _NullDb implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }

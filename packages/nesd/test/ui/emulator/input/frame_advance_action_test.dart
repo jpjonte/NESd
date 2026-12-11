@@ -11,28 +11,26 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockNes extends Mock implements RemoteNes {}
+class _MockNes extends Mock implements RemoteNes;
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _MockEmulatorToolsController extends Mock
-    implements EmulatorToolsController {}
+    implements EmulatorToolsController;
 
-class _MockToolFocusController extends Mock implements ToolFocusController {}
+class _MockToolFocusController extends Mock implements ToolFocusController;
 
-class _MockRewindScrubController extends Mock
-    implements RewindScrubController {}
+class _MockRewindScrubController extends Mock implements RewindScrubController;
 
-class _MockScreenshotController extends Mock implements ScreenshotController {}
+class _MockScreenshotController extends Mock implements ScreenshotController;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -53,17 +51,14 @@ void main() {
       toolFocusController: _MockToolFocusController(),
       scrubController: _MockRewindScrubController(),
       screenshotController: _MockScreenshotController(),
-      actionStream: const Stream.empty(),
+      actionStream: const .empty(),
     )..emulatorActive = true;
 
     addTearDown(handler.dispose);
   });
 
-  InputActionEvent event({required double value}) => InputActionEvent(
-    action: nextFrame,
-    value: value,
-    bindingType: BindingType.hold,
-  );
+  InputActionEvent event({required double value}) =>
+      InputActionEvent(action: nextFrame, value: value, bindingType: .hold);
 
   test('is a bindable, non-toggleable emulator action', () {
     expect(emulatorActions, contains(nextFrame));

@@ -12,7 +12,6 @@ import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/isolate/nes_worker.dart';
-import 'package:nesd/nes/region.dart';
 import 'package:nesd/nes/serialization/nes_state.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
@@ -20,11 +19,7 @@ import '../ui/mocks.dart';
 
 const _romPath = '../../roms/test/nestest/nestest.nes';
 
-class _RecordingSink extends LogSink {
-  _RecordingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _RecordingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }
@@ -41,10 +36,10 @@ LoadRomCommand _loadRomCommand({
     file: const FilesystemFile(
       path: _romPath,
       name: 'nestest.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     databaseEntry: null,
-    region: Region.ntsc,
+    region: .ntsc,
     rewindEnabled: rewindEnabled,
     rewindCaptureInterval: rewindCaptureInterval,
     cheats: const [],
@@ -69,21 +64,19 @@ LoadRomCommand _batteryRomCommand({
   Uint8List? sram,
 }) {
   return LoadRomCommand(
-    rom: NesBytes.fromList([_batteryRom(mapper: mapper)]),
+    rom: .fromList([_batteryRom(mapper: mapper)]),
     file: const FilesystemFile(
       path: '/tmp/battery.nes',
       name: 'battery.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     databaseEntry: null,
-    region: Region.ntsc,
+    region: .ntsc,
     rewindEnabled: false,
     cheats: const [],
     breakpoints: const [],
-    initialState: initialState == null
-        ? null
-        : NesBytes.fromList([initialState]),
-    sram: sram == null ? null : NesBytes.fromList([sram]),
+    initialState: initialState == null ? null : .fromList([initialState]),
+    sram: sram == null ? null : .fromList([sram]),
   );
 }
 
@@ -377,9 +370,7 @@ void main() {
     await worker.handleCommand(_loadRomCommand());
     await waitFor<RomLoadedEvent>();
 
-    await worker.handleCommand(
-      const SetFastForwardSpeedCommand(speed: FastForwardSpeed.x4),
-    );
+    await worker.handleCommand(const SetFastForwardSpeedCommand(speed: .x4));
 
     expect(worker.nesForTesting!.fastForwardSpeed, FastForwardSpeed.x4);
   });
@@ -513,7 +504,7 @@ void main() {
     await waitFor<RomLoadedEvent>();
 
     await worker.handleCommand(
-      LoadSramCommand(sram: NesBytes.fromList([Uint8List(3)])),
+      LoadSramCommand(sram: .fromList([Uint8List(3)])),
     );
 
     // nestest has no battery, so cartridge.load is a no-op and cannot
@@ -526,14 +517,14 @@ void main() {
 
   test('invalid rom emits RomLoadFailedEvent', () async {
     final command = LoadRomCommand(
-      rom: NesBytes.fromList([Uint8List(16)]),
+      rom: .fromList([Uint8List(16)]),
       file: const FilesystemFile(
         path: '/tmp/bad.nes',
         name: 'bad.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       databaseEntry: null,
-      region: Region.ntsc,
+      region: .ntsc,
       rewindEnabled: false,
       cheats: const [],
       breakpoints: const [],
@@ -549,7 +540,7 @@ void main() {
 
   test('an unreadable initial state does not fail the ROM load', () async {
     await worker.handleCommand(
-      _batteryRomCommand(initialState: Uint8List.fromList([1, 2, 3, 4, 5])),
+      _batteryRomCommand(initialState: .fromList([1, 2, 3, 4, 5])),
     );
 
     await waitFor<RomLoadedEvent>();
@@ -561,7 +552,7 @@ void main() {
 
   test('an unreadable initial state is reported with the loaded ROM', () async {
     await worker.handleCommand(
-      _batteryRomCommand(initialState: Uint8List.fromList([1, 2, 3, 4, 5])),
+      _batteryRomCommand(initialState: .fromList([1, 2, 3, 4, 5])),
     );
 
     final loaded = await waitFor<RomLoadedEvent>();
@@ -616,7 +607,7 @@ void main() {
     'an unreadable initial state logs a warning on the ROM channel',
     () async {
       await worker.handleCommand(
-        _batteryRomCommand(initialState: Uint8List.fromList([1, 2, 3, 4, 5])),
+        _batteryRomCommand(initialState: .fromList([1, 2, 3, 4, 5])),
       );
 
       await waitFor<RomLoadedEvent>();
@@ -708,7 +699,7 @@ void main() {
     worker = NesWorker(
       send: events.add,
       audioFactory: FakeNesdAudio.new,
-      audioStatsInterval: Duration.zero,
+      audioStatsInterval: .zero,
     );
 
     await worker.handleCommand(_loadRomCommand());
@@ -728,7 +719,7 @@ void main() {
       worker = NesWorker(
         send: events.add,
         audioFactory: () => stream,
-        audioStatsInterval: Duration.zero,
+        audioStatsInterval: .zero,
       );
 
       await worker.handleCommand(_loadRomCommand());
@@ -749,7 +740,7 @@ void main() {
     worker = NesWorker(
       send: events.add,
       audioFactory: () => stream,
-      audioStatsInterval: Duration.zero,
+      audioStatsInterval: .zero,
     );
 
     await worker.handleCommand(_loadRomCommand());
@@ -1107,7 +1098,7 @@ void main() {
     await loadWithHistory();
     await beginScrub(requestId: 19);
 
-    await worker.handleCommand(const SetRegionCommand(region: Region.pal));
+    await worker.handleCommand(const SetRegionCommand(region: .pal));
 
     final nes = worker.nesForTesting!;
 
@@ -1178,14 +1169,14 @@ void main() {
 
     await worker.handleCommand(
       LoadRomCommand(
-        rom: NesBytes.fromList([Uint8List(16)]),
+        rom: .fromList([Uint8List(16)]),
         file: const FilesystemFile(
           path: '/tmp/bad.nes',
           name: 'bad.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         databaseEntry: null,
-        region: Region.ntsc,
+        region: .ntsc,
         rewindEnabled: true,
         cheats: const [],
         breakpoints: const [],
@@ -1224,15 +1215,11 @@ void main() {
 
       await worker.handleCommand(
         LoadSramCommand(
-          sram: NesBytes.fromList([
-            Uint8List(0x2000)..fillRange(0, 0x2000, 0x55),
-          ]),
+          sram: .fromList([Uint8List(0x2000)..fillRange(0, 0x2000, 0x55)]),
         ),
       );
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       expect(await readSram(requestId: 2), everyElement(0xaa));
       expect(events.whereType<StatusEvent>().last.canUndoLoadState, isTrue);
@@ -1249,15 +1236,11 @@ void main() {
 
       await worker.handleCommand(
         LoadSramCommand(
-          sram: NesBytes.fromList([
-            Uint8List(0x2000)..fillRange(0, 0x2000, 0x55),
-          ]),
+          sram: .fromList([Uint8List(0x2000)..fillRange(0, 0x2000, 0x55)]),
         ),
       );
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       await worker.handleCommand(const UndoLoadStateCommand());
       await worker.handleCommand(const UndoLoadStateCommand());
@@ -1283,7 +1266,7 @@ void main() {
         await waitForCount<RomLoadedEvent>(2);
 
         await worker.handleCommand(
-          LoadStateCommand(state: NesBytes.fromList([nromState])),
+          LoadStateCommand(state: .fromList([nromState])),
         );
 
         await waitForWhere<ErrorEvent>(
@@ -1305,19 +1288,15 @@ void main() {
 
       await worker.handleCommand(
         LoadSramCommand(
-          sram: NesBytes.fromList([
-            Uint8List(0x2000)..fillRange(0, 0x2000, 0x55),
-          ]),
+          sram: .fromList([Uint8List(0x2000)..fillRange(0, 0x2000, 0x55)]),
         ),
       );
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       await worker.handleCommand(
         LoadStateCommand(
-          state: NesBytes.fromList([
+          state: .fromList([
             Uint8List.fromList([1, 2, 3, 4, 5]),
           ]),
         ),
@@ -1335,9 +1314,7 @@ void main() {
 
       final state = await saveState(requestId: 1);
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       expect(events.whereType<StatusEvent>().last.canUndoLoadState, isTrue);
 
@@ -1351,9 +1328,7 @@ void main() {
 
       final state = await saveState(requestId: 1);
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       await worker.handleCommand(const HardResetCommand());
 
@@ -1373,9 +1348,7 @@ void main() {
 
       final state = await saveState(requestId: 1);
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       expect(events.whereType<StatusEvent>().last.canUndoLoadState, isTrue);
 
@@ -1390,9 +1363,7 @@ void main() {
 
       final state = await saveState(requestId: 1);
 
-      await worker.handleCommand(
-        LoadStateCommand(state: NesBytes.fromList([state])),
-      );
+      await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
       await worker.handleCommand(const StopCommand());
       await waitFor<StoppedEvent>();
@@ -1409,9 +1380,7 @@ void main() {
 
         await beginScrub(requestId: 21);
 
-        await worker.handleCommand(
-          LoadStateCommand(state: NesBytes.fromList([state])),
-        );
+        await worker.handleCommand(LoadStateCommand(state: .fromList([state])));
 
         await worker.handleCommand(const UndoLoadStateCommand());
 

@@ -7,10 +7,11 @@ import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 const _database = 'nesd';
 const _store = 'files';
 
-class _FileRecord {
-  const _FileRecord({required this.bytes, required this.modified});
-
-  factory _FileRecord.fromObject(Object record) {
+class const _FileRecord({
+  required final Uint8List bytes,
+  required final DateTime modified,
+}) {
+  factory fromObject(Object record) {
     final map = record as Map;
     final bytes = map['bytes'];
 
@@ -18,13 +19,10 @@ class _FileRecord {
       bytes: bytes is Uint8List
           ? bytes
           // IndexedDB may return a plain list, so cast it back to Uint8List
-          : Uint8List.fromList((bytes as List).cast<int>()),
-      modified: DateTime.fromMillisecondsSinceEpoch(map['modified'] as int),
+          : .fromList((bytes as List).cast<int>()),
+      modified: .fromMillisecondsSinceEpoch(map['modified'] as int),
     );
   }
-
-  final Uint8List bytes;
-  final DateTime modified;
 
   Map<String, Object> toMap() => {
     'bytes': bytes,
@@ -32,9 +30,7 @@ class _FileRecord {
   };
 }
 
-class WebStorageFilesystem implements StorageFilesystem {
-  WebStorageFilesystem._(this._db);
-
+class WebStorageFilesystem._(final Database _db) implements StorageFilesystem {
   static Future<WebStorageFilesystem> open(IdbFactory factory) async {
     try {
       final db = await factory.open(
@@ -50,8 +46,6 @@ class WebStorageFilesystem implements StorageFilesystem {
       throw NesdException('Browser storage is unavailable: $e');
     }
   }
-
-  final Database _db;
 
   @override
   Future<Uint8List?> read(String path) async {
@@ -71,9 +65,8 @@ class WebStorageFilesystem implements StorageFilesystem {
   @override
   Future<void> write(String path, Uint8List data) async {
     try {
-      await _files(
-        idbModeReadWrite,
-      ).put(_FileRecord(bytes: data, modified: DateTime.now()).toMap(), path);
+      await _files(idbModeReadWrite)
+          .put(_FileRecord(bytes: data, modified: .now()).toMap(), path);
     } on Object catch (e) {
       throw NesdException('Failed to write $path to browser storage: $e');
     }
@@ -108,9 +101,8 @@ class WebStorageFilesystem implements StorageFilesystem {
       // with the prefix sorts below prefix + U+FFFF.
       final upperBound = '$prefix\uFFFF';
 
-      final keys = await _files(
-        idbModeReadOnly,
-      ).getAllKeys(KeyRange.bound(prefix, upperBound));
+      final keys = await _files(idbModeReadOnly)
+          .getAllKeys(KeyRange.bound(prefix, upperBound));
 
       return keys
           .cast<String>()

@@ -9,28 +9,28 @@ DownloadAsset _asset(DownloadPlatform platform, String label, String slug) =>
     DownloadAsset(
       platform: platform,
       label: label,
-      url: Uri.parse('https://example.com/$slug'),
+      url: .parse('https://example.com/$slug'),
     );
 
 ReleaseManifest _manifest(List<DownloadAsset> assets) => ReleaseManifest(
   version: '1.0.0',
-  releaseUrl: Uri.parse('https://github.com/jpjonte/NESd/releases/tag/1.0.0'),
+  releaseUrl: .parse('https://github.com/jpjonte/NESd/releases/tag/1.0.0'),
   assets: assets,
 );
 
 final _linuxAssets = [
   _asset(DownloadPlatform.linux, 'AppImage (x64)', 'appimage-x64'),
-  _asset(DownloadPlatform.linux, 'AppImage (arm64)', 'appimage-arm64'),
-  _asset(DownloadPlatform.linux, '.deb (x64)', 'deb-x64'),
-  _asset(DownloadPlatform.linux, '.deb (arm64)', 'deb-arm64'),
-  _asset(DownloadPlatform.linux, '.rpm (x64)', 'rpm-x64'),
-  _asset(DownloadPlatform.linux, '.rpm (arm64)', 'rpm-arm64'),
+  _asset(.linux, 'AppImage (arm64)', 'appimage-arm64'),
+  _asset(.linux, '.deb (x64)', 'deb-x64'),
+  _asset(.linux, '.deb (arm64)', 'deb-arm64'),
+  _asset(.linux, '.rpm (x64)', 'rpm-x64'),
+  _asset(.linux, '.rpm (arm64)', 'rpm-arm64'),
 ];
 
 final _singleAssets = [
-  _asset(DownloadPlatform.macos, '.dmg', 'dmg'),
-  _asset(DownloadPlatform.windows, '.zip', 'zip'),
-  _asset(DownloadPlatform.android, '.apk', 'apk'),
+  _asset(.macos, '.dmg', 'dmg'),
+  _asset(.windows, '.zip', 'zip'),
+  _asset(.android, '.apk', 'apk'),
 ];
 
 Future<(String before, String inside)> _splitAtDisclosure(

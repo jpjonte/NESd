@@ -1,17 +1,14 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/display_position.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 
-class CpuFramePainter extends CustomPainter {
-  CpuFramePainter({required this.image, required this.sourceRect});
-
-  final ui.Image image;
-
-  final Rect sourceRect;
-
+class CpuFramePainter({
+  required final ui.Image image,
+  required final Rect sourceRect,
+}) extends CustomPainter {
   final Paint _backgroundPaint = Paint()..color = Colors.black;
   final Paint _framePaint = Paint();
 
@@ -29,54 +26,43 @@ class CpuFramePainter extends CustomPainter {
 
 String frameSteppingLabel(int frame) => 'Frame $frame';
 
-class EmulatorOverlayPainter extends CustomPainter {
-  EmulatorOverlayPainter({
-    required this.scale,
-    required this.pixelAspectRatio,
-    required this.showBorder,
-    required this.paused,
-    required this.fastForward,
-    required this.rewind,
-    required this.frameStepping,
-    required this.frame,
-    this.overscan = Overscan.none,
-    this.crossHairPosition,
-  }) : super(repaint: crossHairPosition);
-
-  final double scale;
-  final double pixelAspectRatio;
-  final Overscan overscan;
-  final bool showBorder;
-  final bool paused;
-  final bool fastForward;
-  final bool rewind;
-  final bool frameStepping;
-  final int frame;
+class EmulatorOverlayPainter({
+  required final double scale,
+  required final double pixelAspectRatio,
+  required final bool showBorder,
+  required final bool paused,
+  required final bool fastForward,
+  required final bool rewind,
+  required final bool frameStepping,
+  required final int frame,
+  final Overscan overscan = .none,
 
   /// Listenable so pointer moves repaint the crosshair directly (via
   /// `CustomPainter`'s `repaint` constructor parameter) — the widget tree
   /// no longer rebuilds per frame.
-  final ValueListenable<Offset?>? crossHairPosition;
+  final ValueListenable<Offset?>? crossHairPosition,
+}) extends CustomPainter {
+  this : super(repaint: crossHairPosition);
 
   final Paint _pauseOverlayPaint = Paint()
     ..color = Colors.black.withValues(alpha: 0.5);
   final Paint _iconPaint = Paint()..color = Colors.white;
   final Paint _outlinePaint = Paint()
     ..color = Colors.black
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 4;
   final Paint _textOutlinePaint = Paint()
     ..color = Colors.black
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 3;
   final Paint _borderPaint = Paint()
     ..strokeWidth = 1
     ..color = Colors.white
-    ..style = PaintingStyle.stroke;
+    ..style = .stroke;
   final Paint _crossHairPaint = Paint()
     ..color = Colors.white
-    ..style = PaintingStyle.stroke
-    ..blendMode = BlendMode.difference
+    ..style = .stroke
+    ..blendMode = .difference
     ..strokeWidth = 4;
 
   static const List<List<Offset>> _fastForwardTriangles = [
@@ -141,11 +127,11 @@ class EmulatorOverlayPainter extends CustomPainter {
           text: frameSteppingLabel(frame),
           style: TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontWeight: .bold,
             foreground: foreground,
           ),
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: .ltr,
       )..layout();
 
       painter

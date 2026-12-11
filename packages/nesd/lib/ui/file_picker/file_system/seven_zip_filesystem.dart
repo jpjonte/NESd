@@ -7,9 +7,8 @@ import 'package:nesd/exception/file_not_found.dart';
 import 'package:nesd/exception/invalid_archive.dart';
 import 'package:nesd/ui/file_picker/file_system/archive_filesystem.dart';
 
-class SevenZipFilesystem extends ArchiveFilesystem {
-  SevenZipFilesystem._(this._reader, {required super.path});
-
+class SevenZipFilesystem._(final ArchiveReader _reader, {required super.path})
+    extends ArchiveFilesystem {
   static Future<SevenZipFilesystem> open({
     required String path,
     required Uint8List data,
@@ -25,8 +24,6 @@ class SevenZipFilesystem extends ArchiveFilesystem {
       throw InvalidArchive(path, reason: e.message, previous: e);
     }
   }
-
-  final ArchiveReader _reader;
 
   @override
   late final List<ArchiveEntryInfo> entries = [

@@ -13,34 +13,28 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockNes extends Mock implements RemoteNes {}
+class _MockNes extends Mock implements RemoteNes;
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _MockEmulatorToolsController extends Mock
-    implements EmulatorToolsController {}
+    implements EmulatorToolsController;
 
-class _MockToolFocusController extends Mock implements ToolFocusController {}
+class _MockToolFocusController extends Mock implements ToolFocusController;
 
-class _MockRewindScrubController extends Mock
-    implements RewindScrubController {}
+class _MockRewindScrubController extends Mock implements RewindScrubController;
 
-class _MockScreenshotController extends Mock implements ScreenshotController {}
+class _MockScreenshotController extends Mock implements ScreenshotController;
 
-class _RecordingSink extends LogSink {
-  _RecordingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _RecordingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }
@@ -85,13 +79,13 @@ void main() {
       toolFocusController: _MockToolFocusController(),
       scrubController: scrub,
       screenshotController: _MockScreenshotController(),
-      actionStream: const Stream.empty(),
+      actionStream: const .empty(),
     )..emulatorActive = true;
 
     logged = [];
 
     NesdLog.install(
-      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: LogLevel.debug),
+      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: .debug),
     );
 
     addTearDown(() async {
@@ -104,11 +98,11 @@ void main() {
   });
 
   void press(InputAction action) => handler.handleAction(
-    InputActionEvent(action: action, value: 1.0, bindingType: BindingType.hold),
+    InputActionEvent(action: action, value: 1.0, bindingType: .hold),
   );
 
   void release(InputAction action) => handler.handleAction(
-    InputActionEvent(action: action, value: 0.0, bindingType: BindingType.hold),
+    InputActionEvent(action: action, value: 0.0, bindingType: .hold),
   );
 
   test('the timeline action opens the scrubber', () {
@@ -208,7 +202,7 @@ void main() {
         const InputActionEvent(
           action: controller1A,
           value: 1.0,
-          bindingType: BindingType.toggle,
+          bindingType: .toggle,
         ),
       );
 
@@ -252,7 +246,7 @@ void main() {
     }
 
     press(cancel);
-    handler.scrubState = const RewindScrubState.closed();
+    handler.scrubState = const .closed();
 
     press(rewindTimeline);
     handler.scrubState = _openState();

@@ -6,12 +6,10 @@ import 'package:nesd/log/log_format.dart';
 import 'package:nesd/log/log_sink.dart';
 import 'package:path/path.dart' as p;
 
-class RotatingFileSink extends LogSink {
-  RotatingFileSink({required this.directory, this.maxBytes = 1024 * 1024});
-
-  final String directory;
-  final int maxBytes;
-
+class RotatingFileSink({
+  required final String directory,
+  final int maxBytes = 1024 * 1024,
+}) extends LogSink {
   RandomAccessFile? _file;
   int _bytes = 0;
   bool _disabled = false;
@@ -64,7 +62,7 @@ class RotatingFileSink extends LogSink {
 
     _bytes = file.existsSync() ? file.lengthSync() : 0;
 
-    return file.openSync(mode: FileMode.append);
+    return file.openSync(mode: .append);
   }
 
   void _rotate() {

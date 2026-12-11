@@ -5,12 +5,8 @@ import 'package:nesd/nes/apu/expansion/expansion_audio.dart';
 import 'package:nesd/nes/apu/expansion/namco163_audio_state.dart';
 import 'package:nesd/nes/apu/tables.dart';
 
-class Namco163Audio implements ExpansionAudio {
-  Namco163Audio(this.subMapperId) : _scale = n163ScaleFor(subMapperId);
-
-  final int subMapperId;
-
-  final double _scale;
+class Namco163Audio(final int subMapperId) implements ExpansionAudio {
+  final double _scale = n163ScaleFor(subMapperId);
 
   final Uint8List ram = Uint8List(0x80);
 
@@ -26,11 +22,11 @@ class Namco163Audio implements ExpansionAudio {
 
   bool soundDisabled = false;
 
-  final List<int> _debugOutputs = List.filled(8, n163DebugBias);
+  final List<int> _debugOutputs = .filled(8, n163DebugBias);
 
   Namco163AudioState get state => Namco163AudioState(
-    ram: Uint8List.fromList(ram),
-    channelOutput: Int8List.fromList(channelOutput),
+    ram: .fromList(ram),
+    channelOutput: .fromList(channelOutput),
     address: address,
     autoIncrement: autoIncrement,
     soundDisabled: soundDisabled,

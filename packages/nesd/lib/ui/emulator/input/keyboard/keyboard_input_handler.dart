@@ -61,15 +61,13 @@ KeyboardInputHandler keyboardInputHandler(Ref ref) {
   return handler;
 }
 
-class KeyboardInputHandler {
-  KeyboardInputHandler({
-    required Bindings bindings,
-    required this.actionStream,
-  }) {
+class KeyboardInputHandler({
+  required Bindings bindings,
+  required final ActionStream actionStream,
+}) {
+  this {
     _bindings = _buildBindingMap(bindings);
   }
-
-  final ActionStream actionStream;
 
   late final KeyMap _bindings;
 
@@ -82,18 +80,18 @@ class KeyboardInputHandler {
   bool menuMode = false;
 
   static final _modifierKeys = <LogicalKeyboardKey>{
-    LogicalKeyboardKey.shift,
-    LogicalKeyboardKey.shiftLeft,
+    .shift,
+    .shiftLeft,
     LogicalKeyboardKey.shiftRight,
-    LogicalKeyboardKey.control,
-    LogicalKeyboardKey.controlLeft,
-    LogicalKeyboardKey.controlRight,
-    LogicalKeyboardKey.alt,
-    LogicalKeyboardKey.altLeft,
-    LogicalKeyboardKey.altRight,
-    LogicalKeyboardKey.meta,
-    LogicalKeyboardKey.metaLeft,
-    LogicalKeyboardKey.metaRight,
+    .control,
+    .controlLeft,
+    .controlRight,
+    .alt,
+    .altLeft,
+    .altRight,
+    .meta,
+    .metaLeft,
+    .metaRight,
   };
 
   static const _repeatingMenuActions = <InputAction>{

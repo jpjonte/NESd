@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/features.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/ui/emulator/input/action/all_actions.dart';
@@ -47,98 +47,65 @@ import 'package:nesd/ui/settings/graphics/screenshot_mode_dropdown.dart';
 import 'package:nesd/ui/settings/graphics/video_filter_switches.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-typedef SettingsEntryBuilder =
-    Widget Function(BuildContext context, WidgetRef ref);
+typedef SettingsEntryBuilder = Widget Function(
+  BuildContext context,
+  WidgetRef ref,
+);
 
 typedef SettingsVisibility = bool Function(WidgetRef ref);
 
-enum SettingsCategory {
+enum SettingsCategory(final String title, final IconData icon) {
   general('General', Icons.tune),
   video('Video', Icons.tv),
   audio('Audio', Icons.volume_up),
   controls('Controls', Icons.sports_esports),
-  advanced('Advanced', Icons.build);
-
-  const SettingsCategory(this.title, this.icon);
-
-  final String title;
-  final IconData icon;
+  advanced('Advanced', Icons.build),
 }
 
 @immutable
-class SettingsSection {
-  const SettingsSection({
-    required this.id,
-    required this.title,
-    required this.items,
-  });
-
-  final String id;
-  final String title;
-  final List<SettingsItem> items;
-}
+class const SettingsSection({
+  required final String id,
+  required final String title,
+  required final List<SettingsItem> items,
+});
 
 @immutable
-sealed class SettingsItem {
-  const SettingsItem();
-}
+sealed class const SettingsItem();
 
 @immutable
-class SettingsEntry extends SettingsItem {
-  const SettingsEntry({
-    required this.title,
-    required this.builder,
-    this.subtitle,
-    this.visibleWhen,
-  });
-
-  final String title;
-  final SettingsEntryBuilder builder;
-
-  final String? subtitle;
-
-  final SettingsVisibility? visibleWhen;
-}
+class const SettingsEntry({
+  required final String title,
+  required final SettingsEntryBuilder builder,
+  final String? subtitle,
+  final SettingsVisibility? visibleWhen,
+}) extends SettingsItem;
 
 @immutable
-class SettingsGroup extends SettingsItem {
-  const SettingsGroup({
-    required this.id,
-    required this.title,
-    required this.entries,
-  });
-
-  final String id;
-  final String title;
-  final List<SettingsEntry> entries;
-}
+class const SettingsGroup({
+  required final String id,
+  required final String title,
+  required final List<SettingsEntry> entries,
+}) extends SettingsItem;
 
 List<SettingsSection> sectionsOf(SettingsCategory category) =>
     switch (category) {
-      SettingsCategory.general => _general,
-      SettingsCategory.video => _video,
-      SettingsCategory.audio => _audio,
-      SettingsCategory.controls => _controls,
-      SettingsCategory.advanced => _advanced,
+      .general => _general,
+      .video => _video,
+      .audio => _audio,
+      .controls => _controls,
+      .advanced => _advanced,
     };
 
 String settingsEntryId(String parentId, SettingsEntry entry) =>
     '$parentId/${entry.title}';
 
 @immutable
-class SettingsEntryLocation {
-  const SettingsEntryLocation({
-    required this.category,
-    required this.section,
-    required this.entry,
-    this.group,
-  });
-
-  final SettingsCategory category;
-  final SettingsSection section;
-  final SettingsGroup? group;
-  final SettingsEntry entry;
-
+class const SettingsEntryLocation({
+  required final SettingsCategory category,
+  required final SettingsSection section,
+  required final SettingsEntry entry,
+  final SettingsGroup? group,
+}) {
   String get id => settingsEntryId(group?.id ?? section.id, entry);
 
   String get breadcrumb => [
@@ -154,7 +121,7 @@ class SettingsEntryLocation {
   ].join(' ');
 }
 
-final List<SettingsEntryLocation> settingsEntryLocations = List.unmodifiable([
+final List<SettingsEntryLocation> settingsEntryLocations = .unmodifiable([
   for (final category in SettingsCategory.values)
     for (final section in sectionsOf(category))
       for (final item in section.items)

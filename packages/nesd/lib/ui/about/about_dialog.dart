@@ -1,15 +1,13 @@
-import 'package:flutter/material.dart' as material show AboutDialog;
-import 'package:flutter/material.dart' hide AboutDialog;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' as material show AboutDialog;
+import 'package:material_ui/material_ui.dart' hide AboutDialog;
 import 'package:nesd/build_id.dart';
 import 'package:nesd/ui/about/package_info.dart';
 import 'package:nesd/ui/common/logo.dart';
 import 'package:nesd/ui/theme/base.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class AboutDialog extends ConsumerWidget {
-  const AboutDialog({super.key});
-
+class const AboutDialog({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final packageInfo = ref.watch(packageInfoProvider);
@@ -32,13 +30,12 @@ class AboutDialog extends ConsumerWidget {
                 'GitHub',
                 style: baseTextStyle.copyWith(
                   color: Colors.blue,
-                  decoration: TextDecoration.underline,
+                  decoration: .underline,
                   decorationColor: Colors.blue,
                 ),
               ),
             ),
-            onTap: () =>
-                launchUrl(Uri.parse('https://github.com/jpjonte/nesd')),
+            onTap: () => launchUrl(.parse('https://github.com/jpjonte/nesd')),
           ),
         ],
       ),

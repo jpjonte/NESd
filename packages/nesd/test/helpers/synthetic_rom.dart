@@ -16,5 +16,5 @@ Uint8List syntheticNrom() {
 
   final chr = Uint8List(8192);
 
-  return Uint8List.fromList([...header, ...prg, ...chr]);
+  return .fromList([...header, ...prg, ...chr]);
 }

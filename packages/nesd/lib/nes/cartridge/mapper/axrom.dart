@@ -3,8 +3,8 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/axrom_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class AxROM extends Mapper {
-  AxROM() : super(7);
+class AxROM() extends Mapper {
+  this : super(7);
 
   int prgBank = 0;
 
@@ -65,7 +65,7 @@ class AxROM extends Mapper {
 
   void _updateMirroring() {
     if (vramBank == 0) {
-      nametableLayout = NametableLayout.singleLower;
+      nametableLayout = .singleLower;
     } else {
       nametableLayout = NametableLayout.singleUpper;
     }

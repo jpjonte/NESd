@@ -19,11 +19,7 @@ const palFiveStepEnd = 41566;
 
 const resetDividerOffset = 7;
 
-class FrameCounter {
-  FrameCounter(this.apu);
-
-  final APU apu;
-
+class FrameCounter(final APU apu) {
   int counter = 0;
 
   int resetDelay = 0;
@@ -63,13 +59,13 @@ class FrameCounter {
   // ignore: avoid_setters_without_getters
   set region(Region region) {
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _quarter1 = ntscQuarter1;
         _quarter2 = ntscQuarter2;
         _quarter3 = ntscQuarter3;
         _fourStepEnd = ntscFourStepEnd;
         _fiveStepEnd = ntscFiveStepEnd;
-      case Region.pal:
+      case .pal:
         _quarter1 = palQuarter1;
         _quarter2 = palQuarter2;
         _quarter3 = palQuarter3;
@@ -122,7 +118,7 @@ class FrameCounter {
     if (interruptInhibit) {
       interrupt = false;
 
-      apu.bus.clearIrq(IrqSource.apuFrameCounter);
+      apu.bus.clearIrq(.apuFrameCounter);
     }
 
     // The divider resets 3 CPU cycles after a write on an APU cycle and 4
@@ -137,7 +133,7 @@ class FrameCounter {
       _interruptClearPending = false;
       interrupt = false;
 
-      apu.bus.clearIrq(IrqSource.apuFrameCounter);
+      apu.bus.clearIrq(.apuFrameCounter);
     }
 
     if (resetDelay > 0) {
@@ -208,7 +204,7 @@ class FrameCounter {
     interrupt = true;
 
     if (!interruptInhibit) {
-      apu.bus.triggerIrq(IrqSource.apuFrameCounter);
+      apu.bus.triggerIrq(.apuFrameCounter);
     }
   }
 

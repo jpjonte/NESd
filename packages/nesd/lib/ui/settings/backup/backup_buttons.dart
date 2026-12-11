@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/ui/common/confirmation_dialog.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
@@ -12,9 +12,7 @@ import 'package:nesd/ui/settings/backup/settings_backup_actions.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class ExportSettingsButton extends ConsumerWidget {
-  const ExportSettingsButton({super.key});
-
+class const ExportSettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(
@@ -41,18 +39,16 @@ class ExportSettingsButton extends ConsumerWidget {
     } on Object catch (e, s) {
       log.settings.error('Failed to export settings', error: e, stackTrace: s);
 
-      toaster.send(Toast.error('Could not export settings'));
+      toaster.send(.error('Could not export settings'));
 
       return;
     }
 
-    toaster.send(Toast.info('Settings exported'));
+    toaster.send(.info('Settings exported'));
   }
 }
 
-class ImportSettingsButton extends ConsumerWidget {
-  const ImportSettingsButton({super.key});
-
+class const ImportSettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(
@@ -79,7 +75,7 @@ class ImportSettingsButton extends ConsumerWidget {
         utf8.decode(await file.readAsBytes(), allowMalformed: true),
       );
     } on FormatException catch (e) {
-      toaster.send(Toast.error('Could not import ${file.name}: ${e.message}'));
+      toaster.send(.error('Could not import ${file.name}: ${e.message}'));
 
       return;
     } on Object catch (e, s) {
@@ -89,7 +85,7 @@ class ImportSettingsButton extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not import ${file.name}'));
+      toaster.send(.error('Could not import ${file.name}'));
 
       return;
     }
@@ -115,13 +111,13 @@ class ImportSettingsButton extends ConsumerWidget {
     final skipped = controller.importBackup(backup);
 
     if (skipped == 0) {
-      toaster.send(Toast.info('Settings imported'));
+      toaster.send(.info('Settings imported'));
 
       return;
     }
 
     toaster.send(
-      Toast.warning(
+      .warning(
         skipped == 1
             ? 'Settings imported; 1 entry could not be read and was skipped'
             : 'Settings imported; $skipped entries could not be read and '
@@ -131,9 +127,7 @@ class ImportSettingsButton extends ConsumerWidget {
   }
 }
 
-class ResetSettingsButton extends HookConsumerWidget {
-  const ResetSettingsButton({super.key});
-
+class const ResetSettingsButton({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final focused = useState(false);
@@ -169,6 +163,6 @@ class ResetSettingsButton extends HookConsumerWidget {
 
     controller.resetToDefaults();
 
-    toaster.send(Toast.info('Settings reset to defaults'));
+    toaster.send(.info('Settings reset to defaults'));
   }
 }

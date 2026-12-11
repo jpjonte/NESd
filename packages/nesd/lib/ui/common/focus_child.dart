@@ -5,36 +5,24 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/common/wrap_around_traversal_policy.dart';
 
-class FocusChild extends HookWidget {
-  const FocusChild({
-    required this.child,
-    required this.autofocus,
-    this.wrapAround = false,
-    this.wrapTraversal = true,
-    this.node,
-    super.key,
-  });
-
-  final Widget child;
-
-  final bool autofocus;
+class const FocusChild({
+  required final Widget child,
+  required final bool autofocus,
 
   /// whether directional (arrow) moves wrap around at the edges
-  final bool wrapAround;
+  final bool wrapAround = false,
 
   /// whether next/previous (tab order) moves wrap around at the edges
-  final bool wrapTraversal;
-
-  final FocusScopeNode? node;
-
+  final bool wrapTraversal = true,
+  final FocusScopeNode? node,
+  super.key,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final ownNode = useFocusScopeNode(skipTraversal: true);
     final focusScopeNode = (node ?? ownNode)
       ..skipTraversal = true
-      ..traversalEdgeBehavior = wrapTraversal
-          ? TraversalEdgeBehavior.closedLoop
-          : TraversalEdgeBehavior.stop;
+      ..traversalEdgeBehavior = wrapTraversal ? .closedLoop : .stop;
 
     final policy = useMemoized(
       () =>

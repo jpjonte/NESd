@@ -2,9 +2,7 @@ import 'package:nesd/extension/bit_extension.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3.dart';
 
-class MMC3ChrRam extends MMC3 {
-  MMC3ChrRam(super.id);
-
+class MMC3ChrRam(super.id) extends MMC3 {
   @override
   String get name => switch (id) {
     119 => 'TQROM',
@@ -26,6 +24,6 @@ class MMC3ChrRam extends MMC3 {
       _ => page >= 8 && page <= 11,
     };
 
-    return isRam ? PpuMemoryType.chrRam : PpuMemoryType.chrRom;
+    return isRam ? .chrRam : .chrRom;
   }
 }

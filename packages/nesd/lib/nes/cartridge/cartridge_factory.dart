@@ -12,11 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'cartridge_factory.g.dart';
 
-class CartridgeFactory {
-  const CartridgeFactory({required this.database});
-
-  final NesDatabase database;
-
+class const CartridgeFactory({required final NesDatabase database}) {
   Cartridge fromFile(FilesystemFile file, Uint8List rom) {
     if (rom[0] != 0x4E || rom[1] != 0x45 || rom[2] != 0x53 || rom[3] != 0x1A) {
       throw InvalidRomHeader(rom.sublist(0, 4));
@@ -136,9 +132,7 @@ class CartridgeFactory {
   }
 
   NametableLayout _parseNametableLayout(Uint8List rom) {
-    return (rom[6] & 0x01) == 0
-        ? NametableLayout.vertical
-        : NametableLayout.horizontal;
+    return (rom[6] & 0x01) == 0 ? .vertical : NametableLayout.horizontal;
   }
 
   bool _parseAlternativeNametableLayout(Uint8List rom) {
@@ -225,16 +219,16 @@ class CartridgeFactory {
     // Default unknowns to NTSC for stability in tools/tests.
     switch (v) {
       case 0:
-        return TvSystem.ntsc;
+        return .ntsc;
       case 1:
-        return TvSystem.pal;
+        return .pal;
       default:
-        return TvSystem.ntsc;
+        return .ntsc;
     }
   }
 
   RomFormat _parseRomFormat(Uint8List rom) {
-    return (rom[7] & 0x0C) == 0x08 ? RomFormat.nes20 : RomFormat.iNes;
+    return (rom[7] & 0x0C) == 0x08 ? .nes20 : .iNes;
   }
 }
 

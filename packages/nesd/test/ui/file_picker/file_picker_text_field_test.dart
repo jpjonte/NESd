@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/focus.dart';
 import '../robot.dart';
@@ -32,7 +32,7 @@ void main() {
       await tester.enterText(field, 'nes');
       await tester.pump();
 
-      await r.pressKey(LogicalKeyboardKey.enter);
+      await r.pressKey(.enter);
 
       r.filePickerScreen.expectFilePickerScreenFound();
       expect(tester.widget<TextField>(field).controller!.text, 'nes');

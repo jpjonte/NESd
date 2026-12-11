@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void openDropdown(FocusNode node) {
   final context = node.context;
@@ -27,20 +27,13 @@ T? stepDropdownValue<T>(List<DropdownMenuItem<T>> items, T value, int delta) {
   return items[target].value;
 }
 
-class Dropdown<T> extends StatelessWidget {
-  const Dropdown({
-    required this.value,
-    required this.onChanged,
-    required this.items,
-    this.focusNode,
-    super.key,
-  });
-
-  final T value;
-  final void Function(T?)? onChanged;
-  final List<DropdownMenuItem<T>> items;
-  final FocusNode? focusNode;
-
+class const Dropdown<T>({
+  required final T value,
+  required final void Function(T?)? onChanged,
+  required final List<DropdownMenuItem<T>> items,
+  final FocusNode? focusNode,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -64,12 +57,10 @@ class Dropdown<T> extends StatelessWidget {
           focusNode: focusNode,
           value: value,
           onChanged: onChanged,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: .circular(8),
           padding: const EdgeInsets.symmetric(horizontal: 8),
-          style: DefaultTextStyle.of(context).style.copyWith(
-            color: color,
-            fontVariations: const [FontVariation.weight(700)],
-          ),
+          style: DefaultTextStyle.of(context).style
+              .copyWith(color: color, fontVariations: const [.weight(700)]),
           items: items,
         ),
       ),

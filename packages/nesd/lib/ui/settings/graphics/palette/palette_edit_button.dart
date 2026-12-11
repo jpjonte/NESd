@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
@@ -27,9 +27,7 @@ String paletteForkName(String base, Iterable<String> taken) {
   }
 }
 
-class PaletteEditButton extends ConsumerWidget {
-  const PaletteEditButton({super.key});
-
+class const PaletteEditButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => FocusOnHover(
     child: ButtonSettingsTile(

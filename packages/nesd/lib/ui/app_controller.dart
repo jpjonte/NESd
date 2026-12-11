@@ -35,12 +35,12 @@ AppController appController(Ref ref) {
   return controller;
 }
 
-class AppController {
-  AppController({
-    required this.nesController,
-    required this.quitApp,
-    this.exitSaveTimeout = const Duration(seconds: 3),
-  }) {
+class AppController({
+  required final NesController nesController,
+  required final QuitApp quitApp,
+  final Duration exitSaveTimeout = const Duration(seconds: 3),
+}) {
+  this {
     _lifecycleListener = AppLifecycleListener(
       onPause: _paused,
       onInactive: _suspended,
@@ -49,12 +49,6 @@ class AppController {
       onExitRequested: _exitRequested,
     );
   }
-
-  final NesController nesController;
-
-  final QuitApp quitApp;
-
-  final Duration exitSaveTimeout;
 
   bool suspendWhenHidden = true;
 

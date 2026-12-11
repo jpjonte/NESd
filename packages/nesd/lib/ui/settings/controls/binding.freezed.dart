@@ -27,20 +27,20 @@ $BindingCopyWith<Binding> get copyWith => _$BindingCopyWithImpl<Binding>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Binding;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Binding&&(identical(other.index, _this.index) || other.index == _this.index)&&(identical(other.input, _this.input) || other.input == _this.input)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.action, _this.action) || other.action == _this.action));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Binding&&(identical(other.index, _this.index) || other.index == _this.index)&&(identical(other.input, _this.input) || other.input == _this.input)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.type, _this.type) || other.type == _this.type));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Binding;
-  return Object.hash(runtimeType,_this.index,_this.input,_this.type,_this.action);
+  return Object.hash(runtimeType,_this.index,_this.input,_this.action,_this.type);
 }
 
 @override
 String toString() {
   final _this = this as Binding;
-  return 'Binding(index: ${_this.index}, input: ${_this.input}, type: ${_this.type}, action: ${_this.action})';
+  return 'Binding(index: ${_this.index}, input: ${_this.input}, action: ${_this.action}, type: ${_this.type})';
 }
 
 
@@ -55,7 +55,7 @@ $Res call({
 });
 
 
-
+$InputCombinationCopyWith<$Res> get input;
 
 }
 /// @nodoc
@@ -77,132 +77,18 @@ as InputAction,type: null == type ? _self.type : type // ignore: cast_nullable_t
 as BindingType,
   ));
 }
-
-}
-
-
-/// Adds pattern-matching-related methods to [Binding].
-extension BindingPatterns on Binding {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(){
-final _that = this;
-switch (_that) {
-case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(){
-final _that = this;
-switch (_that) {
-case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>() {final _that = this;
-switch (_that) {
-case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>() {final _that = this;
-switch (_that) {
-case _:
-  return null;
-
+/// Create a copy of Binding
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$InputCombinationCopyWith<$Res> get input {
+  
+  return $InputCombinationCopyWith<$Res>(_self.input, (value) {
+    return _then(_self.copyWith(input: value));
+  });
 }
 }
 
-}
+
 
 // dart format on

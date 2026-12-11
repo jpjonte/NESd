@@ -7,7 +7,7 @@ void main() {
   late Directory directory;
 
   setUp(() {
-    directory = Directory.systemTemp.createTempSync('nesd_modified');
+    directory = .systemTemp.createTempSync('nesd_modified');
 
     addTearDown(() => directory.deleteSync(recursive: true));
   });

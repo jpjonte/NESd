@@ -9,7 +9,7 @@ void main() {
   late Directory base;
 
   setUp(() {
-    base = Directory.systemTemp.createTempSync('nesd_soak');
+    base = .systemTemp.createTempSync('nesd_soak');
   });
 
   tearDown(() {

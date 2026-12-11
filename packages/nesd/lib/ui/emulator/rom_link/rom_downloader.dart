@@ -19,19 +19,15 @@ RomDownloader romDownloader(Ref ref) =>
     RomDownloader(fetcher: ref.watch(romFetcherProvider));
 
 @immutable
-class DownloadedRom {
-  const DownloadedRom({required this.name, required this.bytes});
+class const DownloadedRom({
+  required final String name,
+  required final Uint8List bytes,
+});
 
-  final String name;
-  final Uint8List bytes;
-}
-
-class RomDownloader {
-  RomDownloader({required this.fetcher, this.maxBytes = maxRomLinkBytes});
-
-  final RomFetcher fetcher;
-  final int maxBytes;
-
+class RomDownloader({
+  required final RomFetcher fetcher,
+  final int maxBytes = maxRomLinkBytes,
+}) {
   Future<DownloadedRom> download(Uri url) async {
     final segments = url.pathSegments;
     final name = segments.isEmpty ? '' : segments.last;

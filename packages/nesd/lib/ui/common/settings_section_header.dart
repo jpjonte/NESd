@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SettingsSectionHeader extends StatelessWidget {
-  const SettingsSectionHeader({required this.title, super.key});
-
-  final String title;
-
+class const SettingsSectionHeader({required final String title, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

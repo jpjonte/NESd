@@ -19,7 +19,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',
@@ -35,7 +35,7 @@ void main() {
         final cheat1 = Cheat(
           id: '1',
           name: 'Test 1',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',
@@ -43,7 +43,7 @@ void main() {
         final cheat2 = Cheat(
           id: '2',
           name: 'Test 2',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x5678,
           value: 0x9A,
           code: 'TEST',
@@ -60,7 +60,7 @@ void main() {
         final cheat1 = Cheat(
           id: '1',
           name: 'Test 1',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',
@@ -68,7 +68,7 @@ void main() {
         final cheat2 = Cheat(
           id: '2',
           name: 'Test 2',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x5678,
           value: 0x9A,
           code: 'TEST',
@@ -89,7 +89,7 @@ void main() {
             Cheat(
               id: '1',
               name: 'Test 1',
-              type: CheatType.gameGenie,
+              type: .gameGenie,
               address: 0x1234,
               value: 0x56,
               code: 'TEST',
@@ -99,7 +99,7 @@ void main() {
             Cheat(
               id: '2',
               name: 'Test 2',
-              type: CheatType.gameGenie,
+              type: .gameGenie,
               address: 0x5678,
               value: 0x9A,
               code: 'TEST',
@@ -114,7 +114,7 @@ void main() {
         final original = Cheat(
           id: '1',
           name: 'Original',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',
@@ -133,7 +133,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',
@@ -163,7 +163,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xAB,
           code: 'TEST',
@@ -179,7 +179,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xAB,
           code: 'TEST',
@@ -195,7 +195,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xAB,
           code: 'TEST',
@@ -214,7 +214,7 @@ void main() {
         final cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xAB,
           code: 'TEST',
@@ -231,7 +231,7 @@ void main() {
         final cheat1 = Cheat(
           id: '1',
           name: 'Test 1',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xAB,
           code: 'TEST',
@@ -239,7 +239,7 @@ void main() {
         final cheat2 = Cheat(
           id: '2',
           name: 'Test 2',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0xCD,
           code: 'TEST',
@@ -262,7 +262,7 @@ void main() {
         cheat = Cheat(
           id: '1',
           name: 'Test',
-          type: CheatType.gameGenie,
+          type: .gameGenie,
           address: 0x1234,
           value: 0x56,
           code: 'TEST',

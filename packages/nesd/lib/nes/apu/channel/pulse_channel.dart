@@ -3,14 +3,12 @@ import 'package:nesd/nes/apu/channel/pulse_channel_core.dart';
 import 'package:nesd/nes/apu/channel/pulse_channel_state.dart';
 import 'package:nesd/nes/apu/unit/sweep_unit.dart';
 
-class PulseChannel extends PulseChannelCore {
-  PulseChannel({this.onesComplement = false, this.statusBit = 0});
-
-  final bool onesComplement;
+class PulseChannel({
+  final bool onesComplement = false,
 
   /// This channel's enable bit in `$4015`.
-  final int statusBit;
-
+  final int statusBit = 0,
+}) extends PulseChannelCore {
   late final sweep = SweepUnit(this, onesComplement: onesComplement);
 
   @override

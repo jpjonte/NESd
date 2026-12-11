@@ -1,6 +1,5 @@
 import 'package:nesd/exception/nesd_exception.dart';
 
-class UnsupportedMapper extends NesdException {
-  UnsupportedMapper(int mapperId, int subMapperId)
-    : super('Unsupported mapper: $mapperId (submapper $subMapperId)');
+class UnsupportedMapper(int mapperId, int subMapperId) extends NesdException {
+  this : super('Unsupported mapper: $mapperId (submapper $subMapperId)');
 }

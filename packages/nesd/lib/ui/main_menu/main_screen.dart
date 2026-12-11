@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/app_controller.dart';
 import 'package:nesd/ui/common/nesd_scaffold.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
@@ -14,9 +14,7 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toast_overlay.dart';
 
 @RoutePage()
-class MainScreen extends HookConsumerWidget {
-  const MainScreen({super.key});
-
+class const MainScreen({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(nesControllerProvider);
@@ -25,9 +23,8 @@ class MainScreen extends HookConsumerWidget {
 
     useEffect(() {
       scheduleMicrotask(() {
-        Overlay.of(
-          context,
-        ).insert(OverlayEntry(builder: (context) => const ToastOverlay()));
+        Overlay.of(context)
+            .insert(OverlayEntry(builder: (context) => const ToastOverlay()));
       });
 
       return null;
@@ -50,12 +47,8 @@ class MainScreen extends HookConsumerWidget {
     final mainMenu = PlatformMenu(
       label: 'NESd',
       menus: [
-        if (PlatformProvidedMenuItem.hasMenu(
-          PlatformProvidedMenuItemType.about,
-        ))
-          const PlatformProvidedMenuItem(
-            type: PlatformProvidedMenuItemType.about,
-          ),
+        if (PlatformProvidedMenuItem.hasMenu(.about))
+          const PlatformProvidedMenuItem(type: .about),
         PlatformMenuItem(
           label: 'Settings...',
           shortcut: const CharacterActivator(',', meta: true),

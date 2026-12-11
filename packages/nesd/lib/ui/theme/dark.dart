@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/theme/base.dart';
 
 final sliderTheme = SliderThemeData(
@@ -9,7 +9,7 @@ final sliderTheme = SliderThemeData(
 
 final filledButtonTheme = FilledButtonThemeData(
   style: ButtonStyle(
-    overlayColor: WidgetStateProperty.resolveWith((states) {
+    overlayColor: .resolveWith((states) {
       return nesdRed[500];
     }),
     backgroundColor: WidgetStateProperty.resolveWith((states) {
@@ -23,18 +23,16 @@ final filledButtonTheme = FilledButtonThemeData(
 
       return nesdRed[800];
     }),
-    foregroundColor: WidgetStateProperty.all(Colors.white),
-    shape: WidgetStateProperty.resolveWith((states) {
+    foregroundColor: .all(Colors.white),
+    shape: .resolveWith((states) {
       if (states.contains(WidgetState.focused)) {
         return const StadiumBorder(side: BorderSide(color: Colors.white));
       }
 
       return const StadiumBorder();
     }),
-    textStyle: WidgetStateProperty.resolveWith(
-      (states) => baseTextStyle.copyWith(
-        fontVariations: const [FontVariation.weight(700)],
-      ),
+    textStyle: .resolveWith(
+      (states) => baseTextStyle.copyWith(fontVariations: const [.weight(700)]),
     ),
   ),
 );
@@ -67,7 +65,7 @@ final segmentedButtonTheme = SegmentedButtonThemeData(
 );
 
 final switchTheme = SwitchThemeData(
-  trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+  trackOutlineColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -83,7 +81,7 @@ final switchTheme = SwitchThemeData(
 
     return Colors.white;
   }),
-  trackColor: WidgetStateProperty.resolveWith((states) {
+  trackColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -94,7 +92,7 @@ final switchTheme = SwitchThemeData(
 
     return null;
   }),
-  thumbColor: WidgetStateProperty.resolveWith((states) {
+  thumbColor: .resolveWith((states) {
     if (states.contains(WidgetState.disabled)) {
       return Colors.grey[500];
     }
@@ -114,7 +112,7 @@ final switchTheme = SwitchThemeData(
 final nesdThemeDark = ThemeData(
   useMaterial3: true,
   fontFamily: 'Inter',
-  colorScheme: ColorScheme.dark(
+  colorScheme: .dark(
     primary: nesdRed,
     onPrimary: Colors.white,
     surface: Colors.black,

@@ -3,9 +3,7 @@ import 'package:nesd/ui/emulator/emulator_widget.dart';
 
 import '../base_robot.dart';
 
-class EmulatorRobot extends BaseRobot {
-  EmulatorRobot(super.tester);
-
+class EmulatorRobot(super.tester) extends BaseRobot {
   void expectEmulatorWidgetFound() {
     expectOne(find.byType(EmulatorWidget));
   }

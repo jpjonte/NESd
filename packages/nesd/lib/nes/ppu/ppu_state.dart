@@ -9,73 +9,73 @@ import 'package:nesd/nes/ppu/frame_buffer.dart';
 import 'package:nesd/nes/ppu/sprite_output.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class PPUState {
-  PPUState({
-    required this.PPUCTRL,
-    required this.PPUMASK,
-    required this.PPUSTATUS,
-    required this.OAMADDR,
-    required this.OAMDATA,
-    required this.PPUSCROLL,
-    required this.PPUDATA,
-    required this.v,
-    required this.t,
-    required this.x,
-    required this.w,
-    required this.ram,
-    required this.oam,
-    required this.secondaryOam,
-    required this.palette,
-    required this.frameBuffer,
-    required this.consoleCycles,
-    required this.cycles,
-    required this.cycle,
-    required this.scanline,
-    required this.frames,
-    required this.nametableLatch,
-    required this.patternTableHighLatch,
-    required this.patternTableLowLatch,
-    required this.attributeTableLatch,
-    required this.attribute,
-    required this.oamBuffer,
-    required this.spriteCount,
-    required this.secondarySpriteCount,
-    required this.sprite0OnNextLine,
-    required this.sprite0OnCurrentLine,
-    required this.spriteOutputs,
-    this.patternTableHighShift = 0,
-    this.patternTableLowShift = 0,
-    this.attributeTableHighShift = 0,
-    this.attributeTableLowShift = 0,
-    this.decay = 0,
-    List<int>? decayRefreshedAt,
-    this.bgWindow,
-    this.patternTableLow2Latch = 0,
-    this.patternTableHigh2Latch = 0,
-    this.spriteEvalPhase = 0,
-    this.oam2Address = 0,
-    this.oam2Frozen = false,
-    this.oamCorruptionSeed = 0,
-  }) : decayRefreshedAt = decayRefreshedAt ?? const [0, 0, 0, 0, 0, 0, 0, 0];
+class PPUState({
+  required final int PPUCTRL,
+  required final int PPUMASK,
+  required final int PPUSTATUS,
+  required final int OAMADDR,
+  required final int OAMDATA,
+  required final int PPUSCROLL,
+  required final int PPUDATA,
+  required final int v,
+  required final int t,
+  required final int x,
+  required final int w,
+  required final Uint8List ram,
+  required final Uint8List oam,
+  required final Uint8List secondaryOam,
+  required final Uint8List palette,
+  required final FrameBuffer? frameBuffer,
+  required final int consoleCycles,
+  required final int cycles,
+  required final int cycle,
+  required final int scanline,
+  required final int frames,
+  required final int nametableLatch,
+  required final int patternTableHighLatch,
+  required final int patternTableLowLatch,
+  required final int attributeTableLatch,
+  required final int attribute,
+  required final int oamBuffer,
+  required final int spriteCount,
+  required final int secondarySpriteCount,
+  required final bool sprite0OnNextLine,
+  required final bool sprite0OnCurrentLine,
+  required final List<SpriteOutputState> spriteOutputs,
+  final int patternTableHighShift = 0,
+  final int patternTableLowShift = 0,
+  final int attributeTableHighShift = 0,
+  final int attributeTableLowShift = 0,
 
-  factory PPUState.deserialize(PayloadReader reader) {
+  /// Open-bus value behind the PPU registers.
+  final int decay = 0,
+  List<int>? decayRefreshedAt,
+  final Uint8List? bgWindow,
+  final int patternTableLow2Latch = 0,
+  final int patternTableHigh2Latch = 0,
+  final int spriteEvalPhase = 0,
+  final int oam2Address = 0,
+  final bool oam2Frozen = false,
+  final int oamCorruptionSeed = 0,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
       0 => PPUState.version0(reader),
-      1 => PPUState.version1(reader),
-      2 => PPUState.version2(reader),
-      3 => PPUState.version3(reader),
-      4 => PPUState.version4(reader),
-      5 => PPUState.version5(reader),
-      6 => PPUState.version6(reader),
-      7 => PPUState._version7(reader, hasOamCorruptionSeed: false),
-      8 => PPUState._version7(reader, hasOamCorruptionSeed: true),
+      1 => .version1(reader),
+      2 => .version2(reader),
+      3 => .version3(reader),
+      4 => .version4(reader),
+      5 => .version5(reader),
+      6 => .version6(reader),
+      7 => ._version7(reader, hasOamCorruptionSeed: false),
+      8 => ._version7(reader, hasOamCorruptionSeed: true),
       _ => throw InvalidSerializationVersion('PPUState', version),
     };
   }
 
-  factory PPUState.version0(PayloadReader reader) {
+  factory version0(PayloadReader reader) {
     return PPUState(
       PPUCTRL: reader.get(uint8),
       PPUMASK: reader.get(uint8),
@@ -92,7 +92,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: 0,
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint8),
@@ -116,7 +116,7 @@ class PPUState {
     );
   }
 
-  factory PPUState.version1(PayloadReader reader) {
+  factory version1(PayloadReader reader) {
     return PPUState(
       PPUCTRL: reader.get(uint8),
       PPUMASK: reader.get(uint8),
@@ -133,7 +133,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint8),
@@ -157,7 +157,7 @@ class PPUState {
     );
   }
 
-  factory PPUState.version2(PayloadReader reader) {
+  factory version2(PayloadReader reader) {
     return PPUState(
       PPUCTRL: reader.get(uint8),
       PPUMASK: reader.get(uint8),
@@ -174,7 +174,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: FrameBuffer.deserialize(reader),
+      frameBuffer: .deserialize(reader),
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -198,16 +198,15 @@ class PPUState {
     );
   }
 
-  factory PPUState.version3(PayloadReader reader) =>
+  factory version3(PayloadReader reader) =>
       PPUState._widened(reader, readFrame: FrameBuffer.deserialize);
 
-  factory PPUState.version4(PayloadReader reader) => PPUState._widened(
+  factory version4(PayloadReader reader) => PPUState._widened(
     reader,
-    readFrame: (reader) =>
-        reader.get(uint8) == 1 ? FrameBuffer.deserialize(reader) : null,
+    readFrame: (reader) => reader.get(uint8) == 1 ? .deserialize(reader) : null,
   );
 
-  factory PPUState._widened(
+  factory _widened(
     PayloadReader reader, {
     required FrameBuffer? Function(PayloadReader reader) readFrame,
   }) {
@@ -253,7 +252,7 @@ class PPUState {
     );
   }
 
-  factory PPUState.version5(PayloadReader reader) {
+  factory version5(PayloadReader reader) {
     return PPUState(
       PPUCTRL: reader.get(uint8),
       PPUMASK: reader.get(uint8),
@@ -270,9 +269,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -297,7 +294,7 @@ class PPUState {
     );
   }
 
-  factory PPUState.version6(PayloadReader reader) {
+  factory version6(PayloadReader reader) {
     return PPUState(
       PPUCTRL: reader.get(uint8),
       PPUMASK: reader.get(uint8),
@@ -314,9 +311,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -342,7 +337,7 @@ class PPUState {
     );
   }
 
-  factory PPUState._version7(
+  factory _version7(
     PayloadReader reader, {
     required bool hasOamCorruptionSeed,
   }) {
@@ -362,9 +357,7 @@ class PPUState {
       oam: reader.get(uint8List(lengthType: uint32)),
       secondaryOam: reader.get(uint8List(lengthType: uint32)),
       palette: reader.get(uint8List(lengthType: uint32)),
-      frameBuffer: reader.get(uint8) == 1
-          ? FrameBuffer.deserialize(reader)
-          : null,
+      frameBuffer: reader.get(uint8) == 1 ? .deserialize(reader) : null,
       consoleCycles: reader.get(nesdUint64),
       cycles: reader.get(nesdUint64),
       cycle: reader.get(uint16),
@@ -402,74 +395,9 @@ class PPUState {
     return reader.get(uint8);
   }
 
-  final int PPUCTRL;
-  final int PPUMASK;
-  final int PPUSTATUS;
-  final int OAMADDR;
-  final int OAMDATA;
-  final int PPUSCROLL;
-  final int PPUDATA;
-
-  final int v;
-  final int t;
-  final int x;
-  final int w;
-
-  final Uint8List ram;
-  final Uint8List oam;
-  final Uint8List secondaryOam;
-  final Uint8List palette;
-
-  final FrameBuffer? frameBuffer;
-
-  final int consoleCycles;
-  final int cycles;
-  final int cycle;
-  final int scanline;
-  final int frames;
-
-  final int nametableLatch;
-
-  final int patternTableHighLatch;
-  final int patternTableLowLatch;
-
-  final int patternTableHighShift;
-  final int patternTableLowShift;
-
-  final Uint8List? bgWindow;
-
-  final int patternTableLow2Latch;
-  final int patternTableHigh2Latch;
-
-  final int attributeTableLatch;
-
-  final int attributeTableHighShift;
-  final int attributeTableLowShift;
-
-  final int attribute;
-
-  final int oamBuffer;
-
-  final int spriteEvalPhase;
-
-  final int spriteCount;
-  final int secondarySpriteCount;
-
-  final int oam2Address;
-  final bool oam2Frozen;
-
-  final int oamCorruptionSeed;
-
-  final bool sprite0OnNextLine;
-  final bool sprite0OnCurrentLine;
-
-  final List<SpriteOutputState> spriteOutputs;
-
-  /// Open-bus value behind the PPU registers.
-  final int decay;
-
   /// Frame each decay bit was last refreshed in.
-  final List<int> decayRefreshedAt;
+  final List<int> decayRefreshedAt =
+      decayRefreshedAt ?? const [0, 0, 0, 0, 0, 0, 0, 0];
 
   void serialize(PayloadWriter writer, {bool includeFrame = true}) {
     final frame = includeFrame ? frameBuffer : null;

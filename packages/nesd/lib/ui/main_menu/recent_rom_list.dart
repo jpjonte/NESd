@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/confirmation_dialog.dart';
 import 'package:nesd/ui/common/logo.dart';
 import 'package:nesd/ui/common/paginated_grid.dart';
@@ -17,17 +17,12 @@ List<RomInfo> mainMenuRoms(List<RomInfo> favorites, List<RomInfo> recents) => [
   ...recents.where((recent) => !favorites.any((f) => f.sameRom(recent))),
 ];
 
-class RecentRomList extends HookConsumerWidget {
+class const RecentRomList({
+  required final PaginatedGridController gridController,
+  required final ValueNotifier<RomInfo?> startingRom,
+  super.key,
+}) extends HookConsumerWidget {
   static const logoKey = Key('logo');
-
-  const RecentRomList({
-    required this.gridController,
-    required this.startingRom,
-    super.key,
-  });
-
-  final PaginatedGridController gridController;
-  final ValueNotifier<RomInfo?> startingRom;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -135,7 +130,7 @@ class RecentRomList extends HookConsumerWidget {
                     'Remove ROM?',
                     style: TextStyle(
                       color: theme.colorScheme.onPrimary,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                   content: RichText(
@@ -145,7 +140,7 @@ class RecentRomList extends HookConsumerWidget {
                         TextSpan(
                           text: romTileData.romInfo.file.path,
                           style: DefaultTextStyle.of(context).style.copyWith(
-                            fontVariations: const [FontVariation.weight(900)],
+                            fontVariations: const [.weight(900)],
                             color: theme.colorScheme.onPrimary,
                           ),
                         ),

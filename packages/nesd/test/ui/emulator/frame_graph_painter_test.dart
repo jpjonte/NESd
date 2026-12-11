@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/frame_graph_history.dart';
 import 'package:nesd/ui/emulator/frame_graph_painter.dart';
 import 'package:nesd/ui/theme/base.dart';
 
-class _MockCanvas extends Mock implements Canvas {}
+class _MockCanvas extends Mock implements Canvas;
 
 const _height = 100.0;
 
@@ -44,15 +44,15 @@ void main() {
     expect(rects, hasLength(3));
     expect(
       rects[0],
-      rectMoreOrLessEquals(const Rect.fromLTWH(0, 0, 4, 100), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(0, 0, 4, 100), epsilon: 0.01),
     );
     expect(
       rects[1],
-      rectMoreOrLessEquals(const Rect.fromLTWH(2, 50, 1, 50), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(2, 50, 1, 50), epsilon: 0.01),
     );
     expect(
       rects[2],
-      rectMoreOrLessEquals(const Rect.fromLTWH(3, 50, 1, 50), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(3, 50, 1, 50), epsilon: 0.01),
     );
   });
 
@@ -68,11 +68,11 @@ void main() {
     expect(bars, hasLength(2));
     expect(
       bars[0],
-      rectMoreOrLessEquals(const Rect.fromLTWH(3, 75, 1, 25), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(3, 75, 1, 25), epsilon: 0.01),
     );
     expect(
       bars[1],
-      rectMoreOrLessEquals(const Rect.fromLTWH(3, 50, 1, 25), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(3, 50, 1, 25), epsilon: 0.01),
     );
   });
 
@@ -93,7 +93,7 @@ void main() {
 
     expect(
       captured.whereType<Rect>().last,
-      rectMoreOrLessEquals(const Rect.fromLTWH(3, 0, 1, 1), epsilon: 0.01),
+      rectMoreOrLessEquals(const .fromLTWH(3, 0, 1, 1), epsilon: 0.01),
     );
     expect(captured.whereType<Paint>().last.color, isSameColorAs(nesdRed));
   });

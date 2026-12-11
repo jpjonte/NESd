@@ -1,17 +1,14 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/dropdown.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/controls_settings.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class BindingTypeDropdown extends ConsumerWidget {
-  const BindingTypeDropdown({required this.action, super.key});
-
-  final InputAction action;
-
+class const BindingTypeDropdown({required final InputAction action, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileIndex = ref.watch(profileIndexProvider);
@@ -35,8 +32,8 @@ class BindingTypeDropdown extends ConsumerWidget {
             .updateBinding(binding.copyWith(type: value));
       },
       items: const [
-        DropdownMenuItem(value: BindingType.hold, child: Text('Hold')),
-        DropdownMenuItem(value: BindingType.toggle, child: Text('Toggle')),
+        DropdownMenuItem(value: .hold, child: Text('Hold')),
+        DropdownMenuItem(value: .toggle, child: Text('Toggle')),
       ],
     );
   }

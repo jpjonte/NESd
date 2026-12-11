@@ -9,57 +9,55 @@ import 'package:nesd/nes/apu/channel/triangle_channel_state.dart';
 import 'package:nesd/nes/apu/frame_counter/frame_counter_state.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class APUState {
-  const APUState({
-    required this.cycles,
-    required this.sampleIndex,
-    required this.sampleBuffer,
-    required this.pulse1Samples,
-    required this.pulse2Samples,
-    required this.triangleSamples,
-    required this.dmcSamples,
-    required this.expansionSamples,
-    required this.sampleStart,
-    required this.frameCounterState,
-    required this.pulse1State,
-    required this.pulse2State,
-    required this.triangleState,
-    required this.noiseState,
-    required this.dmcState,
-  });
-
-  factory APUState.deserialize(PayloadReader reader) {
+class const APUState({
+  required final int cycles,
+  required final int sampleIndex,
+  required final Float32List sampleBuffer,
+  required final int pulse1Samples,
+  required final int pulse2Samples,
+  required final int triangleSamples,
+  required final int dmcSamples,
+  required final double expansionSamples,
+  required final int sampleStart,
+  required final FrameCounterState frameCounterState,
+  required final PulseChannelState pulse1State,
+  required final PulseChannelState pulse2State,
+  required final TriangleChannelState triangleState,
+  required final NoiseChannelState noiseState,
+  required final DMCChannelState dmcState,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => APUState._version0(reader),
-      1 => APUState._version1(reader),
-      2 => APUState._version2(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
+      2 => ._version2(reader),
       _ => throw InvalidSerializationVersion('APUState', version),
     };
   }
 
-  factory APUState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return APUState(
       cycles: reader.get(nesdUint64),
       sampleIndex: reader.get(nesdUint64),
-      sampleBuffer: Float32List.fromList(reader.get(list(float32))),
+      sampleBuffer: .fromList(reader.get(list(float32))),
       pulse1Samples: reader.get(nesdUint64),
       pulse2Samples: reader.get(nesdUint64),
       triangleSamples: reader.get(nesdUint64),
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: 0,
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
       pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
 
-  factory APUState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return APUState(
       cycles: reader.get(nesdUint64),
       sampleIndex: reader.get(nesdUint64),
@@ -70,16 +68,16 @@ class APUState {
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: 0,
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
-      pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
 
-  factory APUState._version2(PayloadReader reader) {
+  factory _version2(PayloadReader reader) {
     return APUState(
       cycles: reader.get(nesdUint64),
       sampleIndex: reader.get(nesdUint64),
@@ -90,38 +88,14 @@ class APUState {
       dmcSamples: reader.get(nesdUint64),
       expansionSamples: reader.get(float64),
       sampleStart: reader.get(nesdUint64),
-      frameCounterState: FrameCounterState.deserialize(reader),
-      pulse1State: PulseChannelState.deserialize(reader),
-      pulse2State: PulseChannelState.deserialize(reader),
-      triangleState: TriangleChannelState.deserialize(reader),
-      noiseState: NoiseChannelState.deserialize(reader),
-      dmcState: DMCChannelState.deserialize(reader),
+      frameCounterState: .deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
+      triangleState: .deserialize(reader),
+      noiseState: .deserialize(reader),
+      dmcState: .deserialize(reader),
     );
   }
-
-  final int cycles;
-
-  final int sampleIndex;
-  final Float32List sampleBuffer;
-
-  final int pulse1Samples;
-  final int pulse2Samples;
-  final int triangleSamples;
-  final int dmcSamples;
-  final double expansionSamples;
-
-  final int sampleStart;
-
-  final FrameCounterState frameCounterState;
-
-  final PulseChannelState pulse1State;
-  final PulseChannelState pulse2State;
-
-  final TriangleChannelState triangleState;
-
-  final NoiseChannelState noiseState;
-
-  final DMCChannelState dmcState;
 
   void serialize(PayloadWriter writer) {
     writer

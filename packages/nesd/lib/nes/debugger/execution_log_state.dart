@@ -9,45 +9,28 @@ part 'execution_log_state.g.dart';
 
 @freezed
 sealed class ExecutionLogState with _$ExecutionLogState {
-  const factory ExecutionLogState({
+  const factory({
     @Default(false) bool enabled,
     @Default([]) List<ExecutionLogLine> lines,
   }) = _ExecutionLogState;
 }
 
-class ExecutionLogLine {
-  const ExecutionLogLine({
-    required this.address,
-    required this.opcode,
-    required this.operands,
-    required this.instruction,
-    required this.disassembly,
-    required this.effectiveAddress,
-    required this.value,
-    required this.A,
-    required this.X,
-    required this.Y,
-    required this.SP,
-    required this.P,
-    required this.scanline,
-    required this.cycle,
-  });
-
-  final int address;
-  final int opcode;
-  final List<int> operands;
-  final String instruction;
-  final String disassembly;
-  final int? effectiveAddress;
-  final int? value;
-  final int A;
-  final int X;
-  final int Y;
-  final int SP;
-  final int P;
-  final int scanline;
-  final int cycle;
-}
+class const ExecutionLogLine({
+  required final int address,
+  required final int opcode,
+  required final List<int> operands,
+  required final String instruction,
+  required final String disassembly,
+  required final int? effectiveAddress,
+  required final int? value,
+  required final int A,
+  required final int X,
+  required final int Y,
+  required final int SP,
+  required final int P,
+  required final int scanline,
+  required final int cycle,
+});
 
 @riverpod
 class ExecutionLogStateNotifier extends _$ExecutionLogStateNotifier {

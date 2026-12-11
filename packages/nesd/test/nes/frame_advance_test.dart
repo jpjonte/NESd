@@ -10,14 +10,12 @@ import 'package:nesd/nes/nes.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-class _NullDatabase implements NesDatabase {
-  const _NullDatabase();
-
+class const _NullDatabase() implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 NES _buildNes() {

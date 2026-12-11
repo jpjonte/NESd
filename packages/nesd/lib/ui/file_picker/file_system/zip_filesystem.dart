@@ -5,11 +5,9 @@ import 'package:collection/collection.dart';
 import 'package:nesd/exception/file_not_found.dart';
 import 'package:nesd/ui/file_picker/file_system/archive_filesystem.dart';
 
-class ZipFilesystem extends ArchiveFilesystem {
-  ZipFilesystem({required super.path, required Uint8List zipData})
-    : archive = ZipDecoder().decodeBytes(zipData);
-
-  final Archive archive;
+class ZipFilesystem({required super.path, required Uint8List zipData})
+    extends ArchiveFilesystem {
+  final Archive archive = ZipDecoder().decodeBytes(zipData);
 
   @override
   late final List<ArchiveEntryInfo> entries = [

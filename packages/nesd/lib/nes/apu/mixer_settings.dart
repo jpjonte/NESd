@@ -4,8 +4,8 @@ part 'mixer_settings.freezed.dart';
 part 'mixer_settings.g.dart';
 
 @freezed
-sealed class MixerSettings with _$MixerSettings {
-  const factory MixerSettings({
+sealed class const MixerSettings._() with _$MixerSettings {
+  const factory({
     @Default(1.0) double pulse1,
     @Default(1.0) double pulse2,
     @Default(1.0) double triangle,
@@ -16,10 +16,7 @@ sealed class MixerSettings with _$MixerSettings {
     @Default(1.0) double sunsoft5b,
   }) = _MixerSettings;
 
-  const MixerSettings._();
-
-  factory MixerSettings.fromJson(Map<String, dynamic> json) =>
-      _$MixerSettingsFromJson(json);
+  factory fromJson(Map<String, dynamic> json) => _$MixerSettingsFromJson(json);
 
   MixerSettings clamped() => MixerSettings(
     pulse1: _gain(pulse1),

@@ -1,17 +1,14 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/settings/search/settings_search_field.dart';
 import 'package:nesd/ui/theme/light.dart';
 
 import '../../../helpers/fonts.dart';
 
-class _Harness extends StatefulWidget {
-  const _Harness({required this.onDismiss, required this.onSubmitted});
-
-  final VoidCallback onDismiss;
-  final VoidCallback onSubmitted;
-
+class const _Harness({
+  required final VoidCallback onDismiss,
+  required final VoidCallback onSubmitted,
+}) extends StatefulWidget {
   @override
   State<_Harness> createState() => _HarnessState();
 }
@@ -165,7 +162,7 @@ void main() {
 
     await tester.enterText(field, 'start');
     await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.sendKeyEvent(.escape);
     await tester.pumpAndSettle();
 
     expect(harness.value, '');
@@ -176,7 +173,7 @@ void main() {
     await pumpField(tester);
 
     await tester.enterText(field, 'start');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.testTextInput.receiveAction(.search);
     await tester.pumpAndSettle();
 
     expect(submitted, 1);

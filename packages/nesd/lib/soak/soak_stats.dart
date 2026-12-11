@@ -1,21 +1,19 @@
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 
 /// Aggregate of a soak run's per-second [AudioStatsEvent] timeline.
-class SoakSummary {
-  const SoakSummary({
-    required this.rom,
-    required this.seconds,
-    required this.exhaustTotal,
-    required this.exhaustEpisodes,
-    required this.fullTotal,
-    required this.fillMin,
-  });
-
+class const SoakSummary({
+  required final String rom,
+  required final int seconds,
+  required final int exhaustTotal,
+  required final int exhaustEpisodes,
+  required final int fullTotal,
+  required final int fillMin,
+}) {
   /// An episode is a maximal run of consecutive samples with a nonzero
   /// exhaust delta. bin/perf/soak_report.dart reimplements this
   /// definition host-side (it cannot import package:nesd) and is the
   /// authoritative analysis; keep both in sync.
-  factory SoakSummary.fromSamples({
+  factory fromSamples({
     required String rom,
     required int seconds,
     required List<AudioStatsEvent> samples,
@@ -54,13 +52,6 @@ class SoakSummary {
       fillMin: fillMin ?? 0,
     );
   }
-
-  final String rom;
-  final int seconds;
-  final int exhaustTotal;
-  final int exhaustEpisodes;
-  final int fullTotal;
-  final int fillMin;
 
   String get logLine =>
       'NESD_SOAK rom=$rom seconds=$seconds exhaust_total=$exhaustTotal '

@@ -5,8 +5,8 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/namco163_state.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 
-class Namco163 extends Mapper {
-  Namco163(int subMapperId) : super(19, subMapperId);
+class Namco163(int subMapperId) extends Mapper {
+  this : super(19, subMapperId);
 
   @override
   String name = 'Namco 163';
@@ -64,9 +64,9 @@ class Namco163 extends Mapper {
   int _prgBank1 = 0;
   int _prgBank2 = 0;
 
-  final List<bool> _prgRamWriteProtect = List.filled(4, false);
+  final List<bool> _prgRamWriteProtect = .filled(4, false);
 
-  final List<int> _chrBanks = List.filled(12, 0);
+  final List<int> _chrBanks = .filled(12, 0);
 
   bool _disableNametables0 = false;
   bool _disableNametables1 = false;
@@ -142,12 +142,12 @@ class Namco163 extends Mapper {
       case 0x5000:
         _irqCounter = (_irqCounter & 0xff00) | value;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
       case 0x5800:
         _irqCounter = ((value & 0x7f) << 8) | (_irqCounter & 0x00ff);
         _irqEnabled = value.bit(7) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
       case 0x8000:
       case 0x8800:
       case 0x9000:
@@ -208,17 +208,15 @@ class Namco163 extends Mapper {
         0x67ff + (i * 0x0800),
         i,
         type: _prgRamType,
-        access: _prgRamWriteProtect[i]
-            ? MemoryAccess.read
-            : MemoryAccess.readWrite,
+        access: _prgRamWriteProtect[i] ? .read : .readWrite,
       );
     }
   }
 
   CpuMemoryType get _prgRamType =>
       cartridge.hasBattery && cartridge.prgSaveRam.isNotEmpty
-      ? CpuMemoryType.prgSaveRam
-      : CpuMemoryType.prgRam;
+      ? .prgSaveRam
+      : .prgRam;
 
   void _updatePrgBanks() {
     mapCpu(0x8000, 0x9fff, _prgBank0);

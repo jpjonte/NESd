@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_input_event.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_input_handler.dart';
@@ -19,27 +19,19 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'binder_controller.g.dart';
 
-class BinderController {
-  BinderController({
-    required this.action,
-    required this.profileIndex,
-    required this.settingsController,
-    required this.state,
-    required this.stateNotifier,
-    required this.actionHandler,
-    required this.gamepadSlotRegistry,
-    required GamepadInputMapper gamepadInputMapper,
-  }) {
+class BinderController({
+  required final InputAction action,
+  required final int profileIndex,
+  required final SettingsController settingsController,
+  required final BinderState state,
+  required final BinderStateNotifier stateNotifier,
+  required final ActionHandler actionHandler,
+  required final GamepadSlotRegistry gamepadSlotRegistry,
+  required GamepadInputMapper gamepadInputMapper,
+}) {
+  this {
     _subscription = gamepadInputMapper.stream.listen(_handleGamepadEvent);
   }
-
-  final InputAction action;
-  final int profileIndex;
-  final SettingsController settingsController;
-  final BinderState state;
-  final BinderStateNotifier stateNotifier;
-  final ActionHandler actionHandler;
-  final GamepadSlotRegistry gamepadSlotRegistry;
 
   late final StreamSubscription<GamepadInputEvent> _subscription;
 
@@ -85,17 +77,17 @@ class BinderController {
 
   KeyEventResult handleKeyEvent(FocusNode node, KeyEvent event) {
     if (!state.editing) {
-      return KeyEventResult.ignored;
+      return .ignored;
     }
 
     if (event is KeyRepeatEvent) {
-      return KeyEventResult.handled;
+      return .handled;
     }
 
     final updatedInput = state.input ?? const InputCombination.keyboard({});
 
     if (updatedInput is! KeyboardInputCombination) {
-      return KeyEventResult.ignored;
+      return .ignored;
     }
 
     if (event is KeyDownEvent) {
@@ -103,7 +95,7 @@ class BinderController {
         keys: {...updatedInput.keys, event.logicalKey},
       );
 
-      return KeyEventResult.handled;
+      return .handled;
     }
 
     if (event is KeyUpEvent) {
@@ -118,7 +110,7 @@ class BinderController {
       );
     }
 
-    return KeyEventResult.ignored;
+    return .ignored;
   }
 
   void _handleGamepadEvent(GamepadInputEvent event) {

@@ -160,7 +160,7 @@ void main() {
     final mapper = GamepadInputMapper(
       directory: directory,
       events: events.stream,
-      normalizer: GamepadNormalizer.forPlatform(GamepadPlatform.linux),
+      normalizer: .forPlatform(.linux),
     );
 
     final subscription = mapper.stream.listen(
@@ -175,7 +175,7 @@ void main() {
       GamepadEvent(
         gamepadId: '0',
         timestamp: 0,
-        type: KeyType.button,
+        type: .button,
         key: '0',
         value: 1,
       ),

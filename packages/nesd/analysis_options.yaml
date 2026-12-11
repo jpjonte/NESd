@@ -53,7 +53,6 @@ linter:
     no_logic_in_create_state: true
     non_constant_identifier_names: true
     omit_local_variable_types: true
-    one_member_abstracts: true
     only_throw_errors: true
     overridden_fields: true
     parameter_assignments: true
@@ -78,6 +77,7 @@ linter:
     unnecessary_statements: true
     unnecessary_string_escapes: true
     unnecessary_string_interpolations: true
+    use_primary_constructors: false
 
 dart_code_metrics:
   rules:

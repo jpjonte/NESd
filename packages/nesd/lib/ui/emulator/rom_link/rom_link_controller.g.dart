@@ -53,7 +53,7 @@ final class RomLinkControllerProvider
   }
 }
 
-String _$romLinkControllerHash() => r'0bb45bb8a9a74fca336b1e653689f6fa34a94063';
+String _$romLinkControllerHash() => r'7c017084d0d836be6fd943a8a9a78dd6879c5def';
 
 /// Starts ROMs from links and holds the running one until it is saved.
 ///

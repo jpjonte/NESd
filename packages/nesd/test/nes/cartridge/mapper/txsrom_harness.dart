@@ -39,7 +39,7 @@ TxSROM buildTxsrom() {
     const FilesystemFile(
       path: 'txsrom-test.nes',
       name: 'txsrom-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _rom,
   )..databaseEntry = null;

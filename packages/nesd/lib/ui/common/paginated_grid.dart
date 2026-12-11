@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/common/paginated_grid_controller.dart';
 import 'package:nesd/ui/common/rom_tile.dart';
@@ -11,22 +11,13 @@ import 'package:nesd/ui/emulator/input/intents.dart';
 
 const _gutterWidth = 40.0;
 
-class PaginatedGrid extends HookConsumerWidget {
-  const PaginatedGrid({
-    this.tileWidth = gameTileWidth,
-    this.tileHeight = gameTileHeight,
-    this.children = const [],
-    this.controller,
-    super.key,
-  });
-
-  final List<Widget> children;
-
-  final PaginatedGridController? controller;
-
-  final double tileWidth;
-  final double tileHeight;
-
+class const PaginatedGrid({
+  final double tileWidth = gameTileWidth,
+  final double tileHeight = gameTileHeight,
+  final List<Widget> children = const [],
+  final PaginatedGridController? controller,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ownController = usePaginatedGridController();
@@ -81,7 +72,7 @@ class PaginatedGrid extends HookConsumerWidget {
         return PaginatedGridActions(
           controller: pageController,
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               SizedBox(
                 width: gutter,
@@ -98,13 +89,10 @@ class PaginatedGrid extends HookConsumerWidget {
                 canRequestFocus: false,
                 skipTraversal: true,
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: .min,
                   children: [
                     for (final row in visibleRows)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: row,
-                      ),
+                      Row(mainAxisAlignment: .center, children: row),
                   ],
                 ),
               ),
@@ -126,17 +114,11 @@ class PaginatedGrid extends HookConsumerWidget {
   }
 }
 
-class PaginatedGridActions extends StatelessWidget {
-  const PaginatedGridActions({
-    required this.controller,
-    required this.child,
-    super.key,
-  });
-
-  final PaginatedGridController controller;
-
-  final Widget child;
-
+class const PaginatedGridActions({
+  required final PaginatedGridController controller,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Actions(
     actions: {

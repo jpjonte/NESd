@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/serialization/nes_state.dart';
 import 'package:nesd/ui/common/context_menu.dart';
@@ -23,41 +23,24 @@ const romTileSpinnerDelay = Duration(milliseconds: 150);
 
 const _fadeDuration = Duration(milliseconds: 200);
 
-sealed class RomThumbnail {
-  const RomThumbnail();
-}
+sealed class const RomThumbnail();
 
 @immutable
-class DecodedThumbnail extends RomThumbnail {
-  const DecodedThumbnail(this.image);
-
-  final ui.Image image;
-}
+class const DecodedThumbnail(final ui.Image image) extends RomThumbnail;
 
 @immutable
-class StoredThumbnail extends RomThumbnail {
-  const StoredThumbnail();
-}
+class const StoredThumbnail() extends RomThumbnail;
 
-class RomTileData {
-  const RomTileData({
-    required this.romInfo,
-    required this.title,
-    this.thumbnail,
-    this.state,
-    this.slot,
-    this.error,
-  });
-
-  final RomInfo romInfo;
-  final String title;
-  final RomThumbnail? thumbnail;
-  final NESState? state;
-  final int? slot;
+class const RomTileData({
+  required final RomInfo romInfo,
+  required final String title,
+  final RomThumbnail? thumbnail,
+  final NESState? state,
+  final int? slot,
 
   /// Why the slot's state cannot be loaded; null for a readable tile.
-  final String? error;
-}
+  final String? error,
+});
 
 Future<ui.Image?> loadStoredThumbnail(Uint8List? bytes) async {
   if (bytes == null) {
@@ -76,31 +59,19 @@ Future<ui.Image?> loadStoredThumbnail(Uint8List? bytes) async {
   }
 }
 
-class RomTile extends HookConsumerWidget {
+class const RomTile({
+  required final RomTileData romTileData,
+  required final VoidCallback onPressed,
+  final VoidCallback? onRemove,
+  final bool? favorite,
+  final VoidCallback? onToggleFavorite,
+  final ContextMenuBuilder? contextMenuBuilder,
+  final bool loading = false,
+  super.key,
+}) extends HookConsumerWidget {
   static const thumbnailFadeKey = Key('thumbnailFade');
   static const loadingKey = Key('romTileLoading');
   static const starKey = Key('romTileStar');
-
-  const RomTile({
-    required this.romTileData,
-    required this.onPressed,
-    this.onRemove,
-    this.favorite,
-    this.onToggleFavorite,
-    this.contextMenuBuilder,
-    this.loading = false,
-    super.key,
-  });
-
-  final RomTileData romTileData;
-  final VoidCallback onPressed;
-  final VoidCallback? onRemove;
-
-  final bool? favorite;
-  final VoidCallback? onToggleFavorite;
-  final ContextMenuBuilder? contextMenuBuilder;
-
-  final bool loading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -159,7 +130,7 @@ class RomTile extends HookConsumerWidget {
                   padding: const EdgeInsets.all(2),
                   child: ClipRRect(
                     borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(6),
+                      bottom: .circular(6),
                     ),
                     child: Align(
                       alignment: Alignment.bottomCenter,
@@ -173,12 +144,12 @@ class RomTile extends HookConsumerWidget {
                             romTileData.title,
                             style: baseTextStyle.copyWith(
                               fontSize: 15,
-                              fontVariations: const [FontVariation.weight(700)],
+                              fontVariations: const [.weight(700)],
                               color: Colors.white,
                             ),
                             strokeWidth: 2,
-                            textAlign: TextAlign.center,
-                            overflow: TextOverflow.ellipsis,
+                            textAlign: .center,
+                            overflow: .ellipsis,
                           ),
                         ),
                       ),
@@ -194,7 +165,7 @@ class RomTile extends HookConsumerWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: Colors.black.withAlpha(100),
-                            shape: BoxShape.circle,
+                            shape: .circle,
                           ),
                           child: IconButton(
                             key: starKey,
@@ -222,7 +193,7 @@ class RomTile extends HookConsumerWidget {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: Colors.black.withAlpha(100),
-                            shape: BoxShape.circle,
+                            shape: .circle,
                           ),
                           child: IconButton(
                             iconSize: 20,
@@ -258,11 +229,8 @@ class RomTile extends HookConsumerWidget {
   }
 }
 
-class _StoredThumbnail extends HookConsumerWidget {
-  const _StoredThumbnail({required this.romTileData});
-
-  final RomTileData romTileData;
-
+class const _StoredThumbnail({required final RomTileData romTileData})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final romManager = ref.watch(romManagerProvider);
@@ -317,12 +285,10 @@ class _StoredThumbnail extends HookConsumerWidget {
   }
 }
 
-class _Unreadable extends StatelessWidget {
-  const _Unreadable();
-
+class const _Unreadable() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
-    mainAxisAlignment: MainAxisAlignment.center,
+    mainAxisAlignment: .center,
     children: [
       Icon(
         Icons.warning_amber_rounded,
@@ -334,7 +300,7 @@ class _Unreadable extends StatelessWidget {
         'Unreadable',
         style: baseTextStyle.copyWith(
           fontSize: 15,
-          fontVariations: const [FontVariation.weight(700)],
+          fontVariations: const [.weight(700)],
           color: Colors.white,
         ),
       ),
@@ -342,11 +308,7 @@ class _Unreadable extends StatelessWidget {
   );
 }
 
-class _Thumbnail extends StatelessWidget {
-  const _Thumbnail({this.image});
-
-  final ui.Image? image;
-
+class const _Thumbnail({final ui.Image? image}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnimatedOpacity(
     key: RomTile.thumbnailFadeKey,
@@ -355,7 +317,7 @@ class _Thumbnail extends StatelessWidget {
     child: RawImage(
       width: thumbnailWidth,
       height: thumbnailHeight,
-      filterQuality: FilterQuality.none,
+      filterQuality: .none,
       image: image,
     ),
   );

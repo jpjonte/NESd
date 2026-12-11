@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 
 const rewindFilmstripRulerHeight = 24.0;
@@ -36,29 +36,21 @@ const _cursorWidth = 2.0;
 const _cursorKnobRadius = 4.0;
 const _trackHeight = 3.0;
 
-class RewindFilmstripPainter extends CustomPainter {
-  RewindFilmstripPainter({
-    required this.state,
-    required this.secondsBack,
-    required this.labelStyle,
-  });
-
-  final RewindScrubState state;
-
-  final double Function(int sequence) secondsBack;
-
-  final TextStyle labelStyle;
-
+class RewindFilmstripPainter({
+  required final RewindScrubState state,
+  required final double Function(int sequence) secondsBack,
+  required final TextStyle labelStyle,
+}) extends CustomPainter {
   late final Paint _backgroundPaint = Paint()..color = _backgroundColor;
 
   late final Paint _placeholderPaint = Paint()..color = _placeholderColor;
 
   late final Paint _borderPaint = Paint()
     ..color = _cellBorderColor
-    ..style = PaintingStyle.stroke
+    ..style = .stroke
     ..strokeWidth = 1;
 
-  late final Paint _imagePaint = Paint()..filterQuality = FilterQuality.low;
+  late final Paint _imagePaint = Paint()..filterQuality = .low;
 
   late final Paint _cursorPaint = Paint()
     ..color = state.settled ? _cursorColor : _settlingCursorColor;
@@ -111,7 +103,7 @@ class RewindFilmstripPainter extends CustomPainter {
   }
 
   Rect _cellRect(double centerX, double cellWidth, double filmHeight) =>
-      Rect.fromLTWH(
+      .fromLTWH(
         centerX - cellWidth / 2 + _cellGap / 2,
         _cellGap / 2,
         cellWidth - _cellGap,
@@ -131,7 +123,7 @@ class RewindFilmstripPainter extends CustomPainter {
 
     canvas.drawImageRect(
       image,
-      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      .fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
       rect,
       _imagePaint,
     );
@@ -165,7 +157,7 @@ class RewindFilmstripPainter extends CustomPainter {
 
   TextPainter _label(String text) => TextPainter(
     text: TextSpan(text: text, style: labelStyle),
-    textDirection: TextDirection.ltr,
+    textDirection: .ltr,
   )..layout();
 
   void _paintCursor(Canvas canvas, Size size, double filmHeight) {
@@ -173,7 +165,7 @@ class RewindFilmstripPainter extends CustomPainter {
 
     canvas
       ..drawRect(
-        Rect.fromLTWH(centerX - _cursorWidth / 2, 0, _cursorWidth, filmHeight),
+        .fromLTWH(centerX - _cursorWidth / 2, 0, _cursorWidth, filmHeight),
         _cursorPaint,
       )
       ..drawCircle(
@@ -187,9 +179,9 @@ class RewindFilmstripPainter extends CustomPainter {
     final top = size.height - _trackHeight;
 
     canvas
-      ..drawRect(Rect.fromLTWH(0, top, size.width, _trackHeight), _trackPaint)
+      ..drawRect(.fromLTWH(0, top, size.width, _trackHeight), _trackPaint)
       ..drawRect(
-        Rect.fromLTWH(0, top, size.width * _cursorFraction, _trackHeight),
+        .fromLTWH(0, top, size.width * _cursorFraction, _trackHeight),
         _trackFillPaint,
       );
   }

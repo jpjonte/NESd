@@ -1,24 +1,13 @@
-import 'dart:ui';
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
-
-class StrokeText extends StatelessWidget {
-  const StrokeText(
-    this.text, {
-    this.style,
-    this.textAlign,
-    this.overflow,
-    this.strokeWidth = 0.75,
-    this.strokeColor = Colors.black,
-  });
-
-  final String text;
-  final TextStyle? style;
-  final TextAlign? textAlign;
-  final TextOverflow? overflow;
-  final double strokeWidth;
-  final Color strokeColor;
-
+class const StrokeText(
+  final String text, {
+  final TextStyle? style,
+  final TextAlign? textAlign,
+  final TextOverflow? overflow,
+  final double strokeWidth = 0.75,
+  final Color strokeColor = Colors.black,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -29,11 +18,11 @@ class StrokeText extends StatelessWidget {
           overflow: overflow,
           style: (style ?? const TextStyle()).copyWith(
             foreground: Paint()
-              ..imageFilter = ImageFilter.dilate(
+              ..imageFilter = .dilate(
                 radiusX: strokeWidth,
                 radiusY: strokeWidth,
               )
-              ..filterQuality = FilterQuality.high
+              ..filterQuality = .high
               ..isAntiAlias = true
               ..color = strokeColor,
           ),

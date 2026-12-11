@@ -1,10 +1,9 @@
 import 'package:nesd/extension/bit_extension.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc1_state.dart';
 
-class MMC1 extends Mapper {
-  MMC1() : super(1);
+class MMC1() extends Mapper {
+  this : super(1);
 
   @override
   String name = 'MMC1';
@@ -59,10 +58,10 @@ class MMC1 extends Mapper {
     super.reset();
 
     final mirroring = switch (cartridge.nametableLayout) {
-      NametableLayout.singleLower => 0,
-      NametableLayout.singleUpper => 1,
-      NametableLayout.horizontal => 2,
-      NametableLayout.vertical => 3,
+      .singleLower => 0,
+      .singleUpper => 1,
+      .horizontal => 2,
+      .vertical => 3,
       _ => 0,
     };
 
@@ -167,11 +166,11 @@ class MMC1 extends Mapper {
 
   void _updateMirroring() {
     nametableLayout = switch (_controlMirroring) {
-      0 => NametableLayout.singleLower,
-      1 => NametableLayout.singleUpper,
-      2 => NametableLayout.horizontal,
-      3 => NametableLayout.vertical,
-      _ => NametableLayout.horizontal,
+      0 => .singleLower,
+      1 => .singleUpper,
+      2 => .horizontal,
+      3 => .vertical,
+      _ => .horizontal,
     };
   }
 }

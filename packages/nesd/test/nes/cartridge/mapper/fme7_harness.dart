@@ -49,7 +49,7 @@ FME7 buildFme7({bool battery = false}) {
     const FilesystemFile(
       path: 'fme7-test.nes',
       name: 'fme7-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

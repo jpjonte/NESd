@@ -3,11 +3,7 @@ import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_sink.dart';
 import 'package:nesd/nes/rewind/rewind_profiler.dart';
 
-class _RecordingSink extends LogSink {
-  _RecordingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _RecordingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }

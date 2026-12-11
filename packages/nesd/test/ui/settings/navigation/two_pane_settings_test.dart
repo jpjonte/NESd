@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
@@ -23,7 +23,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../helpers/focus.dart';
 import '../../../helpers/fonts.dart';
 
-class _FakeFilesystem extends Mock implements Filesystem {}
+class _FakeFilesystem extends Mock implements Filesystem;
 
 void main() {
   Finder content(SettingsCategory category) => find.byWidgetPredicate(
@@ -98,12 +98,9 @@ void main() {
     }
 
     expect(find.byKey(SettingsNavPane.aboutKey), findsOneWidget);
-    expect(content(SettingsCategory.general), findsOneWidget);
+    expect(content(.general), findsOneWidget);
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.general)),
-      ),
+      focusInside(tester, find.byKey(SettingsNavPane.itemKey(.general))),
       isTrue,
       reason: 'the selected nav item takes focus on open',
     );
@@ -158,18 +155,16 @@ void main() {
   ) async {
     final container = await pumpTwoPane(tester);
 
-    await tester.tap(
-      find.byKey(SettingsNavPane.itemKey(SettingsCategory.video)),
-    );
+    await tester.tap(find.byKey(SettingsNavPane.itemKey(.video)));
     await tester.pumpAndSettle();
 
-    expect(content(SettingsCategory.video), findsOneWidget);
+    expect(content(.video), findsOneWidget);
     expect(
       container.read(settingsNavigationProvider).category,
       SettingsCategory.video,
     );
     expect(
-      focusInside(tester, content(SettingsCategory.video)),
+      focusInside(tester, content(.video)),
       isTrue,
       reason: 'confirm on a category enters the content pane',
     );
@@ -183,7 +178,7 @@ void main() {
     await tester.tap(find.byKey(SettingsNavPane.sectionKey('video.palette')));
     await tester.pumpAndSettle();
 
-    expect(content(SettingsCategory.video), findsOneWidget);
+    expect(content(.video), findsOneWidget);
 
     final palette = section('video.palette');
     final viewport = tester.getRect(find.byType(TwoPaneSettings));
@@ -202,9 +197,7 @@ void main() {
     final container = await pumpTwoPane(tester);
 
     Actions.invoke(
-      tester.element(
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.general)),
-      ),
+      tester.element(find.byKey(SettingsNavPane.itemKey(.general))),
       const NextTabIntent(),
     );
     await tester.pumpAndSettle();
@@ -214,23 +207,16 @@ void main() {
       SettingsCategory.video,
     );
     expect(
-      focusInside(
-        tester,
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.video)),
-      ),
+      focusInside(tester, find.byKey(SettingsNavPane.itemKey(.video))),
       isTrue,
     );
 
     Actions.invoke(
-      tester.element(
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.video)),
-      ),
+      tester.element(find.byKey(SettingsNavPane.itemKey(.video))),
       const PreviousTabIntent(),
     );
     Actions.invoke(
-      tester.element(
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.video)),
-      ),
+      tester.element(find.byKey(SettingsNavPane.itemKey(.video))),
       const PreviousTabIntent(),
     );
     await tester.pumpAndSettle();
@@ -248,14 +234,12 @@ void main() {
     await pumpTwoPane(tester, size: const Size(900, 420));
 
     Actions.invoke(
-      tester.element(
-        find.byKey(SettingsNavPane.itemKey(SettingsCategory.general)),
-      ),
+      tester.element(find.byKey(SettingsNavPane.itemKey(.general))),
       const PreviousTabIntent(),
     );
     await tester.pumpAndSettle();
 
-    final item = find.byKey(SettingsNavPane.itemKey(SettingsCategory.advanced));
+    final item = find.byKey(SettingsNavPane.itemKey(.advanced));
 
     expect(
       focusInside(tester, item),
@@ -290,22 +274,16 @@ void main() {
 
     expect(container.read(settingsNavigationProvider).query, 'player 2 start');
     expect(find.byKey(SettingsSearchResults.rowKey(startId)), findsOneWidget);
-    expect(
-      find.byKey(SettingsNavPane.itemKey(SettingsCategory.general)),
-      findsNothing,
-    );
+    expect(find.byKey(SettingsNavPane.itemKey(.general)), findsNothing);
     expect(find.byKey(SettingsNavPane.aboutKey), findsNothing);
-    expect(content(SettingsCategory.general), findsOneWidget);
+    expect(content(.general), findsOneWidget);
 
     await tester.tap(find.byKey(SettingsSearchField.clearKey));
     await tester.pumpAndSettle();
 
     expect(container.read(settingsNavigationProvider).query, '');
     expect(find.byType(SettingsSearchResults), findsNothing);
-    expect(
-      find.byKey(SettingsNavPane.itemKey(SettingsCategory.general)),
-      findsOneWidget,
-    );
+    expect(find.byKey(SettingsNavPane.itemKey(.general)), findsOneWidget);
   });
 
   testWidgets('a result opens its category, expands the group and focuses it', (
@@ -336,7 +314,7 @@ void main() {
     final container = await pumpTwoPane(tester);
 
     await search(tester, 'timer');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.testTextInput.receiveAction(.search);
     await tester.pumpAndSettle();
 
     expect(
@@ -375,47 +353,36 @@ void main() {
   testWidgets('right on a nav item enters the content', (tester) async {
     await pumpTwoPane(tester);
 
-    focusInto(tester, navItem(SettingsCategory.general));
+    focusInto(tester, navItem(.general));
     await tester.pumpAndSettle();
 
-    invokeAt(
-      tester,
-      navItem(SettingsCategory.general),
-      const DirectionalFocusIntent(TraversalDirection.right),
-    );
+    invokeAt(tester, navItem(.general), const DirectionalFocusIntent(.right));
     await tester.pumpAndSettle();
 
-    expect(focusInside(tester, content(SettingsCategory.general)), isTrue);
+    expect(focusInside(tester, content(.general)), isTrue);
   });
 
   testWidgets('left on a plain tile returns to the nav item', (tester) async {
     await pumpTwoPane(tester);
 
     final firstTile = find
-        .descendant(
-          of: content(SettingsCategory.general),
-          matching: find.byType(SettingsTile),
-        )
+        .descendant(of: content(.general), matching: find.byType(SettingsTile))
         .first;
 
     focusInto(tester, firstTile);
     await tester.pumpAndSettle();
 
-    invokeAt(
-      tester,
-      firstTile,
-      const DirectionalFocusIntent(TraversalDirection.left),
-    );
+    invokeAt(tester, firstTile, const DirectionalFocusIntent(.left));
     await tester.pumpAndSettle();
 
-    expect(focusInside(tester, navItem(SettingsCategory.general)), isTrue);
+    expect(focusInside(tester, navItem(.general)), isTrue);
   });
 
   testWidgets('the content remembers its last tile', (tester) async {
     await pumpTwoPane(tester);
 
     final tiles = find.descendant(
-      of: content(SettingsCategory.general),
+      of: content(.general),
       matching: find.byType(SettingsTile),
     );
 
@@ -425,14 +392,10 @@ void main() {
     invokeAt(tester, tiles.at(2), const DismissIntent());
     await tester.pumpAndSettle();
 
-    expect(focusInside(tester, navItem(SettingsCategory.general)), isTrue);
+    expect(focusInside(tester, navItem(.general)), isTrue);
     expect(outerDismissals, 0);
 
-    invokeAt(
-      tester,
-      navItem(SettingsCategory.general),
-      const DirectionalFocusIntent(TraversalDirection.right),
-    );
+    invokeAt(tester, navItem(.general), const DirectionalFocusIntent(.right));
     await tester.pumpAndSettle();
 
     expect(focusInside(tester, tiles.at(2)), isTrue);
@@ -441,10 +404,10 @@ void main() {
   testWidgets('dismiss on the nav pane bubbles up', (tester) async {
     await pumpTwoPane(tester);
 
-    focusInto(tester, navItem(SettingsCategory.general));
+    focusInto(tester, navItem(.general));
     await tester.pumpAndSettle();
 
-    invokeAt(tester, navItem(SettingsCategory.general), const DismissIntent());
+    invokeAt(tester, navItem(.general), const DismissIntent());
 
     expect(outerDismissals, 1);
   });
@@ -455,18 +418,14 @@ void main() {
     await pumpTwoPane(tester);
 
     final tiles = find.descendant(
-      of: content(SettingsCategory.general),
+      of: content(.general),
       matching: find.byType(SettingsTile),
     );
 
     focusInto(tester, tiles.last);
     await tester.pumpAndSettle();
 
-    invokeAt(
-      tester,
-      tiles.last,
-      const DirectionalFocusIntent(TraversalDirection.down),
-    );
+    invokeAt(tester, tiles.last, const DirectionalFocusIntent(.down));
     await tester.pumpAndSettle();
 
     expect(focusInside(tester, tiles.first), isTrue);
@@ -491,11 +450,7 @@ void main() {
 
     expect(focusInside(tester, tile), isTrue);
 
-    invokeAt(
-      tester,
-      tile,
-      const DirectionalFocusIntent(TraversalDirection.left),
-    );
+    invokeAt(tester, tile, const DirectionalFocusIntent(.left));
     await tester.pumpAndSettle();
 
     expect(
@@ -543,10 +498,7 @@ void main() {
       reason: 'selecting a result moves focus into the content',
     );
 
-    Actions.invoke(
-      focused,
-      const DirectionalFocusIntent(TraversalDirection.left),
-    );
+    Actions.invoke(focused, const DirectionalFocusIntent(.left));
     await tester.pumpAndSettle();
 
     expect(focusInside(tester, resultRows().at(1)), isTrue);
@@ -567,7 +519,7 @@ void main() {
 
     expect(container.read(settingsNavigationProvider).query, isEmpty);
     expect(find.byType(SettingsSearchResults), findsNothing);
-    expect(focusInside(tester, navItem(SettingsCategory.general)), isTrue);
+    expect(focusInside(tester, navItem(.general)), isTrue);
     expect(outerDismissals, 0);
   });
 }

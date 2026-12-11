@@ -2,25 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:nesd/nes/rewind/rewind_thumbnails.dart';
 
 @immutable
-class RewindTimeline {
-  const RewindTimeline({
-    required this.oldestSequence,
-    required this.newestSequence,
-    required this.captureInterval,
-    required this.frameRate,
-    required this.thumbnails,
-    required this.thumbnailWidth,
-    required this.thumbnailHeight,
-  });
-
-  final int oldestSequence;
-  final int newestSequence;
-
-  final int captureInterval;
-  final int frameRate;
-
-  final List<RewindThumbnail> thumbnails;
-
-  final int thumbnailWidth;
-  final int thumbnailHeight;
-}
+class const RewindTimeline({
+  required final int oldestSequence,
+  required final int newestSequence,
+  required final int captureInterval,
+  required final int frameRate,
+  required final List<RewindThumbnail> thumbnails,
+  required final int thumbnailWidth,
+  required final int thumbnailHeight,
+});

@@ -2,30 +2,28 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/apu/unit/length_counter_unit_state.dart';
 
-class TriangleChannelState {
-  const TriangleChannelState({
-    required this.enabled,
-    required this.control,
-    required this.dutyIndex,
-    required this.linearCounterPeriod,
-    required this.linearCounter,
-    required this.timer,
-    required this.timerPeriod,
-    required this.reload,
-    required this.lengthCounterState,
-  });
-
-  factory TriangleChannelState.deserialize(PayloadReader reader) {
+class const TriangleChannelState({
+  required final bool enabled,
+  required final bool control,
+  required final int dutyIndex,
+  required final int linearCounterPeriod,
+  required final int linearCounter,
+  required final int timer,
+  required final int timerPeriod,
+  required final bool reload,
+  required final LengthCounterUnitState lengthCounterState,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => TriangleChannelState._version0(reader),
-      1 => TriangleChannelState._version1(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
       _ => throw InvalidSerializationVersion('TriangleChannelState', version),
     };
   }
 
-  factory TriangleChannelState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return TriangleChannelState(
       enabled: reader.get(boolean),
       control: reader.get(boolean),
@@ -35,11 +33,11 @@ class TriangleChannelState {
       timer: reader.get(uint8),
       timerPeriod: reader.get(uint8),
       reload: reader.get(boolean),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
-  factory TriangleChannelState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     return TriangleChannelState(
       enabled: reader.get(boolean),
       control: reader.get(boolean),
@@ -49,25 +47,9 @@ class TriangleChannelState {
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
       reload: reader.get(boolean),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
-
-  final bool enabled;
-
-  final bool control;
-
-  final int dutyIndex;
-
-  final int linearCounterPeriod;
-  final int linearCounter;
-
-  final int timer;
-  final int timerPeriod;
-
-  final bool reload;
-
-  final LengthCounterUnitState lengthCounterState;
 
   void serialize(PayloadWriter writer) {
     writer

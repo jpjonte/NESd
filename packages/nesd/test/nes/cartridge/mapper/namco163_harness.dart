@@ -47,7 +47,7 @@ Namco163 buildNamco163({bool batteryOnly = false}) {
     const FilesystemFile(
       path: 'namco163-test.nes',
       name: 'namco163-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/single_prg_bank_state.dart';
 
-class BR909x extends Mapper {
-  BR909x() : super(71);
+class BR909x() extends Mapper {
+  this : super(71);
 
   int prgBank = 0;
 

@@ -2,12 +2,10 @@ import 'dart:typed_data';
 
 // Rewind is FFI-only, so this lane never runs on web. Throw so it cannot be
 // silently enabled.
-class RewindFrameLane {
-  RewindFrameLane({required this.size}) {
+class RewindFrameLane({required final int size}) {
+  this {
     throw UnsupportedError('rewind is not available on web');
   }
-
-  final int size;
 
   bool get hasCurrent => false;
 

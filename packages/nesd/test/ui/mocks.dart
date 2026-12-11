@@ -43,7 +43,7 @@ class FakeNesdAudio implements NesdAudio {
   int get restarts => 0;
 
   @override
-  NesdAudioState get state => NesdAudioState.nullDevice;
+  NesdAudioState get state => .nullDevice;
 
   @override
   int push(Float32List samples) => samples.length;
@@ -60,7 +60,7 @@ class FakeNesdAudio implements NesdAudio {
   void close() {}
 }
 
-class MockSharedPreferences extends Mock implements SharedPreferences {}
+class MockSharedPreferences extends Mock implements SharedPreferences;
 
 class MockFileSystem extends Mock implements Filesystem {
   final Map<String, Uint8List> _files = {};
@@ -94,9 +94,9 @@ class MockFileSystem extends Mock implements Filesystem {
       final slash = rest.indexOf('/');
 
       if (slash == -1) {
-        children[rest] = FilesystemFileType.file;
+        children[rest] = .file;
       } else {
-        children[rest.substring(0, slash)] = FilesystemFileType.directory;
+        children[rest.substring(0, slash)] = .directory;
       }
     }
 
@@ -111,11 +111,7 @@ class MockFileSystem extends Mock implements Filesystem {
   Future<FilesystemFile?> parent(String path) async {
     final parentPath = p.dirname(path);
 
-    return FilesystemFile(
-      path: parentPath,
-      name: parentPath,
-      type: FilesystemFileType.directory,
-    );
+    return FilesystemFile(path: parentPath, name: parentPath, type: .directory);
   }
 
   @override
@@ -134,10 +130,10 @@ class MockNesDatabase extends Mock implements NesDatabase {
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
-class MockStorageFilesystem extends Mock implements StorageFilesystem {}
+class MockStorageFilesystem extends Mock implements StorageFilesystem;
 
 class FakeRomImporter implements RomImporter {
   @override
@@ -203,8 +199,8 @@ const heldRomLoadPath = '/test/fixtures/held_load.nes';
 ///
 /// See [forcedRomLoadFailurePath] for forcing a `RomLoadFailedEvent` without
 /// a real worker-side parse failure.
-class FakeNesIsolateHandle implements NesIsolateHandle {
-  FakeNesIsolateHandle() {
+class FakeNesIsolateHandle() implements NesIsolateHandle {
+  this {
     _worker = NesWorker(
       send: (event) {
         if (!_events.isClosed) {
@@ -231,17 +227,15 @@ class FakeNesIsolateHandle implements NesIsolateHandle {
   void send(NesCommand command) {
     sentCommands.add(command);
 
-    if (command case LoadRomCommand(
-      :final file,
-    ) when file.path == forcedRomLoadFailurePath) {
+    if (command case LoadRomCommand(:final file)
+        when file.path == forcedRomLoadFailurePath) {
       _forceLoadFailure();
 
       return;
     }
 
-    if (command case LoadRomCommand(
-      :final file,
-    ) when file.path == heldRomLoadPath) {
+    if (command case LoadRomCommand(:final file)
+        when file.path == heldRomLoadPath) {
       _heldLoad = command;
 
       return;

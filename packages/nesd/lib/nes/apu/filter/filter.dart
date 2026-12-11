@@ -1,25 +1,19 @@
 import 'dart:math';
 
-class Filter {
-  Filter(this.b0, this.b1, this.a1);
-
-  factory Filter.lowPass(double sampleRate, double cutoffFreq) {
+class Filter(final double b0, final double b1, final double a1) {
+  factory lowPass(double sampleRate, double cutoffFreq) {
     final c = sampleRate / pi / cutoffFreq;
     final a0i = 1 / (1 + c);
 
     return Filter(a0i, a0i, (1 - c) * a0i);
   }
 
-  factory Filter.highPass(double sampleRate, double cutoffFreq) {
+  factory highPass(double sampleRate, double cutoffFreq) {
     final c = sampleRate / pi / cutoffFreq;
     final a0i = 1 / (1 + c);
 
     return Filter(c * a0i, -c * a0i, (1 - c) * a0i);
   }
-
-  final double b0;
-  final double b1;
-  final double a1;
 
   double prevX = 0;
   double prevY = 0;

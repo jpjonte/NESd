@@ -15,11 +15,7 @@ import 'package:nesd/log/log.dart';
 /// by the interval. Stage micros (serialize/diff/compress) arrive via
 /// a deferred microtask and are attributed to the window open when
 /// they run — a one-capture skew that is irrelevant over a window.
-class RewindProfiler {
-  RewindProfiler({this.windowSize = 60});
-
-  final int windowSize;
-
+class RewindProfiler({final int windowSize = 60}) {
   int _captures = 0;
   int _captureMicros = 0;
   int _serializeMicros = 0;

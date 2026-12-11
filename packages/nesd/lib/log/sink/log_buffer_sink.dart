@@ -5,20 +5,17 @@ import 'package:nesd/log/log_channel.dart';
 import 'package:nesd/log/log_record.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class LogBufferSink extends LogSink with ChangeNotifier {
-  LogBufferSink({this.capacity = 2000, this.telemetryCapacity = 200});
-
-  final int capacity;
-
-  final int telemetryCapacity;
-
+class LogBufferSink({
+  final int capacity = 2000,
+  final int telemetryCapacity = 200,
+}) extends LogSink with ChangeNotifier {
   final List<LogRecord> _records = [];
 
   bool _notificationScheduled = false;
 
   bool _disposed = false;
 
-  List<LogRecord> get records => List.unmodifiable(_records);
+  List<LogRecord> get records => .unmodifiable(_records);
 
   @override
   void add(LogRecord record) {

@@ -12,14 +12,14 @@ import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/web_storage_filesystem.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
 void main() {
   const romInfo = RomInfo(
     file: FilesystemFile(
       path: '/nesd/roms/game.nes',
       name: 'game.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
   );
 
@@ -37,7 +37,7 @@ void main() {
   tearDown(() => manager.dispose());
 
   test('SRAM round-trips', () async {
-    await manager.save(romInfo, Uint8List.fromList([9, 9]));
+    await manager.save(romInfo, .fromList([9, 9]));
 
     expect(await manager.load(romInfo), [9, 9]);
   });
@@ -88,16 +88,15 @@ void main() {
   test('backing up the same file again keeps a single copy', () async {
     final state = LatestSaveState(
       slot: 0,
-      data: Uint8List.fromList([4, 2]),
+      data: .fromList([4, 2]),
       modified: DateTime(2026, 9, 4, 18, 30, 12),
     );
 
     await manager.backupUnreadableState(romInfo, state);
     await manager.backupUnreadableState(romInfo, state);
 
-    final copies = (await storage.list(
-      '/nesd/states',
-    )).where((path) => path.endsWith('.unreadable'));
+    final copies = (await storage.list('/nesd/states'))
+        .where((path) => path.endsWith('.unreadable'));
 
     expect(copies, hasLength(1));
   });
@@ -107,7 +106,7 @@ void main() {
       romInfo,
       LatestSaveState(
         slot: 0,
-        data: Uint8List.fromList([1]),
+        data: .fromList([1]),
         modified: DateTime(2026, 9, 4, 18, 30, 12),
       ),
     );
@@ -115,7 +114,7 @@ void main() {
       romInfo,
       LatestSaveState(
         slot: 0,
-        data: Uint8List.fromList([2]),
+        data: .fromList([2]),
         modified: DateTime(2026, 9, 5, 9),
       ),
     );
@@ -162,7 +161,7 @@ void main() {
       romInfo,
       LatestSaveState(
         slot: 0,
-        data: Uint8List.fromList([1]),
+        data: .fromList([1]),
         modified: DateTime(2026, 9, 4, 18, 30, 12),
       ),
     );
@@ -207,7 +206,7 @@ void main() {
       file: FilesystemFile(
         path: '/nesd/roms/game.nes',
         name: 'game.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       romHash: hash,
     );
@@ -216,19 +215,19 @@ void main() {
       file: FilesystemFile(
         path: '/nesd/roms/The Game (USA).nes',
         name: 'The Game (USA).nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       romHash: hash,
     );
 
     test('a renamed ROM still finds its SRAM', () async {
-      await manager.save(hashed, Uint8List.fromList([9, 9]));
+      await manager.save(hashed, .fromList([9, 9]));
 
       expect(await manager.load(renamed), [9, 9]);
     });
 
     test('a save from the name-keyed layout is adopted', () async {
-      await storage.write('/nesd/saves/game.sav', Uint8List.fromList([1, 2]));
+      await storage.write('/nesd/saves/game.sav', .fromList([1, 2]));
 
       expect(await manager.load(hashed), [1, 2]);
       expect(await storage.read('/nesd/saves/game.sav'), isNull);
@@ -240,12 +239,12 @@ void main() {
         file: FilesystemFile(
           path: '/nesd/roms/game.nes',
           name: 'game.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         romHash: 'abc',
       );
 
-      await manager.save(unhashed, Uint8List.fromList([4]));
+      await manager.save(unhashed, .fromList([4]));
 
       expect(await storage.read('/nesd/saves/game.sav'), [4]);
     });
@@ -255,13 +254,13 @@ void main() {
         file: FilesystemFile(
           path: '/nesd/roms/jp/game.nes',
           name: 'game.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         romHash: '0f1e2d3c4b5a69788796a5b4c3d2e1f001234567',
       );
 
-      await manager.save(hashed, Uint8List.fromList([1]));
-      await manager.save(japan, Uint8List.fromList([2]));
+      await manager.save(hashed, .fromList([1]));
+      await manager.save(japan, .fromList([2]));
 
       expect(await manager.load(hashed), [1]);
       expect(await manager.load(japan), [2]);
@@ -272,12 +271,12 @@ void main() {
         file: FilesystemFile(
           path: '/nesd/roms/collection.zip:game.nes',
           name: 'game.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         romHash: hash,
       );
 
-      await manager.save(archived, Uint8List.fromList([5]));
+      await manager.save(archived, .fromList([5]));
 
       expect(await storage.read('/nesd/saves/game [$tag].sav'), [5]);
     });
@@ -287,14 +286,14 @@ void main() {
         file: FilesystemFile(
           path: '/nesd/roms/collection.zip:game.nes',
           name: 'other.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         romHash: hash,
       );
 
       await storage.write(
         '/nesd/saves/collection.zip:game.sav',
-        Uint8List.fromList([6]),
+        .fromList([6]),
       );
 
       expect(await manager.load(archived), [6]);
@@ -302,11 +301,11 @@ void main() {
     });
 
     test('adoption takes the other slots and backups along', () async {
-      await storage.write('/nesd/states/game.0.state', Uint8List.fromList([0]));
-      await storage.write('/nesd/states/game.3.state', Uint8List.fromList([3]));
+      await storage.write('/nesd/states/game.0.state', .fromList([0]));
+      await storage.write('/nesd/states/game.3.state', .fromList([3]));
       await storage.write(
         '/nesd/states/game.0.20260904-183012.state.unreadable',
-        Uint8List.fromList([9]),
+        .fromList([9]),
       );
 
       expect(await manager.loadState(hashed, 3), [3]);
@@ -324,7 +323,7 @@ void main() {
   test('legacy flat files are migrated into their subdirectory', () async {
     final storage = await WebStorageFilesystem.open(newIdbFactoryMemory());
 
-    await storage.write('/nesd/x.sav', Uint8List.fromList([1, 2, 3]));
+    await storage.write('/nesd/x.sav', .fromList([1, 2, 3]));
 
     final migrated = RomManager(baseDirectory: '/nesd', storage: storage);
     addTearDown(migrated.dispose);
@@ -338,7 +337,7 @@ void main() {
   test('operations wait for the in-flight migration', () async {
     final storage = await WebStorageFilesystem.open(newIdbFactoryMemory());
 
-    await storage.write('/nesd/game.sav', Uint8List.fromList([7]));
+    await storage.write('/nesd/game.sav', .fromList([7]));
 
     final migrated = RomManager(baseDirectory: '/nesd', storage: storage);
     addTearDown(migrated.dispose);

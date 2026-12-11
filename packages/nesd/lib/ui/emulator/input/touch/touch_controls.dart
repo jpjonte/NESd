@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/touch/circle_button.dart';
 import 'package:nesd/ui/emulator/input/touch/d_pad.dart';
 import 'package:nesd/ui/emulator/input/touch/joy_stick.dart';
@@ -11,11 +11,8 @@ const touchInputColorActive = Color(0xeeaaaaaa);
 const touchInputColor = Color(0xbbaaaaaa);
 const touchInputColorSecondary = Color(0x66aaaaaa);
 
-class TouchControlsBuilder extends ConsumerWidget {
-  const TouchControlsBuilder({this.edit = false, super.key});
-
-  final bool edit;
-
+class const TouchControlsBuilder({final bool edit = false, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final portraitConfig = ref.watch(
@@ -37,16 +34,11 @@ class TouchControlsBuilder extends ConsumerWidget {
   }
 }
 
-class TouchControls extends HookConsumerWidget {
-  const TouchControls({
-    required this.portraitConfig,
-    required this.landscapeConfig,
-    super.key,
-  });
-
-  final List<TouchInputConfig> portraitConfig;
-  final List<TouchInputConfig> landscapeConfig;
-
+class const TouchControls({
+  required final List<TouchInputConfig> portraitConfig,
+  required final List<TouchInputConfig> landscapeConfig,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return OrientationBuilder(
@@ -72,11 +64,8 @@ class TouchControls extends HookConsumerWidget {
   }
 }
 
-class TouchControl extends StatelessWidget {
-  const TouchControl({required this.config});
-
-  final TouchInputConfig config;
-
+class const TouchControl({required final TouchInputConfig config})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (config) {
@@ -88,11 +77,11 @@ class TouchControl extends StatelessWidget {
   }
 }
 
-class TouchArea extends InheritedWidget {
-  const TouchArea({required this.constraints, required super.child, super.key});
-
-  final BoxConstraints constraints;
-
+class const TouchArea({
+  required final BoxConstraints constraints,
+  required super.child,
+  super.key,
+}) extends InheritedWidget {
   static TouchArea? maybeOf(BuildContext context) {
     return context.dependOnInheritedWidgetOfExactType<TouchArea>();
   }

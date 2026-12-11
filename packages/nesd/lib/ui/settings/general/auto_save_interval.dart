@@ -1,14 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class AutoSaveInterval extends HookConsumerWidget {
-  const AutoSaveInterval({super.key});
-
+class const AutoSaveInterval({super.key}) extends HookConsumerWidget {
   static const subtitle = 'Minutes between auto saves';
 
   @override
@@ -97,12 +95,12 @@ class AutoSaveInterval extends HookConsumerWidget {
                 style: TextStyle(
                   color: focused.value ? colorScheme.onPrimary : null,
                 ),
-                textAlign: TextAlign.end,
-                keyboardType: TextInputType.number,
+                textAlign: .end,
+                keyboardType: .number,
                 controller: textEditingController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'^\d+$')),
-                  TextInputFormatter.withFunction((oldValue, newValue) {
+                  .withFunction((oldValue, newValue) {
                     if (newValue.text.isEmpty) {
                       return oldValue;
                     }

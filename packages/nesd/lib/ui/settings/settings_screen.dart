@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/hints/input_hint_bar.dart';
 import 'package:nesd/ui/common/nesd_app_bar.dart';
 import 'package:nesd/ui/common/nesd_scaffold.dart';
@@ -11,9 +11,7 @@ import 'package:nesd/ui/settings/navigation/stacked_settings.dart';
 import 'package:nesd/ui/settings/navigation/two_pane_settings.dart';
 
 @RoutePage()
-class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({super.key});
-
+class const SettingsScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final twoPane = MediaQuery.sizeOf(context).width >= settingsTwoPaneMinWidth;
@@ -43,7 +41,7 @@ class SettingsScreen extends ConsumerWidget {
           title,
           style: TextStyle(
             color: theme.colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

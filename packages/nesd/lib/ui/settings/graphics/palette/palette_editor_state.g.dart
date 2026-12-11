@@ -41,7 +41,7 @@ final class PaletteEditorProvider
   }
 }
 
-String _$paletteEditorHash() => r'80e94c93e62ce5cfe4be28d2e97274a4b8218a60';
+String _$paletteEditorHash() => r'a5aa404b522488ceebe338b73492c7883bc99d68';
 
 abstract class _$PaletteEditor extends $Notifier<PaletteEditorState?> {
   PaletteEditorState? build();

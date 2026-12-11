@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/input/touch/align_touch_control.dart';
@@ -11,11 +11,8 @@ import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class JoyStick extends HookConsumerWidget {
-  const JoyStick({required this.config, super.key});
-
-  final JoyStickConfig config;
-
+class const JoyStick({required final JoyStickConfig config, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actionStream = ref.watch(actionStreamProvider);
@@ -127,7 +124,7 @@ class JoyStick extends HookConsumerWidget {
           width: config.size,
           height: config.size,
           decoration: const BoxDecoration(
-            shape: BoxShape.circle,
+            shape: .circle,
             color: touchInputColorSecondary,
           ),
           child: Align(
@@ -136,7 +133,7 @@ class JoyStick extends HookConsumerWidget {
               width: config.innerSize,
               height: config.innerSize,
               decoration: BoxDecoration(
-                shape: BoxShape.circle,
+                shape: .circle,
                 color: active.value ? touchInputColor : touchInputColorActive,
               ),
             ),

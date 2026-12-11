@@ -13,31 +13,21 @@ import 'package:path_provider/path_provider.dart';
 /// `NesDatabase`'s default constructor loads an asset bundle XML; the
 /// bench never needs database entries (standard iNES headers suffice),
 /// so this stub keeps the measurement path free of asset IO.
-class _BenchDatabase implements NesDatabase {
-  const _BenchDatabase();
-
+class const _BenchDatabase() implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => null;
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
-class BenchResult {
-  const BenchResult({
-    required this.rom,
-    required this.frames,
-    required this.medianUs,
-    required this.p90Us,
-    required this.flatoutFps,
-  });
-
-  final String rom;
-  final int frames;
-  final int medianUs;
-  final int p90Us;
-  final double flatoutFps;
-
+class const BenchResult({
+  required final String rom,
+  required final int frames,
+  required final int medianUs,
+  required final int p90Us,
+  required final double flatoutFps,
+}) {
   String get logLine =>
       'NESD_BENCH rom=$rom frames=$frames median_us=$medianUs '
       'p90_us=$p90Us flatout_fps=${flatoutFps.toStringAsFixed(1)}';
@@ -93,11 +83,7 @@ BenchResult runBench({
   const factory = CartridgeFactory(database: _BenchDatabase());
 
   final cartridge = factory.fromFile(
-    FilesystemFile(
-      path: romPath,
-      name: p.basename(romPath),
-      type: FilesystemFileType.file,
-    ),
+    FilesystemFile(path: romPath, name: p.basename(romPath), type: .file),
     bytes,
   )..databaseEntry = null;
 

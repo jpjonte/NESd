@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
-import 'package:nesd/ui/file_picker/file_picker_screen.dart';
 import 'package:nesd/ui/file_picker/file_system/file_extensions.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/router/router.dart';
@@ -15,7 +14,7 @@ import '../robot.dart';
 const _romsDirectory = FilesystemFile(
   path: '/test/roms',
   name: '/test/roms',
-  type: FilesystemFileType.directory,
+  type: .directory,
 );
 
 const _romsDirectorySettings = {
@@ -136,7 +135,7 @@ extension on Robot {
             FilePickerRoute(
               title: 'Select a ROM',
               initialDirectory: _romsDirectory,
-              type: FilePickerType.file,
+              type: .file,
               allowedExtensions: romPickerExtensions,
               onSelect: onSelect,
             ),

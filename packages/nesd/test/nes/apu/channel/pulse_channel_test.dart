@@ -11,7 +11,7 @@ void main() {
 
       robot.nes.stop();
 
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(.zero);
     });
 
     test('bit 0 enables pulse 1 only', () {

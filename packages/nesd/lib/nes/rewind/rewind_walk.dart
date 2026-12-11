@@ -5,21 +5,17 @@ import 'package:nesd/nes/rewind/rewind_extension.dart';
 import 'package:nesd/nes/rewind/rewind_frame_lane.dart';
 import 'package:nesd/nes/serialization/nes_state.dart';
 
-class RewindWalk {
-  RewindWalk({
-    required this._itemAt,
-    required this._itemCount,
-    required Uint8List seedState,
-    required this._seedFrame,
-  }) : _seedState = Uint8List.fromList(seedState) {
+class RewindWalk({
+  required final RewindItem? Function(int position) _itemAt,
+  required final int _itemCount,
+  required Uint8List seedState,
+  required final Uint8List? _seedFrame,
+}) {
+  this {
     _reseed();
   }
 
-  final RewindItem? Function(int position) _itemAt;
-  final int _itemCount;
-  final Uint8List _seedState;
-  final Uint8List? _seedFrame;
-
+  final Uint8List _seedState = .fromList(seedState);
   RewindFrameLane? _lane;
 
   Uint8List _state = Uint8List(0);
@@ -35,7 +31,7 @@ class RewindWalk {
 
   Uint8List? get frame => _frame;
 
-  NESState buildState() => NESState.fromBytes(_state);
+  NESState buildState() => .fromBytes(_state);
 
   bool seekTo(int targetPosition, {required int budget}) {
     if (_disposed) {
@@ -84,7 +80,7 @@ class RewindWalk {
   static final _noTail = Uint8List(0);
 
   void _reseed() {
-    _state = Uint8List.fromList(_seedState);
+    _state = .fromList(_seedState);
     _position = 0;
 
     _lengthAt.clear();
@@ -135,7 +131,7 @@ class RewindWalk {
     }
 
     if (restored.length > length) {
-      return Uint8List.sublistView(restored, 0, length);
+      return .sublistView(restored, 0, length);
     }
 
     return Uint8List(length)
@@ -151,7 +147,7 @@ class RewindWalk {
 
     _lengthAt[_position] = state.length;
     _tailAt[_position] = state.length > diffLength
-        ? Uint8List.fromList(Uint8List.sublistView(state, diffLength))
+        ? .fromList(Uint8List.sublistView(state, diffLength))
         : _noTail;
   }
 

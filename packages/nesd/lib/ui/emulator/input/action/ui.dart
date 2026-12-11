@@ -1,64 +1,49 @@
 part of '../input_action.dart';
 
-class OpenMenu extends InputAction {
-  const OpenMenu({required super.title, required super.code});
-}
+class const OpenMenu({required super.title, required super.code})
+    extends InputAction;
 
-class PreviousInput extends InputAction {
-  const PreviousInput({required super.title, required super.code});
-}
+class const PreviousInput({required super.title, required super.code})
+    extends InputAction;
 
-class NextInput extends InputAction {
-  const NextInput({required super.title, required super.code});
-}
+class const NextInput({required super.title, required super.code})
+    extends InputAction;
 
-class InputUp extends InputAction {
-  const InputUp({required super.title, required super.code});
-}
+class const InputUp({required super.title, required super.code})
+    extends InputAction;
 
-class InputDown extends InputAction {
-  const InputDown({required super.title, required super.code});
-}
+class const InputDown({required super.title, required super.code})
+    extends InputAction;
 
-class InputLeft extends InputAction {
-  const InputLeft({required super.title, required super.code});
-}
+class const InputLeft({required super.title, required super.code})
+    extends InputAction;
 
-class InputRight extends InputAction {
-  const InputRight({required super.title, required super.code});
-}
+class const InputRight({required super.title, required super.code})
+    extends InputAction;
 
-class Confirm extends InputAction {
-  const Confirm({required super.title, required super.code});
-}
+class const Confirm({required super.title, required super.code})
+    extends InputAction;
 
-class SecondaryAction extends InputAction {
-  const SecondaryAction({required super.title, required super.code});
-}
+class const SecondaryAction({required super.title, required super.code})
+    extends InputAction;
 
-class Sort extends InputAction {
-  const Sort({required super.title, required super.code});
-}
+class const Sort({required super.title, required super.code})
+    extends InputAction;
 
-class Cancel extends InputAction {
-  const Cancel({required super.title, required super.code});
-}
+class const Cancel({required super.title, required super.code})
+    extends InputAction;
 
-class PreviousTab extends InputAction {
-  const PreviousTab({required super.title, required super.code});
-}
+class const PreviousTab({required super.title, required super.code})
+    extends InputAction;
 
-class NextTab extends InputAction {
-  const NextTab({required super.title, required super.code});
-}
+class const NextTab({required super.title, required super.code})
+    extends InputAction;
 
-class MenuDecrease extends InputAction {
-  const MenuDecrease({required super.title, required super.code});
-}
+class const MenuDecrease({required super.title, required super.code})
+    extends InputAction;
 
-class MenuIncrease extends InputAction {
-  const MenuIncrease({required super.title, required super.code});
-}
+class const MenuIncrease({required super.title, required super.code})
+    extends InputAction;
 
 const openMenu = OpenMenu(title: 'Open Menu', code: 'ui.openMenu');
 

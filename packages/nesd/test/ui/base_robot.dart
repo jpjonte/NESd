@@ -1,15 +1,11 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/common/rom_tile.dart';
 
-abstract class BaseRobot {
-  BaseRobot(this.tester);
-
-  final WidgetTester tester;
-
+abstract class BaseRobot(final WidgetTester tester) {
   void expectOne(Finder finder) {
     expect(finder, findsOneWidget);
   }
@@ -50,7 +46,7 @@ abstract class BaseRobot {
     final focusManager = tester.binding.focusManager;
     final previous = focusManager.highlightStrategy;
 
-    focusManager.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    focusManager.highlightStrategy = .alwaysTraditional;
 
     addTearDown(() => focusManager.highlightStrategy = previous);
   }

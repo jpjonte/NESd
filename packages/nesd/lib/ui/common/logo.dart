@@ -6,7 +6,7 @@ const logoAsset = 'assets/logo.png';
 
 Future<void> precacheLogo() {
   final completer = Completer<void>();
-  final stream = const AssetImage(logoAsset).resolve(ImageConfiguration.empty);
+  final stream = const AssetImage(logoAsset).resolve(.empty);
 
   late final ImageStreamListener listener;
 

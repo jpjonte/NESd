@@ -80,11 +80,10 @@ void main() {
     });
 
     test('names the cache after the version and the build contents', () {
-      ServiceWorkerManifest build(String bootstrap) =>
-          ServiceWorkerManifest.fromFiles([
-            _file('index.html', '<html>'),
-            _file('flutter_bootstrap.js', bootstrap),
-          ], version: '0.20.0');
+      ServiceWorkerManifest build(String bootstrap) => .fromFiles([
+        _file('index.html', '<html>'),
+        _file('flutter_bootstrap.js', bootstrap),
+      ], version: '0.20.0');
 
       final first = build('boot');
 

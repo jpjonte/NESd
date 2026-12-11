@@ -46,9 +46,9 @@ void main() {
 
       original.serialize(writer);
 
-      final decoded =
-          MapperState.deserialize(Payload.read(binarize(writer)))
-              as Mapper34State;
+      final decoded = MapperState.deserialize(
+        Payload.read(binarize(writer)),
+      ) as Mapper34State;
 
       expect(decoded.id, 241);
       expect(decoded.prgBank, 2);

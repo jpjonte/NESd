@@ -16,50 +16,30 @@ enum ConsoleType { nes, vsSystem, playChoice10, extended }
 
 enum TvSystem { ntsc, pal }
 
-class Cartridge {
-  Cartridge({
-    required this.file,
-    required this.rom,
-    required this.prgRom,
-    required this.chrRom,
-    required this.chrRam,
-    required this.prgRam,
-    required this.prgSaveRam,
-    required this.nametableLayout,
-    required this.alternativeNametableLayout,
-    required this.hasBattery,
-    required this.hasTrainer,
-    required this.mapper,
-    required this.consoleType,
-    required this.romFormat,
-    required this.tvSystem,
-    required this.fileHash,
-    required this.romHash,
-    required this.chrHash,
-    required this.prgHash,
-  }) {
+class Cartridge({
+  required final FilesystemFile file,
+  required final Uint8List rom,
+  required final Uint8List prgRom,
+  required final Uint8List chrRom,
+  required final Uint8List chrRam,
+  required final Uint8List prgRam,
+  required final Uint8List prgSaveRam,
+  required final NametableLayout nametableLayout,
+  required final bool alternativeNametableLayout,
+  required final bool hasBattery,
+  required final bool hasTrainer,
+  required final Mapper mapper,
+  required final ConsoleType consoleType,
+  required final RomFormat romFormat,
+  required final TvSystem tvSystem,
+  required final String fileHash,
+  required final String romHash,
+  required final String chrHash,
+  required final String prgHash,
+}) {
+  this {
     mapper.cartridge = this;
   }
-
-  final FilesystemFile file;
-  final Uint8List rom;
-  final Uint8List prgRom;
-  final Uint8List chrRom;
-  final Uint8List chrRam;
-  final Uint8List prgRam;
-  final Uint8List prgSaveRam;
-  final NametableLayout nametableLayout;
-  final bool alternativeNametableLayout;
-  final bool hasBattery;
-  final bool hasTrainer;
-  final Mapper mapper;
-  final ConsoleType consoleType;
-  final RomFormat romFormat;
-  final TvSystem tvSystem;
-  final String fileHash;
-  final String romHash;
-  final String chrHash;
-  final String prgHash;
 
   late final NesDatabaseEntry? databaseEntry;
 

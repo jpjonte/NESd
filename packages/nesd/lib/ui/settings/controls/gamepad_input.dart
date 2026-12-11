@@ -5,15 +5,12 @@ part 'gamepad_input.g.dart';
 
 @JsonSerializable()
 @immutable
-class GamepadInput {
-  const GamepadInput({required this.id, required this.direction, this.label});
-
-  final String id;
-  final String? label;
-  final int direction;
-
-  factory GamepadInput.fromJson(Map<String, dynamic> json) =>
-      _$GamepadInputFromJson(json);
+class const GamepadInput({
+  required final String id,
+  required final int direction,
+  final String? label,
+}) {
+  factory fromJson(Map<String, dynamic> json) => _$GamepadInputFromJson(json);
 
   Map<String, dynamic> toJson() => _$GamepadInputToJson(this);
 

@@ -2,7 +2,7 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 
 class Sunsoft5BAudioState {
-  const Sunsoft5BAudioState({
+  const new({
     required this.registers,
     required this.address,
     required this.writesDisabled,
@@ -22,7 +22,7 @@ class Sunsoft5BAudioState {
     required this.prescaler,
   });
 
-  Sunsoft5BAudioState.initial()
+  new initial()
     : registers = Uint8List(16),
       address = 0,
       writesDisabled = false,
@@ -41,18 +41,18 @@ class Sunsoft5BAudioState {
       envelopeHoldLevel = 0,
       prescaler = 0;
 
-  factory Sunsoft5BAudioState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Sunsoft5BAudioState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Sunsoft5BAudioState', version),
     };
   }
 
-  factory Sunsoft5BAudioState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Sunsoft5BAudioState(
-      registers: Uint8List.fromList(reader.get(list(uint8))),
+      registers: .fromList(reader.get(list(uint8))),
       address: reader.get(uint8),
       writesDisabled: reader.get(boolean),
       toneCounters: [for (var i = 0; i < 3; i++) reader.get(uint16)],

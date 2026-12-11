@@ -7,9 +7,7 @@ import 'package:web/web.dart' as web;
 
 RomFetcher createRomFetcher() => const _BrowserRomFetcher();
 
-class _BrowserRomFetcher implements RomFetcher {
-  const _BrowserRomFetcher();
-
+class const _BrowserRomFetcher() implements RomFetcher {
   @override
   Future<RomResponse> fetch(Uri url) async {
     final web.Response response;

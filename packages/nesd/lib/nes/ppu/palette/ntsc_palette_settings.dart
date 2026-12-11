@@ -5,7 +5,7 @@ part 'ntsc_palette_settings.g.dart';
 
 @freezed
 sealed class NtscPaletteSettings with _$NtscPaletteSettings {
-  const factory NtscPaletteSettings({
+  const factory({
     @Default(0.0) double hue,
     @Default(1.0) double saturation,
     @Default(1.0) double contrast,
@@ -13,6 +13,6 @@ sealed class NtscPaletteSettings with _$NtscPaletteSettings {
     @Default(1.8) double gamma,
   }) = _NtscPaletteSettings;
 
-  factory NtscPaletteSettings.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$NtscPaletteSettingsFromJson(json);
 }

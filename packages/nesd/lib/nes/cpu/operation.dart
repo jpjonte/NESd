@@ -2,14 +2,12 @@ import 'package:nesd/nes/cpu/address_mode.dart';
 import 'package:nesd/nes/cpu/cpu.dart';
 import 'package:nesd/nes/cpu/instruction.dart';
 
-class Operation {
-  Operation(this.instruction, this.addressMode, {this.unofficial = false})
-    : isWrite = instruction.isWrite;
-
-  final Instruction instruction;
-  final AddressMode addressMode;
-  final bool unofficial;
-  final bool isWrite;
+class Operation(
+  final Instruction instruction,
+  final AddressMode addressMode, {
+  final bool unofficial = false,
+}) {
+  final bool isWrite = instruction.isWrite;
 
   void execute(CPU cpu) {
     addressMode.execute(cpu, isWrite: isWrite);

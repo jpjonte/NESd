@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
@@ -129,7 +129,7 @@ void main() {
       ...directions,
     });
 
-    await _drag(tester, [_up, _up + const Offset(0, -10), Offset.zero, _right]);
+    await _drag(tester, [_up, _up + const Offset(0, -10), .zero, _right]);
 
     expect(haptics, [
       'HapticFeedbackType.lightImpact',

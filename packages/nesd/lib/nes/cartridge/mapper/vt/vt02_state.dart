@@ -3,54 +3,52 @@ import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class VT02State extends MapperState {
-  const VT02State({
-    required super.id,
-    required this.bank1,
-    required this.timerPreload,
-    required this.decodeControl,
-    required this.scrollSelect,
-    required this.programBanks,
-    required this.bankControl,
-    required this.ioControl,
-    required this.ioData01,
-    required this.ioData23,
-    required this.rs232TimerLow,
-    required this.rs232TimerHigh,
-    required this.rs232Control,
-    required this.rs232TxData,
-    required this.dmaControl,
-    required this.xop2,
-    required this.extendedControl1,
-    required this.extendedControl2,
-    required this.videoBanks,
-    required this.videoBank1,
-    required this.videoBank0Select,
-    required this.timerCounter,
-    required this.timerRunning,
-    required this.timerEnabled,
-    required this.a12LowStart,
-    required this.lastScanline,
-    required this.opcodeControl,
-  });
-
-  factory VT02State.deserialize(PayloadReader reader, int id) {
+class const VT02State({
+  required super.id,
+  required final int bank1,
+  required final int timerPreload,
+  required final int decodeControl,
+  required final int scrollSelect,
+  required final Uint8List programBanks,
+  required final int bankControl,
+  required final int ioControl,
+  required final int ioData01,
+  required final int ioData23,
+  required final int rs232TimerLow,
+  required final int rs232TimerHigh,
+  required final int rs232Control,
+  required final int rs232TxData,
+  required final int dmaControl,
+  required final int xop2,
+  required final int extendedControl1,
+  required final int extendedControl2,
+  required final Uint8List videoBanks,
+  required final int videoBank1,
+  required final int videoBank0Select,
+  required final int timerCounter,
+  required final bool timerRunning,
+  required final bool timerEnabled,
+  required final int a12LowStart,
+  required final int lastScanline,
+  required final int? opcodeControl,
+}) extends MapperState {
+  factory deserialize(PayloadReader reader, int id) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => VT02State._version0(reader, id),
-      1 => VT02State._version1(reader, id),
+      0 => ._version0(reader, id),
+      1 => ._version1(reader, id),
       _ => throw InvalidSerializationVersion('VT02', version),
     };
   }
 
-  factory VT02State._version0(PayloadReader reader, int id) =>
+  factory _version0(PayloadReader reader, int id) =>
       VT02State._fields(reader, id, opcodeControl: () => null);
 
-  factory VT02State._version1(PayloadReader reader, int id) =>
+  factory _version1(PayloadReader reader, int id) =>
       VT02State._fields(reader, id, opcodeControl: () => reader.get(uint8));
 
-  factory VT02State._fields(
+  factory _fields(
     PayloadReader reader,
     int id, {
     required int? Function() opcodeControl,
@@ -61,7 +59,7 @@ class VT02State extends MapperState {
       timerPreload: reader.get(uint8),
       decodeControl: reader.get(uint8),
       scrollSelect: reader.get(uint8),
-      programBanks: Uint8List.fromList(reader.get(list(uint8))),
+      programBanks: .fromList(reader.get(list(uint8))),
       bankControl: reader.get(uint8),
       ioControl: reader.get(uint8),
       ioData01: reader.get(uint8),
@@ -74,7 +72,7 @@ class VT02State extends MapperState {
       xop2: reader.get(uint8),
       extendedControl1: reader.get(uint8),
       extendedControl2: reader.get(uint8),
-      videoBanks: Uint8List.fromList(reader.get(list(uint8))),
+      videoBanks: .fromList(reader.get(list(uint8))),
       videoBank1: reader.get(uint8),
       videoBank0Select: reader.get(uint8),
       timerCounter: reader.get(uint8),
@@ -85,40 +83,6 @@ class VT02State extends MapperState {
       opcodeControl: opcodeControl(),
     );
   }
-
-  final int bank1;
-  final int timerPreload;
-  final int decodeControl;
-  final int scrollSelect;
-  final Uint8List programBanks;
-  final int bankControl;
-
-  final int ioControl;
-  final int ioData01;
-  final int ioData23;
-
-  final int rs232TimerLow;
-  final int rs232TimerHigh;
-  final int rs232Control;
-  final int rs232TxData;
-
-  final int dmaControl;
-  final int xop2;
-
-  final int extendedControl1;
-  final int extendedControl2;
-  final Uint8List videoBanks;
-  final int videoBank1;
-  final int videoBank0Select;
-
-  final int timerCounter;
-  final bool timerRunning;
-  final bool timerEnabled;
-
-  final int a12LowStart;
-  final int lastScanline;
-
-  final int? opcodeControl;
 
   @override
   void serialize(PayloadWriter writer) {

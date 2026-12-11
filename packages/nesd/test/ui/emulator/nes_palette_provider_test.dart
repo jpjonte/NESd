@@ -20,7 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/pal_file.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 ProviderContainer _container({List<Override> overrides = const []}) {
   final prefs = _MockSharedPreferences();
@@ -58,8 +58,7 @@ void main() {
       ],
     );
 
-    container.read(settingsControllerProvider.notifier).paletteId =
-        NesPaletteId.warm;
+    container.read(settingsControllerProvider.notifier).paletteId = .warm;
 
     final values = <Uint32List>[];
     final rebuilt = Completer<Uint32List>();
@@ -158,11 +157,8 @@ void main() {
   });
 }
 
-class _StuckUserPalettes extends UserPalettes {
-  _StuckUserPalettes(this.loading);
-
-  final Completer<Map<String, Uint32List>> loading;
-
+class _StuckUserPalettes(final Completer<Map<String, Uint32List>> loading)
+    extends UserPalettes {
   @override
   Future<Map<String, Uint32List>> build() => loading.future;
 }

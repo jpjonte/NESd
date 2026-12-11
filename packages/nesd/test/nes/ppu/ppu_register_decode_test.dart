@@ -18,7 +18,7 @@ NES _buildNes() {
     const FilesystemFile(
       path: 'decode-test.nes',
       name: 'decode-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _rom(),
   )..databaseEntry = null;

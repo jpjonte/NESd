@@ -95,7 +95,7 @@ NES buildNes(Uint8List rom) {
     const FilesystemFile(
       path: 'four-bpp-test.nes',
       name: 'four-bpp-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

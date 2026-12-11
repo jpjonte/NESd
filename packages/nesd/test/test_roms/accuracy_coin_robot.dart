@@ -1,20 +1,13 @@
 import 'package:flutter/foundation.dart';
-import 'package:nesd/nes/bus.dart';
 
 import 'rom_robot.dart';
 
 @immutable
-class AccuracyCoinTest {
-  const AccuracyCoinTest({
-    required this.suite,
-    required this.name,
-    required this.resultAddress,
-  });
-
-  final String suite;
-  final String name;
-  final int resultAddress;
-
+class const AccuracyCoinTest({
+  required final String suite,
+  required final String name,
+  required final int resultAddress,
+}) {
   bool get isDraw => resultAddress >> 8 == 3;
 
   String get id => '$suite / $name';
@@ -23,22 +16,20 @@ class AccuracyCoinTest {
 enum AccuracyCoinStatus { notRun, passed, failed, running, skipped }
 
 @immutable
-class AccuracyCoinResult {
-  const AccuracyCoinResult({required this.test, required this.value});
-
-  final AccuracyCoinTest test;
-  final int value;
-
+class const AccuracyCoinResult({
+  required final AccuracyCoinTest test,
+  required final int value,
+}) {
   AccuracyCoinStatus get status {
     if (value == 0xff) {
-      return AccuracyCoinStatus.skipped;
+      return .skipped;
     }
 
     return switch (value & 3) {
-      1 => AccuracyCoinStatus.passed,
-      2 => AccuracyCoinStatus.failed,
-      3 => AccuracyCoinStatus.running,
-      _ => AccuracyCoinStatus.notRun,
+      1 => .passed,
+      2 => .failed,
+      3 => .running,
+      _ => .notRun,
     };
   }
 
@@ -50,16 +41,16 @@ class AccuracyCoinResult {
 
   @override
   String toString() => switch (status) {
-    AccuracyCoinStatus.passed when code != 0 => 'PASS $_codeDigit',
-    AccuracyCoinStatus.passed => 'PASS',
-    AccuracyCoinStatus.failed => 'FAIL $_codeDigit',
-    AccuracyCoinStatus.running => 'HUNG',
-    AccuracyCoinStatus.skipped => 'SKIP',
-    AccuracyCoinStatus.notRun => 'NOT RUN',
+    .passed when code != 0 => 'PASS $_codeDigit',
+    .passed => 'PASS',
+    .failed => 'FAIL $_codeDigit',
+    .running => 'HUNG',
+    .skipped => 'SKIP',
+    .notRun => 'NOT RUN',
   };
 }
 
-class AccuracyCoinRobot {
+class AccuracyCoinRobot(final String path) {
   static const _tableTable = 0x8100;
   static const _menuCursorYPos = 0x16;
   static const _runningAllTests = 0x35;
@@ -67,10 +58,7 @@ class AccuracyCoinRobot {
   static const _skipMarker = 0xff;
   static const _runningMarker = 3;
 
-  AccuracyCoinRobot(this.path) : tests = _parseTests(RomRobot(path));
-
-  final String path;
-  final List<AccuracyCoinTest> tests;
+  final List<AccuracyCoinTest> tests = _parseTests(RomRobot(path));
 
   List<AccuracyCoinTest> get scoredTests => [
     for (final test in tests)
@@ -137,11 +125,11 @@ class AccuracyCoinRobot {
       robot.nes.bus.cpuWrite(test.resultAddress, 0);
     }
 
-    robot.buttonDown(0, NesButton.start);
+    robot.buttonDown(0, .start);
 
     _runUntil(robot, () => _peek(robot, _runningAllTests) != 0, 120);
 
-    robot.buttonUp(0, NesButton.start);
+    robot.buttonUp(0, .start);
 
     for (final test in pending) {
       final finished = _runUntil(

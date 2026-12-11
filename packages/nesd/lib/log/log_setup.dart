@@ -6,7 +6,7 @@ import 'package:nesd/log/sink/rotating_file_sink.dart';
 import 'package:nesd/log/sink/telemetry_sink.dart';
 import 'package:path/path.dart' as p;
 
-NesdLog installUiLog({LogLevel minimumLevel = LogLevel.info}) {
+NesdLog installUiLog({LogLevel minimumLevel = .info}) {
   final log = NesdLog(
     isolate: 'ui',
     minimumLevel: minimumLevel,

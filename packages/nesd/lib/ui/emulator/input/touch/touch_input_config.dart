@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
 
@@ -23,10 +23,8 @@ enum TouchInputType {
 }
 
 @Freezed(unionKey: 'type')
-sealed class TouchInputConfig with _$TouchInputConfig {
-  const TouchInputConfig._();
-
-  const factory TouchInputConfig.rectangleButton({
+sealed class const TouchInputConfig._() with _$TouchInputConfig {
+  const factory rectangleButton({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -37,7 +35,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default('') String label,
   }) = RectangleButtonConfig;
 
-  const factory TouchInputConfig.circleButton({
+  const factory circleButton({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -47,7 +45,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default('') String label,
   }) = CircleButtonConfig;
 
-  const factory TouchInputConfig.joyStick({
+  const factory joyStick({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -64,7 +62,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     @Default(0.25) double deadZone,
   }) = JoyStickConfig;
 
-  const factory TouchInputConfig.dPad({
+  const factory dPad({
     required double x,
     required double y,
     @Default(BindingType.hold) BindingType bindingType,
@@ -81,14 +79,14 @@ sealed class TouchInputConfig with _$TouchInputConfig {
   }) = DPadConfig;
 
   Offset center(Size viewport) {
-    final center = viewport.center(Offset.zero);
+    final center = viewport.center(.zero);
     final relative = Offset(x * center.dx, y * center.dy);
 
     return center + relative;
   }
 
   Rect boundingBox(Size viewport) =>
-      Rect.fromCenter(center: center(viewport), width: width, height: height);
+      .fromCenter(center: center(viewport), width: width, height: height);
 
   double get height => switch (this) {
     RectangleButtonConfig(:final height) => height,
@@ -104,7 +102,7 @@ sealed class TouchInputConfig with _$TouchInputConfig {
     DPadConfig(:final size) => size,
   };
 
-  factory TouchInputConfig.fromJson(Map<String, dynamic> json) =>
+  factory fromJson(Map<String, dynamic> json) =>
       _$TouchInputConfigFromJson(json);
 }
 

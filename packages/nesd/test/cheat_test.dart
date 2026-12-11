@@ -7,7 +7,7 @@ void main() {
       final original = Cheat(
         id: '1',
         name: 'Original',
-        type: CheatType.gameGenie,
+        type: .gameGenie,
         address: 0x1234,
         value: 0x56,
         code: 'TEST',
@@ -28,7 +28,7 @@ void main() {
       final cheat = Cheat(
         id: '123',
         name: 'Test Cheat',
-        type: CheatType.gameGenie,
+        type: .gameGenie,
         address: 0x1234,
         value: 0x56,
         code: 'TEST',
@@ -92,7 +92,7 @@ void main() {
       final original = Cheat(
         id: '123',
         name: 'Test Cheat',
-        type: CheatType.gameGenie,
+        type: .gameGenie,
         address: 0x1234,
         value: 0x56,
         code: 'TEST',

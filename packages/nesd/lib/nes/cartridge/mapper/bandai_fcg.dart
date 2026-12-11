@@ -6,13 +6,9 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/bandai_fcg_state.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/eeprom_24c02.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
-class BandaiFCG extends Mapper {
-  BandaiFCG(int subMapperId, int prgSaveRamSize)
-    : _enableFcg1_2 = subMapperId == 0 || subMapperId == 4,
-      _enableLZ93D50 = subMapperId == 0 || subMapperId == 5,
-      super(16, subMapperId) {
+class BandaiFCG(int subMapperId, int prgSaveRamSize) extends Mapper {
+  this : super(16, subMapperId) {
     _eeprom = _enableLZ93D50 && prgSaveRamSize == 256 ? Eeprom24C02() : null;
   }
 
@@ -21,7 +17,7 @@ class BandaiFCG extends Mapper {
 
   @override
   BandaiFCGState get state => BandaiFCGState(
-    chrPages: List.of(_chrPages),
+    chrPages: .of(_chrPages),
     prgPage: _prgPage,
     nametableLayout: _nametableLayout ?? cartridge.nametableLayout,
     irqEnabled: _irqEnabled,
@@ -71,8 +67,8 @@ class BandaiFCG extends Mapper {
   @override
   bool get needsStep => true;
 
-  final bool _enableFcg1_2;
-  final bool _enableLZ93D50;
+  final bool _enableFcg1_2 = subMapperId == 0 || subMapperId == 4;
+  final bool _enableLZ93D50 = subMapperId == 0 || subMapperId == 5;
 
   late final Eeprom24C02? _eeprom;
 
@@ -118,7 +114,7 @@ class BandaiFCG extends Mapper {
       _irqCounter = (_irqCounter - 1) & 0xffff;
 
       if (_irqCounter == 0) {
-        bus.triggerIrq(IrqSource.mapper);
+        bus.triggerIrq(.mapper);
       }
     }
   }
@@ -207,10 +203,10 @@ class BandaiFCG extends Mapper {
       case 0xa:
         _irqEnabled = (value & 1) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
 
         if (_irqEnabled && _irqCounter == 0) {
-          bus.triggerIrq(IrqSource.mapper);
+          bus.triggerIrq(.mapper);
         }
       case 0xb:
         _irqCounter = (_irqCounter & 0xff00) | (value & 0xff);
@@ -232,10 +228,10 @@ class BandaiFCG extends Mapper {
       case 0xa:
         _irqEnabled = (value & 1) == 1;
 
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
 
         if (_irqEnabled && _irqCounter == 0) {
-          bus.triggerIrq(IrqSource.mapper);
+          bus.triggerIrq(.mapper);
         }
 
         _irqCounter = _irqLatch;

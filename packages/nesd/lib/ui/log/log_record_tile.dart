@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_format.dart';
 import 'package:nesd/ui/common/context_menu.dart';
@@ -14,11 +14,8 @@ const _chevronSlot = 18.0;
 
 const _copiedFeedback = Duration(seconds: 1);
 
-class LogRecordTile extends HookConsumerWidget {
-  const LogRecordTile({required this.record, super.key});
-
-  final LogRecord record;
-
+class const LogRecordTile({required final LogRecord record, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final expanded = useState(false);
@@ -40,23 +37,23 @@ class LogRecordTile extends HookConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Expanded(
                   child: MouseRegion(
                     cursor: record.hasDetails
                         ? SystemMouseCursors.click
-                        : MouseCursor.defer,
+                        : .defer,
                     child: GestureDetector(
                       onTap: record.hasDetails
                           ? () => expanded.value = !expanded.value
                           : null,
-                      behavior: HitTestBehavior.opaque,
+                      behavior: .opaque,
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: .start,
                         children: [
                           SizedBox(
                             width: _chevronSlot,
@@ -117,12 +114,10 @@ class LogRecordTile extends HookConsumerWidget {
   }
 }
 
-class _CopyButton extends HookWidget {
-  const _CopyButton({required this.record, required this.actions});
-
-  final LogRecord record;
-  final LogActions actions;
-
+class const _CopyButton({
+  required final LogRecord record,
+  required final LogActions actions,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final hovered = useState(false);
@@ -148,7 +143,7 @@ class _CopyButton extends HookWidget {
           timer.value?.cancel();
           timer.value = Timer(_copiedFeedback, () => copied.value = false);
         },
-        behavior: HitTestBehavior.opaque,
+        behavior: .opaque,
         child: Padding(
           padding: const EdgeInsets.only(left: 8, top: 1),
           child: Icon(
@@ -164,11 +159,8 @@ class _CopyButton extends HookWidget {
   }
 }
 
-class _Details extends StatelessWidget {
-  const _Details({required this.record});
-
-  final LogRecord record;
-
+class const _Details({required final LogRecord record})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(

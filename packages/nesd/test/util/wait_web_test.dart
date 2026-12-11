@@ -17,10 +17,10 @@ void main() {
     var ranMacrotask = false;
 
     // A queued macrotask must get a chance to run across wait(0).
-    Future<void>.delayed(Duration.zero, () => ranMacrotask = true);
+    Future<void>.delayed(.zero, () => ranMacrotask = true);
 
-    await wait(Duration.zero);
-    await wait(Duration.zero);
+    await wait(.zero);
+    await wait(.zero);
 
     expect(ranMacrotask, isTrue);
   });

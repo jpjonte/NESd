@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/frame_graph_history.dart';
 import 'package:nesd/ui/theme/base.dart';
 
@@ -31,8 +31,12 @@ MaterialColor frameRateColor(double fps) {
 }
 
 @immutable
-class FrameGraphColumn {
-  factory FrameGraphColumn({
+class const FrameGraphColumn._({
+  required final double workHeight,
+  required final double sleepHeight,
+  required final bool clamped,
+}) {
+  factory({
     required int workMicroseconds,
     required int sleepMicroseconds,
     required double height,
@@ -41,24 +45,13 @@ class FrameGraphColumn {
     final work = (workMicroseconds * scale).clamp(0.0, height);
     final sleep = (sleepMicroseconds * scale).clamp(0.0, height - work);
 
-    return FrameGraphColumn._(
+    return ._(
       workHeight: work,
       sleepHeight: sleep,
       clamped:
           workMicroseconds + sleepMicroseconds > frameGraphRangeMicroseconds,
     );
   }
-
-  const FrameGraphColumn._({
-    required this.workHeight,
-    required this.sleepHeight,
-    required this.clamped,
-  });
-
-  final double workHeight;
-  final double sleepHeight;
-
-  final bool clamped;
 }
 
 const _backgroundColor = Colors.black26;
@@ -70,10 +63,9 @@ const _clampHeight = 1.0;
 
 const _sleepOpacity = 0.3;
 
-class FrameGraphPainter extends CustomPainter {
-  FrameGraphPainter({required this.history}) : super(repaint: history);
-
-  final FrameGraphHistory history;
+class FrameGraphPainter({required final FrameGraphHistory history})
+    extends CustomPainter {
+  this : super(repaint: history);
 
   final _workPaints = <Color, Paint>{};
   final _sleepPaints = <Color, Paint>{};
@@ -108,7 +100,7 @@ class FrameGraphPainter extends CustomPainter {
 
       if (column.workHeight > 0) {
         canvas.drawRect(
-          Rect.fromLTWH(
+          .fromLTWH(
             x,
             size.height - column.workHeight,
             columnWidth,
@@ -120,7 +112,7 @@ class FrameGraphPainter extends CustomPainter {
 
       if (column.sleepHeight > 0) {
         canvas.drawRect(
-          Rect.fromLTWH(
+          .fromLTWH(
             x,
             size.height - column.workHeight - column.sleepHeight,
             columnWidth,
@@ -135,7 +127,7 @@ class FrameGraphPainter extends CustomPainter {
 
       if (column.clamped) {
         canvas.drawRect(
-          Rect.fromLTWH(x, 0, columnWidth, _clampHeight),
+          .fromLTWH(x, 0, columnWidth, _clampHeight),
           _clampPaint,
         );
       }

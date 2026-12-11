@@ -10,24 +10,19 @@ import 'package:nesd/ui/emulator/remote_nes.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/emulator/screenshot/display_capture.dart';
 import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
-import 'package:nesd/ui/emulator/screenshot/screenshot_mode.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockNesState extends Mock implements NesState {}
+class _MockNesState extends Mock implements NesState;
 
-class _MockRemoteNes extends Mock implements RemoteNes {}
+class _MockRemoteNes extends Mock implements RemoteNes;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _FakeDisplayCapture extends DisplayCapture {
-  const _FakeDisplayCapture(this.image);
-
-  final ui.Image? image;
-
+class const _FakeDisplayCapture(final ui.Image? image) extends DisplayCapture {
   @override
   Future<ui.Image?> capture() async => image;
 }
@@ -66,10 +61,9 @@ void main() {
 
     when(() => nesState.nes).thenReturn(nes);
     when(() => nes.romInfo).thenReturn(_romInfo);
-    when(() => settings.screenshotMode).thenReturn(ScreenshotMode.raw);
-    when(
-      nes.requestThumbnail,
-    ).thenAnswer((_) async => (pixels: _frame(), width: 4, height: 2));
+    when(() => settings.screenshotMode).thenReturn(.raw);
+    when(nes.requestThumbnail)
+        .thenAnswer((_) async => (pixels: _frame(), width: 4, height: 2));
   });
 
   ScreenshotController controller({
@@ -106,7 +100,7 @@ void main() {
       file: FilesystemFile(
         path: 'game.zip:Sub/Dir\\Name: "Q?".nes',
         name: 'Sub/Dir\\Name: "Q?".nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 
@@ -132,13 +126,11 @@ void main() {
     expect(decoded.getPixel(1, 0).r, 1 * 16);
     expect(decoded.getPixel(3, 1).g, 7 * 16);
 
-    expect(toasts(ToastType.info), [
-      'Saved screenshot to ~/Pictures/NESd/$_fileName',
-    ]);
+    expect(toasts(.info), ['Saved screenshot to ~/Pictures/NESd/$_fileName']);
   });
 
   test('saves the displayed frame when the setting asks for it', () async {
-    when(() => settings.screenshotMode).thenReturn(ScreenshotMode.displayed);
+    when(() => settings.screenshotMode).thenReturn(.displayed);
 
     await controller(captured: await _image(6, 3)).takeScreenshot();
 
@@ -153,14 +145,14 @@ void main() {
   test(
     'falls back to the raw frame when the display cannot be captured',
     () async {
-      when(() => settings.screenshotMode).thenReturn(ScreenshotMode.displayed);
+      when(() => settings.screenshotMode).thenReturn(.displayed);
 
       await controller().takeScreenshot();
 
       final decoded = img.decodePng(written.single.$2)!;
 
       expect(decoded.width, 4);
-      expect(toasts(ToastType.info), hasLength(1));
+      expect(toasts(.info), hasLength(1));
     },
   );
 
@@ -170,7 +162,7 @@ void main() {
     await controller().takeScreenshot();
 
     expect(written, isEmpty);
-    expect(toasts(ToastType.error), ['Could not capture the screen']);
+    expect(toasts(.error), ['Could not capture the screen']);
   });
 
   test('toasts an error when writing fails', () async {
@@ -178,7 +170,7 @@ void main() {
       writer: (_, _) async => throw const FileSystemException('read-only'),
     ).takeScreenshot();
 
-    expect(toasts(ToastType.error), ['Could not save screenshot']);
+    expect(toasts(.error), ['Could not save screenshot']);
   });
 
   test('does nothing without a running game', () async {

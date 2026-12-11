@@ -1,53 +1,42 @@
 part of '../input_action.dart';
 
-class PauseAction extends InputAction {
-  const PauseAction({
-    required this.paused,
-    required super.title,
-    required super.code,
-    super.toggleable,
-  });
+class const PauseAction({
+  required final bool paused,
+  required super.title,
+  required super.code,
+  super.toggleable,
+}) extends InputAction;
 
-  final bool paused;
+class const StopAction({required super.title, required super.code})
+    extends InputAction;
+
+class const ResetAction({required super.title, required super.code})
+    extends InputAction;
+
+class const HardResetAction({required super.title, required super.code})
+    extends InputAction;
+
+class const NextFrameAction({required super.title, required super.code})
+    extends InputAction;
+
+class const FastForward({required super.title, required super.code})
+    extends InputAction {
+  this : super(toggleable: true);
 }
 
-class StopAction extends InputAction {
-  const StopAction({required super.title, required super.code});
+class const Rewind({required super.title, required super.code})
+    extends InputAction {
+  this : super(toggleable: true);
 }
 
-class ResetAction extends InputAction {
-  const ResetAction({required super.title, required super.code});
-}
+class const RewindTimelineAction({required super.title, required super.code})
+    extends InputAction;
 
-class HardResetAction extends InputAction {
-  const HardResetAction({required super.title, required super.code});
-}
+class const DecreaseVolume({required super.title, required super.code})
+    extends InputAction;
 
-class NextFrameAction extends InputAction {
-  const NextFrameAction({required super.title, required super.code});
-}
-
-class FastForward extends InputAction {
-  const FastForward({required super.title, required super.code})
-    : super(toggleable: true);
-}
-
-class Rewind extends InputAction {
-  const Rewind({required super.title, required super.code})
-    : super(toggleable: true);
-}
-
-class RewindTimelineAction extends InputAction {
-  const RewindTimelineAction({required super.title, required super.code});
-}
-
-class DecreaseVolume extends InputAction {
-  const DecreaseVolume({required super.title, required super.code});
-}
-
-class IncreaseVolume extends InputAction {
-  const IncreaseVolume({required super.title, required super.code});
-}
+class const IncreaseVolume({required super.title, required super.code})
+    extends InputAction;
 
 const pause = PauseAction(
   paused: true,

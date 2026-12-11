@@ -1,10 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class NesdMenuWrapper extends StatelessWidget {
-  const NesdMenuWrapper({required this.child});
-
-  final Widget child;
-
+class const NesdMenuWrapper({required final Widget child})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);

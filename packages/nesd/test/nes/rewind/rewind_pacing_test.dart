@@ -10,9 +10,7 @@ import 'package:nesd/nes/pacing_governor.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-class _NullDatabase implements NesDatabase {
-  const _NullDatabase();
-
+class const _NullDatabase() implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => null;
 
@@ -21,11 +19,8 @@ class _NullDatabase implements NesDatabase {
 }
 
 /// Records whether each sleepFor call received an audio probe value.
-class _RecordingGovernor extends PacingGovernor {
-  const _RecordingGovernor(this.audioArgs);
-
-  final List<AudioBufferStatus?> audioArgs;
-
+class const _RecordingGovernor(final List<AudioBufferStatus?> audioArgs)
+    extends PacingGovernor {
   @override
   Duration sleepFor({
     required int samplesProduced,
@@ -34,7 +29,7 @@ class _RecordingGovernor extends PacingGovernor {
   }) {
     audioArgs.add(audio);
 
-    return Duration.zero;
+    return .zero;
   }
 }
 
@@ -60,11 +55,7 @@ void main() {
     final bytes = File(path).readAsBytesSync();
     const factory = CartridgeFactory(database: _NullDatabase());
     final cartridge = factory.fromFile(
-      const FilesystemFile(
-        path: path,
-        name: 'nestest.nes',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: path, name: 'nestest.nes', type: .file),
       bytes,
     )..databaseEntry = null;
 

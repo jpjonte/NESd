@@ -63,7 +63,7 @@ Mapper176 buildMapper176({int subMapper = 0}) {
     const FilesystemFile(
       path: 'mapper176-test.nes',
       name: 'mapper176-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

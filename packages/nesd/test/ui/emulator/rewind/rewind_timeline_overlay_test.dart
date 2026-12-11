@@ -133,7 +133,7 @@ void main() {
     final r = _robot(tester);
 
     await _startGame(r);
-    await r.pressKey(LogicalKeyboardKey.shiftLeft);
+    await r.pressKey(.shiftLeft);
     await _openScrubber(r);
 
     expect(find.text('Enter'), findsOneWidget);

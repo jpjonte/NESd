@@ -9,7 +9,7 @@ import 'package:nesd/ui/emulator/debug_overlay.dart';
 import 'package:nesd/ui/emulator/display_controller.dart';
 
 class _MockDisplayFrameController extends Mock
-    implements DisplayFrameController {}
+    implements DisplayFrameController;
 
 FrameEvent _frameEvent({
   required int frameTimeMicroseconds,
@@ -72,7 +72,7 @@ void main() {
         ),
       );
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     final state = container.read(debugOverlayStateProvider);
 
@@ -121,7 +121,7 @@ void main() {
         ),
       );
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(container.read(debugOverlayStateProvider).underruns, 5);
     expect(container.read(debugOverlayStateProvider).fillMin, 900);
@@ -158,7 +158,7 @@ void main() {
       _frameEvent(frameTimeMicroseconds: 16000, sleepTimeMicroseconds: 4000),
     );
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(controller.history.length, 1);
     expect(controller.history.workAt(0), 12000);
@@ -186,7 +186,7 @@ void main() {
       _frameEvent(frameTimeMicroseconds: 16000, sleepTimeMicroseconds: 4000),
     );
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(controller.history.length, 1);
 

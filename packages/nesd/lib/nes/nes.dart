@@ -29,16 +29,15 @@ import 'package:nesd/util/wait.dart';
 
 const scrubStepBudget = 96;
 
-class NES {
-  NES({
-    required Cartridge cartridge,
-    required this.eventBus,
-    this.governor = const PacingGovernor(),
-    this.audioFillProbe,
-    Stopwatch? clock,
-    this._sleep = wait,
-  }) : _clock = clock ?? Stopwatch(),
-       bus = Bus(cartridge) {
+class NES({
+  required Cartridge cartridge,
+  required final EventBus eventBus,
+  var PacingGovernor governor = const PacingGovernor(),
+  final AudioFillProbe? audioFillProbe,
+  Stopwatch? clock,
+  final Future<void> Function(Duration duration) _sleep = wait,
+}) {
+  this {
     bus
       ..cpu = cpu
       ..ppu = ppu
@@ -54,15 +53,10 @@ class NES {
     ppu.extendedPalette = cartridge.mapper.hasExtendedPalette;
   }
 
-  final Bus bus;
+  final Bus bus = Bus(cartridge);
   late final CPU cpu = CPU(eventBus: eventBus, bus: bus);
   late final PPU ppu = PPU(bus);
   late final APU apu = APU(bus);
-
-  final EventBus eventBus;
-
-  PacingGovernor governor;
-  final AudioFillProbe? audioFillProbe;
 
   bool on = false;
   bool running = false;
@@ -77,7 +71,7 @@ class NES {
 
   bool fastForward = false;
 
-  FastForwardSpeed fastForwardSpeed = FastForwardSpeed.x2;
+  FastForwardSpeed fastForwardSpeed = .x2;
 
   TurboSpeed get turboSpeed => bus.turboSpeed;
 
@@ -182,9 +176,7 @@ class NES {
     _scrubTarget = _scrubNewestSequence;
     _scrubSettled = true;
     _scrubPresentedPosition = -1;
-    _scrubEntryFrame = entryFrame == null
-        ? null
-        : Uint8List.fromList(entryFrame);
+    _scrubEntryFrame = entryFrame == null ? null : .fromList(entryFrame);
 
     return RewindTimeline(
       oldestSequence: _rewindBuffer.oldestSequence,
@@ -312,9 +304,7 @@ class NES {
 
   Region? _region;
 
-  final Stopwatch _clock;
-
-  final Future<void> Function(Duration duration) _sleep;
+  final Stopwatch _clock = clock ?? Stopwatch();
 
   /// Marked when a frame's sleep ends; measures pure work time per frame
   /// (the governor input).
@@ -324,7 +314,7 @@ class NES {
   /// (what the debug overlay reports as frame time / fps).
   int _lastEventMarkMicros = 0;
 
-  Duration _frameTime = Duration.zero;
+  Duration _frameTime = .zero;
 
   static final Float32List _emptySamples = Float32List(0);
 
@@ -409,8 +399,8 @@ class NES {
     bus.region = region;
 
     frameRate = switch (region) {
-      Region.ntsc => 60,
-      Region.pal => 50,
+      .ntsc => 60,
+      .pal => 50,
     };
   }
 
@@ -501,7 +491,7 @@ class NES {
 
     _resetPacing();
 
-    _frameTime = Duration.zero;
+    _frameTime = .zero;
 
     try {
       while (on) {
@@ -600,12 +590,12 @@ class NES {
 
     eventBus.add(
       FrameNesEvent(
-        samples: Float32List.fromList(
+        samples: .fromList(
           apu.sampleBuffer.sublist(0, apu.sampleIndex).reversed.toList(),
         ),
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -647,7 +637,7 @@ class NES {
         samples: samples,
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -671,7 +661,7 @@ class NES {
         samples: samples,
         frameTime: _frameTime,
         frame: ppu.frames,
-        sleepTime: Duration.zero,
+        sleepTime: .zero,
         rewindSize: _rewindBuffer.size,
       ),
     );
@@ -697,12 +687,12 @@ class NES {
 
     if (factor == null) {
       samples = _emptySamples;
-      sleepTime = Duration.zero;
+      sleepTime = .zero;
     } else {
       samples = factor == 1
           ? apu.sampleBuffer.sublist(0, apu.sampleIndex)
           : _fastForwardDecimator.decimate(
-              Float32List.sublistView(apu.sampleBuffer, 0, apu.sampleIndex),
+              .sublistView(apu.sampleBuffer, 0, apu.sampleIndex),
               factor,
             );
 

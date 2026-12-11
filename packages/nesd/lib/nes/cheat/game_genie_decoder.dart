@@ -55,7 +55,7 @@ class GameGenieDecoder {
       return Cheat(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         name: name ?? code,
-        type: CheatType.gameGenie,
+        type: .gameGenie,
         address: address,
         value: value,
         code: code,

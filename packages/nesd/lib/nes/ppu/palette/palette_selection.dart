@@ -2,9 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 
 @immutable
-sealed class PaletteSelection {
-  const PaletteSelection();
-
+sealed class const PaletteSelection() {
   static const PaletteSelection defaultSelection = BuiltInPaletteSelection(
     NesPaletteId.defaultPalette,
   );
@@ -17,11 +15,9 @@ sealed class PaletteSelection {
 }
 
 @immutable
-class BuiltInPaletteSelection extends PaletteSelection {
-  const BuiltInPaletteSelection(this.id)
-    : assert(id != NesPaletteId.user, 'user palettes are selected by name');
-
-  final NesPaletteId id;
+class const BuiltInPaletteSelection(final NesPaletteId id)
+    extends PaletteSelection {
+  this : assert(id != NesPaletteId.user, 'user palettes are selected by name');
 
   @override
   bool operator ==(Object other) =>
@@ -32,11 +28,7 @@ class BuiltInPaletteSelection extends PaletteSelection {
 }
 
 @immutable
-class UserPaletteSelection extends PaletteSelection {
-  const UserPaletteSelection(this.name);
-
-  final String name;
-
+class const UserPaletteSelection(final String name) extends PaletteSelection {
   @override
   bool operator ==(Object other) =>
       other is UserPaletteSelection && other.name == name;

@@ -12,24 +12,14 @@ typedef AudioFillProbe = AudioBufferStatus? Function();
 /// needed. Above [drainThresholdRatio] the sleep switches to a deterministic
 /// drain so the native buffer can never overflow (which would force sample
 /// drops).
-class PacingGovernor {
-  const PacingGovernor({
-    this.sampleRate = apuSampleRate,
-    this.gain = 0.1,
-    this.setpointRatio = 0.5,
-    this.setpointSamples,
-    this.drainThresholdRatio = 0.85,
-    this.maxSleep = const Duration(milliseconds: 50),
-  });
-
-  final int sampleRate;
-  final double gain;
-  final double setpointRatio;
-  final int? setpointSamples;
-
-  final double drainThresholdRatio;
-  final Duration maxSleep;
-
+class const PacingGovernor({
+  final int sampleRate = apuSampleRate,
+  final double gain = 0.1,
+  final double setpointRatio = 0.5,
+  final int? setpointSamples,
+  final double drainThresholdRatio = 0.85,
+  final Duration maxSleep = const Duration(milliseconds: 50),
+}) {
   PacingGovernor copyWith({int? setpointSamples}) => PacingGovernor(
     sampleRate: sampleRate,
     gain: gain,

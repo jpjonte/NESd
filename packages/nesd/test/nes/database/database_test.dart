@@ -19,7 +19,7 @@ void main() {
   const file = FilesystemFile(
     path: '/roms/game.nes',
     name: 'game.nes',
-    type: FilesystemFileType.file,
+    type: .file,
   );
 
   test('finds a known ROM by its rom hash once loaded', () async {

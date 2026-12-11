@@ -7,11 +7,8 @@ import 'package:nesd/log/log_sink.dart';
 
 bool get consoleLoggingEnabled => kDebugMode || appFlavor == 'dev';
 
-class ConsoleSink extends LogSink {
-  ConsoleSink({void Function(String line)? write})
-    : _write = write ?? _debugPrintLine;
-
-  final void Function(String line) _write;
+class ConsoleSink({void Function(String line)? write}) extends LogSink {
+  final void Function(String line) _write = write ?? _debugPrintLine;
 
   @override
   void add(LogRecord record) {

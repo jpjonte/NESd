@@ -62,7 +62,7 @@ Cartridge _buildCartridge({
     const FilesystemFile(
       path: 'mapper-34-test.nes',
       name: 'mapper-34-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(
       mapperId: mapperId,

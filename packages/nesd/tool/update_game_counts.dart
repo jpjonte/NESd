@@ -106,7 +106,7 @@ Directory _repoRoot() {
 List<int> _supportedMappers(File file) {
   final source = file.readAsStringSync();
   final switchBody = RegExp(
-    r'factory Mapper\.fromId\([^)]*\)\s*\{.*?return switch \(mapperId\) \{(.*?)\};',
+    r'factory fromId\([^)]*\)\s*\{.*?return switch \(mapperId\) \{(.*?)\};',
     dotAll: true,
   ).firstMatch(source);
 

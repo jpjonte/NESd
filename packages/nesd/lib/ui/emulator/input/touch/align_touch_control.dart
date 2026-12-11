@@ -1,20 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 
-class AlignTouchControl extends StatelessWidget {
-  const AlignTouchControl({
-    required this.alignment,
-    required this.width,
-    required this.height,
-    required this.child,
-    super.key,
-  });
-
-  final Alignment alignment;
-  final double width;
-  final double height;
-  final Widget child;
-
+class const AlignTouchControl({
+  required final Alignment alignment,
+  required final double width,
+  required final double height,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final touchArea = TouchArea.of(context);

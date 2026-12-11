@@ -2,17 +2,14 @@ import 'dart:async';
 
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 
-class RomDropTarget extends HookConsumerWidget {
-  const RomDropTarget({required this.child, super.key});
-
+class const RomDropTarget({required final Widget child, super.key})
+    extends HookConsumerWidget {
   static const highlightKey = Key('romDropHighlight');
-
-  final Widget child;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,8 +53,6 @@ class RomDropTarget extends HookConsumerWidget {
 bool get _dropSupported =>
     kIsWeb ||
     switch (defaultTargetPlatform) {
-      TargetPlatform.macOS ||
-      TargetPlatform.windows ||
-      TargetPlatform.linux => true,
+      .macOS || .windows || .linux => true,
       _ => false,
     };

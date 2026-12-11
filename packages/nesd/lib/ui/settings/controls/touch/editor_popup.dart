@@ -1,13 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/touch_input_form.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class EditorPopup extends ConsumerWidget {
-  const EditorPopup({required this.orientation, super.key});
-
-  final Orientation orientation;
-
+class const EditorPopup({required final Orientation orientation, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(touchEditorStateProvider);
@@ -25,7 +22,7 @@ class EditorPopup extends ConsumerWidget {
         child: Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor.withAlpha(230),
-            borderRadius: const BorderRadius.all(Radius.circular(16)),
+            borderRadius: const BorderRadius.all(.circular(16)),
             border: Border.all(color: Colors.white, width: 2),
           ),
           padding: const EdgeInsets.only(

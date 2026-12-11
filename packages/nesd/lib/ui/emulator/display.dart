@@ -1,8 +1,8 @@
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/emulator/display_controller.dart';
 import 'package:nesd/ui/emulator/display_geometry.dart';
@@ -19,9 +19,7 @@ import 'package:nesd/ui/emulator/video_filter/video_filter_chain.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class FrameBufferStreamBuilder extends HookConsumerWidget {
-  const FrameBufferStreamBuilder({super.key});
-
+class const FrameBufferStreamBuilder({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nes = ref.watch(nesStateProvider);
@@ -49,17 +47,15 @@ class FrameBufferStreamBuilder extends HookConsumerWidget {
   }
 }
 
-class DisplayBuilder extends ConsumerWidget {
-  const DisplayBuilder._({
-    required this.image,
-    required this.textureId,
-    required this.imageWidth,
-    required this.imageHeight,
-    super.key,
-  });
-
-  factory DisplayBuilder.image({required ui.Image image, Key? key}) {
-    return DisplayBuilder._(
+class const DisplayBuilder._({
+  required final ui.Image? image,
+  required final int? textureId,
+  required final int imageWidth,
+  required final int imageHeight,
+  super.key,
+}) extends ConsumerWidget {
+  factory image({required ui.Image image, Key? key}) {
+    return ._(
       key: key,
       image: image,
       textureId: null,
@@ -68,13 +64,13 @@ class DisplayBuilder extends ConsumerWidget {
     );
   }
 
-  factory DisplayBuilder.texture({
+  factory texture({
     required int textureId,
     required int imageWidth,
     required int imageHeight,
     Key? key,
   }) {
-    return DisplayBuilder._(
+    return ._(
       key: key,
       image: null,
       textureId: textureId,
@@ -84,13 +80,6 @@ class DisplayBuilder extends ConsumerWidget {
   }
 
   static const screenKey = Key('emulator-display-screen');
-
-  final ui.Image? image;
-
-  final int imageWidth;
-  final int imageHeight;
-
-  final int? textureId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -178,7 +167,7 @@ class DisplayBuilder extends ConsumerWidget {
           width: scaledSize.width,
           height: scaledSize.height,
           child: Stack(
-            fit: StackFit.expand,
+            fit: .expand,
             children: [
               Positioned.fill(
                 child: RepaintBoundary(
@@ -192,7 +181,7 @@ class DisplayBuilder extends ConsumerWidget {
         );
 
         final child = Stack(
-          clipBehavior: Clip.none,
+          clipBehavior: .none,
           children: [
             const Positioned.fill(child: ColoredBox(color: Colors.black)),
             Positioned(
@@ -251,7 +240,7 @@ Widget frameTextureLayer({
   required CrtFilterSettings crtFilter,
   required bool shaderFilterSupported,
   required ui.ImageFilter Function(ui.FragmentShader shader) imageFilterFactory,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   return frameFilterLayer(
     imageWidth: imageWidth,
@@ -263,7 +252,7 @@ Widget frameTextureLayer({
     imageFilterFactory: imageFilterFactory,
     overscan: overscan,
     child: SizedBox.expand(
-      child: Texture(textureId: textureId, filterQuality: FilterQuality.none),
+      child: Texture(textureId: textureId, filterQuality: .none),
     ),
   );
 }
@@ -277,7 +266,7 @@ Widget frameFilterLayer({
   required CrtFilterSettings crtFilter,
   required bool shaderFilterSupported,
   required ui.ImageFilter Function(ui.FragmentShader shader) imageFilterFactory,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   final cropped = OverscanCrop(
     overscan: overscan,
@@ -312,7 +301,7 @@ CustomPainter frameBasePainter({
   required List<VideoFilter> filters,
   required Map<VideoFilter, ui.FragmentShader> shaders,
   required CrtFilterSettings crtFilter,
-  Overscan overscan = Overscan.none,
+  Overscan overscan = .none,
 }) {
   final sourceRect = overscan.visibleRect(image.width, image.height);
 

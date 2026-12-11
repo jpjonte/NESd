@@ -1,16 +1,14 @@
 // raw strings are used to avoid escaping backslashes in regexes
 // ignore_for_file: unnecessary_raw_strings
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 
-class AddressDialog extends HookWidget {
-  const AddressDialog({required this.title, required this.onSubmitted});
-
-  final String title;
-  final Function(int) onSubmitted;
-
+class const AddressDialog({
+  required final String title,
+  required final Function(int) onSubmitted,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final controller = useTextEditingController();
@@ -24,7 +22,7 @@ class AddressDialog extends HookWidget {
         controller: controller,
         inputFormatters: [
           FilteringTextInputFormatter.allow(RegExp(r'^[0-9a-fA-F]*')),
-          TextInputFormatter.withFunction(
+          .withFunction(
             (_, newValue) =>
                 newValue.copyWith(text: newValue.text.toUpperCase()),
           ),

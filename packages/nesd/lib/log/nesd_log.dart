@@ -3,32 +3,26 @@ import 'package:nesd/log/log_level.dart';
 import 'package:nesd/log/log_record.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class NesdLog {
-  NesdLog({
-    List<LogSink> sinks = const [],
-    this.minimumLevel = LogLevel.info,
-    this.isolate,
-  }) : _sinks = [...sinks];
-
+class NesdLog({
+  List<LogSink> sinks = const [],
+  var LogLevel minimumLevel = LogLevel.info,
+  final String? isolate,
+}) {
   static NesdLog instance = NesdLog();
 
   // ignore: use_setters_to_change_properties
   static void install(NesdLog log) => instance = log;
 
-  final List<LogSink> _sinks;
+  final List<LogSink> _sinks = [...sinks];
 
-  LogLevel minimumLevel;
-
-  final String? isolate;
-
-  late final ChannelLog app = ChannelLog(this, LogChannel.app);
-  late final ChannelLog rom = ChannelLog(this, LogChannel.rom);
-  late final ChannelLog emulator = ChannelLog(this, LogChannel.emulator);
-  late final ChannelLog audio = ChannelLog(this, LogChannel.audio);
-  late final ChannelLog video = ChannelLog(this, LogChannel.video);
-  late final ChannelLog input = ChannelLog(this, LogChannel.input);
-  late final ChannelLog settings = ChannelLog(this, LogChannel.settings);
-  late final ChannelLog storage = ChannelLog(this, LogChannel.storage);
+  late final ChannelLog app = ChannelLog(this, .app);
+  late final ChannelLog rom = ChannelLog(this, .rom);
+  late final ChannelLog emulator = ChannelLog(this, .emulator);
+  late final ChannelLog audio = ChannelLog(this, .audio);
+  late final ChannelLog video = ChannelLog(this, .video);
+  late final ChannelLog input = ChannelLog(this, .input);
+  late final ChannelLog settings = ChannelLog(this, .settings);
+  late final ChannelLog storage = ChannelLog(this, .storage);
   late final TelemetryLog telemetry = TelemetryLog(this);
 
   T? sinkOfType<T extends LogSink>() {
@@ -80,39 +74,34 @@ class NesdLog {
   }
 }
 
-class ChannelLog {
-  const ChannelLog(this._log, this.channel);
-
-  final NesdLog _log;
-  final LogChannel channel;
-
+class const ChannelLog(final NesdLog _log, final LogChannel channel) {
   void debug(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.debug, message, context, error, stackTrace);
+  }) => _write(.debug, message, context, error, stackTrace);
 
   void info(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.info, message, context, error, stackTrace);
+  }) => _write(.info, message, context, error, stackTrace);
 
   void warning(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.warning, message, context, error, stackTrace);
+  }) => _write(.warning, message, context, error, stackTrace);
 
   void error(
     String message, {
     Map<String, Object?>? context,
     Object? error,
     StackTrace? stackTrace,
-  }) => _write(LogLevel.error, message, context, error, stackTrace);
+  }) => _write(.error, message, context, error, stackTrace);
 
   void _write(
     LogLevel level,
@@ -127,7 +116,7 @@ class ChannelLog {
 
     _log.add(
       LogRecord(
-        time: DateTime.now(),
+        time: .now(),
         level: level,
         channel: channel,
         message: message,
@@ -140,16 +129,12 @@ class ChannelLog {
   }
 }
 
-class TelemetryLog {
-  const TelemetryLog(this._log);
-
-  final NesdLog _log;
-
+class const TelemetryLog(final NesdLog _log) {
   void emit(String line) => _log.add(
     LogRecord(
-      time: DateTime.now(),
-      level: LogLevel.debug,
-      channel: LogChannel.telemetry,
+      time: .now(),
+      level: .debug,
+      channel: .telemetry,
       message: line,
       isolate: _log.isolate,
     ),

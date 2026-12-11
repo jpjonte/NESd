@@ -1,21 +1,18 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/dividers.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/controls/touch/forms/form_row.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class DPadForm extends ConsumerWidget {
-  const DPadForm({required this.config, super.key});
-
-  final DPadConfig config;
-
+class const DPadForm({required final DPadConfig config, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(touchEditorStateProvider.notifier);
 
     return DividedColumn(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         SliderRow(
           label: 'Size',

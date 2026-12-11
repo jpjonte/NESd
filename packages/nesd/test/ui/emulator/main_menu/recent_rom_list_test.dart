@@ -16,7 +16,7 @@ void main() {
     file: FilesystemFile(
       path: '/test/roms/nestest.nes',
       name: '/test/roms/nestest.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
   );
 

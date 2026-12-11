@@ -7,13 +7,10 @@ import 'package:path/path.dart' as p;
 
 const userPaletteExtension = '.pal';
 
-class UserPaletteStore {
-  const UserPaletteStore({required this.storage, required this.directory});
-
-  final StorageFilesystem storage;
-
-  final String directory;
-
+class const UserPaletteStore({
+  required final StorageFilesystem storage,
+  required final String directory,
+}) {
   Future<List<String>> list() async {
     final paths = await storage.list(directory);
 

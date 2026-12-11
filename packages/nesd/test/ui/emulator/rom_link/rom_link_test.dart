@@ -6,7 +6,7 @@ void main() {
   final page = Uri.parse('https://nesd.app/play/');
 
   RomLink parse(String query) =>
-      RomLink.fromPage(page.replace(query: query.isEmpty ? null : query));
+      .fromPage(page.replace(query: query.isEmpty ? null : query));
 
   group('RomLink.fromPage', () {
     test('keeps an absolute URL', () {

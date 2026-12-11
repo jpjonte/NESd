@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
@@ -13,24 +13,15 @@ import 'package:nesd/ui/theme/base.dart';
 
 enum TouchButtonShape { circle, rectangle }
 
-class TouchButton extends HookConsumerWidget {
-  const TouchButton({
-    required this.width,
-    required this.height,
-    required this.label,
-    required this.decorationBuilder,
-    required this.config,
-    this.action,
-    super.key,
-  });
-
-  final double width;
-  final double height;
-  final String label;
-  final Decoration Function(Color) decorationBuilder;
-  final TouchInputConfig config;
-  final InputAction? action;
-
+class const TouchButton({
+  required final double width,
+  required final double height,
+  required final String label,
+  required final Decoration Function(Color) decorationBuilder,
+  required final TouchInputConfig config,
+  final InputAction? action,
+  super.key,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final active = useState(false);
@@ -84,7 +75,7 @@ class TouchButton extends HookConsumerWidget {
             label,
             style: baseTextStyle.copyWith(
               color: Colors.white,
-              fontVariations: const [FontVariation.weight(700)],
+              fontVariations: const [.weight(700)],
             ),
           ),
         ),

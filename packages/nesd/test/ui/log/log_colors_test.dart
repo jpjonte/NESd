@@ -19,9 +19,7 @@ void main() {
     for (final channel in LogChannel.values) {
       expect(
         logChannelColor(channel),
-        isNot(
-          anyOf(logLevelColor(LogLevel.warning), logLevelColor(LogLevel.error)),
-        ),
+        isNot(anyOf(logLevelColor(.warning), logLevelColor(.error))),
         reason: 'a channel must never masquerade as a severity',
       );
     }

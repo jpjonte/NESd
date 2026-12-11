@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/hints/input_hint_bar.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 
@@ -11,17 +11,14 @@ const _unfocusedHints = [
   InputHint(actions: [focusTools], label: 'Focus tools'),
 ];
 
-class ToolHostHints extends StatelessWidget {
-  const ToolHostHints({required this.focused, super.key});
-
-  final bool focused;
-
+class const ToolHostHints({required final bool focused, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeFocus(
       child: InputHintBar(
         hints: focused ? _focusedHints : _unfocusedHints,
-        padding: const EdgeInsets.all(4),
+        padding: const .all(4),
       ),
     );
   }

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/general/theme_mode_selector.dart';
 
@@ -27,10 +26,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(r.settings.themeMode, ThemeMode.light);
 
-    await r.pressKey(LogicalKeyboardKey.arrowRight);
+    await r.pressKey(.arrowRight);
     expect(r.settings.themeMode, ThemeMode.dark);
 
-    await r.pressKey(LogicalKeyboardKey.arrowRight);
+    await r.pressKey(.arrowRight);
     expect(r.settings.themeMode, ThemeMode.dark, reason: 'clamped at the end');
 
     r.sendInputAction(inputLeft);
@@ -43,7 +42,7 @@ void main() {
   testWidgets('confirm cycles the segments and wraps', (tester) async {
     final r = await focusThemeMode(tester);
 
-    r.settings.themeMode = ThemeMode.dark;
+    r.settings.themeMode = .dark;
     await tester.pumpAndSettle();
 
     r.sendInputAction(confirm);

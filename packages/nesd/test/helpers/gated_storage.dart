@@ -3,13 +3,10 @@ import 'dart:typed_data';
 
 import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 
-class GatedStorage implements StorageFilesystem {
-  GatedStorage(this.inner, {this.gateThumbnails = true});
-
-  final StorageFilesystem inner;
-
-  final bool gateThumbnails;
-
+class GatedStorage(
+  final StorageFilesystem inner, {
+  final bool gateThumbnails = true,
+}) implements StorageFilesystem {
   final _gate = Completer<void>();
 
   final List<String> reads = [];

@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/gxrom_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class GxROM extends Mapper {
-  GxROM() : super(66);
+class GxROM() extends Mapper {
+  this : super(66);
 
   @override
   String name = 'GxROM';

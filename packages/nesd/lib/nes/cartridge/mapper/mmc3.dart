@@ -3,11 +3,8 @@ import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/a12_edge_detector.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3_state.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
-class MMC3 extends Mapper {
-  MMC3([super.id = 4, super.subMapperId = 0]);
-
+class MMC3([super.id = 4, super.subMapperId = 0]) extends Mapper {
   @override
   String name = 'MMC3';
 
@@ -108,10 +105,10 @@ class MMC3 extends Mapper {
 
     prgBankMode = 0;
     chrBankMode = switch (bus.cartridge.nametableLayout) {
-      NametableLayout.vertical => 1,
-      NametableLayout.horizontal => 0,
-      NametableLayout.four => 0,
-      NametableLayout.singleUpper => 1,
+      .vertical => 1,
+      .horizontal => 0,
+      .four => 0,
+      .singleUpper => 1,
       NametableLayout.singleLower => 1,
     };
 
@@ -142,7 +139,7 @@ class MMC3 extends Mapper {
     }
 
     if (_irqCounter == 0 && _irqEnabled) {
-      bus.triggerIrq(IrqSource.mapper);
+      bus.triggerIrq(.mapper);
     }
 
     _irqReload = false;
@@ -203,7 +200,7 @@ class MMC3 extends Mapper {
       // IRQ disable (0xe000 - 0xfffe, even)
       case 0xe000:
         _irqEnabled = false;
-        bus.clearIrq(IrqSource.mapper);
+        bus.clearIrq(.mapper);
       // IRQ enable (0xe001 - 0xffff, odd)
       case 0xe001:
         _irqEnabled = true;
@@ -267,9 +264,9 @@ class MMC3 extends Mapper {
 
   void _updateMirroring() {
     nametableLayout = switch (_mirroring) {
-      0 => NametableLayout.horizontal,
-      1 => NametableLayout.vertical,
-      _ => NametableLayout.horizontal,
+      0 => .horizontal,
+      1 => .vertical,
+      _ => .horizontal,
     };
   }
 }

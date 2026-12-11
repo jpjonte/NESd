@@ -37,19 +37,15 @@ class _FakeNesIsolateHandle implements NesIsolateHandle {
 }
 
 RomInfo _testRomInfo() => const RomInfo(
-  file: FilesystemFile(
-    path: 'test.nes',
-    name: 'test.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: 'test.nes', name: 'test.nes', type: .file),
 );
 
 CartridgeInfo _testCartridgeInfo() => const CartridgeInfo(
   filename: 'test.nes',
-  romFormat: RomFormat.iNes,
+  romFormat: .iNes,
   prgRomSize: 0,
   chrRomSize: 0,
-  nametableLayout: NametableLayout.horizontal,
+  nametableLayout: .horizontal,
   alternativeNametableLayout: false,
   hasBattery: false,
   hasTrainer: false,
@@ -59,7 +55,7 @@ CartridgeInfo _testCartridgeInfo() => const CartridgeInfo(
   subMapperId: 0,
   prgRamSize: 0,
   prgSaveRamSize: 0,
-  tvSystem: TvSystem.ntsc,
+  tvSystem: .ntsc,
 );
 
 ExecutionLogLine _line(int address) => ExecutionLogLine(

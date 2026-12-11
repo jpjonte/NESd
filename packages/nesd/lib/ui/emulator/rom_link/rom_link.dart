@@ -2,10 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:nesd/exception/invalid_rom_link.dart';
 
 @immutable
-class RomLink {
-  const RomLink({required this.url, this.slot, this.invalidSlot});
-
-  factory RomLink.fromPage(Uri page) {
+class const RomLink({
+  required final Uri url,
+  final int? slot,
+  final String? invalidSlot,
+}) {
+  factory fromPage(Uri page) {
     final parameters = page.queryParameters;
     final rom = parameters['rom'];
 
@@ -35,10 +37,4 @@ class RomLink {
       invalidSlot: validSlot == null ? slotParameter : null,
     );
   }
-
-  final Uri url;
-
-  final int? slot;
-
-  final String? invalidSlot;
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/apu_debug/apu_debug_widget.dart';
 import 'package:nesd/ui/emulator/cartridge_info.dart';
 import 'package:nesd/ui/emulator/debugger/debugger_widget.dart';
@@ -12,15 +12,15 @@ Widget emulatorToolWidget(EmulatorTool tool, CartridgeInfo? cartridgeInfo) =>
     ExcludeFocus(
       excluding: tool.pointerOnly,
       child: switch (tool) {
-        EmulatorTool.display => const DisplayToolWidget(),
-        EmulatorTool.audio => const AudioToolWidget(),
+        .display => const DisplayToolWidget(),
+        .audio => const AudioToolWidget(),
         EmulatorTool.tileViewer => const TileDebugWidget(),
-        EmulatorTool.cartridgeInfo =>
+        .cartridgeInfo =>
           cartridgeInfo != null
               ? CartridgeInfoWidget(info: cartridgeInfo)
               : const SizedBox.shrink(),
-        EmulatorTool.debugger => const DebuggerWidget(),
-        EmulatorTool.apuDebug => const ApuDebugWidget(),
-        EmulatorTool.executionLog => const ExecutionLogWidget(),
+        .debugger => const DebuggerWidget(),
+        .apuDebug => const ApuDebugWidget(),
+        .executionLog => const ExecutionLogWidget(),
       },
     );

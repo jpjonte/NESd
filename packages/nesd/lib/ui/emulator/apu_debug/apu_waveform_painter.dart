@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Index to start drawing from: the first rising edge across the
 /// midpoint of [samples]' value range, searched within the first
@@ -41,21 +41,12 @@ int findTriggerIndex(List<num> samples) {
 
 /// Draws one channel lane's waveform for the APU debug visualizer as a
 /// polyline over the frame's samples, scaled to [maxValue].
-class ApuWaveformPainter extends CustomPainter {
-  ApuWaveformPainter({
-    required this.samples,
-    required this.maxValue,
-    required this.color,
-    this.triggered = false,
-  });
-
-  final List<num> samples;
-  final double maxValue;
-
-  final Color color;
-
-  final bool triggered;
-
+class ApuWaveformPainter({
+  required final List<num> samples,
+  required final double maxValue,
+  required final Color color,
+  final bool triggered = false,
+}) extends CustomPainter {
   late final Paint _wavePaint = Paint()
     ..color = color
     ..style = PaintingStyle.stroke

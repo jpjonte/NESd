@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/features.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
@@ -22,7 +22,7 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 @RoutePage()
-class MenuScreen extends ConsumerWidget {
+class const MenuScreen({super.key}) extends ConsumerWidget {
   static const resumeKey = Key('resume');
   static const saveRomKey = Key('saveRom');
   static const saveStatesKey = Key('saveStates');
@@ -34,8 +34,6 @@ class MenuScreen extends ConsumerWidget {
   static const quitNesdKey = Key('quitNesd');
   static const settingsKey = Key('settings');
   static const toolsKey = Key('tools');
-
-  const MenuScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -61,7 +59,7 @@ class MenuScreen extends ConsumerWidget {
           'NESd',
           style: TextStyle(
             color: Theme.of(context).colorScheme.primary,
-            fontVariations: const [FontVariation.weight(700)],
+            fontVariations: const [.weight(700)],
           ),
         ),
       ),

@@ -42,7 +42,7 @@ final class RewindScrubControllerProvider
 }
 
 String _$rewindScrubControllerHash() =>
-    r'2717a430305f73d6062be7c6f17865f8147780ee';
+    r'0c4681cdde5fad513afc598946b92c9580d95932';
 
 abstract class _$RewindScrubController extends $Notifier<RewindScrubState> {
   RewindScrubState build();

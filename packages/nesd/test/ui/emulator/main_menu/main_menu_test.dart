@@ -76,7 +76,7 @@ void main() {
 
       r.mainMenu.expectMenuButtonsInOneColumn();
     },
-    variant: TargetPlatformVariant.only(TargetPlatform.linux),
+    variant: TargetPlatformVariant.only(.linux),
   );
 
   testWidgets('Recent ROM grid shows two rows on a 1280x720 screen', (

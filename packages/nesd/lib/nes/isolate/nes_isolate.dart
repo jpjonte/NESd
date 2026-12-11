@@ -72,32 +72,21 @@ abstract class NesIsolateHandle {
 /// Wraps the raw [Isolate]/[ReceivePort] handshake and exposes a typed
 /// command/event API: [send] pushes [NesCommand]s in, [events] is a
 /// broadcast stream of [NesIsolateEvent]s out.
-class NesIsolate implements NesIsolateHandle {
-  NesIsolate._(
-    this._isolate,
-    this._receivePort,
-    this._errorPort,
-    this._exitPort,
-    this._commandPort,
-    this.events,
-  );
-
-  final Isolate _isolate;
-  final ReceivePort _receivePort;
-  final ReceivePort _errorPort;
-  final ReceivePort _exitPort;
-  final SendPort _commandPort;
-
-  @override
-  final Stream<NesIsolateEvent> events;
-
+class NesIsolate._(
+  final Isolate _isolate,
+  final ReceivePort _receivePort,
+  final ReceivePort _errorPort,
+  final ReceivePort _exitPort,
+  final SendPort _commandPort,
+  @override final Stream<NesIsolateEvent> events,
+) implements NesIsolateHandle {
   bool _disposed = false;
 
   static Future<NesIsolate> spawn({
     String? lz4LibraryPath,
     String? audioLibraryPath,
     bool disableAudio = false,
-    LogLevel logLevel = LogLevel.info,
+    LogLevel logLevel = .info,
   }) async {
     final receivePort = ReceivePort();
     final errorPort = ReceivePort();
@@ -143,9 +132,9 @@ class NesIsolate implements NesIsolateHandle {
           onCancel: (subscription) => subscription.pause(),
         );
 
-    final ready =
-        await events.firstWhere((event) => event is IsolateReadyEvent)
-            as IsolateReadyEvent;
+    final ready = await events.firstWhere(
+      (event) => event is IsolateReadyEvent,
+    ) as IsolateReadyEvent;
 
     return NesIsolate._(
       isolate,

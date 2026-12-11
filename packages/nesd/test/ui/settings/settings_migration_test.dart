@@ -16,7 +16,7 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -233,7 +233,7 @@ void main() {
   test('a v5 settings file gains the sort defaults', () {
     final controller = load(
       '{"bindingsVersion": 5, "bindings": ['
-      '${keyboardBinding('controller1.left', LogicalKeyboardKey.arrowLeft)}'
+      '${keyboardBinding('controller1.left', .arrowLeft)}'
       ']}',
     );
 
@@ -244,10 +244,7 @@ void main() {
 
     expect(sortInputs, [
       InputCombination.keyboard({LogicalKeyboardKey.keyS}),
-      InputCombination.gamepad(
-        slot: 0,
-        inputs: {gamepadButtonInput(GamepadButton.y)},
-      ),
+      InputCombination.gamepad(slot: 0, inputs: {gamepadButtonInput(.y)}),
     ]);
     expect(container.read(settingsControllerProvider).bindingsVersion, 6);
   });
@@ -255,7 +252,7 @@ void main() {
   test('the sort default skips a key the user already bound', () {
     final controller = load(
       '{"bindingsVersion": 5, "bindings": ['
-      '${keyboardBinding('ui.confirm', LogicalKeyboardKey.keyS)}'
+      '${keyboardBinding('ui.confirm', .keyS)}'
       ']}',
     );
 
@@ -269,7 +266,7 @@ void main() {
   test('gamepad Y gains sort alongside its in-game turbo binding', () {
     final controller = load(
       '{"bindingsVersion": 5, "bindings": ['
-      '${gamepadBinding('controller1.turboA', GamepadButton.y)}'
+      '${gamepadBinding('controller1.turboA', .y)}'
       ']}',
     );
 
@@ -283,7 +280,7 @@ void main() {
   test('the sort default skips gamepad Y when it is already bound', () {
     final controller = load(
       '{"bindingsVersion": 5, "bindings": ['
-      '${gamepadBinding('ui.confirm', GamepadButton.y)}'
+      '${gamepadBinding('ui.confirm', .y)}'
       ']}',
     );
 
@@ -534,7 +531,7 @@ void main() {
   test('version 3 settings gain the gamepad menu defaults', () {
     final controller = load(
       '{"bindingsVersion": 3, "bindings": ['
-      '${gamepadBinding('ui.confirm', GamepadButton.a)}'
+      '${gamepadBinding('ui.confirm', .a)}'
       ']}',
     );
 
@@ -542,15 +539,15 @@ void main() {
 
     expect(
       gamepadInputOf(bindings, inputLeft).inputs.single,
-      gamepadButtonInput(GamepadButton.dpadLeft),
+      gamepadButtonInput(.dpadLeft),
     );
     expect(
       gamepadInputOf(bindings, inputRight).inputs.single,
-      gamepadButtonInput(GamepadButton.dpadRight),
+      gamepadButtonInput(.dpadRight),
     );
     expect(
       gamepadInputOf(bindings, secondaryAction).inputs.single,
-      gamepadButtonInput(GamepadButton.x),
+      gamepadButtonInput(.x),
     );
     expect(container.read(settingsControllerProvider).bindingsVersion, 6);
   });
@@ -559,9 +556,9 @@ void main() {
       'gamepad ones', () {
     final controller = load(
       '{"bindingsVersion": 3, "bindings": ['
-      '${keyboardBinding('ui.inputLeft', LogicalKeyboardKey.arrowLeft)},'
-      '${keyboardBinding('ui.inputRight', LogicalKeyboardKey.arrowRight)},'
-      '${keyboardBinding('ui.secondaryAction', LogicalKeyboardKey.shift)}'
+      '${keyboardBinding('ui.inputLeft', .arrowLeft)},'
+      '${keyboardBinding('ui.inputRight', .arrowRight)},'
+      '${keyboardBinding('ui.secondaryAction', .shift)}'
       ']}',
     );
 
@@ -576,18 +573,12 @@ void main() {
                 .input
             as GamepadInputCombination;
 
-    expect(
-      gamepadFor(inputLeft).inputs.single,
-      gamepadButtonInput(GamepadButton.dpadLeft),
-    );
+    expect(gamepadFor(inputLeft).inputs.single, gamepadButtonInput(.dpadLeft));
     expect(
       gamepadFor(inputRight).inputs.single,
-      gamepadButtonInput(GamepadButton.dpadRight),
+      gamepadButtonInput(.dpadRight),
     );
-    expect(
-      gamepadFor(secondaryAction).inputs.single,
-      gamepadButtonInput(GamepadButton.x),
-    );
+    expect(gamepadFor(secondaryAction).inputs.single, gamepadButtonInput(.x));
 
     for (final action in [inputLeft, inputRight, secondaryAction]) {
       expect(
@@ -603,7 +594,7 @@ void main() {
   test('an existing binding for a menu action is kept on migration', () {
     final controller = load(
       '{"bindingsVersion": 3, "bindings": ['
-      '${gamepadBinding('ui.inputLeft', GamepadButton.leftBumper)}'
+      '${gamepadBinding('ui.inputLeft', .leftBumper)}'
       ']}',
     );
 
@@ -612,7 +603,7 @@ void main() {
     expect(left, hasLength(1));
     expect(
       (left.single.input as GamepadInputCombination).inputs.single,
-      gamepadButtonInput(GamepadButton.leftBumper),
+      gamepadButtonInput(.leftBumper),
     );
   });
 
@@ -638,7 +629,7 @@ void main() {
     final controller = load('''
       {
         "bindingsVersion": 4,
-        "bindings": [${keyboardBinding('ui.confirm', LogicalKeyboardKey.enter)}]
+        "bindings": [${keyboardBinding('ui.confirm', .enter)}]
       }
     ''');
 
@@ -647,7 +638,7 @@ void main() {
     );
 
     expect(binding.index, 0);
-    expect(binding.input, InputCombination.keyboard({LogicalKeyboardKey.f12}));
+    expect(binding.input, InputCombination.keyboard({.f12}));
     expect(container.read(settingsControllerProvider).bindingsVersion, 6);
   });
 
@@ -655,7 +646,7 @@ void main() {
     final controller = load('''
       {
         "bindingsVersion": 4,
-        "bindings": [${keyboardBinding('state.pause', LogicalKeyboardKey.f12)}]
+        "bindings": [${keyboardBinding('state.pause', .f12)}]
       }
     ''');
 
@@ -666,7 +657,7 @@ void main() {
     final controller = load('''
       {
         "bindingsVersion": 4,
-        "bindings": [${keyboardBinding('state.screenshot', LogicalKeyboardKey.f9)}]
+        "bindings": [${keyboardBinding('state.screenshot', .f9)}]
       }
     ''');
 
@@ -674,6 +665,6 @@ void main() {
       (b) => b.action == screenshot,
     );
 
-    expect(binding.input, InputCombination.keyboard({LogicalKeyboardKey.f9}));
+    expect(binding.input, InputCombination.keyboard({.f9}));
   });
 }

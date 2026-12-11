@@ -12,20 +12,19 @@ import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/overscan_crop.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_timeline_overlay.dart';
-import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../robot.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 Future<ui.Image> _solidImage() {
   final completer = Completer<ui.Image>();
 
   ui.decodeImageFromPixels(
-    Uint8List.fromList(List.filled(4 * 4 * 4, 0xff)),
+    Uint8List.fromList(.filled(4 * 4 * 4, 0xff)),
     4,
     4,
     ui.PixelFormat.rgba8888,
@@ -189,9 +188,7 @@ void main() {
 
     addTearDown(container.dispose);
 
-    container
-        .read(videoFilterRegistryProvider.notifier)
-        .ensureLoaded(VideoFilter.crt);
+    container.read(videoFilterRegistryProvider.notifier).ensureLoaded(.crt);
 
     await tester.runAsync(pumpEventQueue);
 
@@ -199,7 +196,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: Directionality(
-          textDirection: TextDirection.ltr,
+          textDirection: .ltr,
           child: RewindDragPreview(
             state: _stateWith(thumbnail),
             shaderFilterSupported: true,

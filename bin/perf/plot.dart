@@ -67,25 +67,14 @@ const _knownTypes = ['mmc5-smoke', 'pathcheck', 'mmc3', 'cpu', 'ppu'];
   return (label: name, type: name);
 }
 
-class Record {
-  Record({
-    required this.commit,
-    required this.ts,
-    required this.order,
-    required this.label,
-    required this.type,
-    required this.fps,
-  });
-
-  final String? commit;
-
-  final DateTime? ts;
-
-  final int order;
-  final String label;
-  final String type;
-  final double fps;
-
+class Record({
+  required final String? commit,
+  required final DateTime? ts,
+  required final int order,
+  required final String label,
+  required final String type,
+  required final double fps,
+}) {
   static Record? fromJson(String line, {required int order}) {
     final m = jsonDecode(line) as Map<String, dynamic>;
 
@@ -121,7 +110,7 @@ class Record {
 
     return Record(
       commit: m['commit'] as String?,
-      ts: DateTime.parse(m['ts'] as String),
+      ts: .parse(m['ts'] as String),
       order: order,
       label: label,
       type: type,
@@ -156,18 +145,12 @@ Map<String, String> _args(List<String> a) {
   return m;
 }
 
-class _Point {
-  _Point({
-    required this.label,
-    required this.commit,
-    required this.first,
-    required this.fps,
-  });
-  final String label;
-  final String? commit;
-  final Record first;
-  final double fps;
-}
+class _Point({
+  required final String label,
+  required final String? commit,
+  required final Record first,
+  required final double fps,
+});
 
 List<_Point> _aggregateByLabel(List<Record> data) {
   // Group by phase label, compute median FPS per label, and keep earliest ts.

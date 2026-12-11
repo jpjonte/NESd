@@ -44,7 +44,7 @@ NES _buildNes({int prgBanks = 64}) {
     const FilesystemFile(
       path: 'nanjing-fc001-test.nes',
       name: 'nanjing-fc001-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(prgBanks: prgBanks),
   )..databaseEntry = null;

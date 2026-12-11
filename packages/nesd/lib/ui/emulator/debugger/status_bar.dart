@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/nes/cpu/irq_source.dart';
 import 'package:nesd/nes/debugger/debugger.dart';
@@ -9,9 +9,7 @@ import 'package:nesd/ui/theme/base.dart';
 
 final registerHeaderStyle = monoStyle.copyWith(color: Colors.grey[400]);
 
-class StatusBar extends ConsumerWidget {
-  const StatusBar({super.key});
-
+class const StatusBar({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(debuggerStateProvider);
@@ -27,7 +25,7 @@ class StatusBar extends ConsumerWidget {
           children: [
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   StatusBarItem('PC', Text(state.PC.toHex(width: 4))),
                   StatusBarItem('A', Text(state.A.toHex())),
@@ -52,7 +50,7 @@ class StatusBar extends ConsumerWidget {
             const SizedBox(height: 4),
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   Text('IRQs', style: registerHeaderStyle),
                   StatusBarItem(
@@ -76,7 +74,7 @@ class StatusBar extends ConsumerWidget {
             const SizedBox(height: 4),
             Expanded(
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: .spaceEvenly,
                 children: [
                   StatusBarItem('Scanline', Text('${state.scanline}')),
                   StatusBarItem('Cycle', Text('${state.cycle}')),
@@ -102,16 +100,12 @@ class StatusBar extends ConsumerWidget {
   }
 }
 
-class StatusBarItem extends StatelessWidget {
-  const StatusBarItem(this.label, this.value, {super.key});
-
-  final String label;
-  final Widget value;
-
+class const StatusBarItem(final String label, final Widget value, {super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      mainAxisAlignment: .spaceAround,
       children: [
         Text(label, style: registerHeaderStyle),
         value,
@@ -120,11 +114,8 @@ class StatusBarItem extends StatelessWidget {
   }
 }
 
-class BoolIcon extends StatelessWidget {
-  const BoolIcon({required this.value, super.key});
-
-  final bool value;
-
+class const BoolIcon({required final bool value, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Icon(value ? Icons.check : Icons.close, size: 14);

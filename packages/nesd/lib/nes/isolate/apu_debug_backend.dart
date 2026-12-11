@@ -22,20 +22,16 @@ import 'package:nesd/nes/nes.dart';
 /// fast-forward outputs an empty sample list, and during rewind the
 /// frame's samples run backwards while the capture buffers do not. The
 /// panel holds its last frame across both.
-class ApuDebugBackend {
-  ApuDebugBackend({
-    required this.nes,
-    required this.eventBus,
-    required this.onEvent,
-  }) {
+class ApuDebugBackend({
+  required final NES nes,
+  required final EventBus eventBus,
+  required final void Function(ApuDebugEvent event) onEvent,
+}) {
+  this {
     _subscription = eventBus.stream.listen(_handleEvent);
 
     nes.apu.debugSamplingEnabled = true;
   }
-
-  final NES nes;
-  final EventBus eventBus;
-  final void Function(ApuDebugEvent event) onEvent;
 
   late final StreamSubscription<NesEvent> _subscription;
 
@@ -89,7 +85,7 @@ class ApuDebugBackend {
     final n163 = expansion is Namco163Audio
         ? Namco163DebugState(
             enabledChannels: expansion.enabledChannels,
-            channels: List.generate(
+            channels: .generate(
               expansion.enabledChannels,
               (i) => Namco163ChannelDebugState(
                 volume: expansion.volumeOf(7 - i),
@@ -118,7 +114,7 @@ class ApuDebugBackend {
         : null;
 
     onEvent(
-      ApuDebugEvent.pack(
+      .pack(
         channels: channels,
         mix: mix,
         sampleCount: sampleCount,

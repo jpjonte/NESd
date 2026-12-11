@@ -2,33 +2,33 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3_state.dart';
 
-class Mapper45State extends MMC3State {
-  const Mapper45State({
-    required super.register,
-    required super.r0,
-    required super.r1,
-    required super.r2,
-    required super.r3,
-    required super.r4,
-    required super.r5,
-    required super.r6,
-    required super.r7,
-    required super.prgBankMode,
-    required super.chrBankMode,
-    required super.mirroring,
-    required super.irqCounter,
-    required super.irqLatch,
-    required super.irqReload,
-    required super.irqEnabled,
-    required super.a12LowStart,
-    required this.outer0,
-    required this.outer1,
-    required this.outer2,
-    required this.outer3,
-    required this.writeIndex,
-  }) : super(id: 45);
+class const Mapper45State({
+  required super.register,
+  required super.r0,
+  required super.r1,
+  required super.r2,
+  required super.r3,
+  required super.r4,
+  required super.r5,
+  required super.r6,
+  required super.r7,
+  required super.prgBankMode,
+  required super.chrBankMode,
+  required super.mirroring,
+  required super.irqCounter,
+  required super.irqLatch,
+  required super.irqReload,
+  required super.irqEnabled,
+  required super.a12LowStart,
+  required final int outer0,
+  required final int outer1,
+  required final int outer2,
+  required final int outer3,
+  required final int writeIndex,
+}) extends MMC3State {
+  this : super(id: 45);
 
-  factory Mapper45State.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final mmc3 = MMC3State.deserialize(reader);
 
     final version = reader.get(uint8);
@@ -62,13 +62,6 @@ class Mapper45State extends MMC3State {
       writeIndex: reader.get(uint8),
     );
   }
-
-  final int outer0;
-  final int outer1;
-  final int outer2;
-  final int outer3;
-
-  final int writeIndex;
 
   @override
   void serialize(PayloadWriter writer) {

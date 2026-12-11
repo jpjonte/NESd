@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../robot.dart';
 
@@ -16,7 +15,7 @@ void main() {
 
     expect(robot.settings.logLevel, LogLevel.info);
 
-    robot.settings.logLevel = LogLevel.debug;
+    robot.settings.logLevel = .debug;
 
     await tester.pumpAndSettle();
 
@@ -44,7 +43,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    await robot.settingsScreen.openCategory(SettingsCategory.advanced);
+    await robot.settingsScreen.openCategory(.advanced);
 
     robot.settingsScreen.debug.expectLogLevelDropdownFound();
   });
@@ -63,7 +62,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    await robot.settingsScreen.openCategory(SettingsCategory.advanced);
+    await robot.settingsScreen.openCategory(.advanced);
 
     expect(tester.takeException(), isNull);
   });

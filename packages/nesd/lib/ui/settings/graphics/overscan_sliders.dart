@@ -1,17 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class OverscanSliders extends StatelessWidget {
-  const OverscanSliders({super.key});
-
+class const OverscanSliders({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         OverscanTopSlider(),
         OverscanBottomSlider(),
@@ -22,9 +20,7 @@ class OverscanSliders extends StatelessWidget {
   }
 }
 
-class OverscanTopSlider extends StatelessWidget {
-  const OverscanTopSlider({super.key});
-
+class const OverscanTopSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _OverscanSlider(
@@ -36,9 +32,7 @@ class OverscanTopSlider extends StatelessWidget {
   }
 }
 
-class OverscanBottomSlider extends StatelessWidget {
-  const OverscanBottomSlider({super.key});
-
+class const OverscanBottomSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _OverscanSlider(
@@ -50,9 +44,7 @@ class OverscanBottomSlider extends StatelessWidget {
   }
 }
 
-class OverscanLeftSlider extends StatelessWidget {
-  const OverscanLeftSlider({super.key});
-
+class const OverscanLeftSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _OverscanSlider(
@@ -64,9 +56,7 @@ class OverscanLeftSlider extends StatelessWidget {
   }
 }
 
-class OverscanRightSlider extends StatelessWidget {
-  const OverscanRightSlider({super.key});
-
+class const OverscanRightSlider({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _OverscanSlider(
@@ -78,19 +68,12 @@ class OverscanRightSlider extends StatelessWidget {
   }
 }
 
-class _OverscanSlider extends ConsumerWidget {
-  const _OverscanSlider({
-    required this.label,
-    required this.value,
-    required this.update,
-    required this.defaultValue,
-  });
-
-  final String label;
-  final int Function(Overscan) value;
-  final Overscan Function(Overscan, int) update;
-  final int defaultValue;
-
+class const _OverscanSlider({
+  required final String label,
+  required final int Function(Overscan) value,
+  required final Overscan Function(Overscan, int) update,
+  required final int defaultValue,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final overscan = ref.watch(

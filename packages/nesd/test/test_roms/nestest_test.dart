@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/nes.dart';
 
 import 'rom_robot.dart';
@@ -15,21 +14,21 @@ void main() {
     }
 
     RomRobot('../../roms/test/nestest/nestest.nes')
-      ..buttonDown(0, NesButton.start) // start tests of official opcodes
+      ..buttonDown(0, .start) // start tests of official opcodes
       ..runUntil(
         0xc0ea,
         maxCycles: 600000,
         expect: expectation,
       ) // run until all tests passed
-      ..buttonUp(0, NesButton.start)
-      ..buttonDown(0, NesButton.select) // switch to next page
+      ..buttonUp(0, .start)
+      ..buttonDown(0, .select) // switch to next page
       ..runUntil(
         0xc135,
         maxCycles: 60000,
         expect: expectation,
       ) // run until page has been switched
-      ..buttonUp(0, NesButton.select)
-      ..buttonDown(0, NesButton.start) // start tests of unofficial opcodes
+      ..buttonUp(0, .select)
+      ..buttonDown(0, .start) // start tests of unofficial opcodes
       ..runUntil(
         0xc18f,
         maxCycles: 400000,

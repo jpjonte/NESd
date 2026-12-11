@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 import 'package:nesd/ui/settings/graphics/overscan_sliders.dart';
@@ -9,7 +9,7 @@ import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:nesd/ui/theme/light.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 void main() {
   late _MockSharedPreferences prefs;
@@ -34,9 +34,9 @@ void main() {
   Overscan readOverscan(WidgetTester tester, Type widget) {
     final element = tester.element(find.byType(widget));
 
-    return ProviderScope.containerOf(
-      element,
-    ).read(settingsControllerProvider).overscan;
+    return ProviderScope.containerOf(element)
+        .read(settingsControllerProvider)
+        .overscan;
   }
 
   testWidgets('shows one slider per side', (tester) async {

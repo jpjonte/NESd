@@ -40,7 +40,7 @@ MMC3 buildMmc3() {
     const FilesystemFile(
       path: 'mmc3-test.nes',
       name: 'mmc3-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _rom,
   )..databaseEntry = null;

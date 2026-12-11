@@ -33,9 +33,9 @@ const _preRenderPhase = 1;
 const _vblankPhase = 2;
 const _idlePhase = 3;
 
-class PPU {
-  PPU(this.bus);
-
+// A declaring `bus` would be laid out ahead of the hot fields below.
+// ignore: use_declaring_parameters
+class PPU(this.bus) {
   // In the Dart VM, only an object's first 256 bytes are unboxed, so declare
   // frequently used variables first
   int cycle = 0;
@@ -149,7 +149,7 @@ class PPU {
 
   Uint32List _systemPalette = defaultPalette;
 
-  Region _region = Region.ntsc;
+  Region _region = .ntsc;
 
   int _emphasisBase = 0;
 
@@ -510,10 +510,10 @@ class PPU {
     _region = region;
 
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _consoleCyclesPerCycle = ntscConsoleCyclesPerCycle;
         _preRenderScanline = ntscPreRenderScanline;
-      case Region.pal:
+      case .pal:
         _consoleCyclesPerCycle = palConsoleCyclesPerCycle;
         _preRenderScanline = palPreRenderScanline;
     }

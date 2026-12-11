@@ -44,7 +44,7 @@ Cartridge _buildCartridge({int prgUnits = 2}) {
     const FilesystemFile(
       path: 'j87-test.nes',
       name: 'j87-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(prgUnits: prgUnits),
   )..databaseEntry = null;

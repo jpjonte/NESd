@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide Accumulator;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' hide Accumulator;
 import 'package:nesd/extension/hex_extension.dart';
 import 'package:nesd/nes/cpu/address_mode.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
@@ -22,11 +22,10 @@ const _punctuationStyle = TextStyle(color: Colors.grey);
 final _registerStyle = TextStyle(color: Colors.pinkAccent[200]);
 final _addressStyle = TextStyle(color: Colors.amber[400]);
 
-class DisassemblyList extends ConsumerWidget {
-  const DisassemblyList({required this.scrollController, super.key});
-
-  final ScrollController scrollController;
-
+class const DisassemblyList({
+  required final ScrollController scrollController,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -76,24 +75,15 @@ class DisassemblyList extends ConsumerWidget {
   }
 }
 
-class DisassemblyRow extends ConsumerWidget {
-  const DisassemblyRow({
-    required this.line,
-    this.jumpTo,
-    this.runTo,
-    this.breakpoint,
-    this.highlight = false,
-    this.selected = false,
-    super.key,
-  });
-
-  final DisassemblyLine line;
-  final Breakpoint? breakpoint;
-  final void Function(int)? jumpTo;
-  final void Function(int)? runTo;
-  final bool highlight;
-  final bool selected;
-
+class const DisassemblyRow({
+  required final DisassemblyLine line,
+  final void Function(int)? jumpTo,
+  final void Function(int)? runTo,
+  final Breakpoint? breakpoint,
+  final bool highlight = false,
+  final bool selected = false,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -148,7 +138,7 @@ class DisassemblyRow extends ConsumerWidget {
                     border: Border.fromBorderSide(
                       selected ? _selectedBorder : _unselectedBorder,
                     ),
-                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    borderRadius: const BorderRadius.all(.circular(4)),
                   ),
                   child: Row(
                     children: [
@@ -227,11 +217,11 @@ class DisassemblyRow extends ConsumerWidget {
 
   BorderRadius? _buildBorderRadius(bool start, bool end) {
     if (start) {
-      return const BorderRadius.only(topRight: Radius.circular(4));
+      return const .only(topRight: .circular(4));
     }
 
     if (end) {
-      return const BorderRadius.only(bottomRight: Radius.circular(4));
+      return const .only(bottomRight: .circular(4));
     }
 
     return null;
@@ -239,18 +229,15 @@ class DisassemblyRow extends ConsumerWidget {
 
   Border _buildBorder(bool start, bool end) {
     return Border(
-      top: start ? _sectionBorder : BorderSide.none,
-      bottom: end ? _sectionBorder : BorderSide.none,
+      top: start ? _sectionBorder : .none,
+      bottom: end ? _sectionBorder : .none,
       right: start || end ? _sectionBorder : _defaultRowBorder,
     );
   }
 }
 
-class DisassemblyWidget extends StatelessWidget {
-  const DisassemblyWidget({required this.line, super.key});
-
-  final DisassemblyLine line;
-
+class const DisassemblyWidget({required final DisassemblyLine line, super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RichText(
@@ -374,11 +361,10 @@ class DisassemblyWidget extends StatelessWidget {
   }
 }
 
-class EffectiveAddressSegment extends StatelessWidget {
-  const EffectiveAddressSegment({required this.line, super.key});
-
-  final DisassemblyLine line;
-
+class const EffectiveAddressSegment({
+  required final DisassemblyLine line,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
@@ -388,12 +374,11 @@ class EffectiveAddressSegment extends StatelessWidget {
   }
 }
 
-class BreakpointDot extends ConsumerWidget {
-  const BreakpointDot(this.line, this.breakpoint, {super.key});
-
-  final DisassemblyLine line;
-  final Breakpoint? breakpoint;
-
+class const BreakpointDot(
+  final DisassemblyLine line,
+  final Breakpoint? breakpoint, {
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);
@@ -413,7 +398,7 @@ class BreakpointDot extends ConsumerWidget {
                   height: disassemblyRowHeight - 4,
                   decoration: BoxDecoration(
                     color: nesdRed.withAlpha(breakpoint.enabled ? 255 : 0),
-                    shape: BoxShape.circle,
+                    shape: .circle,
                     border: Border.all(color: nesdRed, width: 2),
                   ),
                 ),
@@ -424,11 +409,8 @@ class BreakpointDot extends ConsumerWidget {
   }
 }
 
-class ValueSegment extends ConsumerWidget {
-  const ValueSegment(this.line, {super.key});
-
-  final DisassemblyLine line;
-
+class const ValueSegment(final DisassemblyLine line, {super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final debugger = ref.watch(debuggerProvider);

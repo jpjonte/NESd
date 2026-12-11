@@ -56,21 +56,20 @@ ApuChannelSamples _channels({required int capacity, required int count}) {
   return channels;
 }
 
-ApuDebugEvent _pack({required int capacity, required int count}) =>
-    ApuDebugEvent.pack(
-      channels: _channels(capacity: capacity, count: count),
-      mix: Float32List.fromList(List.generate(count, (i) => i / count)),
-      sampleCount: count,
-      pulse1: _pulse,
-      pulse2: _pulse,
-      triangle: _triangle,
-      noise: _noise,
-      dmc: _dmc,
-      mmc5: null,
-      n163: null,
-      sunsoft5b: null,
-      cpuFrequency: 1789773,
-    );
+ApuDebugEvent _pack({required int capacity, required int count}) => .pack(
+  channels: _channels(capacity: capacity, count: count),
+  mix: .fromList(.generate(count, (i) => i / count)),
+  sampleCount: count,
+  pulse1: _pulse,
+  pulse2: _pulse,
+  triangle: _triangle,
+  noise: _noise,
+  dmc: _dmc,
+  mmc5: null,
+  n163: null,
+  sunsoft5b: null,
+  cpuFrequency: 1789773,
+);
 
 void main() {
   group('ApuDebugEvent pack/unpack round trip', () {

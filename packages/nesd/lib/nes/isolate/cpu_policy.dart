@@ -2,12 +2,10 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-class CpuPolicy {
-  const CpuPolicy({required this.maxFrequency, required this.cpus});
-
-  final int maxFrequency;
-  final List<int> cpus;
-}
+class const CpuPolicy({
+  required final int maxFrequency,
+  required final List<int> cpus,
+});
 
 List<int> fastCoresFrom(List<CpuPolicy> policies) {
   if (policies.length < 2) {
@@ -53,9 +51,12 @@ List<CpuPolicy> readCpuPolicies(Directory root) {
       final maxFrequency = int.parse(
         File('${entry.path}/cpuinfo_max_freq').readAsStringSync().trim(),
       );
-      final cpus = File(
-        '${entry.path}/related_cpus',
-      ).readAsStringSync().trim().split(RegExp(r'\s+')).map(int.parse).toList();
+      final cpus = File('${entry.path}/related_cpus')
+          .readAsStringSync()
+          .trim()
+          .split(RegExp(r'\s+'))
+          .map(int.parse)
+          .toList();
 
       policies.add(CpuPolicy(maxFrequency: maxFrequency, cpus: cpus));
     } on FileSystemException {

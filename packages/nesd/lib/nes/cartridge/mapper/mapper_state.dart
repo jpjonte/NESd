@@ -27,20 +27,18 @@ import 'package:nesd/nes/cartridge/mapper/unrom512_state.dart';
 import 'package:nesd/nes/cartridge/mapper/vrc24_state.dart';
 import 'package:nesd/nes/cartridge/mapper/vt/vt02_state.dart';
 
-abstract class MapperState {
-  const MapperState({required this.id});
-
-  factory MapperState.deserialize(PayloadReader reader) {
+abstract class const MapperState({required final int id}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
       0 => MapperState._fromId(reader, reader.get(uint8)),
-      1 => MapperState._fromId(reader, reader.get(uint16)),
+      1 => ._fromId(reader, reader.get(uint16)),
       _ => throw InvalidSerializationVersion('MapperState', version),
     };
   }
 
-  factory MapperState._fromId(PayloadReader reader, int id) {
+  factory _fromId(PayloadReader reader, int id) {
     return switch (id) {
       0 => const NROMState(),
       1 => MMC1State.deserialize(reader),
@@ -79,8 +77,6 @@ abstract class MapperState {
       _ => null,
     };
   }
-
-  final int id;
 
   void serialize(PayloadWriter writer) {
     writer

@@ -14,20 +14,15 @@ import 'package:nesd/nes/nes.dart';
 /// [DebuggerNesEvent], and [SuspendNesEvent] instead of per instruction.
 /// A per-step message would be ~10k messages per frame. The debugger
 /// events matter because paused stepping emits no frames.
-class ExecutionLogBackend {
-  ExecutionLogBackend({
-    required this.nes,
-    required this.eventBus,
-    required this.disassembler,
-    required this.onLines,
-  }) {
+class ExecutionLogBackend({
+  required final NES nes,
+  required final EventBus eventBus,
+  required final DisassemblerInterface disassembler,
+  required final void Function(List<ExecutionLogLine> lines) onLines,
+}) {
+  this {
     _subscription = eventBus.stream.listen(_handleEvent);
   }
-
-  final NES nes;
-  final EventBus eventBus;
-  final DisassemblerInterface disassembler;
-  final void Function(List<ExecutionLogLine> lines) onLines;
 
   final List<ExecutionLogLine> _batch = [];
 
@@ -39,8 +34,6 @@ class ExecutionLogBackend {
     _subscription.cancel();
   }
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setEnabled(bool enabled) {
     _enabled = enabled;
     nes.cpu.executionLogEnabled = enabled;
@@ -107,7 +100,7 @@ class ExecutionLogBackend {
       return;
     }
 
-    onLines(List.unmodifiable(_batch));
+    onLines(.unmodifiable(_batch));
 
     _batch.clear();
   }

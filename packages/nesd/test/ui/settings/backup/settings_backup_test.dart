@@ -8,11 +8,7 @@ import 'package:nesd/ui/settings/backup/settings_backup.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
 const _rom = RomInfo(
-  file: FilesystemFile(
-    path: '/roms/game.nes',
-    name: 'game.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: '/roms/game.nes', name: 'game.nes', type: .file),
   hash: 'abc',
 );
 
@@ -21,9 +17,9 @@ void main() {
 
   group('encodeSettingsBackup', () {
     test('wraps the settings behind a version key', () {
-      final json =
-          jsonDecode(encodeSettingsBackup(Settings(volume: 0.5), now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(Settings(volume: 0.5), now: now),
+      ) as Map<String, dynamic>;
 
       expect(json['version'], settingsBackupVersion);
       expect(json['exportedAt'], '2026-10-10T12:30:05.000Z');
@@ -38,13 +34,13 @@ void main() {
         lastRomPath: const FilesystemFile(
           path: '/roms',
           name: 'roms',
-          type: FilesystemFileType.directory,
+          type: .directory,
         ),
       );
 
-      final json =
-          jsonDecode(encodeSettingsBackup(settings, now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(settings, now: now),
+      ) as Map<String, dynamic>;
       final exported = json['settings'] as Map<String, dynamic>;
 
       expect(
@@ -60,7 +56,7 @@ void main() {
             Cheat(
               id: '1',
               name: 'Lives',
-              type: CheatType.gameGenie,
+              type: .gameGenie,
               address: 0x1234,
               value: 9,
               code: 'SXIOPO',
@@ -69,9 +65,9 @@ void main() {
         },
       );
 
-      final json =
-          jsonDecode(encodeSettingsBackup(settings, now: now))
-              as Map<String, dynamic>;
+      final json = jsonDecode(
+        encodeSettingsBackup(settings, now: now),
+      ) as Map<String, dynamic>;
 
       expect((json['settings'] as Map)['cheats'], isNotEmpty);
     });

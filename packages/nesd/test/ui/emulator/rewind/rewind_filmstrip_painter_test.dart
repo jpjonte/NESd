@@ -2,13 +2,13 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_filmstrip_painter.dart';
 import 'package:nesd/ui/emulator/rewind/rewind_scrub_controller.dart';
 
-class _MockCanvas extends Mock implements Canvas {}
+class _MockCanvas extends Mock implements Canvas;
 
 const _filmHeight = 120.0;
 const _cellWidth = _filmHeight * 256 / 240;
@@ -73,22 +73,22 @@ _MockCanvas _paint(RewindScrubState state, {Size size = _size}) {
   return canvas;
 }
 
-List<Offset> _tickOffsets(_MockCanvas canvas) => verify(
-  () => canvas.drawParagraph(any(), captureAny()),
-).captured.cast<Offset>();
+List<Offset> _tickOffsets(_MockCanvas canvas) =>
+    verify(() => canvas.drawParagraph(any(), captureAny())).captured
+        .cast<Offset>();
 
 ui.Paragraph _emptyParagraph() =>
     (ui.ParagraphBuilder(ui.ParagraphStyle())..addText('')).build()
       ..layout(const ui.ParagraphConstraints(width: 0));
 
-List<Rect> _imageRects(_MockCanvas canvas) => verify(
-  () => canvas.drawImageRect(any(), any(), captureAny(), any()),
-).captured.cast<Rect>();
+List<Rect> _imageRects(_MockCanvas canvas) =>
+    verify(() => canvas.drawImageRect(any(), any(), captureAny(), any()))
+        .captured
+        .cast<Rect>();
 
 List<Rect> _rectsPainted(_MockCanvas canvas, Color color) {
-  final captured = verify(
-    () => canvas.drawRect(captureAny(), captureAny()),
-  ).captured;
+  final captured = verify(() => canvas.drawRect(captureAny(), captureAny()))
+      .captured;
 
   return [
     for (var i = 0; i < captured.length; i += 2)

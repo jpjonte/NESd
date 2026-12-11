@@ -2,8 +2,8 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 import 'package:nesd/nes/cartridge/mapper/nrom_state.dart';
 
-class NROM extends Mapper {
-  NROM() : super(0);
+class NROM() extends Mapper {
+  this : super(0);
 
   @override
   String name = 'NROM';

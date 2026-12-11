@@ -32,7 +32,7 @@ void main() {
 
       final painter = frameBasePainter(
         image: image,
-        filters: const [VideoFilter.crt],
+        filters: const [.crt],
         shaders: {VideoFilter.crt: program.fragmentShader()},
         crtFilter: const CrtFilterSettings(),
       );
@@ -48,7 +48,7 @@ void main() {
     await tester.runAsync(() async {
       final painter = frameBasePainter(
         image: await _image(),
-        filters: const [VideoFilter.crt],
+        filters: const [.crt],
         shaders: const {},
         crtFilter: const CrtFilterSettings(),
       );
@@ -79,11 +79,8 @@ void main() {
 
       final painter = frameBasePainter(
         image: await _image(),
-        filters: const [VideoFilter.smooth, VideoFilter.crt],
-        shaders: {
-          VideoFilter.smooth: smooth.fragmentShader(),
-          VideoFilter.crt: crt.fragmentShader(),
-        },
+        filters: const [.smooth, .crt],
+        shaders: {.smooth: smooth.fragmentShader(), .crt: crt.fragmentShader()},
         crtFilter: const CrtFilterSettings(),
       );
 
@@ -98,8 +95,8 @@ void main() {
 
       final painter = frameBasePainter(
         image: await _image(),
-        filters: const [VideoFilter.smooth, VideoFilter.crt],
-        shaders: {VideoFilter.smooth: smooth.fragmentShader()},
+        filters: const [.smooth, .crt],
+        shaders: {.smooth: smooth.fragmentShader()},
         crtFilter: const CrtFilterSettings(),
       );
 

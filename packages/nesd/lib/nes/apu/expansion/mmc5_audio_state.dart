@@ -8,7 +8,7 @@ import 'package:nesd/nes/serialization/nesd_uint64.dart';
 /// One MMC5 pulse channel's state. Unlike `PulseChannelState` there is
 /// no sweep unit: the MMC5 has none.
 class Mmc5PulseState {
-  const Mmc5PulseState({
+  const new({
     required this.enabled,
     required this.duty,
     required this.constantVolume,
@@ -20,7 +20,7 @@ class Mmc5PulseState {
     required this.lengthCounterState,
   });
 
-  const Mmc5PulseState.initial()
+  const new initial()
     : enabled = false,
       duty = 0,
       constantVolume = false,
@@ -37,16 +37,16 @@ class Mmc5PulseState {
       ),
       lengthCounterState = const LengthCounterUnitState(halt: false, value: 0);
 
-  factory Mmc5PulseState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mmc5PulseState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Mmc5PulseState', version),
     };
   }
 
-  factory Mmc5PulseState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Mmc5PulseState(
       enabled: reader.get(boolean),
       duty: reader.get(uint8),
@@ -55,8 +55,8 @@ class Mmc5PulseState {
       dutyIndex: reader.get(uint8),
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
     );
   }
 
@@ -88,7 +88,7 @@ class Mmc5PulseState {
 }
 
 class Mmc5AudioState {
-  const Mmc5AudioState({
+  const new({
     required this.pulse1State,
     required this.pulse2State,
     required this.cycles,
@@ -101,8 +101,8 @@ class Mmc5AudioState {
 
   /// The state of a chip that has never been written: silent. This is
   /// what `MMC5State` version 0 and 1 restore.
-  const Mmc5AudioState.initial()
-    : pulse1State = const Mmc5PulseState.initial(),
+  const new initial()
+    : pulse1State = const .initial(),
       pulse2State = const Mmc5PulseState.initial(),
       cycles = 0,
       sequencerTimer = mmc5SequencerPeriod,
@@ -111,19 +111,19 @@ class Mmc5AudioState {
       pcmIrqEnabled = false,
       pcmIrqPending = false;
 
-  factory Mmc5AudioState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => Mmc5AudioState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('Mmc5AudioState', version),
     };
   }
 
-  factory Mmc5AudioState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return Mmc5AudioState(
-      pulse1State: Mmc5PulseState.deserialize(reader),
-      pulse2State: Mmc5PulseState.deserialize(reader),
+      pulse1State: .deserialize(reader),
+      pulse2State: .deserialize(reader),
       cycles: reader.get(nesdUint64),
       sequencerTimer: reader.get(uint16),
       pcmLevel: reader.get(uint8),

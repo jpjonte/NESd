@@ -8,13 +8,9 @@ import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
-class _RecordingSink extends LogSink {
-  _RecordingSink(this.records);
-
-  final List<LogRecord> records;
-
+class _RecordingSink(final List<LogRecord> records) extends LogSink {
   @override
   void add(LogRecord record) => records.add(record);
 }
@@ -44,7 +40,7 @@ void main() {
     logged = [];
 
     NesdLog.install(
-      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: LogLevel.debug),
+      NesdLog(sinks: [_RecordingSink(logged)], minimumLevel: .debug),
     );
 
     addTearDown(() async {
@@ -74,9 +70,8 @@ void main() {
 
   test('a throwing settings write shows a warning toast and logs the '
       'error', () async {
-    when(
-      () => prefs.setString(any(), any()),
-    ).thenAnswer((_) async => throw Exception('disk full'));
+    when(() => prefs.setString(any(), any()))
+        .thenAnswer((_) async => throw Exception('disk full'));
 
     controller.showDebugOverlay = true;
 

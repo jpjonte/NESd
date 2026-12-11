@@ -6,8 +6,11 @@ import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/isolate/cpu_policy.dart';
 
 typedef _GetTid = int Function();
-typedef _SetAffinity =
-    int Function(int pid, int cpuSetSize, Pointer<Uint8> mask);
+typedef _SetAffinity = int Function(
+  int pid,
+  int cpuSetSize,
+  Pointer<Uint8> mask,
+);
 
 /// Keeps the emulator's frames on the fast CPU cores on Android.
 // ignore: avoid_classes_with_only_static_members

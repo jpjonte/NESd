@@ -15,7 +15,7 @@ import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/gamepad_input.dart';
 import 'package:nesd/ui/settings/controls/input_combination.dart';
 
-class _MockInputMapper extends Mock implements GamepadInputMapper {}
+class _MockInputMapper extends Mock implements GamepadInputMapper;
 
 GamepadSlotRegistry _emptyRegistry() => GamepadSlotRegistry(
   directory: GamepadDeviceDirectory(lookup: () async => {}),
@@ -65,7 +65,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),
@@ -160,7 +160,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),
@@ -216,7 +216,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),
@@ -271,7 +271,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),
@@ -322,7 +322,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),
@@ -418,7 +418,7 @@ void main() {
           Binding(
             index: 0,
             action: inputUp,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {const GamepadInput(id: 'axis_leftStickY', direction: 1)},
             ),
@@ -426,7 +426,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 0,
               inputs: {
                 const GamepadInput(id: 'axis_leftStickY', direction: -1),
@@ -484,7 +484,7 @@ void main() {
           Binding(
             index: 0,
             action: inputDown,
-            input: InputCombination.gamepad(
+            input: .gamepad(
               slot: 3,
               inputs: {const GamepadInput(id: 'button_dpadDown', direction: 1)},
             ),

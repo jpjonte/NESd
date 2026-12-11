@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
@@ -10,11 +10,8 @@ import 'package:nesd/ui/settings/controls/binder_state.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/binding_type_dropdown.dart';
 
-class BindingTile extends HookConsumerWidget {
-  const BindingTile({required this.action, super.key});
-
-  final InputAction action;
-
+class const BindingTile({required final InputAction action, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(binderStateProvider(action));
@@ -44,11 +41,11 @@ class BindingTile extends HookConsumerWidget {
               ? () => controller.bindingType = BindingType.hold
               : null,
           onIncrease: action.toggleable
-              ? () => controller.bindingType = BindingType.toggle
+              ? () => controller.bindingType = .toggle
               : null,
           title: Text(action.title),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: .spaceBetween,
             children: [
               if (action.toggleable)
                 Expanded(child: BindingTypeDropdown(action: action)),

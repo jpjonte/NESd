@@ -33,12 +33,7 @@ const _dmcDmaHalted = 2;
 const _dmcDmaAligning = 3;
 const _dmcDmaAborting = 4;
 
-class CPU {
-  CPU({required this.eventBus, required this.bus});
-
-  final EventBus eventBus;
-  final Bus bus;
-
+class CPU({required final EventBus eventBus, required final Bus bus}) {
   bool executionLogEnabled = false;
 
   /// Maintained only while the debugger UI is open (drives step-out).
@@ -196,10 +191,10 @@ class CPU {
   // ignore: avoid_setters_without_getters
   set region(Region region) {
     switch (region) {
-      case Region.ntsc:
+      case .ntsc:
         _consoleCyclesPerCycle = ntscConsoleCyclesPerCycle;
         _consoleCyclesPerDot = ntscConsoleCyclesPerDot;
-      case Region.pal:
+      case .pal:
         _consoleCyclesPerCycle = palConsoleCyclesPerCycle;
         _consoleCyclesPerDot = palConsoleCyclesPerDot;
     }

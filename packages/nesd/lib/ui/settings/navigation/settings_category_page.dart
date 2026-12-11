@@ -1,23 +1,17 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/settings/navigation/settings_category_content.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
-class SettingsCategoryPage extends HookWidget {
-  const SettingsCategoryPage({
-    required this.category,
-    this.initialEntry,
-    super.key,
-  });
-
-  final SettingsCategory category;
-
-  final String? initialEntry;
-
+class const SettingsCategoryPage({
+  required final SettingsCategory category,
+  final String? initialEntry,
+  super.key,
+}) extends HookWidget {
   static Key chipKey(String sectionId) => Key('settings-chip-$sectionId');
 
   @override
@@ -58,7 +52,7 @@ class SettingsCategoryPage extends HookWidget {
             SizedBox(
               height: 56,
               child: ListView(
-                scrollDirection: Axis.horizontal,
+                scrollDirection: .horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                 children: [
                   for (final section in sections)

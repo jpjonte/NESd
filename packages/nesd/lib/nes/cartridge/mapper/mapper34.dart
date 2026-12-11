@@ -1,9 +1,7 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper34_state.dart';
 
-class Mapper34 extends Mapper {
-  Mapper34(super.id, [super.subMapperId]);
-
+class Mapper34(super.id, [super.subMapperId]) extends Mapper {
   @override
   String get name => switch ((id, _isNina001)) {
     (241, _) => 'BxROM (WRAM)',

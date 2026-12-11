@@ -21,7 +21,7 @@ void main() {
   late Directory website;
 
   setUp(() {
-    root = Directory.systemTemp.createTempSync('nesd_website_test');
+    root = .systemTemp.createTempSync('nesd_website_test');
     website = Directory('${root.path}/website')..createSync();
     File('${website.path}/pubspec.yaml')
         .writeAsStringSync('name: nesd_website\n');
@@ -68,7 +68,7 @@ void main() {
 
   group('SiteContent.load', () {
     SiteInputs inputs() =>
-        SiteInputs.fromEnvironment(const {}, workingDirectory: website.path);
+        .fromEnvironment(const {}, workingDirectory: website.path);
 
     test('loads the release manifest and the privacy markdown', () {
       final content = SiteContent.load(inputs());

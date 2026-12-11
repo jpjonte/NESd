@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/nanjing_fc001_state.dart';
 
-class NanjingFC001 extends Mapper {
-  NanjingFC001() : super(163);
+class NanjingFC001() extends Mapper {
+  this : super(163);
 
   @override
   String name = 'Nanjing FC-001';

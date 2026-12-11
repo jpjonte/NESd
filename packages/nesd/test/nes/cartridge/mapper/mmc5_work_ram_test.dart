@@ -41,7 +41,7 @@ MMC5 buildBatteryMmc5() {
         const FilesystemFile(
           path: 'mmc5-battery.nes',
           name: 'mmc5-battery.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         rom,
       )..databaseEntry = null;

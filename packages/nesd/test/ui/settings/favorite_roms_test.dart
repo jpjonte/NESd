@@ -10,18 +10,14 @@ import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _MockSharedPreferences extends Mock implements SharedPreferences {}
+class _MockSharedPreferences extends Mock implements SharedPreferences;
 
 const _romHash = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
 const _otherRomHash = '0f1e2d3c4b5a69788796a5b4c3d2e1f001234567';
 
 RomInfo _rom({String path = '/roms/game.nes', String? romHash = _romHash}) =>
     RomInfo(
-      file: FilesystemFile(
-        path: path,
-        name: path.split('/').last,
-        type: FilesystemFileType.file,
-      ),
+      file: FilesystemFile(path: path, name: path.split('/').last, type: .file),
       romHash: romHash,
     );
 
@@ -110,7 +106,7 @@ void main() {
   test('favorites and the sort order are written to storage', () {
     controller
       ..addFavorite(_rom())
-      ..fileSortOrder = FileSortOrder.modifiedNewest;
+      ..fileSortOrder = .modifiedNewest;
 
     final saved = Settings.fromJson(
       jsonDecode(writes.last) as Map<String, dynamic>,

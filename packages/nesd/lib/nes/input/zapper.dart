@@ -16,11 +16,7 @@ const _minimumTriggerFrames = 6;
 
 const _noPull = -1;
 
-class Zapper implements InputDevice {
-  Zapper({required this.bus});
-
-  final Bus bus;
-
+class Zapper({required final Bus bus}) implements InputDevice {
   bool get trigger => _held;
 
   set trigger(bool value) {
@@ -35,7 +31,7 @@ class Zapper implements InputDevice {
 
   int _pulledAtFrame = _noPull;
 
-  Offset? position = Offset.zero;
+  Offset? position = .zero;
 
   @override
   int read(int address, {bool disableSideEffects = false}) {

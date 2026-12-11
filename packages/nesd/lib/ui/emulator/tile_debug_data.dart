@@ -12,23 +12,14 @@ import 'package:flutter/foundation.dart';
 /// `lib/nes/ppu/ppu.dart`, reading this class's own `ppuCtrl`/`t` fields
 /// instead of the PPU's live registers.
 @immutable
-class TileDebugData {
-  const TileDebugData({
-    required this.ppuMemory,
-    required this.ppuCtrl,
-    required this.v,
-    required this.t,
-    required this.x,
-  });
-
+class const TileDebugData({
   /// 16KB PPU memory dump; index = PPU address.
-  final Uint8List ppuMemory;
-
-  final int ppuCtrl;
-  final int v;
-  final int t;
-  final int x;
-
+  required final Uint8List ppuMemory,
+  required final int ppuCtrl,
+  required final int v,
+  required final int t,
+  required final int x,
+}) {
   int ppuRead(int address) => ppuMemory[address & 0x3fff];
 
   int get PPUCTRL_B => (ppuCtrl >> 4) & 1; // background pattern table address

@@ -5,19 +5,15 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/ppu/frame_buffer_memory.dart';
 
-class FrameBuffer {
-  FrameBuffer({required int width, required int height})
+class FrameBuffer._(final int width, final int height, var Uint8List pixels) {
+  new({required int width, required int height})
     : this._(
         width,
         height,
         FrameBufferMemory.allocate(wordCount: width * height),
       );
 
-  FrameBuffer._(this.width, this.height, this.pixels)
-    : size = width * height * 4,
-      pixels32 = FrameBufferMemory.words(pixels);
-
-  factory FrameBuffer.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
@@ -26,17 +22,14 @@ class FrameBuffer {
     };
   }
 
-  factory FrameBuffer._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return FrameBuffer(width: reader.get(uint32), height: reader.get(uint32))
       ..setPixels(reader.get(uint8List(lengthType: uint32)));
   }
 
-  final int width;
-  final int height;
-  final int size;
+  final int size = width * height * 4;
 
-  Uint8List pixels;
-  Uint32List pixels32;
+  Uint32List pixels32 = FrameBufferMemory.words(pixels);
 
   final Queue<Uint8List> _ready = Queue<Uint8List>();
   final List<Uint8List> _available = <Uint8List>[];

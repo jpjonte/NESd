@@ -3,27 +3,15 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
 part 'file_picker_state.freezed.dart';
 
-sealed class FilePickerState {}
+sealed class FilePickerState;
 
-class FilePickerLoading extends FilePickerState {}
+class FilePickerLoading extends FilePickerState;
 
-class FilePickerError extends FilePickerState {
-  FilePickerError(this.message);
-
-  final String message;
-}
+class FilePickerError(final String message) extends FilePickerState;
 
 @freezed
-class FilePickerData extends FilePickerState with _$FilePickerData {
-  FilePickerData({
-    required this.directory,
-    required this.files,
-    this.refreshing = false,
-  });
-
-  final FilesystemFile directory;
-
-  final List<FilesystemFile> files;
-
-  final bool refreshing;
-}
+class FilePickerData({
+  required final FilesystemFile directory,
+  required final List<FilesystemFile> files,
+  final bool refreshing = false,
+}) extends FilePickerState with _$FilePickerData;

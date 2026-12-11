@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/ui/emulator/overscan_crop.dart';
@@ -10,7 +10,6 @@ import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_color_editor.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_editor_state.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_frame_preview.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 
 import '../../../robot.dart';
 
@@ -45,7 +44,7 @@ Future<Robot> _openEditor(WidgetTester tester, {RepaintFrame? repaint}) async {
   robot.container.read(routerProvider).navigate(const SettingsRoute());
   await tester.pumpAndSettle();
 
-  await robot.settingsScreen.openCategory(SettingsCategory.video);
+  await robot.settingsScreen.openCategory(.video);
   await robot.settingsScreen.tapEditPalette();
 
   return robot;

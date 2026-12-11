@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/input/touch/align_touch_control.dart';
@@ -11,11 +11,8 @@ import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_input_config.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class DPad extends HookConsumerWidget {
-  const DPad({required this.config, super.key});
-
-  final DPadConfig config;
-
+class const DPad({required final DPadConfig config, super.key})
+    extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actionStream = ref.watch(actionStreamProvider);
@@ -148,7 +145,7 @@ class DPad extends HookConsumerWidget {
           child: Stack(
             children: [
               DPadSegment(
-                rect: Rect.fromLTWH(
+                rect: .fromLTWH(
                   half - deadZone,
                   half - deadZone,
                   config.deadZone * config.size,
@@ -158,7 +155,7 @@ class DPad extends HookConsumerWidget {
               ),
               DPadSegment(
                 rect: left,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topLeft: borderRadius,
                   bottomLeft: borderRadius,
                 ),
@@ -168,7 +165,7 @@ class DPad extends HookConsumerWidget {
               ),
               DPadSegment(
                 rect: right,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topRight: borderRadius,
                   bottomRight: borderRadius,
                 ),
@@ -178,7 +175,7 @@ class DPad extends HookConsumerWidget {
               ),
               DPadSegment(
                 rect: up,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   topLeft: borderRadius,
                   topRight: borderRadius,
                 ),
@@ -188,7 +185,7 @@ class DPad extends HookConsumerWidget {
               ),
               DPadSegment(
                 rect: down,
-                borderRadius: BorderRadius.only(
+                borderRadius: .only(
                   bottomLeft: borderRadius,
                   bottomRight: borderRadius,
                 ),
@@ -204,20 +201,12 @@ class DPad extends HookConsumerWidget {
   }
 }
 
-class DPadSegment extends StatelessWidget {
-  const DPadSegment({
-    required this.rect,
-    required this.color,
-    this.borderRadius,
-    super.key,
-  });
-
-  final Rect rect;
-
-  final BorderRadius? borderRadius;
-
-  final Color color;
-
+class const DPadSegment({
+  required final Rect rect,
+  required final Color color,
+  final BorderRadius? borderRadius,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Positioned.fromRect(

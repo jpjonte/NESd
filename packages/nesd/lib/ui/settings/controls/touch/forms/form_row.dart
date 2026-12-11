@@ -1,15 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/nesd_button.dart';
 import 'package:nesd/ui/emulator/input/action/all_actions.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 
-class FormRow extends StatelessWidget {
-  const FormRow({required this.label, required this.child, super.key});
-
-  final String label;
-  final Widget child;
-
+class const FormRow({
+  required final String label,
+  required final Widget child,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Focus(
@@ -22,7 +21,7 @@ class FormRow extends StatelessWidget {
               label,
               style: const TextStyle(
                 fontSize: 16,
-                fontVariations: [FontVariation.weight(700)],
+                fontVariations: [.weight(700)],
               ),
             ),
           ),
@@ -33,18 +32,12 @@ class FormRow extends StatelessWidget {
   }
 }
 
-class TextFieldRow extends HookWidget {
-  const TextFieldRow({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-    super.key,
-  });
-
-  final String label;
-  final String value;
-  final void Function(String) onChanged;
-
+class const TextFieldRow({
+  required final String label,
+  required final String value,
+  required final void Function(String) onChanged,
+  super.key,
+}) extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final controller = useTextEditingController(text: value);
@@ -63,18 +56,12 @@ class TextFieldRow extends HookWidget {
   }
 }
 
-class ButtonRow extends StatelessWidget {
-  const ButtonRow({
-    required this.label,
-    required this.icon,
-    required this.onPressed,
-    super.key,
-  });
-
-  final String label;
-  final IconData icon;
-  final void Function() onPressed;
-
+class const ButtonRow({
+  required final String label,
+  required final IconData icon,
+  required final void Function() onPressed,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NesdButton(
@@ -85,22 +72,14 @@ class ButtonRow extends StatelessWidget {
   }
 }
 
-class SliderRow extends StatelessWidget {
-  const SliderRow({
-    required this.label,
-    required this.value,
-    required this.onChanged,
-    required this.min,
-    required this.max,
-    super.key,
-  });
-
-  final String label;
-  final double value;
-  final void Function(double) onChanged;
-  final double min;
-  final double max;
-
+class const SliderRow({
+  required final String label,
+  required final double value,
+  required final void Function(double) onChanged,
+  required final double min,
+  required final double max,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FormRow(
@@ -110,18 +89,12 @@ class SliderRow extends StatelessWidget {
   }
 }
 
-class ActionDropDownRow extends StatelessWidget {
-  const ActionDropDownRow({
-    required this.action,
-    required this.onChanged,
-    this.label,
-    super.key,
-  });
-
-  final String? label;
-  final InputAction? action;
-  final void Function(InputAction?) onChanged;
-
+class const ActionDropDownRow({
+  required final InputAction? action,
+  required final void Function(InputAction?) onChanged,
+  final String? label,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FormRow(
@@ -135,7 +108,7 @@ class ActionDropDownRow extends StatelessWidget {
           child: DropdownButton<InputAction?>(
             value: action,
             onChanged: onChanged,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: .circular(8),
             padding: const EdgeInsets.symmetric(horizontal: 8),
             items: [
               const DropdownMenuItem(child: Text('None')),

@@ -13,11 +13,7 @@ Toaster toaster(Ref ref) {
   return toaster;
 }
 
-class Toaster {
-  Toaster({required this.state});
-
-  final ToastState state;
-
+class Toaster({required final ToastState state}) {
   Timer? _timer;
 
   void dispose() {
@@ -49,7 +45,7 @@ class Toaster {
     final elapsed = DateTime.now().difference(top.createdAt);
     final remaining = _lifetime(top) - elapsed;
 
-    if (remaining <= Duration.zero) {
+    if (remaining <= .zero) {
       _onExpiry();
 
       return;
@@ -64,9 +60,9 @@ class Toaster {
   }
 
   Duration _lifetime(Toast toast) => switch (toast.type) {
-    ToastType.info => const Duration(seconds: 3),
-    ToastType.warning => const Duration(seconds: 5),
-    ToastType.error => const Duration(seconds: 8),
+    .info => const Duration(seconds: 3),
+    .warning => const Duration(seconds: 5),
+    .error => const Duration(seconds: 8),
   };
 }
 
@@ -117,20 +113,15 @@ class ToastState extends _$ToastState {
 
 enum ToastType { info, warning, error }
 
-class Toast {
-  Toast({required this.type, required String message})
-    : message = _stripStackTrace(message);
+class Toast({required final ToastType type, required String message}) {
+  new info(String message) : this(type: ToastType.info, message: message);
 
-  Toast.info(String message) : this(type: ToastType.info, message: message);
+  new warning(String message) : this(type: ToastType.warning, message: message);
 
-  Toast.warning(String message)
-    : this(type: ToastType.warning, message: message);
+  new error(String message) : this(type: ToastType.error, message: message);
 
-  Toast.error(String message) : this(type: ToastType.error, message: message);
-
-  final String message;
-  final ToastType type;
-  final DateTime createdAt = DateTime.now();
+  final String message = _stripStackTrace(message);
+  final DateTime createdAt = .now();
 }
 
 final _stackFrame = RegExp(r'^\s*(#\d+\s|<asynchronous suspension>)');

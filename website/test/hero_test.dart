@@ -7,12 +7,12 @@ import 'render.dart';
 
 ReleaseManifest _manifest({DateTime? publishedAt}) => ReleaseManifest(
   version: '1.2.3',
-  releaseUrl: Uri.parse('https://github.com/jpjonte/NESd/releases/tag/1.2.3'),
+  releaseUrl: .parse('https://github.com/jpjonte/NESd/releases/tag/1.2.3'),
   assets: [
     DownloadAsset(
-      platform: DownloadPlatform.macos,
+      platform: .macos,
       label: '.dmg',
-      url: Uri.parse('https://example.com/dmg'),
+      url: .parse('https://example.com/dmg'),
     ),
   ],
   publishedAt: publishedAt,
@@ -33,7 +33,7 @@ void main() {
 
   test('shows the release date when the manifest carries one', () async {
     final html = await renderHtml(
-      Hero(release: _manifest(publishedAt: DateTime.utc(2026, 8, 21))),
+      Hero(release: _manifest(publishedAt: .utc(2026, 8, 21))),
     );
 
     expect(html, contains('Version 1.2.3 · 21 August 2026'));

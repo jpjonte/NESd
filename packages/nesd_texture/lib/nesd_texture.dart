@@ -2,17 +2,11 @@ import 'dart:typed_data';
 
 import 'nesd_texture_platform_interface.dart';
 
-class NesdTexture {
-  NesdTexture._({
-    required this.textureId,
-    required this.width,
-    required this.height,
-  });
-
-  final int textureId;
-  final int width;
-  final int height;
-
+class NesdTexture._({
+  required final int textureId,
+  required final int width,
+  required final int height,
+}) {
   static Future<NesdTexture> create({
     required int width,
     required int height,

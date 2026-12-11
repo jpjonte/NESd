@@ -1,27 +1,25 @@
 import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 
-class SweepUnitState {
-  const SweepUnitState({
-    required this.enabled,
-    required this.muting,
-    required this.value,
-    required this.period,
-    required this.shift,
-    required this.negate,
-    required this.reload,
-  });
-
-  factory SweepUnitState.deserialize(PayloadReader reader) {
+class const SweepUnitState({
+  required final bool enabled,
+  required final bool muting,
+  required final int value,
+  required final int period,
+  required final int shift,
+  required final bool negate,
+  required final bool reload,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => SweepUnitState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('SweepUnitState', version),
     };
   }
 
-  factory SweepUnitState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return SweepUnitState(
       enabled: reader.get(boolean),
       muting: reader.get(boolean),
@@ -32,16 +30,6 @@ class SweepUnitState {
       reload: reader.get(boolean),
     );
   }
-
-  final bool enabled;
-  final bool muting;
-
-  final int value;
-  final int period;
-  final int shift;
-
-  final bool negate;
-  final bool reload;
 
   void serialize(PayloadWriter writer) {
     writer

@@ -211,7 +211,7 @@ class const SiteContent({
         throw const FormatException('release json is not an object');
       }
 
-      release = ReleaseManifest.fromJson(json);
+      release = .fromJson(json);
     } on FormatException catch (e) {
       throw StateError(
         '${inputs.releaseJsonPath} is not a usable release manifest: '

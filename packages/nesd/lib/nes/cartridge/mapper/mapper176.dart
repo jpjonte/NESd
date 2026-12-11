@@ -4,8 +4,8 @@ import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper176_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3.dart';
 
-class Mapper176 extends MMC3 {
-  Mapper176(int subMapperId, {this.solderPad = 0}) : super(176, subMapperId) {
+class Mapper176(int subMapperId, {final int solderPad = 0}) extends MMC3 {
+  this : super(176, subMapperId) {
     if (subMapperId == 2 || subMapperId > 5) {
       throw UnsupportedMapper(176, subMapperId);
     }
@@ -13,8 +13,6 @@ class Mapper176 extends MMC3 {
 
   @override
   String get name => 'Mapper 176';
-
-  final int solderPad;
 
   int mode = 0;
   int prgBaseLsb = 0;
@@ -59,7 +57,7 @@ class Mapper176 extends MMC3 {
       return PpuMemoryType.chrRom;
     }
 
-    return mode.bit(5) == 1 ? PpuMemoryType.chrRam : PpuMemoryType.chrRom;
+    return mode.bit(5) == 1 ? .chrRam : .chrRom;
   }
 
   @override

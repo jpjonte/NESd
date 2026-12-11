@@ -12,12 +12,12 @@ void main() {
   late WebStorageFilesystem storage;
 
   setUp(() async {
-    storage = await WebStorageFilesystem.open(newIdbFactoryMemory());
+    storage = await .open(newIdbFactoryMemory());
     filesystem = WebFilesystem(storage: storage);
   });
 
   test('read returns stored bytes', () async {
-    await storage.write('/nesd/roms/a.nes', Uint8List.fromList([1, 2]));
+    await storage.write('/nesd/roms/a.nes', .fromList([1, 2]));
 
     expect(await filesystem.read('/nesd/roms/a.nes'), [1, 2]);
   });

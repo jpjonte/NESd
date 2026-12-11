@@ -1,8 +1,7 @@
 part of '../input_action.dart';
 
-class ScreenshotAction extends InputAction {
-  const ScreenshotAction({required super.title, required super.code});
-}
+class const ScreenshotAction({required super.title, required super.code})
+    extends InputAction;
 
 const screenshot = ScreenshotAction(
   title: 'Screenshot',

@@ -1,40 +1,38 @@
 import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 
-class DMCChannelState {
-  const DMCChannelState({
-    required this.enabled,
-    required this.irqEnabled,
-    required this.interrupt,
-    required this.loop,
-    required this.silence,
-    required this.buffer,
-    required this.rate,
-    required this.bitsRemaining,
-    required this.shiftRegister,
-    required this.timer,
-    required this.reloadPeriod,
-    required this.level,
-    required this.sampleAddress,
-    required this.sampleLength,
-    required this.address,
-    required this.currentLength,
-    required this.sampleLoaded,
-    required this.startDma,
-  });
-
-  factory DMCChannelState.deserialize(PayloadReader reader) {
+class const DMCChannelState({
+  required final bool enabled,
+  required final bool irqEnabled,
+  required final bool interrupt,
+  required final bool loop,
+  required final bool silence,
+  required final int buffer,
+  required final int rate,
+  required final int bitsRemaining,
+  required final int shiftRegister,
+  required final int timer,
+  required final int reloadPeriod,
+  required final int level,
+  required final int sampleAddress,
+  required final int sampleLength,
+  required final int address,
+  required final int currentLength,
+  required final bool sampleLoaded,
+  required final bool startDma,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => DMCChannelState._read(reader, wide: false, hasReloadPeriod: false),
-      1 => DMCChannelState._read(reader, wide: true, hasReloadPeriod: false),
-      2 => DMCChannelState._read(reader, wide: true, hasReloadPeriod: true),
+      0 => ._read(reader, wide: false, hasReloadPeriod: false),
+      1 => ._read(reader, wide: true, hasReloadPeriod: false),
+      2 => ._read(reader, wide: true, hasReloadPeriod: true),
       _ => throw InvalidSerializationVersion('DMCChannelState', version),
     };
   }
 
-  factory DMCChannelState._read(
+  factory _read(
     PayloadReader reader, {
     required bool wide,
     required bool hasReloadPeriod,
@@ -79,34 +77,6 @@ class DMCChannelState {
       startDma: startDma,
     );
   }
-
-  final bool enabled;
-
-  final bool irqEnabled;
-  final bool interrupt;
-  final bool loop;
-  final bool silence;
-
-  final int buffer;
-  final int rate;
-
-  final int bitsRemaining;
-  final int shiftRegister;
-
-  final int timer;
-  final int reloadPeriod;
-
-  final int level;
-
-  final int sampleAddress;
-  final int sampleLength;
-
-  final int address;
-  final int currentLength;
-
-  final bool sampleLoaded;
-
-  final bool startDma;
 
   void serialize(PayloadWriter writer) {
     writer

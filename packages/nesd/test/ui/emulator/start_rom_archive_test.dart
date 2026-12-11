@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
@@ -16,7 +15,7 @@ import 'rom_load_helper.dart';
 const _collection = FilesystemFile(
   path: '/test/roms/collection.zip',
   name: 'collection.zip',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 List<String> _errors(Robot r) => [
@@ -158,7 +157,7 @@ void main() {
     await r.pumpApp(
       extraFiles: {
         _collection.path: zipOf({
-          'readme.txt': Uint8List.fromList('hello'.codeUnits),
+          'readme.txt': .fromList('hello'.codeUnits),
           'alpha.nes': nestestBytes(),
         }),
       },
@@ -188,9 +187,7 @@ void main() {
 
     await r.pumpApp(
       extraFiles: {
-        _collection.path: zipOf({
-          'readme.txt': Uint8List.fromList('hello'.codeUnits),
-        }),
+        _collection.path: zipOf({'readme.txt': .fromList('hello'.codeUnits)}),
       },
     );
 

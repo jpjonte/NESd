@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/app_controller.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_input_handler.dart';
@@ -20,9 +20,7 @@ import 'package:nesd/ui/toast/toaster.dart';
 final startupWarningProvider = Provider<String?>((ref) => null);
 
 /// Holds the long-lived services alive for the whole app lifetime.
-class NesdApp extends ConsumerStatefulWidget {
-  const NesdApp({super.key});
-
+class const NesdApp({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<NesdApp> createState() => _NesdAppState();
 }
@@ -36,7 +34,7 @@ class _NesdAppState extends ConsumerState<NesdApp> {
       dismissSplash();
 
       if (ref.read(startupWarningProvider) case final warning?) {
-        ref.read(toasterProvider).send(Toast.warning(warning));
+        ref.read(toasterProvider).send(.warning(warning));
       }
     });
   }
@@ -57,9 +55,7 @@ class _NesdAppState extends ConsumerState<NesdApp> {
   }
 }
 
-class _NesdMaterialApp extends ConsumerWidget {
-  const _NesdMaterialApp();
-
+class const _NesdMaterialApp() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final observer = ref.watch(nesdRouterObserverProvider);

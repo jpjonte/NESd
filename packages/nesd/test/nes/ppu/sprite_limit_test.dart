@@ -91,7 +91,7 @@ void main() {
 
       _stepTo(nes.ppu, _line + 1, 0);
 
-      expect(_opaque(nes.ppu, _line), _drawn(0, List.filled(64, 1)));
+      expect(_opaque(nes.ppu, _line), _drawn(0, .filled(64, 1)));
     });
 
     test('draws every sprite on the line when removed', () {
@@ -99,7 +99,7 @@ void main() {
 
       _stepTo(nes.ppu, _line + 1, 0);
 
-      expect(_opaque(nes.ppu, _line), _drawn(0, List.filled(80, 1)));
+      expect(_opaque(nes.ppu, _line), _drawn(0, .filled(80, 1)));
     });
 
     test('draws all 64 sprites on one line when removed', () {
@@ -110,7 +110,7 @@ void main() {
 
       _stepTo(nes.ppu, _line + 1, 0);
 
-      expect(_opaque(nes.ppu, _line), _drawn(0, List.filled(256, 1)));
+      expect(_opaque(nes.ppu, _line), _drawn(0, .filled(256, 1)));
     });
 
     test('ranks the extra sprites below the eighth in OAM order', () {
@@ -122,7 +122,7 @@ void main() {
       _stepTo(nes.ppu, _line + 1, 0);
 
       expect(_opaque(nes.ppu, _line), {
-        ..._drawn(0, List.filled(8, 1)),
+        ..._drawn(0, .filled(8, 1)),
         ..._drawn(100, [3, 3, 1, 1, 2, 2, 2, 2]),
       });
     });
@@ -145,7 +145,7 @@ void main() {
       _stepTo(nes.ppu, _line + 3, 0);
 
       expect(_opaque(nes.ppu, _line + 1), _drawn(0, List.filled(64, 1)));
-      expect(_opaque(nes.ppu, _line + 2), _drawn(0, List.filled(80, 1)));
+      expect(_opaque(nes.ppu, _line + 2), _drawn(0, .filled(80, 1)));
     });
 
     test(
@@ -159,8 +159,8 @@ void main() {
 
         _stepTo(nes.ppu, _line + 3, 0);
 
-        expect(_opaque(nes.ppu, _line + 1), _drawn(0, List.filled(80, 1)));
-        expect(_opaque(nes.ppu, _line + 2), _drawn(0, List.filled(64, 1)));
+        expect(_opaque(nes.ppu, _line + 1), _drawn(0, .filled(80, 1)));
+        expect(_opaque(nes.ppu, _line + 2), _drawn(0, .filled(64, 1)));
       },
     );
 

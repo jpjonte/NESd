@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
@@ -8,9 +8,7 @@ import 'package:nesd/ui/emulator/user_palettes.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class PaletteRemoveButton extends ConsumerWidget {
-  const PaletteRemoveButton({super.key});
-
+class const PaletteRemoveButton({super.key}) extends ConsumerWidget {
   static String? selectedUserPalette(WidgetRef ref) {
     final selection = ref.watch(
       settingsControllerProvider.select((s) => s.paletteSelection),
@@ -55,7 +53,7 @@ class PaletteRemoveButton extends ConsumerWidget {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not remove $name'));
+      toaster.send(.error('Could not remove $name'));
     }
   }
 }

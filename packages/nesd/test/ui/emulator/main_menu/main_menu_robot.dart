@@ -6,9 +6,7 @@ import 'package:nesd/ui/main_menu/recent_rom_list.dart';
 
 import '../../base_robot.dart';
 
-class MainMenuRobot extends BaseRobot {
-  MainMenuRobot(super.tester);
-
+class MainMenuRobot(super.tester) extends BaseRobot {
   void expectMainMenuFound() {
     expectOne(find.byType(MainMenu));
   }

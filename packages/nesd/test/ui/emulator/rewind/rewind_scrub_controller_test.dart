@@ -5,7 +5,6 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/remote_nes.dart';
@@ -14,16 +13,14 @@ import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class _FakeRemoteNes extends Mock implements RemoteNes {
-  _FakeRemoteNes(this._response, {this.endsSessionDuringDecode = false});
-
-  final RewindScrubBeganResponse? _response;
+class _FakeRemoteNes(
+  final RewindScrubBeganResponse? _response, {
 
   /// The worker opens the session and ends it again before the
   /// controller has finished decoding and subscribed, so the status
   /// change that reports it lands in the gap and is never delivered.
-  final bool endsSessionDuringDecode;
-
+  final bool endsSessionDuringDecode = false,
+}) extends Mock implements RemoteNes {
   final _events = StreamController<NesIsolateEvent>.broadcast();
 
   final List<int> scrubToCalls = [];
@@ -108,12 +105,7 @@ class _FakeRemoteNes extends Mock implements RemoteNes {
   Future<void> close() => _events.close();
 }
 
-class _Harness {
-  _Harness(this.container, this.remote);
-
-  final ProviderContainer container;
-  final _FakeRemoteNes remote;
-
+class _Harness(final ProviderContainer container, final _FakeRemoteNes remote) {
   RewindScrubController get controller =>
       container.read(rewindScrubControllerProvider.notifier);
 
@@ -172,7 +164,7 @@ RewindScrubBeganResponse _response({
     captureInterval: captureInterval,
     frameRate: frameRate,
     thumbnailSequences: sequences,
-    thumbnails: NesBytes.fromList([packed]),
+    thumbnails: .fromList([packed]),
     thumbnailWidth: thumbnailWidth,
     thumbnailHeight: thumbnailHeight,
   );
@@ -189,9 +181,7 @@ Future<_Harness> _harnessFor(
   final container =
       ProviderContainer(
           overrides: [
-            sharedPreferencesProvider.overrideWithValue(
-              await SharedPreferences.getInstance(),
-            ),
+            sharedPreferencesProvider.overrideWithValue(await .getInstance()),
           ],
         )
         ..listen(nesStateProvider, (_, _) {})

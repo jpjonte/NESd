@@ -11,7 +11,7 @@ class MemoryStorageFilesystem implements StorageFilesystem {
 
   @override
   Future<void> write(String path, Uint8List data) async {
-    _files[path] = (bytes: Uint8List.fromList(data), modified: DateTime.now());
+    _files[path] = (bytes: .fromList(data), modified: .now());
   }
 
   @override

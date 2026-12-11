@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/namco108_state.dart';
 
-class Namco108 extends Mapper {
-  Namco108() : super(206);
+class Namco108() extends Mapper {
+  this : super(206);
 
   @override
   String name = 'Namco 108';

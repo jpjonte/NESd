@@ -45,7 +45,7 @@ Uint8List _buildRom(int subMapperId) {
     FilesystemFile(
       path: 'mapper185-$subMapperId-test.nes',
       name: 'mapper185-$subMapperId-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(subMapperId),
   )..databaseEntry = null;

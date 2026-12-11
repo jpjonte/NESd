@@ -29,11 +29,8 @@ ProviderContainer _containerFor(MemoryStorageFilesystem storage) {
 
 /// In-memory storage whose [read] fails for one path, standing in for a
 /// file the platform cannot open.
-class _UnreadableStorage extends MemoryStorageFilesystem {
-  _UnreadableStorage(this.unreadablePath);
-
-  final String unreadablePath;
-
+class _UnreadableStorage(final String unreadablePath)
+    extends MemoryStorageFilesystem {
   @override
   Future<Uint8List?> read(String path) {
     if (path == unreadablePath) {
@@ -165,8 +162,8 @@ void main() {
     final notifier = container.read(userPalettesProvider.notifier);
 
     await container.read(userPalettesProvider.future);
-    await notifier.save('Mine', List.filled(64, 0x102030));
-    await notifier.save('Mine', List.filled(64, 0x405060));
+    await notifier.save('Mine', .filled(64, 0x102030));
+    await notifier.save('Mine', .filled(64, 0x405060));
 
     expect(
       container.read(userPalettesProvider).value!['Mine']![0],
@@ -185,7 +182,7 @@ void main() {
 
     expect(before.keys, unorderedEquals(['Foo', 'foo']));
 
-    await notifier.save('Foo', List.filled(64, 0x304050));
+    await notifier.save('Foo', .filled(64, 0x304050));
 
     final after = container.read(userPalettesProvider).requireValue;
 

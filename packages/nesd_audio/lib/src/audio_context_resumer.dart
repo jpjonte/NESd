@@ -3,11 +3,7 @@ import 'dart:js_interop';
 
 import 'package:web/web.dart' as web;
 
-class AudioContextResumer {
-  AudioContextResumer(this._context);
-
-  final web.AudioContext _context;
-
+class AudioContextResumer(final web.AudioContext _context) {
   bool _failureLogged = false;
 
   void resumeIfSuspended() {

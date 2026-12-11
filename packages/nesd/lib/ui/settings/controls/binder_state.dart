@@ -12,10 +12,8 @@ part 'binder_state.g.dart';
 
 @freezed
 sealed class BinderState with _$BinderState {
-  const factory BinderState({
-    @Default(false) bool editing,
-    InputCombination? input,
-  }) = _BinderState;
+  const factory({@Default(false) bool editing, InputCombination? input}) =
+      _BinderState;
 }
 
 @riverpod

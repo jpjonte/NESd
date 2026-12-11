@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart' hide reset;
 import 'package:nesd/ui/emulator/input/action/all_actions.dart';
@@ -11,27 +10,25 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/controls/input_combination.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _MockEmulatorToolsController extends Mock
-    implements EmulatorToolsController {}
+    implements EmulatorToolsController;
 
-class _MockToolFocusController extends Mock implements ToolFocusController {}
+class _MockToolFocusController extends Mock implements ToolFocusController;
 
-class _MockRewindScrubController extends Mock
-    implements RewindScrubController {}
+class _MockRewindScrubController extends Mock implements RewindScrubController;
 
-class _MockScreenshotController extends Mock implements ScreenshotController {}
+class _MockScreenshotController extends Mock implements ScreenshotController;
 
 void main() {
   test('the screenshot action is registered', () {
@@ -44,7 +41,7 @@ void main() {
     final binding = defaultBindings.firstWhere((b) => b.action == screenshot);
 
     expect(binding, defaultScreenshotBinding);
-    expect(binding.input, InputCombination.keyboard({LogicalKeyboardKey.f12}));
+    expect(binding.input, InputCombination.keyboard({.f12}));
   });
 
   test('pressing it in game takes a screenshot', () {
@@ -71,7 +68,7 @@ void main() {
       const InputActionEvent(
         action: screenshot,
         value: 1.0,
-        bindingType: BindingType.hold,
+        bindingType: .hold,
       ),
     );
 
@@ -81,7 +78,7 @@ void main() {
       const InputActionEvent(
         action: screenshot,
         value: 0.0,
-        bindingType: BindingType.hold,
+        bindingType: .hold,
       ),
     );
 

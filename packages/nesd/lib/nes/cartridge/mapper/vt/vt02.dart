@@ -1,18 +1,14 @@
 import 'dart:typed_data';
 
 import 'package:nesd/extension/bit_extension.dart';
-import 'package:nesd/nes/cartridge/cartridge.dart';
 import 'package:nesd/nes/cartridge/mapper/chip/a12_edge_detector.dart';
 import 'package:nesd/nes/cartridge/mapper/dma_settings.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/vt/vt02_state.dart';
 import 'package:nesd/nes/cartridge/mapper/vt/vt02_timer.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 import 'package:nesd/nes/region.dart';
 
-abstract class VT02 extends Mapper {
-  VT02(super.id, [super.subMapperId = 0]);
-
+abstract class VT02(super.id, [super.subMapperId = 0]) extends Mapper {
   /// `0x4100` - `0x411b`
   final Uint8List _systemRegisters = Uint8List(0x1c);
 
@@ -57,7 +53,7 @@ abstract class VT02 extends Mapper {
 
   @override
   void startDma(int page) {
-    _dmaSettings = DmaSettings.fromRegister(
+    _dmaSettings = .fromRegister(
       _extraRegisters[0],
       skipFirstByte: _paletteDmaDropsFirstByte,
     );
@@ -97,7 +93,7 @@ abstract class VT02 extends Mapper {
     _systemRegisters.fillRange(0, _systemRegisters.length, 0);
     _graphicsRegisters.fillRange(0, _graphicsRegisters.length, 0);
     _extraRegisters.fillRange(0, _extraRegisters.length, 0);
-    _dmaSettings = DmaSettings.fromRegister(0);
+    _dmaSettings = .fromRegister(0);
 
     a12Detector.lowStart = 0;
 
@@ -246,7 +242,7 @@ abstract class VT02 extends Mapper {
         address + 0x3ff,
         _chrBank(slot),
         source: source,
-        type: PpuMemoryType.chrRom,
+        type: .chrRom,
       );
     }
 
@@ -348,8 +344,8 @@ abstract class VT02 extends Mapper {
 
   void _updateMirroring() {
     nametableLayout = _systemRegisters[0x06].bit(0) == 0
-        ? NametableLayout.horizontal
-        : NametableLayout.vertical;
+        ? .horizontal
+        : .vertical;
   }
 
   @override
@@ -388,7 +384,7 @@ abstract class VT02 extends Mapper {
 
   void _tickTimer() {
     if (timer.tick()) {
-      bus.triggerIrq(IrqSource.mapper);
+      bus.triggerIrq(.mapper);
     }
   }
 
@@ -414,8 +410,8 @@ abstract class VT02 extends Mapper {
     const transmitComplete = 0x40;
 
     return switch (bus.region) {
-      Region.ntsc => transmitComplete,
-      Region.pal => transmitComplete | 0x08 | 0x10,
+      .ntsc => transmitComplete,
+      .pal => transmitComplete | 0x08 | 0x10,
     };
   }
 
@@ -450,7 +446,7 @@ abstract class VT02 extends Mapper {
           timer.load();
         case 0x4103:
           timer.enabled = false;
-          bus.clearIrq(IrqSource.mapper);
+          bus.clearIrq(.mapper);
         case 0x4104:
           timer.enabled = true;
         case 0x410b:
@@ -483,7 +479,7 @@ abstract class VT02 extends Mapper {
       _extraRegisters[address - 0x4034] = value;
 
       if (address == 0x4034) {
-        _dmaSettings = DmaSettings.fromRegister(value);
+        _dmaSettings = .fromRegister(value);
       }
 
       return;
@@ -680,7 +676,7 @@ abstract class VT02 extends Mapper {
 
     _extraRegisters[0] = state.dmaControl;
     _extraRegisters[1] = state.xop2;
-    _dmaSettings = DmaSettings.fromRegister(_extraRegisters[0]);
+    _dmaSettings = .fromRegister(_extraRegisters[0]);
 
     _graphicsRegisters[0x00] = state.extendedControl1;
     _graphicsRegisters[0x01] = state.extendedControl2;

@@ -1,6 +1,6 @@
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/nesd_scaffold.dart';
 import 'package:nesd/ui/emulator/input/touch/touch_controls.dart';
 import 'package:nesd/ui/settings/controls/touch/action_buttons.dart';
@@ -11,9 +11,7 @@ import 'package:nesd/ui/settings/controls/touch/touch_controls_editor_view.dart'
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
 @RoutePage()
-class TouchEditorScreen extends ConsumerWidget {
-  const TouchEditorScreen({super.key});
-
+class const TouchEditorScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(touchEditorStateProvider);

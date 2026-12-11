@@ -19,11 +19,8 @@ Uint8List _batteryRom() {
 
 /// Returns a database entry forcing [prgSaveRamSize] bytes of save RAM, as
 /// nes20db does for serial-EEPROM boards (e.g. 256 bytes for LZ93D50+24C02).
-class _FixedSaveRamDatabase implements NesDatabase {
-  const _FixedSaveRamDatabase(this.prgSaveRamSize);
-
-  final int prgSaveRamSize;
-
+class const _FixedSaveRamDatabase(final int prgSaveRamSize)
+    implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => NesDatabaseEntry(
     name: 'test',
@@ -40,7 +37,7 @@ class _FixedSaveRamDatabase implements NesDatabase {
   );
 
   @override
-  Future<void> get ready => Future.value();
+  Future<void> get ready => .value();
 }
 
 Cartridge _buildCartridge(NesDatabase database) {
@@ -48,7 +45,7 @@ Cartridge _buildCartridge(NesDatabase database) {
     const FilesystemFile(
       path: 'mapper-test.nes',
       name: 'mapper-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _batteryRom(),
   )..databaseEntry = null;

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
@@ -11,7 +10,7 @@ void main() {
     final binding = Binding(
       index: 0,
       action: controller1A,
-      input: InputCombination.gamepad(
+      input: .gamepad(
         slot: 0,
         inputs: {GamepadInput(id: id, direction: direction)},
       ),
@@ -144,7 +143,7 @@ void main() {
       final binding = Binding(
         index: 0,
         action: controller1A,
-        input: InputCombination.keyboard({LogicalKeyboardKey.keyZ}),
+        input: .keyboard({.keyZ}),
       );
 
       expect(migrateGamepadBindings([binding]).single, binding);

@@ -41,7 +41,7 @@ final class InitialRomProvider
   }
 }
 
-String _$initialRomHash() => r'ab8e2d0b39e4a9c816e439226d31b302ba2a85dc';
+String _$initialRomHash() => r'f09d00aadbb7889f39c359ab65caed84916e2f15';
 
 abstract class _$InitialRom extends $Notifier<InitialRomSource?> {
   InitialRomSource? build();

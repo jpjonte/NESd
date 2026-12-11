@@ -1,7 +1,8 @@
-class TestRomCoverage {
-  const TestRomCoverage({required this.passing, required this.failing});
-
-  factory TestRomCoverage.fromSources(Iterable<String> sources) {
+class const TestRomCoverage({
+  required final Set<String> passing,
+  required final Set<String> failing,
+}) {
+  factory fromSources(Iterable<String> sources) {
     final passing = <String>{};
     final failing = <String>{};
 
@@ -19,10 +20,6 @@ class TestRomCoverage {
 
     return TestRomCoverage(passing: passing, failing: failing);
   }
-
-  final Set<String> passing;
-
-  final Set<String> failing;
 
   Set<String> get suites => {
     for (final rom in passing.followedBy(failing)) _suiteOf(rom),

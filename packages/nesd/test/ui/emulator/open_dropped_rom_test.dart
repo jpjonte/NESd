@@ -9,9 +9,7 @@ import 'package:nesd/exception/nesd_exception.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_importer.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
@@ -24,17 +22,13 @@ import 'package:nesd/ui/toast/toaster.dart';
 import '../mocks.dart';
 import '../robot.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _RecordingImporter implements RomImporter {
-  _RecordingImporter({this.fail = false});
-
-  final bool fail;
-
+class _RecordingImporter({final bool fail = false}) implements RomImporter {
   final imported = <XFile>[];
 
   @override
@@ -54,8 +48,14 @@ class _RecordingImporter implements RomImporter {
 
 const _romPath = '/test/roms/nestest.nes';
 
-class _Harness {
-  factory _Harness({bool failImport = false}) {
+class _Harness._(
+  final ProviderContainer container,
+  final NesController controller,
+  final FakeNesIsolateHandle handle,
+  final _MockToaster toaster,
+  final _RecordingImporter importer,
+) {
+  factory({bool failImport = false}) {
     final container = ProviderContainer();
     addTearDown(container.dispose);
 
@@ -73,8 +73,8 @@ class _Harness {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(false);
     when(() => settings.autoSaveInterval).thenReturn(5);
     when(() => settings.autoLoad).thenReturn(false);
@@ -124,29 +124,11 @@ class _Harness {
     return _Harness._(container, controller, handle, toaster, importer);
   }
 
-  _Harness._(
-    this.container,
-    this.controller,
-    this.handle,
-    this.toaster,
-    this.importer,
-  );
-
-  final ProviderContainer container;
-  final NesController controller;
-  final FakeNesIsolateHandle handle;
-  final _MockToaster toaster;
-  final _RecordingImporter importer;
-
   Future<void> startRunning() async {
     controller.emulatorActive = true;
 
     final loaded = await controller.loadRom(
-      const FilesystemFile(
-        path: _romPath,
-        name: 'nestest.nes',
-        type: FilesystemFileType.file,
-      ),
+      const FilesystemFile(path: _romPath, name: 'nestest.nes', type: .file),
     );
 
     expect(loaded, isTrue);
@@ -160,11 +142,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(
       const RomInfo(
-        file: FilesystemFile(
-          path: '/x',
-          name: 'x',
-          type: FilesystemFileType.file,
-        ),
+        file: FilesystemFile(path: '/x', name: 'x', type: .file),
       ),
     );
     registerFallbackValue(Uint8List(0));

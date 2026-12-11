@@ -1,22 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/settings_tile.dart';
 
-class SegmentedSettingsTile<T> extends StatelessWidget {
-  const SegmentedSettingsTile({
-    required this.title,
-    required this.values,
-    required this.value,
-    required this.onChanged,
-    required this.label,
-    super.key,
-  });
-
-  final Widget title;
-  final List<T> values;
-  final T value;
-  final ValueChanged<T> onChanged;
-  final String Function(T value) label;
-
+class const SegmentedSettingsTile<T>({
+  required final Widget title,
+  required final List<T> values,
+  required final T value,
+  required final ValueChanged<T> onChanged,
+  required final String Function(T value) label,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = values.indexOf(value);
@@ -45,9 +37,7 @@ class SegmentedSettingsTile<T> extends StatelessWidget {
                   label: Center(
                     child: Text(
                       label(candidate),
-                      style: const TextStyle(
-                        fontVariations: [FontVariation.weight(700)],
-                      ),
+                      style: const TextStyle(fontVariations: [.weight(700)]),
                     ),
                   ),
                   value: candidate,

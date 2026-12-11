@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/settings/navigation/settings_navigation.dart';
@@ -30,7 +29,7 @@ void main() {
     await r.pumpApp();
     await r.mainMenu.tapSettingsButton();
 
-    await r.pressKey(LogicalKeyboardKey.tab);
+    await r.pressKey(.tab);
 
     expect(
       r.container.read(settingsNavigationProvider).category,
@@ -53,12 +52,12 @@ void main() {
     await tester.enterText(field, 'vol');
     await tester.pumpAndSettle();
 
-    await r.pressKey(LogicalKeyboardKey.backspace);
+    await r.pressKey(.backspace);
 
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(r.container.read(settingsNavigationProvider).query, 'vo');
 
-    await r.pressKey(LogicalKeyboardKey.arrowDown);
+    await r.pressKey(.arrowDown);
 
     expect(focusInside(tester, field), isFalse);
   });
@@ -74,7 +73,7 @@ void main() {
     await r.menuScreen.tapSettings();
     r.settingsScreen.expectSettingsScreenFound();
 
-    await r.pressKey(LogicalKeyboardKey.escape);
+    await r.pressKey(.escape);
 
     expect(find.byType(SettingsScreen), findsNothing);
     r.menuScreen.expectMenuScreenFound();

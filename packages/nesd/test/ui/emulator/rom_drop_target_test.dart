@@ -94,9 +94,8 @@ void main() {
 
     await r.pumpApp(
       extraFiles: {
-        '/test/roms/second.nes': File(
-          '../../roms/test/nestest/nestest.nes',
-        ).readAsBytesSync(),
+        '/test/roms/second.nes': File('../../roms/test/nestest/nestest.nes')
+            .readAsBytesSync(),
       },
     );
 
@@ -129,5 +128,5 @@ void main() {
     await r.pumpApp();
 
     expect(find.byType(DropTarget), findsNothing);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }, variant: TargetPlatformVariant.only(.android));
 }

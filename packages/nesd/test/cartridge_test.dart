@@ -20,11 +20,7 @@ Cartridge _buildCartridge({required bool hasBattery}) {
   final factory = CartridgeFactory(database: MockNesDatabase());
 
   return factory.fromFile(
-    const FilesystemFile(
-      path: '/test.nes',
-      name: 'test.nes',
-      type: FilesystemFileType.file,
-    ),
+    const FilesystemFile(path: '/test.nes', name: 'test.nes', type: .file),
     _buildRom(hasBattery: hasBattery),
   )..databaseEntry = null;
 }
@@ -33,7 +29,7 @@ void main() {
   test('load restores battery save RAM from the save bytes', () {
     final cartridge = _buildCartridge(hasBattery: true);
     final save = Uint8List.fromList(
-      List.generate(cartridge.prgSaveRam.length, (i) => i & 0xff),
+      .generate(cartridge.prgSaveRam.length, (i) => i & 0xff),
     );
 
     cartridge.load(save);
@@ -44,9 +40,7 @@ void main() {
 
   test('load ignores save bytes without a battery', () {
     final cartridge = _buildCartridge(hasBattery: false);
-    final save = Uint8List.fromList(
-      List.filled(cartridge.prgSaveRam.length, 0xab),
-    );
+    final save = Uint8List.fromList(.filled(cartridge.prgSaveRam.length, 0xab));
 
     cartridge.load(save);
 
@@ -55,7 +49,7 @@ void main() {
 
   test('load tolerates a shorter save than the save RAM', () {
     final cartridge = _buildCartridge(hasBattery: true);
-    final save = Uint8List.fromList(List.filled(16, 0xcd));
+    final save = Uint8List.fromList(.filled(16, 0xcd));
 
     cartridge.load(save);
 
@@ -66,7 +60,7 @@ void main() {
   test('load tolerates a longer save than the save RAM', () {
     final cartridge = _buildCartridge(hasBattery: true);
     final save = Uint8List.fromList(
-      List.filled(cartridge.prgSaveRam.length + 16, 0xef),
+      .filled(cartridge.prgSaveRam.length + 16, 0xef),
     );
 
     cartridge.load(save);

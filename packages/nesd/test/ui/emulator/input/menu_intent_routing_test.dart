@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart' hide Router;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' hide Router;
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/ui/emulator/input/action_handler.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
@@ -11,26 +11,24 @@ import 'package:nesd/ui/emulator/screenshot/screenshot_controller.dart';
 import 'package:nesd/ui/emulator/tools/emulator_tools_controller.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 import 'package:nesd/ui/router/router.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockRouter extends Mock implements Router {}
+class _MockRouter extends Mock implements Router;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
 class _MockEmulatorToolsController extends Mock
-    implements EmulatorToolsController {}
+    implements EmulatorToolsController;
 
-class _MockToolFocusController extends Mock implements ToolFocusController {}
+class _MockToolFocusController extends Mock implements ToolFocusController;
 
-class _MockRewindScrubController extends Mock
-    implements RewindScrubController {}
+class _MockRewindScrubController extends Mock implements RewindScrubController;
 
-class _MockScreenshotController extends Mock implements ScreenshotController {}
+class _MockScreenshotController extends Mock implements ScreenshotController;
 
 void main() {
   late ActionHandler handler;
@@ -60,14 +58,14 @@ void main() {
       toolFocusController: toolFocus,
       scrubController: _MockRewindScrubController(),
       screenshotController: _MockScreenshotController(),
-      actionStream: const Stream.empty(),
+      actionStream: const .empty(),
     )..emulatorActive = false;
 
     addTearDown(handler.dispose);
   });
 
   void press(InputAction action) => handler.handleAction(
-    InputActionEvent(action: action, value: 1, bindingType: BindingType.hold),
+    InputActionEvent(action: action, value: 1, bindingType: .hold),
   );
 
   CallbackAction<T> record<T extends Intent>() =>

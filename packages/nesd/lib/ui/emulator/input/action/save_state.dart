@@ -1,10 +1,10 @@
 part of '../input_action.dart';
 
-class SaveState extends InputAction {
-  const SaveState(this.slot, {required super.title, required super.code});
-
-  final int slot;
-}
+class const SaveState(
+  final int slot, {
+  required super.title,
+  required super.code,
+}) extends InputAction;
 
 const saveState1 = SaveState(1, title: 'Save State 1', code: 'saveState1.save');
 

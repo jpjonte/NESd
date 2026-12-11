@@ -26,23 +26,14 @@ ScreenshotController screenshotController(Ref ref) => ScreenshotController(
   displayCapture: ref.watch(displayCaptureProvider),
 );
 
-class ScreenshotController {
-  ScreenshotController({
-    required this.nesState,
-    required this.settingsController,
-    required this.toaster,
-    required this.writer,
-    required this.displayCapture,
-    this.now = DateTime.now,
-  });
-
-  final NesState nesState;
-  final SettingsController settingsController;
-  final Toaster toaster;
-  final ScreenshotWriter writer;
-  final DisplayCapture displayCapture;
-  final DateTime Function() now;
-
+class ScreenshotController({
+  required final NesState nesState,
+  required final SettingsController settingsController,
+  required final Toaster toaster,
+  required final ScreenshotWriter writer,
+  required final DisplayCapture displayCapture,
+  final DateTime Function() now = DateTime.now,
+}) {
   Future<void> takeScreenshot() async {
     final nes = nesState.nes;
 
@@ -56,14 +47,14 @@ class ScreenshotController {
       final png = await _encode(nes, settingsController.screenshotMode);
 
       if (png == null) {
-        toaster.send(Toast.error('Could not capture the screen'));
+        toaster.send(.error('Could not capture the screen'));
 
         return;
       }
 
       final location = await writer(fileName, png);
 
-      toaster.send(Toast.info('Saved screenshot to $location'));
+      toaster.send(.info('Saved screenshot to $location'));
     } on Object catch (e, s) {
       log.video.error(
         'Failed to save screenshot $fileName',
@@ -71,7 +62,7 @@ class ScreenshotController {
         stackTrace: s,
       );
 
-      toaster.send(Toast.error('Could not save screenshot'));
+      toaster.send(.error('Could not save screenshot'));
     }
   }
 

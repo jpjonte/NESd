@@ -39,11 +39,7 @@ Future<Robot> _openEditor(
   return robot;
 }
 
-class _SlowUserPalettes extends UserPalettes {
-  _SlowUserPalettes(this.saving);
-
-  final Completer<void> saving;
-
+class _SlowUserPalettes(final Completer<void> saving) extends UserPalettes {
   @override
   Future<void> save(String name, List<int> rgb) async {
     await saving.future;
@@ -90,7 +86,7 @@ void main() {
 
     await robot.container
         .read(userPalettesProvider.notifier)
-        .save('Taken', List.filled(64, 0x000000));
+        .save('Taken', .filled(64, 0x000000));
 
     robot.container.read(paletteEditorProvider.notifier).setName('taken');
     await tester.pumpAndSettle();
@@ -108,7 +104,7 @@ void main() {
 
     await robot.container
         .read(userPalettesProvider.notifier)
-        .save('Taken', List.filled(64, 0x000000));
+        .save('Taken', .filled(64, 0x000000));
 
     robot.container.read(paletteEditorProvider.notifier).setName('taken');
     await tester.pumpAndSettle();
@@ -177,18 +173,14 @@ void main() {
 
     await robot.container
         .read(userPalettesProvider.notifier)
-        .save('Foo', List.filled(64, 0x000000));
+        .save('Foo', .filled(64, 0x000000));
     await robot.container
         .read(userPalettesProvider.notifier)
-        .save('foo', List.filled(64, 0x111111));
+        .save('foo', .filled(64, 0x111111));
 
     robot.container
         .read(paletteEditorProvider.notifier)
-        .open(
-          name: 'Foo',
-          colors: List.filled(64, 0),
-          sourceHadEmphasis: false,
-        );
+        .open(name: 'Foo', colors: .filled(64, 0), sourceHadEmphasis: false);
 
     robot.container.read(paletteEditorProvider.notifier).setName('foo');
     await tester.pumpAndSettle();
@@ -255,11 +247,7 @@ void main() {
 
       robot.container
           .read(paletteEditorProvider.notifier)
-          .open(
-            name: 'Foo',
-            colors: List.filled(64, 0),
-            sourceHadEmphasis: false,
-          );
+          .open(name: 'Foo', colors: .filled(64, 0), sourceHadEmphasis: false);
 
       robot.container.read(paletteEditorProvider.notifier).setName('FOO');
       await tester.pumpAndSettle();
@@ -308,11 +296,7 @@ void main() {
 
       robot.container
           .read(paletteEditorProvider.notifier)
-          .open(
-            name: 'Foo',
-            colors: List.filled(64, 0),
-            sourceHadEmphasis: false,
-          );
+          .open(name: 'Foo', colors: .filled(64, 0), sourceHadEmphasis: false);
 
       robot.container.read(paletteEditorProvider.notifier).setName('FOO');
       await tester.pumpAndSettle();

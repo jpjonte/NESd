@@ -2,11 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class _RecordingSink extends LogSink {
-  _RecordingSink({this.originOnly = false});
-
-  final bool originOnly;
-
+class _RecordingSink({final bool originOnly = false}) extends LogSink {
   final List<LogRecord> records = [];
 
   @override
@@ -24,7 +20,7 @@ class _ThrowingSink extends LogSink {
 void main() {
   test('records below the minimum level are dropped', () {
     final sink = _RecordingSink();
-    final log = NesdLog(sinks: [sink], minimumLevel: LogLevel.warning);
+    final log = NesdLog(sinks: [sink], minimumLevel: .warning);
 
     log.rom
       ..debug('dropped')
@@ -37,7 +33,7 @@ void main() {
 
   test('telemetry bypasses the minimum level', () {
     final sink = _RecordingSink();
-    final log = NesdLog(sinks: [sink], minimumLevel: LogLevel.error);
+    final log = NesdLog(sinks: [sink], minimumLevel: .error);
 
     log.telemetry.emit('NESD_AUDIO ts=1');
 
@@ -57,17 +53,13 @@ void main() {
 
   test('records carry channel, context, error and isolate tag', () {
     final sink = _RecordingSink();
-    final log = NesdLog(
-      sinks: [sink],
-      minimumLevel: LogLevel.debug,
-      isolate: 'ui',
-    );
+    final log = NesdLog(sinks: [sink], minimumLevel: .debug, isolate: 'ui');
 
     log.input.warning(
       'gamepad lookup failed',
       context: {'index': 2},
       error: StateError('boom'),
-      stackTrace: StackTrace.fromString('#0 frame'),
+      stackTrace: .fromString('#0 frame'),
     );
 
     final record = sink.records.single;
@@ -96,8 +88,8 @@ void main() {
 
     final record = LogRecord(
       time: DateTime(2026, 8, 18),
-      level: LogLevel.info,
-      channel: LogChannel.app,
+      level: .info,
+      channel: .app,
       message: 'still delivered',
     );
 
@@ -115,8 +107,8 @@ void main() {
     log.ingest(
       LogRecord(
         time: DateTime(2026, 8, 18),
-        level: LogLevel.info,
-        channel: LogChannel.telemetry,
+        level: .info,
+        channel: .telemetry,
         message: 'NESD_AUDIO ts=1',
       ),
     );
@@ -127,14 +119,14 @@ void main() {
 
   test('ingest does not re-apply minimumLevel', () {
     final sink = _RecordingSink();
-    final log = NesdLog(sinks: [sink], minimumLevel: LogLevel.error);
+    final log = NesdLog(sinks: [sink], minimumLevel: .error);
 
     // ignore: cascade_invocations
     log.ingest(
       LogRecord(
         time: DateTime(2026, 8, 18),
-        level: LogLevel.debug,
-        channel: LogChannel.app,
+        level: .debug,
+        channel: .app,
         message: 'below minimumLevel, but already filtered at origin',
       ),
     );
@@ -144,7 +136,7 @@ void main() {
 
   test('addSink replays the given records before receiving new ones', () {
     final first = _RecordingSink();
-    final log = NesdLog(sinks: [first], minimumLevel: LogLevel.debug);
+    final log = NesdLog(sinks: [first], minimumLevel: .debug);
 
     log.app.info('early');
 

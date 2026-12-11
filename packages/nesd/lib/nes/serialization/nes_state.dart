@@ -8,23 +8,21 @@ import 'package:nesd/nes/cpu/cpu_state.dart';
 import 'package:nesd/nes/ppu/ppu_state.dart';
 import 'package:nesd/nes/serialization/nesd_uint64.dart';
 
-class NESState {
-  static const headerBytes = [0x4e, 0x45, 0x53, 0x64]; // "NESd"
+class const NESState({
+  required final CPUState cpuState,
+  required final PPUState ppuState,
+  required final APUState apuState,
+  required final CartridgeState cartridgeState,
+  // ignore: avoid_unused_constructor_parameters
+  int cycles = 0,
+}) {
+  static const headerBytes = [0x4e, 0x45, 0x53, 0x64];
 
-  const NESState({
-    required this.cpuState,
-    required this.ppuState,
-    required this.apuState,
-    required this.cartridgeState,
-    // ignore: avoid_unused_constructor_parameters
-    int cycles = 0,
-  });
-
-  factory NESState.fromBytes(List<int> bytes) {
-    return NESState.deserialize(Payload.read(bytes));
+  factory fromBytes(List<int> bytes) {
+    return .deserialize(Payload.read(bytes));
   }
 
-  factory NESState.deserialize(PayloadReader reader) {
+  factory deserialize(PayloadReader reader) {
     final header = reader.get(const Bytes(4));
 
     if (!const ListEquality().equals(header, headerBytes)) {
@@ -46,28 +44,20 @@ class NESState {
     final nesStateVersion = reader.get(uint8);
 
     return switch (nesStateVersion) {
-      0 => NESState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('NESState', nesStateVersion),
     };
   }
 
-  factory NESState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return NESState(
-      cpuState: CPUState.deserialize(reader),
-      ppuState: PPUState.deserialize(reader),
-      apuState: APUState.deserialize(reader),
-      cartridgeState: CartridgeState.deserialize(reader),
+      cpuState: .deserialize(reader),
+      ppuState: .deserialize(reader),
+      apuState: .deserialize(reader),
+      cartridgeState: .deserialize(reader),
       cycles: reader.get(nesdUint64),
     );
   }
-
-  final CPUState cpuState;
-
-  final PPUState ppuState;
-
-  final APUState apuState;
-
-  final CartridgeState cartridgeState;
 
   Uint8List serialize({bool includeFrame = true}) {
     final writer = Payload.write()

@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/region.dart';
 import 'package:nesd/ui/emulator/display.dart';
@@ -14,8 +14,9 @@ import 'package:nesd/ui/emulator/nes_palette_provider.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter_registry.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-typedef RepaintFrame =
-    Future<RepaintFrameResponse?> Function(Uint32List palette);
+typedef RepaintFrame = Future<RepaintFrameResponse?> Function(
+  Uint32List palette,
+);
 
 final paletteRepaintProvider = Provider<RepaintFrame?>((ref) {
   final nes = ref.watch(nesStateProvider);
@@ -116,9 +117,7 @@ class PaletteFrameRenderer extends ChangeNotifier {
   }
 }
 
-class PaletteFramePreview extends HookConsumerWidget {
-  const PaletteFramePreview({super.key});
-
+class const PaletteFramePreview({super.key}) extends HookConsumerWidget {
   static const imageKey = Key('paletteFramePreviewImage');
 
   static const previewKey = Key('paletteFramePreview');
@@ -178,8 +177,8 @@ class PaletteFramePreview extends HookConsumerWidget {
             child: RawImage(
               key: imageKey,
               image: image,
-              fit: BoxFit.contain,
-              filterQuality: FilterQuality.none,
+              fit: .contain,
+              filterQuality: .none,
             ),
           ),
         );

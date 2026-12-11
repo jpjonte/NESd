@@ -12,25 +12,14 @@ const unrom512PrgBanks = 32;
 const unrom512SectorSize = 0x1000;
 
 @immutable
-class Unrom512Config {
-  const Unrom512Config({
-    this.subMapper = 0,
-    this.battery = false,
-    this.fourScreen = false,
-    this.horizontalArrangement = false,
-    this.chrRamShift = 9,
-    this.prgBanks = unrom512PrgBanks,
-  });
-
-  final int subMapper;
-  final bool battery;
-  final bool fourScreen;
-  final bool horizontalArrangement;
-
-  final int chrRamShift;
-
-  final int prgBanks;
-
+class const Unrom512Config({
+  final int subMapper = 0,
+  final bool battery = false,
+  final bool fourScreen = false,
+  final bool horizontalArrangement = false,
+  final int chrRamShift = 9,
+  final int prgBanks = unrom512PrgBanks,
+}) {
   @override
   bool operator ==(Object other) =>
       other is Unrom512Config &&
@@ -119,7 +108,7 @@ UNROM512 buildUnrom512({
     const FilesystemFile(
       path: 'unrom512-test.nes',
       name: 'unrom512-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

@@ -84,7 +84,7 @@ VRC24 buildVrc24({
     const FilesystemFile(
       path: 'vrc24-test.nes',
       name: 'vrc24-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

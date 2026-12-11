@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const baseTextStyle = TextStyle(fontFamily: 'Inter');
 
@@ -21,7 +21,7 @@ const nesdRed = MaterialColor(nesdRedPrimary, {
 final textTheme = TextTheme(
   headlineSmall: baseTextStyle.copyWith(
     fontSize: 22.0,
-    fontVariations: const [FontVariation.weight(700)],
+    fontVariations: const [.weight(700)],
   ),
   bodySmall: baseTextStyle.copyWith(fontSize: 12.0),
   bodyMedium: baseTextStyle.copyWith(fontSize: 14.0),
@@ -51,8 +51,8 @@ final progressTheme = ProgressIndicatorThemeData(
 
 final iconButtonThemeData = IconButtonThemeData(
   style: ButtonStyle(
-    minimumSize: WidgetStateProperty.all(const Size(20, 20)),
-    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    minimumSize: .all(const Size(20, 20)),
+    tapTargetSize: .shrinkWrap,
   ),
 );
 

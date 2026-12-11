@@ -17,9 +17,8 @@ void main() {
 
     await r.pumpApp(
       extraFiles: {
-        '/test/roms/start.nes': File(
-          '../../roms/test/nestest/nestest.nes',
-        ).readAsBytesSync(),
+        '/test/roms/start.nes': File('../../roms/test/nestest/nestest.nes')
+            .readAsBytesSync(),
       },
     );
 
@@ -57,7 +56,7 @@ void main() {
           const FilesystemFile(
             path: forcedRomLoadFailurePath,
             name: 'force_load_failure.nes',
-            type: FilesystemFileType.file,
+            type: .file,
           ),
         );
 

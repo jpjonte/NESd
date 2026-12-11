@@ -1,15 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class SeparatedColumn extends StatelessWidget {
-  const SeparatedColumn({
-    required this.children,
-    this.separatorBuilder,
-    super.key,
-  });
-
-  final List<Widget> children;
-  final Widget Function(int index)? separatorBuilder;
-
+class const SeparatedColumn({
+  required final List<Widget> children,
+  final Widget Function(int index)? separatorBuilder,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(

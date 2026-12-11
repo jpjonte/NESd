@@ -45,7 +45,7 @@ Cartridge _buildCartridge() {
     const FilesystemFile(
       path: 'color-dreams-test.nes',
       name: 'color-dreams-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(),
   )..databaseEntry = null;

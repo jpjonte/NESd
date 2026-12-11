@@ -6,18 +6,15 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 FilesystemFile _file(String name, {DateTime? modified}) => FilesystemFile(
   path: '/roms/$name',
   name: name,
-  type: FilesystemFileType.file,
+  type: .file,
   modified: modified,
 );
 
-FilesystemFile _directory(String name) => FilesystemFile(
-  path: '/roms/$name',
-  name: name,
-  type: FilesystemFileType.directory,
-);
+FilesystemFile _directory(String name) =>
+    FilesystemFile(path: '/roms/$name', name: name, type: .directory);
 
 RomInfo _recent(String path) => RomInfo(
-  file: FilesystemFile(path: path, name: path, type: FilesystemFileType.file),
+  file: FilesystemFile(path: path, name: path, type: .file),
 );
 
 void main() {
@@ -39,45 +36,25 @@ void main() {
   ];
 
   test('name orders compare case-insensitively, directories first', () {
-    expect(sorted(FileSortOrder.nameAscending), [
-      'zz',
-      'a.nes',
-      'B.nes',
-      'c.nes',
-    ]);
-    expect(sorted(FileSortOrder.nameDescending), [
-      'zz',
-      'c.nes',
-      'B.nes',
-      'a.nes',
-    ]);
+    expect(sorted(.nameAscending), ['zz', 'a.nes', 'B.nes', 'c.nes']);
+    expect(sorted(.nameDescending), ['zz', 'c.nes', 'B.nes', 'a.nes']);
   });
 
   test('modified orders put unknown times last, by name', () {
-    expect(sorted(FileSortOrder.modifiedNewest), [
-      'zz',
-      'B.nes',
-      'a.nes',
-      'c.nes',
-    ]);
-    expect(sorted(FileSortOrder.modifiedOldest), [
-      'zz',
-      'a.nes',
-      'B.nes',
-      'c.nes',
-    ]);
+    expect(sorted(.modifiedNewest), ['zz', 'B.nes', 'a.nes', 'c.nes']);
+    expect(sorted(.modifiedOldest), ['zz', 'a.nes', 'B.nes', 'c.nes']);
   });
 
   test('played orders follow the recent list, unplayed files last', () {
     final recentRoms = [_recent('/roms/c.nes'), _recent('/roms/a.nes')];
 
-    expect(sorted(FileSortOrder.lastPlayedNewest, recentRoms: recentRoms), [
+    expect(sorted(.lastPlayedNewest, recentRoms: recentRoms), [
       'zz',
       'c.nes',
       'a.nes',
       'B.nes',
     ]);
-    expect(sorted(FileSortOrder.lastPlayedOldest, recentRoms: recentRoms), [
+    expect(sorted(.lastPlayedOldest, recentRoms: recentRoms), [
       'zz',
       'a.nes',
       'c.nes',

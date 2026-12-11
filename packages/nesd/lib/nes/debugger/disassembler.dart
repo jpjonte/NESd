@@ -18,17 +18,11 @@ typedef Disassembly = List<DisassemblyLine>;
 @riverpod
 DisassemblerInterface disassembler(Ref ref) => DummyDisassembler();
 
-class DisassemblerSearchNode {
-  const DisassemblerSearchNode(
-    this.pc, {
-    this.entrypoint = false,
-    this.depth = 0,
-  });
-
-  final int pc;
-  final bool entrypoint;
-  final int depth;
-}
+class const DisassemblerSearchNode(
+  final int pc, {
+  final bool entrypoint = false,
+  final int depth = 0,
+});
 
 abstract class DisassemblerInterface {
   Disassembly update();
@@ -42,8 +36,9 @@ abstract class DisassemblerInterface {
   Map<int, DisassemblyLine> get lines;
 }
 
-class Disassembler implements DisassemblerInterface {
-  Disassembler({required this.eventBus, required this.cpu}) {
+class Disassembler({required final EventBus eventBus, required final CPU cpu})
+    implements DisassemblerInterface {
+  this {
     final bus = Bus(cpu.bus.cartridge)
       ..ppu = cpu.bus.ppu
       ..apu = cpu.bus.apu;
@@ -61,8 +56,6 @@ class Disassembler implements DisassemblerInterface {
 
   static const depthLimit = 500;
 
-  final EventBus eventBus;
-  final CPU cpu;
   late final DebugCPU debugCpu;
 
   @override
@@ -232,31 +225,18 @@ class DummyDisassembler implements DisassemblerInterface {
   Map<int, DisassemblyLine> get lines => throw UnimplementedError();
 }
 
-class DisassemblyLine {
-  const DisassemblyLine({
-    required this.address,
-    required this.opcode,
-    required this.operation,
-    required this.operands,
-    required this.readAddress,
-    required this.value,
-    required this.X,
-    required this.Y,
-    required this.sectionStart,
-    required this.sectionEnd,
-  });
-
-  final int address;
-  final int opcode;
-  final Operation operation;
-  final List<int> operands;
-  final int readAddress;
-  final int value;
-  final int X;
-  final int Y;
-  final bool sectionStart;
-  final bool sectionEnd;
-
+class const DisassemblyLine({
+  required final int address,
+  required final int opcode,
+  required final Operation operation,
+  required final List<int> operands,
+  required final int readAddress,
+  required final int value,
+  required final int X,
+  required final int Y,
+  required final bool sectionStart,
+  required final bool sectionEnd,
+}) {
   bool get isRead => switch (operation.addressMode) {
     Implicit() || Accumulator() || Immediate() || Relative() => false,
     ZeroPage() ||
@@ -304,8 +284,8 @@ class DisassemblyLine {
   };
 }
 
-class DebugCPU extends CPU {
-  DebugCPU({required super.bus}) : super(eventBus: EventBus());
+class DebugCPU({required super.bus}) extends CPU {
+  this : super(eventBus: EventBus());
 
   @override
   int read(int address) => bus.cpuRead(address, disableSideEffects: true);

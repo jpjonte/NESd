@@ -27,7 +27,7 @@ void main() {
   });
 
   test('palette selection survives a JSON round trip', () {
-    final settings = Settings(paletteId: NesPaletteId.generated);
+    final settings = Settings(paletteId: .generated);
 
     expect(
       Settings.fromJson(settings.toJson()).paletteId,
@@ -58,10 +58,7 @@ void main() {
   });
 
   test('a user palette selection survives a JSON round trip', () {
-    final settings = Settings(
-      paletteId: NesPaletteId.user,
-      userPalette: 'Composite',
-    );
+    final settings = Settings(paletteId: .user, userPalette: 'Composite');
 
     final decoded = Settings.fromJson(settings.toJson());
 
@@ -77,24 +74,21 @@ void main() {
 
   test('paletteSelection maps a built-in id', () {
     expect(
-      Settings(paletteId: NesPaletteId.warm).paletteSelection,
-      equals(const BuiltInPaletteSelection(NesPaletteId.warm)),
+      Settings(paletteId: .warm).paletteSelection,
+      equals(const BuiltInPaletteSelection(.warm)),
     );
   });
 
   test('paletteSelection maps a user palette by name', () {
     expect(
-      Settings(
-        paletteId: NesPaletteId.user,
-        userPalette: 'Foo',
-      ).paletteSelection,
+      Settings(paletteId: .user, userPalette: 'Foo').paletteSelection,
       equals(const UserPaletteSelection('Foo')),
     );
   });
 
   test('a user selection without a name falls back to the default', () {
     expect(
-      Settings(paletteId: NesPaletteId.user).paletteSelection,
+      Settings(paletteId: .user).paletteSelection,
       equals(PaletteSelection.defaultSelection),
     );
   });
@@ -128,9 +122,7 @@ void main() {
       equals(const UserPaletteSelection('Foo')),
     );
 
-    controller.paletteSelection = const BuiltInPaletteSelection(
-      NesPaletteId.cool,
-    );
+    controller.paletteSelection = const BuiltInPaletteSelection(.cool);
 
     expect(controller.paletteId, equals(NesPaletteId.cool));
     expect(container.read(settingsControllerProvider).userPalette, isNull);

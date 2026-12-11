@@ -11,17 +11,17 @@ import 'package:nesd/ui/router/router.dart' hide Router;
 
 import '../robot.dart';
 
-class _MockResolver extends Mock implements NavigationResolver {}
+class _MockResolver extends Mock implements NavigationResolver;
 
-class _MockStackRouter extends Mock implements StackRouter {}
+class _MockStackRouter extends Mock implements StackRouter;
 
-class _MockAutoRoutePage extends Mock implements AutoRoutePage<Object?> {}
+class _MockAutoRoutePage extends Mock implements AutoRoutePage<Object?>;
 
 const _romInfo = RomInfo(
   file: FilesystemFile(
     path: '/test/roms/nestest.nes',
     name: 'nestest.nes',
-    type: FilesystemFileType.file,
+    type: .file,
   ),
 );
 
@@ -44,9 +44,8 @@ void main() {
 
       guard.onNavigation(resolver, stackRouter);
 
-      final captured = verify(
-        () => resolver.redirectUntil(captureAny()),
-      ).captured;
+      final captured = verify(() => resolver.redirectUntil(captureAny()))
+          .captured;
 
       expect(captured.single, isA<MainRoute>());
       verifyNever(() => resolver.next(any()));

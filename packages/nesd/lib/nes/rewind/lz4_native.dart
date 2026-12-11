@@ -7,55 +7,25 @@ import 'package:flutter/foundation.dart';
 import 'package:nesd/exception/nesd_exception.dart';
 
 typedef _CompressBound = int Function(int inputSize);
-typedef _Compress =
-    int Function(
-      Pointer<Uint8> src,
-      Pointer<Uint8> dst,
-      int srcSize,
-      int dstCapacity,
-    );
-typedef _Decompress =
-    int Function(
-      Pointer<Uint8> src,
-      Pointer<Uint8> dst,
-      int compressedSize,
-      int dstCapacity,
-    );
+typedef _Compress = int Function(
+  Pointer<Uint8> src,
+  Pointer<Uint8> dst,
+  int srcSize,
+  int dstCapacity,
+);
+typedef _Decompress = int Function(
+  Pointer<Uint8> src,
+  Pointer<Uint8> dst,
+  int compressedSize,
+  int dstCapacity,
+);
 
-class Lz4 {
-  Lz4._(DynamicLibrary library)
-    : _compressBound = library
-          .lookupFunction<Int32 Function(Int32 inputSize), _CompressBound>(
-            'LZ4_compressBound',
-          ),
-      _compress = library
-          .lookupFunction<
-            Int32 Function(
-              Pointer<Uint8> src,
-              Pointer<Uint8> dst,
-              Int32 srcSize,
-              Int32 dstCapacity,
-            ),
-            _Compress
-          >('LZ4_compress_default'),
-      _decompress = library
-          .lookupFunction<
-            Int32 Function(
-              Pointer<Uint8> src,
-              Pointer<Uint8> dst,
-              Int32 compressedSize,
-              Int32 dstCapacity,
-            ),
-            _Decompress
-          >('LZ4_decompress_safe');
-
+class Lz4._(DynamicLibrary library) {
   static const int prefixLength = 4;
 
   static String? libraryPath;
 
-  static final Lz4 instance = Lz4._(
-    DynamicLibrary.open(libraryPath ?? defaultFileName),
-  );
+  static final Lz4 instance = ._(.open(libraryPath ?? defaultFileName));
 
   @visibleForTesting
   static String get defaultFileName {
@@ -72,9 +42,30 @@ class Lz4 {
     };
   }
 
-  final _CompressBound _compressBound;
-  final _Compress _compress;
-  final _Decompress _decompress;
+  final _CompressBound _compressBound = library
+      .lookupFunction<Int32 Function(Int32 inputSize), _CompressBound>(
+        'LZ4_compressBound',
+      );
+  final _Compress _compress = library
+      .lookupFunction<
+        Int32 Function(
+          Pointer<Uint8> src,
+          Pointer<Uint8> dst,
+          Int32 srcSize,
+          Int32 dstCapacity,
+        ),
+        _Compress
+      >('LZ4_compress_default');
+  final _Decompress _decompress = library
+      .lookupFunction<
+        Int32 Function(
+          Pointer<Uint8> src,
+          Pointer<Uint8> dst,
+          Int32 compressedSize,
+          Int32 dstCapacity,
+        ),
+        _Decompress
+      >('LZ4_decompress_safe');
 
   Pointer<Uint8> _input = nullptr;
   int _inputCapacity = 0;
@@ -97,7 +88,7 @@ class Lz4 {
 
     final block = Uint8List(prefixLength + written);
 
-    ByteData.sublistView(block).setUint32(0, size, Endian.little);
+    ByteData.sublistView(block).setUint32(0, size, .little);
     block.setRange(prefixLength, block.length, _output.asTypedList(written));
 
     return block;
@@ -108,7 +99,7 @@ class Lz4 {
       throw NesdException('LZ4 block is truncated');
     }
 
-    final length = ByteData.sublistView(block).getUint32(0, Endian.little);
+    final length = ByteData.sublistView(block).getUint32(0, .little);
     final compressedSize = block.length - prefixLength;
 
     if (length > dstCapacity) {
@@ -143,13 +134,13 @@ class Lz4 {
       throw NesdException('LZ4 block is truncated');
     }
 
-    final length = ByteData.sublistView(block).getUint32(0, Endian.little);
+    final length = ByteData.sublistView(block).getUint32(0, .little);
 
     _ensureOutput(length);
 
     decompressInto(block, _output, length);
 
-    return Uint8List.fromList(_output.asTypedList(length));
+    return .fromList(_output.asTypedList(length));
   }
 
   void _ensureInput(int size) {

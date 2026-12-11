@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/emulator/nes_palette_provider.dart';
@@ -11,7 +11,6 @@ import 'package:nesd/ui/settings/graphics/ntsc_palette_sliders.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_dropdown.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_import_button.dart';
 import 'package:nesd/ui/settings/graphics/palette/palette_preview.dart';
-import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 import 'package:riverpod/misc.dart';
@@ -33,7 +32,7 @@ void main() {
     final robot = SettingsScreenRobot(tester);
 
     await robot.pumpSettingsScreen();
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
 
     expect(find.byType(PaletteDropdown), findsOneWidget);
     expect(find.byType(PalettePreview), findsOneWidget);
@@ -45,7 +44,7 @@ void main() {
     final robot = SettingsScreenRobot(tester);
 
     await robot.pumpSettingsScreen();
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
 
     expect(find.byType(HueSlider), findsNothing);
 
@@ -63,7 +62,7 @@ void main() {
     final robot = SettingsScreenRobot(tester);
 
     await robot.pumpSettingsScreen();
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
 
     final notifier = robot.container.read(userPalettesProvider.notifier);
 
@@ -79,11 +78,11 @@ void main() {
     expect(
       dropdown.items!.map((item) => item.value),
       equals([
-        const BuiltInPaletteSelection(NesPaletteId.defaultPalette),
-        const BuiltInPaletteSelection(NesPaletteId.warm),
-        const BuiltInPaletteSelection(NesPaletteId.cool),
-        const BuiltInPaletteSelection(NesPaletteId.flat),
-        const BuiltInPaletteSelection(NesPaletteId.generated),
+        const BuiltInPaletteSelection(.defaultPalette),
+        const BuiltInPaletteSelection(.warm),
+        const BuiltInPaletteSelection(.cool),
+        const BuiltInPaletteSelection(.flat),
+        const BuiltInPaletteSelection(.generated),
         const UserPaletteSelection('Alpha'),
         const UserPaletteSelection('Grey'),
         const UserPaletteSelection('zeta'),
@@ -97,11 +96,11 @@ void main() {
       equals(const UserPaletteSelection('Grey')),
     );
 
-    await robot.selectPalette(NesPaletteId.warm);
+    await robot.selectPalette(.warm);
 
     expect(
       robot.container.read(settingsControllerProvider).paletteSelection,
-      equals(const BuiltInPaletteSelection(NesPaletteId.warm)),
+      equals(const BuiltInPaletteSelection(.warm)),
     );
   });
 
@@ -116,7 +115,7 @@ void main() {
       ],
     );
     robot.container.listen(toasterProvider, (_, _) {});
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
     await robot.tapImportPalette();
 
     expect(
@@ -145,7 +144,7 @@ void main() {
       overrides: [_pickerReturning(_palFileNamed('Bad.pal', Uint8List(7)))],
     );
     robot.container.listen(toasterProvider, (_, _) {});
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
     await robot.tapImportPalette();
 
     expect(
@@ -164,7 +163,7 @@ void main() {
     final robot = SettingsScreenRobot(tester);
 
     await robot.pumpSettingsScreen(overrides: [_pickerReturning(null)]);
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
     await robot.tapImportPalette();
 
     expect(
@@ -185,7 +184,7 @@ void main() {
       ],
     );
     robot.container.listen(toasterProvider, (_, _) {});
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
     await robot.tapImportPalette();
     await robot.tapRemovePalette();
 
@@ -204,12 +203,12 @@ void main() {
     final robot = SettingsScreenRobot(tester);
 
     await robot.pumpSettingsScreen();
-    await robot.openCategory(SettingsCategory.video);
+    await robot.openCategory(.video);
 
     expect(find.byType(PaletteImportButton), findsOneWidget);
     expect(find.text('Remove palette'), findsNothing);
 
-    await robot.selectPalette(NesPaletteId.warm);
+    await robot.selectPalette(.warm);
 
     expect(find.text('Remove palette'), findsNothing);
   });

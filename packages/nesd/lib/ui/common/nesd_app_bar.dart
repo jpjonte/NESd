@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class NesdAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const NesdAppBar({this.title, this.actions, super.key});
-
-  final Widget? title;
-  final List<Widget>? actions;
-
+class const NesdAppBar({
+  final Widget? title,
+  final List<Widget>? actions,
+  super.key,
+}) extends StatelessWidget implements PreferredSizeWidget {
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const .fromHeight(kToolbarHeight);
 
   @override
   Widget build(BuildContext context) {

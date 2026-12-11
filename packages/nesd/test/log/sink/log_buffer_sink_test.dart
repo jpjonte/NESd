@@ -4,15 +4,15 @@ import 'package:nesd/log/sink/log_buffer_sink.dart';
 
 LogRecord _record(String message) => LogRecord(
   time: DateTime(2026, 8, 18),
-  level: LogLevel.info,
-  channel: LogChannel.app,
+  level: .info,
+  channel: .app,
   message: message,
 );
 
 LogRecord _telemetry(String message) => LogRecord(
   time: DateTime(2026, 8, 18),
-  level: LogLevel.info,
-  channel: LogChannel.telemetry,
+  level: .info,
+  channel: .telemetry,
   message: message,
 );
 
@@ -86,13 +86,13 @@ void main() {
 
       expect(notifications, 0);
 
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(.zero);
 
       expect(notifications, 1);
 
       sink.clear();
 
-      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(.zero);
 
       expect(notifications, 2);
       expect(sink.records, isEmpty);
@@ -108,7 +108,7 @@ void main() {
       sink.add(_record('$i'));
     }
 
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     expect(notifications, 1);
   });

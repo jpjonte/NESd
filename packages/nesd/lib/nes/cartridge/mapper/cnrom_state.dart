@@ -2,23 +2,20 @@ import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper_state.dart';
 
-class CNROMState extends MapperState {
-  const CNROMState({required this.chrBank, super.id = 3});
-
-  factory CNROMState.deserialize(PayloadReader reader) {
+class const CNROMState({required final int chrBank, super.id = 3})
+    extends MapperState {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => CNROMState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('CNROM', version),
     };
   }
 
-  factory CNROMState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return CNROMState(chrBank: reader.get(uint8));
   }
-
-  final int chrBank;
 
   @override
   void serialize(PayloadWriter writer) {

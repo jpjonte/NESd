@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
-import 'dart:ui';
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -19,7 +18,6 @@ import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/native_storage_filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/storage_filesystem.dart';
 import 'package:nesd/ui/nesd_app.dart';
-import 'package:nesd/ui/settings/controls/binding.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/settings/shared_preferences.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -38,37 +36,28 @@ import 'mocks.dart';
 import 'save_states/save_states_robot.dart';
 import 'settings/settings_robot.dart';
 
-class Robot extends BaseRobot {
-  Robot(super.tester)
-    : mainMenu = MainMenuRobot(tester),
-      settingsScreen = SettingsScreenRobot(tester),
-      emulator = EmulatorRobot(tester),
-      menuScreen = MenuScreenRobot(tester),
-      saveStates = SaveStatesRobot(tester),
-      filePickerScreen = FilePickerScreenRobot(tester),
-      tools = ToolsScreenRobot(tester) {
-    tester.binding.platformDispatcher.platformBrightnessTestValue =
-        Brightness.dark;
+class Robot(super.tester) extends BaseRobot {
+  this {
+    tester.binding.platformDispatcher.platformBrightnessTestValue = .dark;
 
     initSettings({});
   }
 
-  final MainMenuRobot mainMenu;
-  final SettingsScreenRobot settingsScreen;
-  final EmulatorRobot emulator;
-  final MenuScreenRobot menuScreen;
-  final SaveStatesRobot saveStates;
-  final FilePickerScreenRobot filePickerScreen;
-  final ToolsScreenRobot tools;
+  final MainMenuRobot mainMenu = MainMenuRobot(tester);
+  final SettingsScreenRobot settingsScreen = SettingsScreenRobot(tester);
+  final EmulatorRobot emulator = EmulatorRobot(tester);
+  final MenuScreenRobot menuScreen = MenuScreenRobot(tester);
+  final SaveStatesRobot saveStates = SaveStatesRobot(tester);
+  final FilePickerScreenRobot filePickerScreen = FilePickerScreenRobot(tester);
+  final ToolsScreenRobot tools = ToolsScreenRobot(tester);
 
   final List<FakeNesIsolateHandle> isolateHandles = [];
 
   final MockFileSystem fileSystem = MockFileSystem();
 
-  ProviderContainer get container =>
-      (tester.widget(find.byType(UncontrolledProviderScope))
-              as UncontrolledProviderScope)
-          .container;
+  ProviderContainer get container => (tester.widget(
+    find.byType(UncontrolledProviderScope),
+  ) as UncontrolledProviderScope).container;
 
   SettingsController get settings =>
       container.read(settingsControllerProvider.notifier);
@@ -81,13 +70,7 @@ class Robot extends BaseRobot {
   void sendInputAction(InputAction action) {
     container
         .read(actionStreamProvider)
-        .add(
-          InputActionEvent(
-            action: action,
-            value: 1,
-            bindingType: BindingType.hold,
-          ),
-        );
+        .add(InputActionEvent(action: action, value: 1, bindingType: .hold));
   }
 
   Future<void> pumpApp({
@@ -211,7 +194,7 @@ class Robot extends BaseRobot {
         pixelRatio: pixelRatio,
       );
 
-      final bytes = await image.toByteData(format: ImageByteFormat.png);
+      final bytes = await image.toByteData(format: .png);
 
       if (bytes != null) {
         File(filename).writeAsBytesSync(bytes.buffer.asUint8List());

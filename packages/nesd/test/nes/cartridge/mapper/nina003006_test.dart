@@ -45,7 +45,7 @@ Cartridge _buildCartridge({int mapperId = 79}) {
     const FilesystemFile(
       path: 'nina-003-006-test.nes',
       name: 'nina-003-006-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     _buildRom(mapperId),
   )..databaseEntry = null;

@@ -4,30 +4,28 @@ import 'package:nesd/nes/apu/unit/envelope_unit_state.dart';
 import 'package:nesd/nes/apu/unit/length_counter_unit_state.dart';
 import 'package:nesd/nes/apu/unit/sweep_unit_state.dart';
 
-class PulseChannelState {
-  const PulseChannelState({
-    required this.enabled,
-    required this.duty,
-    required this.constantVolume,
-    required this.volume,
-    required this.dutyIndex,
-    required this.timer,
-    required this.timerPeriod,
-    required this.envelopeState,
-    required this.lengthCounterState,
-    required this.sweepState,
-  });
-
-  factory PulseChannelState.deserialize(PayloadReader reader) {
+class const PulseChannelState({
+  required final bool enabled,
+  required final int duty,
+  required final bool constantVolume,
+  required final int volume,
+  required final int dutyIndex,
+  required final int timer,
+  required final int timerPeriod,
+  required final EnvelopeUnitState envelopeState,
+  required final LengthCounterUnitState lengthCounterState,
+  required final SweepUnitState sweepState,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => PulseChannelState._version0(reader),
+      0 => ._version0(reader),
       _ => throw InvalidSerializationVersion('PulseChannelState', version),
     };
   }
 
-  factory PulseChannelState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return PulseChannelState(
       enabled: reader.get(boolean),
       duty: reader.get(uint8),
@@ -36,30 +34,11 @@ class PulseChannelState {
       dutyIndex: reader.get(uint8),
       timer: reader.get(uint16),
       timerPeriod: reader.get(uint16),
-      envelopeState: EnvelopeUnitState.deserialize(reader),
-      lengthCounterState: LengthCounterUnitState.deserialize(reader),
-      sweepState: SweepUnitState.deserialize(reader),
+      envelopeState: .deserialize(reader),
+      lengthCounterState: .deserialize(reader),
+      sweepState: .deserialize(reader),
     );
   }
-
-  final bool enabled;
-
-  final int duty;
-
-  final bool constantVolume;
-
-  final int volume;
-
-  final int dutyIndex;
-
-  final int timer;
-  final int timerPeriod;
-
-  final EnvelopeUnitState envelopeState;
-
-  final LengthCounterUnitState lengthCounterState;
-
-  final SweepUnitState sweepState;
 
   void serialize(PayloadWriter writer) {
     writer

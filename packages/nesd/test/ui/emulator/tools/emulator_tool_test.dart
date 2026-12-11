@@ -57,17 +57,13 @@ void main() {
   });
 
   test('navigableTools drops pointer-only tools', () {
-    expect(
-      navigableTools({
-        EmulatorTool.display,
-        EmulatorTool.debugger,
-        EmulatorTool.audio,
-      }),
-      {EmulatorTool.display, EmulatorTool.audio},
-    );
+    expect(navigableTools({.display, .debugger, .audio}), {
+      EmulatorTool.display,
+      EmulatorTool.audio,
+    });
   });
 
   test('navigableTools is empty when only pointer-only tools are open', () {
-    expect(navigableTools({EmulatorTool.debugger}), isEmpty);
+    expect(navigableTools({.debugger}), isEmpty);
   });
 }

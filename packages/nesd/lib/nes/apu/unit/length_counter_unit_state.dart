@@ -1,32 +1,34 @@
 import 'package:binarize/binarize.dart';
 import 'package:nesd/exception/invalid_serialization_version.dart';
 
-class LengthCounterUnitState {
-  const LengthCounterUnitState({
-    required this.halt,
-    required this.value,
-    this.pendingHalt,
-    this.pendingValue,
-  });
+class const LengthCounterUnitState({
+  required final bool halt,
+  required final int value,
 
-  factory LengthCounterUnitState.deserialize(PayloadReader reader) {
+  /// A halt flag written last cycle and not yet in effect.
+  final bool? pendingHalt,
+
+  /// A reload written last cycle and not yet in effect.
+  final int? pendingValue,
+}) {
+  factory deserialize(PayloadReader reader) {
     final version = reader.get(uint8);
 
     return switch (version) {
-      0 => LengthCounterUnitState._version0(reader),
-      1 => LengthCounterUnitState._version1(reader),
+      0 => ._version0(reader),
+      1 => ._version1(reader),
       _ => throw InvalidSerializationVersion('LengthCounterUnitState', version),
     };
   }
 
-  factory LengthCounterUnitState._version0(PayloadReader reader) {
+  factory _version0(PayloadReader reader) {
     return LengthCounterUnitState(
       halt: reader.get(boolean),
       value: reader.get(uint8),
     );
   }
 
-  factory LengthCounterUnitState._version1(PayloadReader reader) {
+  factory _version1(PayloadReader reader) {
     final halt = reader.get(boolean);
     final value = reader.get(uint8);
     final pendingHalt = reader.get(uint8);
@@ -45,16 +47,6 @@ class LengthCounterUnitState {
 
   static const _noPendingHalt = 2;
   static const _noPendingValue = 0xff;
-
-  final bool halt;
-
-  final int value;
-
-  /// A halt flag written last cycle and not yet in effect.
-  final bool? pendingHalt;
-
-  /// A reload written last cycle and not yet in effect.
-  final int? pendingValue;
 
   void serialize(PayloadWriter writer) {
     writer

@@ -20,9 +20,9 @@ void main() {
       final apu = robot.nes.apu;
 
       for (var i = 0; i < apu.sampleIndex; i++) {
-        sampleBits.setFloat32(0, apu.sampleBuffer[i], Endian.little);
+        sampleBits.setFloat32(0, apu.sampleBuffer[i], .little);
 
-        hash = (hash ^ sampleBits.getUint32(0, Endian.little)) * 0x100000001b3;
+        hash = (hash ^ sampleBits.getUint32(0, .little)) * 0x100000001b3;
       }
 
       apu.sampleIndex = 0;

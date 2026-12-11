@@ -9,7 +9,6 @@ import 'package:nesd/nes/bus.dart';
 import 'package:nesd/nes/cheat/cheat.dart';
 import 'package:nesd/nes/debugger/breakpoint.dart';
 import 'package:nesd/nes/fast_forward_speed.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
@@ -29,31 +28,20 @@ import 'package:nesd/ui/emulator/rom_manager.dart';
 ///
 /// Holds exactly one subscription on [NesIsolateHandle.events] for its
 /// entire lifetime, from construction until [dispose].
-class RemoteNes {
-  RemoteNes({
-    // named `isolate` for the public constructor surface; stored in the
-    // differently-named `_isolate` field below, so this can't be an
-    // initializing formal.
-    required NesIsolateHandle isolate,
-    required this.romInfo,
-    required this.hasZapper,
-    required this.cartridgeInfo,
-    this.requestTimeout = const Duration(seconds: 5),
-    // ignore: prefer_initializing_formals
-  }) : _isolate = isolate {
+class RemoteNes({
+  required final NesIsolateHandle _isolate,
+  required final RomInfo romInfo,
+  required final bool hasZapper,
+  required final CartridgeInfo cartridgeInfo,
+  final Duration requestTimeout = const Duration(seconds: 5),
+}) {
+  this {
     frameSource = RemoteFrameSource(sendCommand: _isolate.send);
 
     _subscription = _isolate.events.listen(_handleEvent);
   }
 
-  final RomInfo romInfo;
-  final bool hasZapper;
-  final CartridgeInfo cartridgeInfo;
-  final Duration requestTimeout;
-
   late final RemoteFrameSource frameSource;
-
-  final NesIsolateHandle _isolate;
 
   late final StreamSubscription<NesIsolateEvent> _subscription;
 
@@ -105,7 +93,7 @@ class RemoteNes {
     _send(SetFastForwardSpeedCommand(speed: speed));
   }
 
-  TurboSpeed _turboSpeed = TurboSpeed.x1;
+  TurboSpeed _turboSpeed = .x1;
 
   TurboSpeed get turboSpeed => _turboSpeed;
 
@@ -240,18 +228,12 @@ class RemoteNes {
   void removeBreakpoint(int address) =>
       _send(RemoveBreakpointCommand(address: address));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setDebuggerActive(bool active) =>
       _send(SetDebuggerActiveCommand(active: active));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setExecutionLogEnabled(bool enabled) =>
       _send(SetExecutionLogEnabledCommand(enabled: enabled));
 
-  // the single bool parameter mirrors the protocol command it backs
-  // ignore: avoid_positional_boolean_parameters
   void setApuDebugEnabled(bool enabled) =>
       _send(SetApuDebugEnabledCommand(enabled: enabled));
 
@@ -266,12 +248,12 @@ class RemoteNes {
   void zapperRelease() => _send(const ZapperReleaseCommand());
 
   void loadState(Uint8List bytes) =>
-      _send(LoadStateCommand(state: NesBytes.fromList([bytes])));
+      _send(LoadStateCommand(state: .fromList([bytes])));
 
   void undoLoadState() => _send(const UndoLoadStateCommand());
 
   void loadSram(Uint8List bytes) =>
-      _send(LoadSramCommand(sram: NesBytes.fromList([bytes])));
+      _send(LoadSramCommand(sram: .fromList([bytes])));
 
   Future<Uint8List?> requestSaveState() async {
     final response = await _request<SaveStateResponse>(
@@ -437,4 +419,4 @@ class RemoteNes {
   }
 }
 
-class _DisposedException implements Exception {}
+class _DisposedException implements Exception;

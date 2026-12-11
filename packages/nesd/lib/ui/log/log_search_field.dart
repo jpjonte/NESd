@@ -1,17 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 
-class LogSearchField extends HookWidget {
-  const LogSearchField({
-    required this.value,
-    required this.onChanged,
-    super.key,
-  });
-
+class const LogSearchField({
+  required final String value,
+  required final ValueChanged<String> onChanged,
+  super.key,
+}) extends HookWidget {
   static const clearKey = Key('logSearchClear');
-
-  final String value;
-  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {

@@ -2,11 +2,8 @@ import 'package:nesd/log/log_channel.dart';
 import 'package:nesd/log/log_record.dart';
 import 'package:nesd/log/log_sink.dart';
 
-class TelemetrySink extends LogSink {
-  TelemetrySink({void Function(String line)? write})
-    : _write = write ?? _printLine;
-
-  final void Function(String line) _write;
+class TelemetrySink({void Function(String line)? write}) extends LogSink {
+  final void Function(String line) _write = write ?? _printLine;
 
   @override
   bool get emitsAtOriginOnly => true;

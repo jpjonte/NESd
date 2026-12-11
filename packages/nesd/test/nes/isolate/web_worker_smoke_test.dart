@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/audio/audio_output.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/isolate/nes_worker.dart';
@@ -18,11 +17,11 @@ void main() {
 
     await worker.handleCommand(
       LoadRomCommand(
-        rom: NesBytes.fromList([syntheticNrom()]),
+        rom: .fromList([syntheticNrom()]),
         file: const FilesystemFile(
           path: 'synthetic.nes',
           name: 'synthetic.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         databaseEntry: null,
         region: null,

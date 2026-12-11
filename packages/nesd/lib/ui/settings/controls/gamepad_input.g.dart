@@ -15,6 +15,6 @@ GamepadInput _$GamepadInputFromJson(Map<String, dynamic> json) => GamepadInput(
 Map<String, dynamic> _$GamepadInputToJson(GamepadInput instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'label': instance.label,
       'direction': instance.direction,
+      'label': instance.label,
     };

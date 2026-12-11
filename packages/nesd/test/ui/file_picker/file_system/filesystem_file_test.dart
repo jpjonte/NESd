@@ -5,14 +5,14 @@ void main() {
   const file = FilesystemFile(
     path: '/roms/game.nes',
     name: 'game.nes',
-    type: FilesystemFileType.file,
+    type: .file,
   );
 
   test('two files describing the same entry are equal', () {
     const other = FilesystemFile(
       path: '/roms/game.nes',
       name: 'game.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     expect(file, other);
@@ -23,7 +23,7 @@ void main() {
     const other = FilesystemFile(
       path: '/roms/jp/game.nes',
       name: 'game.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     expect(file, isNot(other));
@@ -33,7 +33,7 @@ void main() {
     const other = FilesystemFile(
       path: '/roms/game.nes',
       name: 'other.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     expect(file, isNot(other));
@@ -43,7 +43,7 @@ void main() {
     const other = FilesystemFile(
       path: '/roms/game.nes',
       name: 'game.nes',
-      type: FilesystemFileType.directory,
+      type: .directory,
     );
 
     expect(file, isNot(other));
@@ -83,7 +83,7 @@ void main() {
     final listed = FilesystemFile(
       path: '/roms/game.nes',
       name: 'game.nes',
-      type: FilesystemFileType.file,
+      type: .file,
       modified: DateTime(2026),
     );
 

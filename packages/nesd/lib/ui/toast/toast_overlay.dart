@@ -1,12 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/outline_text.dart';
 import 'package:nesd/ui/theme/base.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class ToastOverlay extends ConsumerWidget {
-  const ToastOverlay({super.key});
-
+class const ToastOverlay({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toasts = ref.watch(toastStateProvider);
@@ -21,7 +19,7 @@ class ToastOverlay extends ConsumerWidget {
           child: child,
         ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             for (final toast in toasts)
               ToastWidget(toast, isFirst: toast == toasts.first),
@@ -32,30 +30,29 @@ class ToastOverlay extends ConsumerWidget {
   }
 }
 
-class ToastWidget extends ConsumerWidget {
-  const ToastWidget(this.toast, {required this.isFirst, super.key});
-
-  final Toast toast;
-  final bool isFirst;
-
+class const ToastWidget(
+  final Toast toast, {
+  required final bool isFirst,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeData = Theme.of(context);
     final textStyle = themeData.textTheme.bodyLarge!.copyWith(
       fontSize: 18,
-      fontVariations: const [FontVariation.weight(700)],
+      fontVariations: const [.weight(700)],
     );
 
     final color = switch (toast.type) {
-      ToastType.info => Colors.blue[800]!,
-      ToastType.warning => Colors.orange[800]!,
-      ToastType.error => nesdRed[600]!,
+      .info => Colors.blue[800]!,
+      .warning => Colors.orange[800]!,
+      .error => nesdRed[600]!,
     };
 
     final outlineColor = switch (toast.type) {
-      ToastType.info => Colors.blue[100]!,
-      ToastType.warning => Colors.orange[100]!,
-      ToastType.error => nesdRed[200]!,
+      .info => Colors.blue[100]!,
+      .warning => Colors.orange[100]!,
+      .error => nesdRed[200]!,
     };
 
     return MouseRegion(

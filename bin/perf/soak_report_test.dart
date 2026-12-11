@@ -70,7 +70,7 @@ void main() {
   });
 
   test('writes a well-formed 16-bit WAV header', () {
-    final wav = encodeWav(Float32List.fromList([0.0, 0.5, -0.5]));
+    final wav = encodeWav(.fromList([0.0, 0.5, -0.5]));
 
     expect(wav.length, 44 + 6);
     expect(String.fromCharCodes(wav.sublist(0, 4)), 'RIFF');
@@ -78,12 +78,12 @@ void main() {
 
     final data = ByteData.sublistView(wav);
 
-    expect(data.getUint32(24, Endian.little), 48000); // sample rate
-    expect(data.getUint16(34, Endian.little), 16); // bits per sample
-    expect(data.getUint32(40, Endian.little), 6); // data size
-    expect(data.getInt16(44, Endian.little), 0);
+    expect(data.getUint32(24, .little), 48000); // sample rate
+    expect(data.getUint16(34, .little), 16); // bits per sample
+    expect(data.getUint32(40, .little), 6); // data size
+    expect(data.getInt16(44, .little), 0);
     // (0.5 * 32767).round() rounds half away from zero -> 16384
-    expect(data.getInt16(46, Endian.little), 16384);
+    expect(data.getInt16(46, .little), 16384);
   });
 
   test('verdict follows the spec matrix', () {

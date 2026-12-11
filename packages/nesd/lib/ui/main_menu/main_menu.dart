@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/exception/nesd_exception.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/ui/app_controller.dart';
@@ -15,7 +15,6 @@ import 'package:nesd/ui/common/paginated_grid_controller.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_link/rom_link_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
-import 'package:nesd/ui/file_picker/file_picker_screen.dart';
 import 'package:nesd/ui/file_picker/file_system/file_extensions.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
@@ -27,28 +26,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'main_menu.g.dart';
 
-sealed class InitialRomSource {
-  const InitialRomSource();
-}
+sealed class const InitialRomSource();
 
-final class InitialRomPath extends InitialRomSource {
-  const InitialRomPath(this.path);
+final class const InitialRomPath(final String path) extends InitialRomSource;
 
-  final String path;
-}
-
-final class InitialRomLink extends InitialRomSource {
-  const InitialRomLink(this.page);
-
-  final Uri page;
-}
+final class const InitialRomLink(final Uri page) extends InitialRomSource;
 
 @riverpod
-class InitialRom extends _$InitialRom {
-  InitialRom({this.initialValue});
-
-  final InitialRomSource? initialValue;
-
+class InitialRom({final InitialRomSource? initialValue}) extends _$InitialRom {
   @override
   InitialRomSource? build() => initialValue;
 
@@ -57,9 +42,7 @@ class InitialRom extends _$InitialRom {
   }
 }
 
-class MainMenu extends HookConsumerWidget {
-  const MainMenu({super.key});
-
+class const MainMenu({super.key}) extends HookConsumerWidget {
   static const dimDuration = Duration(milliseconds: 200);
 
   static const dimKey = Key('mainMenuDim');
@@ -100,7 +83,7 @@ class MainMenu extends HookConsumerWidget {
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   Flexible(
                     child: RecentRomList(
@@ -109,8 +92,8 @@ class MainMenu extends HookConsumerWidget {
                     ),
                   ),
                   OverflowBar(
-                    alignment: MainAxisAlignment.center,
-                    overflowAlignment: OverflowBarAlignment.center,
+                    alignment: .center,
+                    overflowAlignment: .center,
                     spacing: 16,
                     overflowSpacing: 16,
                     children: [
@@ -136,11 +119,7 @@ class MainMenu extends HookConsumerWidget {
         ref
             .read(nesControllerProvider)
             .startRom(
-              FilesystemFile(
-                path: path,
-                name: p.basename(path),
-                type: FilesystemFileType.file,
-              ),
+              FilesystemFile(path: path, name: p.basename(path), type: .file),
             ),
       InitialRomLink(:final page) =>
         ref.read(romLinkControllerProvider.notifier).open(page),
@@ -152,9 +131,7 @@ class MainMenu extends HookConsumerWidget {
   }
 }
 
-class OpenRomButton extends ConsumerWidget {
-  const OpenRomButton({super.key});
-
+class const OpenRomButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(nesControllerProvider);
@@ -183,7 +160,7 @@ class OpenRomButton extends ConsumerWidget {
           FilePickerRoute(
             title: 'Select a ROM',
             initialDirectory: directory,
-            type: FilePickerType.file,
+            type: .file,
             allowedExtensions: romPickerExtensions,
             onChangeDirectory: (directory) =>
                 settingsController.lastRomPath = directory,
@@ -238,9 +215,7 @@ class OpenRomButton extends ConsumerWidget {
   }
 }
 
-class SettingsButton extends ConsumerWidget {
-  const SettingsButton({super.key});
-
+class const SettingsButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return NesdButton(
@@ -250,9 +225,7 @@ class SettingsButton extends ConsumerWidget {
   }
 }
 
-class QuitButton extends ConsumerWidget {
-  const QuitButton({super.key});
-
+class const QuitButton({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return NesdButton(

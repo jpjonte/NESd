@@ -8,11 +8,9 @@ import 'package:nesd/nes/database/database.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 
-class _FakeNesDatabase extends Mock implements NesDatabase {
-  _FakeNesDatabase(this.entry);
-
-  final NesDatabaseEntry? entry;
-
+class _FakeNesDatabase(final NesDatabaseEntry? entry)
+    extends Mock
+    implements NesDatabase {
   @override
   NesDatabaseEntry? find(RomInfo info) => entry;
 }
@@ -20,7 +18,7 @@ class _FakeNesDatabase extends Mock implements NesDatabase {
 const _file = FilesystemFile(
   path: '/roms/game.nes',
   name: 'game.nes',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 Uint8List _buildRom({required int mapper, required bool verticalMirroring}) {
@@ -51,9 +49,8 @@ NesDatabaseEntry _entry({
 }
 
 Cartridge _load(Uint8List rom, NesDatabaseEntry? entry) {
-  return CartridgeFactory(
-    database: _FakeNesDatabase(entry),
-  ).fromFile(_file, rom);
+  return CartridgeFactory(database: _FakeNesDatabase(entry))
+      .fromFile(_file, rom);
 }
 
 void main() {
@@ -70,7 +67,7 @@ void main() {
     test('comes from the database on a fixed-mirroring board', () {
       final cartridge = _load(
         _buildRom(mapper: 0, verticalMirroring: false),
-        _entry(mapper: 0, nametableLayout: NametableLayout.horizontal),
+        _entry(mapper: 0, nametableLayout: .horizontal),
       );
 
       expect(cartridge.nametableLayout, NametableLayout.horizontal);
@@ -79,7 +76,7 @@ void main() {
     test('ignores the database on a mapper-controlled board', () {
       final cartridge = _load(
         _buildRom(mapper: 1, verticalMirroring: false),
-        _entry(mapper: 1, nametableLayout: NametableLayout.horizontal),
+        _entry(mapper: 1, nametableLayout: .horizontal),
       );
 
       expect(cartridge.nametableLayout, NametableLayout.vertical);
@@ -88,7 +85,7 @@ void main() {
     test('comes from the database on Bandai 74*161/32 (mapper 70)', () {
       final cartridge = _load(
         _buildRom(mapper: 70, verticalMirroring: false),
-        _entry(mapper: 70, nametableLayout: NametableLayout.horizontal),
+        _entry(mapper: 70, nametableLayout: .horizontal),
       );
 
       expect(cartridge.nametableLayout, NametableLayout.horizontal);
@@ -97,7 +94,7 @@ void main() {
     test('ignores the database on Bandai 74*161/161/32 (mapper 152)', () {
       final cartridge = _load(
         _buildRom(mapper: 152, verticalMirroring: false),
-        _entry(mapper: 152, nametableLayout: NametableLayout.horizontal),
+        _entry(mapper: 152, nametableLayout: .horizontal),
       );
 
       expect(cartridge.nametableLayout, NametableLayout.vertical);

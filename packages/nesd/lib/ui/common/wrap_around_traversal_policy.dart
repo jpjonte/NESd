@@ -1,10 +1,9 @@
 import 'package:flutter/widgets.dart';
 
-class WrapAroundTraversalPolicy extends ReadingOrderTraversalPolicy {
-  WrapAroundTraversalPolicy({required this.scope, super.requestFocusCallback});
-
-  final FocusScopeNode scope;
-
+class WrapAroundTraversalPolicy({
+  required final FocusScopeNode scope,
+  super.requestFocusCallback,
+}) extends ReadingOrderTraversalPolicy {
   @override
   bool inDirection(FocusNode currentNode, TraversalDirection direction) {
     if (super.inDirection(currentNode, direction)) {
@@ -44,10 +43,10 @@ class WrapAroundTraversalPolicy extends ReadingOrderTraversalPolicy {
     final axis = vertical ? Axis.vertical : Axis.horizontal;
 
     bool behind(Rect other) => switch (direction) {
-      TraversalDirection.down => other.center.dy < rect.top,
-      TraversalDirection.up => other.center.dy > rect.bottom,
-      TraversalDirection.right => other.center.dx < rect.left,
-      TraversalDirection.left => other.center.dx > rect.right,
+      .down => other.center.dy < rect.top,
+      .up => other.center.dy > rect.bottom,
+      .right => other.center.dx < rect.left,
+      .left => other.center.dx > rect.right,
     };
 
     bool inBand(Rect other) => vertical
@@ -106,9 +105,7 @@ class WrapAroundTraversalPolicy extends ReadingOrderTraversalPolicy {
   static ScrollPositionAlignmentPolicy _alignment(
     TraversalDirection direction,
   ) => switch (direction) {
-    TraversalDirection.up ||
-    TraversalDirection.left => ScrollPositionAlignmentPolicy.keepVisibleAtStart,
-    TraversalDirection.down ||
-    TraversalDirection.right => ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    .up || .left => .keepVisibleAtStart,
+    .down || .right => .keepVisibleAtEnd,
   };
 }

@@ -17,35 +17,23 @@ List<VideoFilter> normalizeVideoFilters(Iterable<VideoFilter> filters) {
 }
 
 @immutable
-class VideoFilterParameter {
-  const VideoFilterParameter({
-    required this.name,
-    required this.min,
-    required this.max,
-    required this.defaultValue,
-  });
-
-  final String name;
-  final double min;
-  final double max;
-  final double defaultValue;
-}
+class const VideoFilterParameter({
+  required final String name,
+  required final double min,
+  required final double max,
+  required final double defaultValue,
+});
 
 @immutable
-class VideoFilterDefinition {
-  const VideoFilterDefinition({
-    required this.asset,
-    this.parameters = const [],
-  });
-
-  final String asset;
-  final List<VideoFilterParameter> parameters;
-}
+class const VideoFilterDefinition({
+  required final String asset,
+  final List<VideoFilterParameter> parameters = const [],
+});
 
 /// Parameter order defines the shader uniform order and must match both the
 /// uniform declarations in the .frag files and [videoFilterUniforms].
 const videoFilterDefinitions = <VideoFilter, VideoFilterDefinition>{
-  VideoFilter.crt: VideoFilterDefinition(
+  .crt: VideoFilterDefinition(
     asset: 'shaders/crt.frag',
     parameters: [
       VideoFilterParameter(
@@ -68,14 +56,14 @@ const videoFilterDefinitions = <VideoFilter, VideoFilterDefinition>{
       ),
     ],
   ),
-  VideoFilter.smooth: VideoFilterDefinition(asset: 'shaders/smooth.frag'),
-  VideoFilter.xbr: VideoFilterDefinition(asset: 'shaders/xbr.frag'),
+  .smooth: VideoFilterDefinition(asset: 'shaders/smooth.frag'),
+  .xbr: VideoFilterDefinition(asset: 'shaders/xbr.frag'),
 };
 
 List<double> videoFilterUniforms(VideoFilter filter, CrtFilterSettings crt) {
   return switch (filter) {
-    VideoFilter.none || VideoFilter.smooth || VideoFilter.xbr => const [],
-    VideoFilter.crt => [crt.scanlineIntensity, crt.maskStrength, crt.curvature],
+    .none || .smooth || .xbr => const [],
+    .crt => [crt.scanlineIntensity, crt.maskStrength, crt.curvature],
   };
 }
 

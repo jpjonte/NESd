@@ -3,12 +3,10 @@ import 'dart:ui' as ui;
 import 'package:nesd/ui/emulator/video_filter/crt_filter_settings.dart';
 import 'package:nesd/ui/emulator/video_filter/video_filter.dart';
 
-class VideoFilterChain {
-  const VideoFilterChain({required this.filter, required this.key});
-
-  final ui.ImageFilter filter;
-  final Object key;
-}
+class const VideoFilterChain({
+  required final ui.ImageFilter filter,
+  required final Object key,
+});
 
 VideoFilterChain? composeVideoFilterChain({
   required List<VideoFilter> filters,

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
 import 'package:nesd/ui/file_picker/favorite_toggler.dart';
@@ -24,20 +24,13 @@ const _baseItemExtent = _baseTileHeight + _dividerHeight;
 const _indicatorDuration = Duration(milliseconds: 1200);
 const _indicatorFadeDuration = Duration(milliseconds: 150);
 
-class FileList extends HookConsumerWidget {
-  const FileList({
-    required this.header,
-    required this.allowedExtensions,
-    required this.onSelectFile,
-    this.onChangeDirectory,
-    super.key,
-  });
-
-  final Widget header;
-  final List<String> allowedExtensions;
-  final Future<void> Function(FilesystemFile) onSelectFile;
-  final void Function(FilesystemFile)? onChangeDirectory;
-
+class const FileList({
+  required final Widget header,
+  required final List<String> allowedExtensions,
+  required final Future<void> Function(FilesystemFile) onSelectFile,
+  final void Function(FilesystemFile)? onChangeDirectory,
+  super.key,
+}) extends HookConsumerWidget {
   bool _enabled(FilesystemFile file) =>
       file.type == FilesystemFileType.directory ||
       allowedExtensions.isEmpty ||
@@ -200,9 +193,8 @@ class FileList extends HookConsumerWidget {
       final focusContext = focus?.context;
 
       if (focus != null && focusContext != null) {
-        FocusTraversalGroup.maybeOf(
-          focusContext,
-        )?.invalidateScopeData(focus.nearestScope!);
+        FocusTraversalGroup.maybeOf(focusContext)
+            ?.invalidateScopeData(focus.nearestScope!);
       }
 
       if (forward) {
@@ -224,11 +216,11 @@ class FileList extends HookConsumerWidget {
       }
 
       switch (direction) {
-        case TraversalDirection.down:
+        case .down:
           wrapTo(forward: true);
-        case TraversalDirection.up:
+        case .up:
           wrapTo(forward: false);
-        case TraversalDirection.left || TraversalDirection.right:
+        case .left || .right:
           break;
       }
     }
@@ -308,7 +300,7 @@ class FileList extends HookConsumerWidget {
                     message,
                     style: TextStyle(
                       color: Theme.of(context).colorScheme.error,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                 ),
@@ -420,20 +412,13 @@ class FileList extends HookConsumerWidget {
   }
 }
 
-class ParentTile extends ConsumerWidget {
-  const ParentTile({
-    required this.directory,
-    this.focusNode,
-    this.onFocusChange,
-    this.onChangeDirectory,
-    super.key,
-  });
-
-  final FilesystemFile directory;
-  final FocusNode? focusNode;
-  final ValueChanged<bool>? onFocusChange;
-  final void Function(FilesystemFile)? onChangeDirectory;
-
+class const ParentTile({
+  required final FilesystemFile directory,
+  final FocusNode? focusNode,
+  final ValueChanged<bool>? onFocusChange,
+  final void Function(FilesystemFile)? onChangeDirectory,
+  super.key,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(filePickerControllerProvider);
@@ -469,28 +454,17 @@ class ParentTile extends ConsumerWidget {
   }
 }
 
-class FileTile extends ConsumerWidget {
-  const FileTile({
-    required this.isDirectory,
-    required this.enabled,
-    required this.file,
-    required this.fileIsArchive,
-    required this.onSelectFile,
-    this.focusNode,
-    this.onFocusChange,
-    this.onChangeDirectory,
-    super.key,
-  });
-
-  final bool isDirectory;
-  final bool enabled;
-  final FilesystemFile file;
-  final bool fileIsArchive;
-  final Future<void> Function(FilesystemFile) onSelectFile;
-  final FocusNode? focusNode;
-  final ValueChanged<bool>? onFocusChange;
-  final void Function(FilesystemFile)? onChangeDirectory;
-
+class const FileTile({
+  required final bool isDirectory,
+  required final bool enabled,
+  required final FilesystemFile file,
+  required final bool fileIsArchive,
+  required final Future<void> Function(FilesystemFile) onSelectFile,
+  final FocusNode? focusNode,
+  final ValueChanged<bool>? onFocusChange,
+  final void Function(FilesystemFile)? onChangeDirectory,
+  super.key,
+}) extends ConsumerWidget {
   static Key starKey(String path) => Key('star:$path');
 
   @override
@@ -541,7 +515,7 @@ class FileTile extends ConsumerWidget {
               title: Text(
                 p.basename(file.name),
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: .ellipsis,
                 style: TextStyle(color: focused ? colorScheme.onPrimary : null),
               ),
               trailing: starrable
@@ -578,19 +552,12 @@ class FileTile extends ConsumerWidget {
   }
 }
 
-class _PositionIndicator extends StatelessWidget {
-  const _PositionIndicator({
-    required this.visible,
-    required this.group,
-    required this.position,
-    required this.total,
-  });
-
-  final bool visible;
-  final String? group;
-  final int position;
-  final int total;
-
+class const _PositionIndicator({
+  required final bool visible,
+  required final String? group,
+  required final int position,
+  required final int total,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -610,7 +577,7 @@ class _PositionIndicator extends StatelessWidget {
               border: Border.all(color: colorScheme.primary),
             ),
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 if (group case final group?)
                   Text(
@@ -618,7 +585,7 @@ class _PositionIndicator extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 32,
                       color: colorScheme.primary,
-                      fontVariations: const [FontVariation.weight(700)],
+                      fontVariations: const [.weight(700)],
                     ),
                   ),
                 Text('$position / $total'),

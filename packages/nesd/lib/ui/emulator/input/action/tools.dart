@@ -1,57 +1,52 @@
 part of '../input_action.dart';
 
-class ToggleTool extends InputAction {
-  const ToggleTool({
-    required this.tool,
-    required super.title,
-    required super.code,
-  });
+class const ToggleTool({
+  required final EmulatorTool tool,
+  required super.title,
+  required super.code,
+}) extends InputAction;
 
-  final EmulatorTool tool;
-}
-
-class FocusTools extends InputAction {
-  const FocusTools({required super.title, required super.code});
-}
+class const FocusTools({required super.title, required super.code})
+    extends InputAction;
 
 const toggleDisplay = ToggleTool(
-  tool: EmulatorTool.display,
+  tool: .display,
   title: 'Toggle Display',
   code: 'tool.display',
 );
 
 const toggleAudio = ToggleTool(
-  tool: EmulatorTool.audio,
+  tool: .audio,
   title: 'Toggle Audio',
   code: 'tool.audio',
 );
 
 const toggleTileViewer = ToggleTool(
-  tool: EmulatorTool.tileViewer,
+  tool: .tileViewer,
   title: 'Toggle Tile Viewer',
   code: 'tool.tileViewer',
 );
 
 const toggleCartridgeInfo = ToggleTool(
-  tool: EmulatorTool.cartridgeInfo,
+  tool: .cartridgeInfo,
   title: 'Toggle Cartridge Info',
   code: 'tool.cartridgeInfo',
 );
 
 const toggleDebugger = ToggleTool(
-  tool: EmulatorTool.debugger,
+  tool: .debugger,
   title: 'Toggle Debugger',
   code: 'tool.debugger',
 );
 
 const toggleApuDebug = ToggleTool(
-  tool: EmulatorTool.apuDebug,
+  tool: .apuDebug,
   title: 'Toggle APU Debug',
   code: 'tool.apuDebug',
 );
 
 const toggleExecutionLog = ToggleTool(
-  tool: EmulatorTool.executionLog,
+  tool: .executionLog,
   title: 'Toggle Execution Log',
   code: 'tool.executionLog',
 );

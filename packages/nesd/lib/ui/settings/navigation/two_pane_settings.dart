@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_child.dart';
 import 'package:nesd/ui/common/focus_first_descendant.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
@@ -13,9 +13,7 @@ import 'package:nesd/ui/settings/navigation/settings_navigation.dart';
 import 'package:nesd/ui/settings/navigation/settings_structure.dart';
 import 'package:nesd/ui/settings/search/settings_search.dart';
 
-class TwoPaneSettings extends HookConsumerWidget {
-  const TwoPaneSettings({super.key});
-
+class const TwoPaneSettings({super.key}) extends HookConsumerWidget {
   static const contentMaxWidth = 800.0;
 
   @override
@@ -151,9 +149,9 @@ class TwoPaneSettings extends HookConsumerWidget {
       }
 
       switch (direction) {
-        case TraversalDirection.left when contentScope.hasFocus:
+        case .left when contentScope.hasFocus:
           returnToNav();
-        case TraversalDirection.right when navScope.hasFocus:
+        case .right when navScope.hasFocus:
           enterContent();
         default:
         // the pane's wrap policy already handled up and down
@@ -201,7 +199,7 @@ class TwoPaneSettings extends HookConsumerWidget {
             maxWidth: SettingsNavPane.width + contentMaxWidth,
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               FocusChild(
                 autofocus: false,

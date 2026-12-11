@@ -5,12 +5,11 @@ import 'package:nesd/nes/apu/expansion/expansion_audio.dart';
 import 'package:nesd/nes/apu/expansion/mmc5_audio.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc5_state.dart';
-import 'package:nesd/nes/cpu/irq_source.dart';
 
 enum SplitSide { left, right }
 
-class MMC5 extends Mapper {
-  MMC5() : super(5);
+class MMC5() extends Mapper {
+  this : super(5);
 
   @override
   String name = 'MMC5';
@@ -32,7 +31,7 @@ class MMC5 extends Mapper {
   int _prgRamProtect1 = 0;
   int _prgRamProtect2 = 0;
 
-  final List<int> _prgRegisters = List.filled(5, 0);
+  final List<int> _prgRegisters = .filled(5, 0);
 
   final List<int> _chrRegisters = List.filled(12, 0);
 
@@ -74,7 +73,7 @@ class MMC5 extends Mapper {
 
   bool _splitEnabled = false;
   bool _splitActive = false;
-  SplitSide _splitSide = SplitSide.left;
+  SplitSide _splitSide = .left;
   int _splitTile = 0;
   int _splitTileAddress = 0;
   int _splitScroll = 0;
@@ -230,7 +229,7 @@ class MMC5 extends Mapper {
 
     _splitEnabled = false;
     _splitActive = false;
-    _splitSide = SplitSide.left;
+    _splitSide = .left;
     _splitTile = 0;
     _splitTileAddress = 0;
     _splitScroll = 0;
@@ -321,7 +320,7 @@ class MMC5 extends Mapper {
           _irqPending = true;
 
           if (_irqEnabled) {
-            bus.triggerIrq(IrqSource.mapper);
+            bus.triggerIrq(.mapper);
           }
         }
       } else {
@@ -356,9 +355,9 @@ class MMC5 extends Mapper {
 
   void _applyPcmIrq(bool asserted) {
     if (asserted) {
-      bus.triggerIrq(IrqSource.mapperAudio);
+      bus.triggerIrq(.mapperAudio);
     } else {
-      bus.clearIrq(IrqSource.mapperAudio);
+      bus.clearIrq(.mapperAudio);
     }
   }
 
@@ -370,8 +369,8 @@ class MMC5 extends Mapper {
         final tile = (_tileCounter + 2) % 42;
 
         final inSplitRegion = switch (_splitSide) {
-          SplitSide.left => tile < _splitTile,
-          SplitSide.right => tile >= _splitTile,
+          .left => tile < _splitTile,
+          .right => tile >= _splitTile,
         };
 
         if (tile <= 32 && inSplitRegion) {
@@ -446,7 +445,7 @@ class MMC5 extends Mapper {
         if (!disableSideEffects) {
           _irqPending = false;
 
-          bus.clearIrq(IrqSource.mapper);
+          bus.clearIrq(.mapper);
         }
 
         return result;
@@ -465,7 +464,7 @@ class MMC5 extends Mapper {
           _scanline = 0;
           _irqPending = false;
 
-          bus.clearIrq(IrqSource.mapper);
+          bus.clearIrq(.mapper);
         }
     }
 
@@ -539,8 +538,8 @@ class MMC5 extends Mapper {
       case 0x5200:
         _splitEnabled = value.bit(7) == 1;
         _splitSide = switch (value.bit(6)) {
-          0 => SplitSide.left,
-          _ => SplitSide.right,
+          0 => .left,
+          _ => .right,
         };
         _splitTile = value & 0x1f;
       case 0x5201:
@@ -553,9 +552,9 @@ class MMC5 extends Mapper {
         _irqEnabled = value.bit(7) == 1;
 
         if (!_irqEnabled) {
-          bus.clearIrq(IrqSource.mapper);
+          bus.clearIrq(.mapper);
         } else if (_irqPending) {
-          bus.triggerIrq(IrqSource.mapper);
+          bus.triggerIrq(.mapper);
         }
       case 0x5205:
         _multiplicand = value;
@@ -643,27 +642,24 @@ class MMC5 extends Mapper {
   /// prgRam empty, and mapping an empty source unmaps the window.
   CpuMemoryType get _workRamType =>
       cartridge.prgRam.isEmpty && cartridge.prgSaveRam.isNotEmpty
-      ? CpuMemoryType.prgSaveRam
-      : CpuMemoryType.prgRam;
+      ? .prgSaveRam
+      : .prgRam;
 
   CpuMemoryType _memoryType(int register) {
     return switch (register) {
       0 => _workRamType,
-      4 => CpuMemoryType.prgRom,
+      4 => .prgRom,
       _ => switch ((_prgRegisters[register] >> 7) & 0x1) {
         0 => _workRamType,
-        _ => CpuMemoryType.prgRom,
+        _ => .prgRom,
       },
     };
   }
 
   MemoryAccess _memoryAccess(CpuMemoryType memoryType) {
     return switch (memoryType) {
-      CpuMemoryType.prgRom => MemoryAccess.read,
-      _ =>
-        _prgRamProtect1 == 2 && _prgRamProtect2 == 1
-            ? MemoryAccess.readWrite
-            : MemoryAccess.read,
+      .prgRom => .read,
+      _ => _prgRamProtect1 == 2 && _prgRamProtect2 == 1 ? .readWrite : .read,
     };
   }
 
@@ -732,7 +728,7 @@ class MMC5 extends Mapper {
           0x23ff + offset,
           0,
           source: source,
-          type: PpuMemoryType.nametable,
+          type: .nametable,
           access: access,
         );
       case 3:
@@ -743,8 +739,8 @@ class MMC5 extends Mapper {
           0x23ff + offset,
           0,
           source: _filledNametable,
-          type: PpuMemoryType.nametable,
-          access: MemoryAccess.read,
+          type: .nametable,
+          access: .read,
         );
     }
   }

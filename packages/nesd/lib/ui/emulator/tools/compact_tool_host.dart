@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_child.dart';
 import 'package:nesd/ui/emulator/cartridge_info.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
@@ -12,9 +12,7 @@ import 'package:nesd/ui/emulator/tools/tool_host_hints.dart';
 import 'package:nesd/ui/emulator/tools/tool_widgets.dart';
 import 'package:nesd/ui/theme/dark.dart';
 
-class CompactToolHost extends HookConsumerWidget {
-  const CompactToolHost({super.key});
-
+class const CompactToolHost({super.key}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final openTools = ref.watch(emulatorToolsControllerProvider);
@@ -77,7 +75,7 @@ class CompactToolHost extends HookConsumerWidget {
           child: Theme(
             data: nesdThemeDark,
             child: Material(
-              type: MaterialType.transparency,
+              type: .transparency,
               child: Column(
                 children: [
                   ExcludeFocus(
@@ -85,7 +83,7 @@ class CompactToolHost extends HookConsumerWidget {
                       children: [
                         Expanded(
                           child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
+                            scrollDirection: .horizontal,
                             child: Row(
                               children: [
                                 for (final tool in ordered)
@@ -128,24 +126,21 @@ class CompactToolHost extends HookConsumerWidget {
     final content = emulatorToolWidget(tool, cartridgeInfo);
 
     return switch (tool) {
-      EmulatorTool.debugger || EmulatorTool.executionLog => _panned(
+      .debugger || .executionLog => _panned(
         tool,
         Column(children: [Expanded(child: content)]),
       ),
 
-      EmulatorTool.display ||
-      EmulatorTool.audio ||
-      EmulatorTool.tileViewer ||
-      EmulatorTool.cartridgeInfo ||
-      EmulatorTool.apuDebug => _panned(
-        tool,
-        SingleChildScrollView(child: content),
-      ),
+      .display ||
+      .audio ||
+      .tileViewer ||
+      .cartridgeInfo ||
+      .apuDebug => _panned(tool, SingleChildScrollView(child: content)),
     };
   }
 
   Widget _panned(EmulatorTool tool, Widget child) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
+    scrollDirection: .horizontal,
     child: SizedBox(width: tool.contentWidth, child: child),
   );
 }

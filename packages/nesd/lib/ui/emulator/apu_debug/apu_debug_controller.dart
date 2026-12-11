@@ -24,14 +24,12 @@ Raw<ApuDebugController?> apuDebugController(Ref ref) {
   return controller;
 }
 
-class ApuDebugController extends ChangeNotifier {
-  ApuDebugController(this._nes) {
+class ApuDebugController(final RemoteNes _nes) extends ChangeNotifier {
+  this {
     _subscription = _nes.events.listen(_handleEvent);
 
     _nes.setApuDebugEnabled(true);
   }
-
-  final RemoteNes _nes;
 
   ApuDebugData? data;
 
@@ -51,7 +49,7 @@ class ApuDebugController extends ChangeNotifier {
       return;
     }
 
-    data = ApuDebugData.fromEvent(event);
+    data = .fromEvent(event);
 
     notifyListeners();
   }

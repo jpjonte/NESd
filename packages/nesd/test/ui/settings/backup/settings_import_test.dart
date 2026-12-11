@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
@@ -15,11 +14,7 @@ import 'package:nesd/ui/toast/toaster.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _rom = RomInfo(
-  file: FilesystemFile(
-    path: '/roms/game.nes',
-    name: 'game.nes',
-    type: FilesystemFileType.file,
-  ),
+  file: FilesystemFile(path: '/roms/game.nes', name: 'game.nes', type: .file),
   hash: 'abc',
 );
 
@@ -39,9 +34,7 @@ void main() {
 
     final container = ProviderContainer(
       overrides: [
-        sharedPreferencesProvider.overrideWithValue(
-          await SharedPreferences.getInstance(),
-        ),
+        sharedPreferencesProvider.overrideWithValue(await .getInstance()),
       ],
     )..listen(toastStateProvider, (_, _) {});
 
@@ -59,12 +52,12 @@ void main() {
   Map<String, dynamic> backupOf(Settings settings) =>
       decodeSettingsBackup(encodeSettingsBackup(settings, now: now));
 
-  tearDown(() => NesdLog.instance.minimumLevel = LogLevel.info);
+  tearDown(() => NesdLog.instance.minimumLevel = .info);
 
   test('an exported file imports to the same settings', () async {
     final source = controllerOf(await containerWith({}))
       ..volume = 0.3
-      ..turboSpeed = TurboSpeed.x2
+      ..turboSpeed = .x2
       ..clearBinding(controller1A, 0);
 
     final exported = source.state;
@@ -117,13 +110,11 @@ void main() {
     controllerOf(container).importBackup({'volume': 0.4});
     await pumpEventQueue();
 
-    final stored =
-        jsonDecode(
-              container
-                  .read(sharedPreferencesProvider)
-                  .getString(SettingsController.settingsKey)!,
-            )
-            as Map<String, dynamic>;
+    final stored = jsonDecode(
+      container
+          .read(sharedPreferencesProvider)
+          .getString(SettingsController.settingsKey)!,
+    ) as Map<String, dynamic>;
 
     expect(stored['volume'], 0.4);
   });
@@ -165,7 +156,7 @@ void main() {
       ..addRecentRom(_rom)
       ..addFavorite(_rom)
       ..lastRomPath = _lastRomPath
-      ..logLevel = LogLevel.debug
+      ..logLevel = .debug
       ..resetToDefaults();
 
     expect(

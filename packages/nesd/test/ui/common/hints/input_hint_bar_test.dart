@@ -1,43 +1,39 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gamepads/gamepads.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/hints/input_hint_bar.dart';
 import 'package:nesd/ui/emulator/input/gamepad/gamepad_input_id.dart';
 import 'package:nesd/ui/emulator/input/input_action.dart';
 import 'package:nesd/ui/emulator/input/input_hint_resolver.dart';
 import 'package:nesd/ui/emulator/input/input_method.dart';
 import 'package:nesd/ui/settings/controls/binding.dart';
-import 'package:nesd/ui/settings/controls/input_combination.dart';
 
 Binding _keyboard(InputAction action, Set<LogicalKeyboardKey> keys) =>
-    Binding(index: 0, action: action, input: InputCombination.keyboard(keys));
+    Binding(index: 0, action: action, input: .keyboard(keys));
 
 Binding _gamepad(InputAction action, GamepadButton button) => Binding(
   index: 1,
   action: action,
-  input: InputCombination.gamepad(
-    slot: 0,
-    inputs: {gamepadButtonInput(button)},
-  ),
+  input: .gamepad(slot: 0, inputs: {gamepadButtonInput(button)}),
 );
 
 final _bindings = [
-  _keyboard(confirm, {LogicalKeyboardKey.enter}),
-  _keyboard(cancel, {LogicalKeyboardKey.escape}),
-  _keyboard(openMenu, {LogicalKeyboardKey.keyS, LogicalKeyboardKey.control}),
-  _keyboard(inputLeft, {LogicalKeyboardKey.arrowLeft}),
-  _keyboard(inputUp, {LogicalKeyboardKey.arrowUp}),
-  _keyboard(previousInput, {LogicalKeyboardKey.arrowUp}),
-  _gamepad(confirm, GamepadButton.a),
+  _keyboard(confirm, {.enter}),
+  _keyboard(cancel, {.escape}),
+  _keyboard(openMenu, {.keyS, .control}),
+  _keyboard(inputLeft, {.arrowLeft}),
+  _keyboard(inputUp, {.arrowUp}),
+  _keyboard(previousInput, {.arrowUp}),
+  _gamepad(confirm, .a),
 ];
 
 Future<void> _pump(
   WidgetTester tester, {
   required List<InputHint> hints,
-  InputMethod method = InputMethod.keyboardMouse,
+  InputMethod method = .keyboardMouse,
 }) async {
   final resolver = InputHintResolver(method: method, bindings: _bindings);
 
@@ -117,7 +113,7 @@ void main() {
   testWidgets('shows gamepad button labels for the gamepad', (tester) async {
     await _pump(
       tester,
-      method: InputMethod.gamepad,
+      method: .gamepad,
       hints: const [
         InputHint(actions: [confirm], label: 'Select'),
         InputHint(actions: [cancel], label: 'Close'),
@@ -136,7 +132,7 @@ void main() {
 
     await _pump(
       tester,
-      method: InputMethod.touch,
+      method: .touch,
       hints: [
         const InputHint(actions: [inputLeft], label: 'Step'),
         InputHint(
@@ -176,13 +172,13 @@ void main() {
   test('names the meta key per platform', () {
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
 
-    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
-    expect(keyCapLabel(LogicalKeyboardKey.metaLeft), 'Cmd');
+    debugDefaultTargetPlatformOverride = .macOS;
+    expect(keyCapLabel(.metaLeft), 'Cmd');
 
-    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
-    expect(keyCapLabel(LogicalKeyboardKey.meta), 'Win');
+    debugDefaultTargetPlatformOverride = .windows;
+    expect(keyCapLabel(.meta), 'Win');
 
-    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
-    expect(keyCapLabel(LogicalKeyboardKey.metaRight), 'Meta');
+    debugDefaultTargetPlatformOverride = .linux;
+    expect(keyCapLabel(.metaRight), 'Meta');
   });
 }

@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:nesd/log/log.dart';
 import 'package:nesd/log/log_sink.dart';
 import 'package:nesd/nes/apu/apu.dart';
-import 'package:nesd/nes/isolate/nes_bytes.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
 import 'package:nesd/nes/isolate/nes_isolate_event.dart';
 import 'package:nesd/nes/isolate/nes_worker.dart';
@@ -27,11 +26,11 @@ LoadRomCommand _loadRomCommand({Uint8List? rom}) {
   final bytes = rom ?? File(_romPath).readAsBytesSync();
 
   return LoadRomCommand(
-    rom: NesBytes.fromList([bytes]),
+    rom: .fromList([bytes]),
     file: const FilesystemFile(
       path: _romPath,
       name: 'nestest.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     databaseEntry: null,
     region: Region.ntsc,
@@ -50,7 +49,7 @@ void main() {
     sink = _RecordingSink();
 
     NesdLog.install(
-      NesdLog(sinks: [sink], minimumLevel: LogLevel.debug, isolate: 'emulator'),
+      NesdLog(sinks: [sink], minimumLevel: .debug, isolate: 'emulator'),
     );
 
     events = <NesIsolateEvent>[];
@@ -82,9 +81,7 @@ void main() {
   );
 
   test('a failed ROM load logs on the rom channel at error level', () async {
-    await worker.handleCommand(
-      _loadRomCommand(rom: Uint8List.fromList([1, 2, 3, 4])),
-    );
+    await worker.handleCommand(_loadRomCommand(rom: .fromList([1, 2, 3, 4])));
 
     final failed = sink.records.firstWhere(
       (r) => r.channel == LogChannel.rom && r.level == LogLevel.error,

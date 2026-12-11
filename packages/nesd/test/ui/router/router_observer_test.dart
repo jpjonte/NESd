@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/router/router_observer.dart';
 
 Route<void> route(String name) => PageRouteBuilder<void>(
@@ -34,7 +34,7 @@ void main() {
   // `NesdRouterObserver.didChangeTop` defers to `CurrentRoute.update` via a
   // microtask, so let it run before asserting.
   Future<String?> currentRoute() async {
-    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(.zero);
 
     return await container.read(currentRouteProvider);
   }

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart' hide AboutDialog;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' hide AboutDialog;
 import 'package:nesd/nes/ppu/palette/nes_palette.dart';
 import 'package:nesd/nes/ppu/palette/palette_selection.dart';
 import 'package:nesd/ui/about/about_dialog.dart';
@@ -25,13 +25,9 @@ import '../base_robot.dart';
 import 'controls/controls_settings_robot.dart';
 import 'debug/debug_settings_robot.dart';
 
-class SettingsScreenRobot extends BaseRobot {
-  SettingsScreenRobot(super.tester)
-    : debug = DebugSettingsRobot(tester),
-      controls = ControlsSettingsRobot(tester);
-
-  final ControlsSettingsRobot controls;
-  final DebugSettingsRobot debug;
+class SettingsScreenRobot(super.tester) extends BaseRobot {
+  final ControlsSettingsRobot controls = ControlsSettingsRobot(tester);
+  final DebugSettingsRobot debug = DebugSettingsRobot(tester);
 
   Future<void> pumpSettingsScreen({List<Override> overrides = const []}) async {
     tester.view.physicalSize =

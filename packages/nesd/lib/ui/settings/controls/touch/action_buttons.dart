@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/settings/controls/touch/touch_editor_state.dart';
 
-class ActionButtons extends ConsumerWidget {
-  const ActionButtons({required this.orientation, super.key});
-
-  final Orientation orientation;
-
+class const ActionButtons({required final Orientation orientation, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.watch(touchEditorStateProvider.notifier);
@@ -18,7 +15,7 @@ class ActionButtons extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: .end,
           children: [
             FloatingActionButton(
               heroTag: 'reset',

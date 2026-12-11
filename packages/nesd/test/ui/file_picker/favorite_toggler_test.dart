@@ -8,16 +8,16 @@ import 'package:nesd/ui/file_picker/file_system/filesystem_file.dart';
 import 'package:nesd/ui/settings/settings.dart';
 import 'package:nesd/ui/toast/toaster.dart';
 
-class _MockNesController extends Mock implements NesController {}
+class _MockNesController extends Mock implements NesController;
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
 const _file = FilesystemFile(
   path: '/roms/game.nes',
   name: 'game.nes',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 const _rom = RomInfo(file: _file, romHash: 'abc');
@@ -82,14 +82,14 @@ void main() {
     const archive = FilesystemFile(
       path: '/roms/game.zip',
       name: 'game.zip',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
     const played = RomInfo(
       file: FilesystemFile(
         path: '/roms/game.zip:game.nes',
         name: 'game.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
       romHash: 'abc',
     );
@@ -113,7 +113,7 @@ void main() {
       file: FilesystemFile(
         path: '/roms/game.nes',
         name: 'game.nes',
-        type: FilesystemFileType.file,
+        type: .file,
       ),
     );
 
@@ -124,12 +124,11 @@ void main() {
     const archive = FilesystemFile(
       path: '/roms/pack.zip',
       name: 'pack.zip',
-      type: FilesystemFileType.file,
+      type: .file,
     );
 
-    when(
-      () => nes.identifyRom(archive),
-    ).thenThrow(TooManyRoms('/roms/pack.zip'));
+    when(() => nes.identifyRom(archive))
+        .thenThrow(TooManyRoms('/roms/pack.zip'));
 
     await toggler.toggle(archive);
 

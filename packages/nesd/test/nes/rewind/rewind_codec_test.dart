@@ -7,7 +7,7 @@ void main() {
     'compress and decompress round-trip',
     skip: kIsWeb ? 'native' : null,
     () {
-      final data = Uint8List.fromList(List.generate(4096, (i) => i % 7));
+      final data = Uint8List.fromList(.generate(4096, (i) => i % 7));
 
       final compressed = rewindCompress(data);
       final restored = rewindDecompress(compressed);

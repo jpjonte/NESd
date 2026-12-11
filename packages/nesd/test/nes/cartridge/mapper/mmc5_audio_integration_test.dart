@@ -93,7 +93,7 @@ void main() {
     });
 
     test('the PCM IRQ does not disturb a pending scanline IRQ', () {
-      mapper.bus.triggerIrq(IrqSource.mapper);
+      mapper.bus.triggerIrq(.mapper);
 
       mapper
         ..cpuWrite(0x5010, 0x80)

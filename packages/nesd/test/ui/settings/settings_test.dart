@@ -6,7 +6,7 @@ import 'package:nesd/ui/settings/settings.dart';
 
 void main() {
   test('fastForwardSpeed round-trips through JSON', () {
-    final settings = Settings(fastForwardSpeed: FastForwardSpeed.x3);
+    final settings = Settings(fastForwardSpeed: .x3);
 
     final restored = Settings.fromJson(settings.toJson());
 
@@ -18,7 +18,7 @@ void main() {
   });
 
   test('turboSpeed round-trips through JSON', () {
-    final settings = Settings(turboSpeed: TurboSpeed.x3);
+    final settings = Settings(turboSpeed: .x3);
 
     final restored = Settings.fromJson(settings.toJson());
 
@@ -42,7 +42,7 @@ void main() {
   });
 
   test('videoFilters round-trip through JSON', () {
-    final settings = Settings(videoFilters: [VideoFilter.xbr, VideoFilter.crt]);
+    final settings = Settings(videoFilters: [.xbr, .crt]);
 
     final restored = Settings.fromJson(settings.toJson());
 

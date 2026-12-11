@@ -11,7 +11,7 @@ RomInfo _rom({
   String? hash,
   String? romHash = _romHash,
 }) => RomInfo(
-  file: FilesystemFile(path: path, name: name, type: FilesystemFileType.file),
+  file: FilesystemFile(path: path, name: name, type: .file),
   hash: hash,
   romHash: romHash,
 );
@@ -83,9 +83,8 @@ void main() {
     test('without a content hash the path decides', () {
       expect(_rom(romHash: null).sameRom(_rom(romHash: null)), isTrue);
       expect(
-        _rom(
-          romHash: null,
-        ).sameRom(_rom(path: '/roms/jp/x.nes', romHash: null)),
+        _rom(romHash: null)
+            .sameRom(_rom(path: '/roms/jp/x.nes', romHash: null)),
         isFalse,
       );
     });

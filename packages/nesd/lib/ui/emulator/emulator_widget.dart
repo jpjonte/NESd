@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/features.dart';
 import 'package:nesd/ui/emulator/debug_overlay.dart';
 import 'package:nesd/ui/emulator/display.dart';
@@ -9,10 +9,8 @@ import 'package:nesd/ui/emulator/rewind/rewind_timeline_overlay.dart';
 import 'package:nesd/ui/router/router.dart';
 import 'package:nesd/ui/settings/settings.dart';
 
-class EmulatorWidget extends ConsumerWidget {
+class const EmulatorWidget({super.key}) extends ConsumerWidget {
   static const menuKey = Key('menu');
-
-  const EmulatorWidget({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,9 +34,7 @@ class EmulatorWidget extends ConsumerWidget {
                 data: theme.copyWith(
                   iconButtonTheme: IconButtonThemeData(
                     style: theme.iconButtonTheme.style!.copyWith(
-                      backgroundColor: WidgetStateProperty.all(
-                        Colors.black.withAlpha(150),
-                      ),
+                      backgroundColor: .all(Colors.black.withAlpha(150)),
                     ),
                   ),
                 ),

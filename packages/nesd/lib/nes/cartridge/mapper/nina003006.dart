@@ -1,9 +1,7 @@
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 import 'package:nesd/nes/cartridge/mapper/nina003006_state.dart';
 
-class NINA003006 extends Mapper {
-  NINA003006(super.id);
-
+class NINA003006(super.id) extends Mapper {
   @override
   String get name => id == 146 ? 'Sachen 3015' : 'NINA-003-006';
 

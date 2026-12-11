@@ -3,24 +3,12 @@ import 'dart:typed_data';
 import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 
-base class FakePlatformFile extends PlatformFile {
-  FakePlatformFile({
-    required this.name,
-    required this.path,
-    this.size = 0,
-    this.bytes,
-  });
-
-  @override
-  final String name;
-
-  @override
-  final String path;
-
-  final int size;
-
-  final Uint8List? bytes;
-
+base class FakePlatformFile({
+  @override required final String name,
+  @override required final String path,
+  final int size = 0,
+  final Uint8List? bytes,
+}) extends PlatformFile {
   @override
   Future<int> length() async => size;
 
@@ -41,7 +29,7 @@ base class FakePlatformFile extends PlatformFile {
   }
 
   @override
-  Uri get uri => Uri.parse(path);
+  Uri get uri => .parse(path);
 
   @override
   XFile get xFile => throw UnimplementedError();

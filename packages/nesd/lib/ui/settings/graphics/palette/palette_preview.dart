@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/nes_palette_provider.dart';
 
-class PalettePreview extends ConsumerWidget {
-  const PalettePreview({super.key});
-
+class const PalettePreview({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = ref.watch(nesPaletteProvider);

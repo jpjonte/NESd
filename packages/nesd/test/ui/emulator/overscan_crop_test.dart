@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/overscan.dart';
 import 'package:nesd/ui/emulator/overscan_crop.dart';
 
@@ -69,7 +69,7 @@ void main() {
   testWidgets('leaves the child untouched when nothing is cropped', (
     tester,
   ) async {
-    await pumpCrop(tester, overscan: Overscan.none);
+    await pumpCrop(tester, overscan: .none);
 
     expect(find.byType(ClipRect), findsNothing);
     expect(

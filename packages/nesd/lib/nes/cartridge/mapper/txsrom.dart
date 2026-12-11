@@ -1,8 +1,8 @@
 import 'package:nesd/extension/bit_extension.dart';
 import 'package:nesd/nes/cartridge/mapper/mmc3.dart';
 
-class TxSROM extends MMC3 {
-  TxSROM() : super(118);
+class TxSROM() extends MMC3 {
+  this : super(118);
 
   @override
   String get name => 'TxSROM';

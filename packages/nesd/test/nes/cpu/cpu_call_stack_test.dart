@@ -25,7 +25,7 @@ NES buildNes(Map<int, int> patches) {
     const FilesystemFile(
       path: 'call-stack-test.nes',
       name: 'call-stack-test.nes',
-      type: FilesystemFileType.file,
+      type: .file,
     ),
     rom,
   )..databaseEntry = null;

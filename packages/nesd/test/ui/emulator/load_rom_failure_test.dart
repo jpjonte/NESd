@@ -49,7 +49,7 @@ void main() {
           const FilesystemFile(
             path: forcedRomLoadFailurePath,
             name: 'force_load_failure.nes',
-            type: FilesystemFileType.file,
+            type: .file,
           ),
         ),
       );

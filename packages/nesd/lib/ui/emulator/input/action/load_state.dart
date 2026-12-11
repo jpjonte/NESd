@@ -1,10 +1,10 @@
 part of '../input_action.dart';
 
-class LoadState extends InputAction {
-  const LoadState(this.slot, {required super.title, required super.code});
-
-  final int slot;
-}
+class const LoadState(
+  final int slot, {
+  required super.title,
+  required super.code,
+}) extends InputAction;
 
 const loadState0 = LoadState(
   0,
@@ -30,9 +30,8 @@ const loadState8 = LoadState(8, title: 'Load State 8', code: 'loadState8.load');
 
 const loadState9 = LoadState(9, title: 'Load State 9', code: 'loadState9.load');
 
-class UndoLoadState extends InputAction {
-  const UndoLoadState({required super.title, required super.code});
-}
+class const UndoLoadState({required super.title, required super.code})
+    extends InputAction;
 
 const undoLoadState = UndoLoadState(
   title: 'Undo Load State',

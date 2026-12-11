@@ -11,45 +11,38 @@ import 'package:nesd/nes/rewind/rewind_walk.dart';
 import 'package:nesd/nes/serialization/nes_state.dart';
 import 'package:nesd/util/ring_buffer.dart';
 
-sealed class RewindItem {
-  RewindItem({required this.state, required this.frame});
-
-  final Uint8List state;
-
-  final Uint8List frame;
-
+sealed class RewindItem({
+  required final Uint8List state,
+  required final Uint8List frame,
+}) {
   int get length => state.length + frame.length;
 }
 
 /// Marks the first state of a diff chain; carries no payload because
 /// popping it only signals that the chain is exhausted.
-class ChainStartRewindItem extends RewindItem {
-  ChainStartRewindItem() : super(state: Uint8List(0), frame: Uint8List(0));
+class ChainStartRewindItem() extends RewindItem {
+  this : super(state: Uint8List(0), frame: Uint8List(0));
 }
 
 /// LZ4-compressed XOR diffs that recover the previous snapshot from the
 /// snapshot that follows it in the chain.
-class DiffRewindItem extends RewindItem {
-  DiffRewindItem({required super.state, required super.frame});
-}
+class DiffRewindItem({required super.state, required super.frame})
+    extends RewindItem;
 
-class RewindSnapshot {
-  const RewindSnapshot({required this.state, required this.frame});
+class const RewindSnapshot({
+  required final NESState state,
+  required final Uint8List? frame,
+});
 
-  final NESState state;
-  final Uint8List? frame;
-}
-
-class RewindBuffer {
-  RewindBuffer({required int size, this.thumbnailStride = 60, this._profiler})
-    : _buffer = RingBuffer<RewindItem, List<RewindItem>>(
+class RewindBuffer({
+  required int size,
+  final int thumbnailStride = 60,
+  final RewindProfiler? _profiler,
+}) {
+  final RingBuffer<RewindItem, List<RewindItem>> _buffer =
+      RingBuffer<RewindItem, List<RewindItem>>(
         buffer: List<RewindItem>.generate(size, (_) => ChainStartRewindItem()),
       );
-
-  final int thumbnailStride;
-
-  final RewindProfiler? _profiler;
-  final RingBuffer<RewindItem, List<RewindItem>> _buffer;
 
   RewindThumbnails? _thumbnails;
 
@@ -61,9 +54,8 @@ class RewindBuffer {
 
   RewindFrameLane? _frameLane;
 
-  Uint8List? get _currentView => _hasCurrent
-      ? Uint8List.view(_currentPool.buffer, 0, _currentLength)
-      : null;
+  Uint8List? get _currentView =>
+      _hasCurrent ? .view(_currentPool.buffer, 0, _currentLength) : null;
 
   int _bytes = 0;
 
@@ -176,7 +168,7 @@ class RewindBuffer {
       itemCount: _buffer.current,
       seedState: current,
       seedFrame: lane != null && lane.hasCurrent
-          ? Uint8List.fromList(lane.current)
+          ? .fromList(lane.current)
           : null,
     );
   }

@@ -54,57 +54,39 @@ Raw<DisplayFrameController> displayFrameController(Ref ref) {
 
 enum FrameDelivery { none, gpu, cpu }
 
-sealed class DisplayFrameState {
-  const DisplayFrameState();
-
+sealed class const DisplayFrameState() {
   FrameDelivery get delivery;
 }
 
-class EmptyDisplayFrameState extends DisplayFrameState {
-  const EmptyDisplayFrameState();
-
+class const EmptyDisplayFrameState() extends DisplayFrameState {
   @override
   FrameDelivery get delivery => FrameDelivery.none;
 }
 
-class TextureDisplayFrameState extends DisplayFrameState {
-  const TextureDisplayFrameState({
-    required this.textureId,
-    required this.width,
-    required this.height,
-  });
-
-  final int textureId;
-  final int width;
-  final int height;
-
+class const TextureDisplayFrameState({
+  required final int textureId,
+  required final int width,
+  required final int height,
+}) extends DisplayFrameState {
   @override
-  FrameDelivery get delivery => FrameDelivery.gpu;
+  FrameDelivery get delivery => .gpu;
 }
 
-class ImageDisplayFrameState extends DisplayFrameState {
-  const ImageDisplayFrameState(this.image);
-
-  final ui.Image image;
-
+class const ImageDisplayFrameState(final ui.Image image)
+    extends DisplayFrameState {
   @override
-  FrameDelivery get delivery => FrameDelivery.cpu;
+  FrameDelivery get delivery => .cpu;
 }
 
-class DisplayFrameController extends ChangeNotifier
-    implements ValueListenable<DisplayFrameState> {
-  DisplayFrameController({
-    required this.settingsController,
-    bool? shaderFilterSupported,
-  }) : _shaderFilterSupported =
-           shaderFilterSupported ?? ui.ImageFilter.isShaderFilterSupported;
-
-  final SettingsController settingsController;
-
-  final bool _shaderFilterSupported;
+class DisplayFrameController({
+  required final SettingsController settingsController,
+  bool? shaderFilterSupported,
+}) extends ChangeNotifier implements ValueListenable<DisplayFrameState> {
+  final bool _shaderFilterSupported =
+      shaderFilterSupported ?? ui.ImageFilter.isShaderFilterSupported;
 
   FrameSource? _frameSource;
-  RendererPreference _rendererPreference = RendererPreference.auto;
+  RendererPreference _rendererPreference = .auto;
   bool _videoFilterActive = false;
 
   StreamSubscription<NesIsolateEvent>? _eventSubscription;
@@ -243,7 +225,6 @@ class DisplayFrameController extends ChangeNotifier
     notifyListeners();
   }
 
-  // ignore: avoid_positional_boolean_parameters
   void setRunning(bool running) {
     if (running) {
       _startPresenting();
@@ -331,7 +312,7 @@ class DisplayFrameController extends ChangeNotifier
     }
 
     try {
-      _texture = await NesdTexture.create(width: width, height: height);
+      _texture = await .create(width: width, height: height);
 
       log.video.info(
         'GPU renderer active',
@@ -421,7 +402,7 @@ class DisplayFrameController extends ChangeNotifier
 
     _revertingRenderer = true;
 
-    settingsController.rendererPreference = RendererPreference.auto;
+    settingsController.rendererPreference = .auto;
   }
 
   void updateRendererPreference(RendererPreference preference) {

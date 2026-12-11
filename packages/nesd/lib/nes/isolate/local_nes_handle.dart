@@ -8,8 +8,9 @@ import 'package:nesd/nes/isolate/nes_worker.dart';
 import 'package:nesd_audio/nesd_audio.dart';
 
 /// Runs a [NesWorker] on the current event loop (web has no isolates).
-class LocalNesHandle implements NesIsolateHandle {
-  LocalNesHandle({NesdAudio Function()? audioFactory}) {
+class LocalNesHandle({NesdAudio Function()? audioFactory})
+    implements NesIsolateHandle {
+  this {
     // Pause-on-cancel so events are buffered while no listener is attached.
     events = _controller.stream.asBroadcastStream(
       onListen: (subscription) => subscription.resume(),

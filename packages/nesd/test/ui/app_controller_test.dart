@@ -6,12 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nesd/exception/nesd_exception.dart';
-import 'package:nesd/log/log.dart';
 import 'package:nesd/nes/apu/mixer_settings.dart';
 import 'package:nesd/nes/cartridge/cartridge_factory.dart';
-import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/nes/isolate/nes_command.dart';
-import 'package:nesd/nes/turbo_speed.dart';
 import 'package:nesd/ui/app_controller.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
@@ -22,11 +19,11 @@ import 'package:nesd/ui/toast/toaster.dart';
 
 import 'mocks.dart';
 
-class _MockSettingsController extends Mock implements SettingsController {}
+class _MockSettingsController extends Mock implements SettingsController;
 
-class _MockToaster extends Mock implements Toaster {}
+class _MockToaster extends Mock implements Toaster;
 
-class _MockRomManager extends Mock implements RomManager {}
+class _MockRomManager extends Mock implements RomManager;
 
 Uint8List _batteryRom() {
   return Uint8List(16 + 0x4000 + 0x2000)
@@ -38,7 +35,7 @@ Uint8List _batteryRom() {
 const _romFile = FilesystemFile(
   path: '/test/roms/battery.nes',
   name: 'battery.nes',
-  type: FilesystemFileType.file,
+  type: .file,
 );
 
 Future<void> _setLifecycleState(AppLifecycleState state) async {
@@ -103,12 +100,12 @@ void main() {
     when(() => settings.oamCorruption).thenReturn(true);
     when(() => settings.removeSpriteLimit).thenReturn(false);
     when(() => settings.mixer).thenReturn(const MixerSettings());
-    when(() => settings.fastForwardSpeed).thenReturn(FastForwardSpeed.x2);
-    when(() => settings.turboSpeed).thenReturn(TurboSpeed.x1);
+    when(() => settings.fastForwardSpeed).thenReturn(.x2);
+    when(() => settings.turboSpeed).thenReturn(.x1);
     when(() => settings.autoSave).thenReturn(true);
     when(() => settings.autoSaveInterval).thenReturn(60);
     when(() => settings.autoLoad).thenReturn(false);
-    when(() => settings.logLevel).thenReturn(LogLevel.info);
+    when(() => settings.logLevel).thenReturn(.info);
     when(() => settings.addRecentRom(any())).thenAnswer((_) {});
 
     romManager = _MockRomManager();
@@ -189,9 +186,8 @@ void main() {
   });
 
   test('a failing save still lets NESd quit', () async {
-    when(
-      () => romManager.saveState(any(), any(), any()),
-    ).thenThrow(NesdException('quota exceeded'));
+    when(() => romManager.saveState(any(), any(), any()))
+        .thenThrow(NesdException('quota exceeded'));
 
     await controller.quit();
 
@@ -227,8 +223,8 @@ void main() {
       }
     });
 
-    await _setLifecycleState(AppLifecycleState.resumed);
-    await _setLifecycleState(AppLifecycleState.paused);
+    await _setLifecycleState(.resumed);
+    await _setLifecycleState(.paused);
 
     await saved.future.timeout(const Duration(seconds: 2));
 
@@ -236,8 +232,8 @@ void main() {
   });
 
   test('merely losing focus saves nothing', () async {
-    await _setLifecycleState(AppLifecycleState.resumed);
-    await _setLifecycleState(AppLifecycleState.inactive);
+    await _setLifecycleState(.resumed);
+    await _setLifecycleState(.inactive);
 
     await Future<void>.delayed(const Duration(milliseconds: 100));
 
@@ -245,11 +241,11 @@ void main() {
   });
 
   test('losing focus suspends the emulator', () async {
-    await _setLifecycleState(AppLifecycleState.resumed);
+    await _setLifecycleState(.resumed);
 
     handle.sentCommands.clear();
 
-    await _setLifecycleState(AppLifecycleState.inactive);
+    await _setLifecycleState(.inactive);
 
     expect(handle.sentCommands, contains(isA<SuspendCommand>()));
   });
@@ -257,11 +253,11 @@ void main() {
   test('losing focus leaves the emulator alone with suspending off', () async {
     controller.suspendWhenHidden = false;
 
-    await _setLifecycleState(AppLifecycleState.resumed);
+    await _setLifecycleState(.resumed);
 
     handle.sentCommands.clear();
 
-    await _setLifecycleState(AppLifecycleState.inactive);
+    await _setLifecycleState(.inactive);
 
     expect(handle.sentCommands, isNot(contains(isA<SuspendCommand>())));
   });

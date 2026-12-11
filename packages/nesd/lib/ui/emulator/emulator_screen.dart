@@ -1,6 +1,6 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/focus_child.dart';
 import 'package:nesd/ui/common/nesd_scaffold.dart';
 import 'package:nesd/ui/emulator/emulator_widget.dart';
@@ -11,9 +11,7 @@ import 'package:nesd/ui/emulator/tools/emulator_tool.dart';
 import 'package:nesd/ui/emulator/tools/tool_focus_controller.dart';
 
 @RoutePage()
-class EmulatorScreen extends ConsumerWidget {
-  const EmulatorScreen({super.key});
-
+class const EmulatorScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final toolsFocused = ref.watch(toolFocusControllerProvider);
@@ -36,7 +34,7 @@ class EmulatorScreen extends ConsumerWidget {
               ],
             )
           : Stack(
-              fit: StackFit.expand,
+              fit: .expand,
               children: [
                 game,
                 ExcludeFocus(

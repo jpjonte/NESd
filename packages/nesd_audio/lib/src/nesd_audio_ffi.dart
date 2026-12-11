@@ -24,9 +24,8 @@ typedef _Int32Fn = int Function(Pointer<Void>);
 
 typedef _Uint32FnNative = Uint32 Function(Pointer<Void>);
 
-class NesdAudio implements NesdAudioBackend {
-  NesdAudio._(this._handle, this._bindings);
-
+class NesdAudio._(final Pointer<Void> _handle, final _Bindings _bindings)
+    implements NesdAudioBackend {
   /// Opens a playback stream of f32 samples.
   ///
   /// [bufferSamples] is the ring capacity. After an underrun the stream
@@ -35,7 +34,7 @@ class NesdAudio implements NesdAudioBackend {
   /// [nullDevice] selects a timer-driven fake device that consumes
   /// samples in real time without touching audio hardware.
   /// [worklet] only matters on web and is ignored here.
-  factory NesdAudio.open({
+  factory open({
     required int sampleRate,
     required int channels,
     required int bufferSamples,
@@ -57,7 +56,7 @@ class NesdAudio implements NesdAudioBackend {
       throw StateError('Failed to open the nesd_audio stream');
     }
 
-    return NesdAudio._(handle, bindings);
+    return ._(handle, bindings);
   }
 
   /// Overrides where the native library is loaded from. Per-isolate:
@@ -66,9 +65,6 @@ class NesdAudio implements NesdAudioBackend {
   static String? libraryPath;
 
   static const _flagNullDevice = 1;
-
-  final Pointer<Void> _handle;
-  final _Bindings _bindings;
 
   Pointer<Float> _pushBuffer = nullptr;
   int _pushBufferCapacity = 0;
@@ -135,66 +131,53 @@ class NesdAudio implements NesdAudioBackend {
 
   static DynamicLibrary _load() {
     if (libraryPath case final path?) {
-      return DynamicLibrary.open(path);
+      return .open(path);
     }
 
     if (Platform.isWindows) {
-      return DynamicLibrary.open('nesd_audio.dll');
+      return .open('nesd_audio.dll');
     }
 
     if (Platform.isMacOS) {
-      return DynamicLibrary.process();
+      return .process();
     }
 
-    return DynamicLibrary.open('libnesd_audio.so');
+    return .open('libnesd_audio.so');
   }
 }
 
-class _Bindings {
-  _Bindings(DynamicLibrary library)
-    : open = library
-          .lookup<NativeFunction<_OpenNative>>('nesd_audio_open')
-          .asFunction(),
-      close = library
-          .lookup<NativeFunction<_VoidFnNative>>('nesd_audio_close')
-          .asFunction(),
-      push = library
-          .lookup<NativeFunction<_PushNative>>('nesd_audio_push')
-          .asFunction(),
-      capacity = library
-          .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_capacity')
-          .asFunction(),
-      filled = library
-          .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_filled')
-          .asFunction(),
-      state = library
-          .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_state')
-          .asFunction(),
-      underruns = library
-          .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_underruns')
-          .asFunction(),
-      overruns = library
-          .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_overruns')
-          .asFunction(),
-      popMax = library
-          .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_pop_max')
-          .asFunction(),
-      restarts = library
-          .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_restarts')
-          .asFunction(),
-      resetStats = library
-          .lookup<NativeFunction<_VoidFnNative>>('nesd_audio_reset_stats')
-          .asFunction();
-
-  final _Open open;
-  final _VoidFn close;
-  final _Push push;
-  final _Int32Fn capacity;
-  final _Int32Fn filled;
-  final _Int32Fn state;
-  final _Int32Fn underruns;
-  final _Int32Fn overruns;
-  final _Int32Fn popMax;
-  final _Int32Fn restarts;
-  final _VoidFn resetStats;
+class _Bindings(DynamicLibrary library) {
+  final _Open open = library
+      .lookup<NativeFunction<_OpenNative>>('nesd_audio_open')
+      .asFunction();
+  final _VoidFn close = library
+      .lookup<NativeFunction<_VoidFnNative>>('nesd_audio_close')
+      .asFunction();
+  final _Push push = library
+      .lookup<NativeFunction<_PushNative>>('nesd_audio_push')
+      .asFunction();
+  final _Int32Fn capacity = library
+      .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_capacity')
+      .asFunction();
+  final _Int32Fn filled = library
+      .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_filled')
+      .asFunction();
+  final _Int32Fn state = library
+      .lookup<NativeFunction<_Int32FnNative>>('nesd_audio_state')
+      .asFunction();
+  final _Int32Fn underruns = library
+      .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_underruns')
+      .asFunction();
+  final _Int32Fn overruns = library
+      .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_overruns')
+      .asFunction();
+  final _Int32Fn popMax = library
+      .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_pop_max')
+      .asFunction();
+  final _Int32Fn restarts = library
+      .lookup<NativeFunction<_Uint32FnNative>>('nesd_audio_restarts')
+      .asFunction();
+  final _VoidFn resetStats = library
+      .lookup<NativeFunction<_VoidFnNative>>('nesd_audio_reset_stats')
+      .asFunction();
 }

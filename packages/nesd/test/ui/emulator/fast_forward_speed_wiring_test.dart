@@ -16,7 +16,7 @@ void main() {
     await r.pumpApp();
 
     final settings = r.container.read(settingsControllerProvider.notifier)
-      ..fastForwardSpeed = FastForwardSpeed.x3;
+      ..fastForwardSpeed = .x3;
 
     final controller = r.container.read(nesControllerProvider);
 
@@ -25,7 +25,7 @@ void main() {
         const FilesystemFile(
           path: '/not/on/any/filesystem.nes',
           name: 'direct.nes',
-          type: FilesystemFileType.file,
+          type: .file,
         ),
         data: minimalValidRom(),
       ),
@@ -44,7 +44,7 @@ void main() {
 
     expect(sent().last.speed, FastForwardSpeed.x3);
 
-    settings.fastForwardSpeed = FastForwardSpeed.x4;
+    settings.fastForwardSpeed = .x4;
 
     await r.fixAsync();
 

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/fast_forward_speed.dart';
 import 'package:nesd/ui/common/focus_on_hover.dart';
 import 'package:nesd/ui/common/segmented_settings_tile.dart';
@@ -7,16 +7,14 @@ import 'package:nesd/ui/settings/settings.dart';
 
 extension on FastForwardSpeed {
   String get label => switch (this) {
-    FastForwardSpeed.x2 => '2×',
-    FastForwardSpeed.x3 => '3×',
-    FastForwardSpeed.x4 => '4×',
-    FastForwardSpeed.max => 'Max',
+    .x2 => '2×',
+    .x3 => '3×',
+    .x4 => '4×',
+    .max => 'Max',
   };
 }
 
-class FastForwardSpeedSelector extends ConsumerWidget {
-  const FastForwardSpeedSelector({super.key});
-
+class const FastForwardSpeedSelector({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final setting = ref.watch(

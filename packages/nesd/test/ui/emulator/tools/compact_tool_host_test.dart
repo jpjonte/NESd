@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/emulator/debugger/debugger_widget.dart';
 import 'package:nesd/ui/emulator/execution_log/execution_log_widget.dart';
 import 'package:nesd/ui/emulator/nes_controller.dart';
@@ -176,15 +176,13 @@ void main() {
       'OS theme', (tester) async {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-    final r = await start(tester, [
-      'display',
-    ], platformBrightness: Brightness.light);
+    final r = await start(tester, ['display'], platformBrightness: .light);
 
     final titleText = tester.widget<Text>(find.text('Smoothing'));
 
-    final style = DefaultTextStyle.of(
-      tester.element(find.text('Smoothing')),
-    ).style.merge(titleText.style);
+    final style = DefaultTextStyle.of(tester.element(find.text('Smoothing')))
+        .style
+        .merge(titleText.style);
 
     expect(style.color!.computeLuminance(), greaterThan(0.5));
 

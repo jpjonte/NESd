@@ -1,8 +1,8 @@
 import 'package:nesd/nes/cartridge/mapper/cnrom_state.dart';
 import 'package:nesd/nes/cartridge/mapper/mapper.dart';
 
-class CNROM extends Mapper {
-  CNROM() : super(3);
+class CNROM() extends Mapper {
+  this : super(3);
 
   int chrBank = 0;
 
@@ -56,7 +56,7 @@ class CNROM extends Mapper {
   }
 
   void _updatePrgPages() {
-    mapCpu(0x8000, 0xffff, 0, type: CpuMemoryType.prgRom);
+    mapCpu(0x8000, 0xffff, 0, type: .prgRom);
   }
 
   void _updateChrPages() {

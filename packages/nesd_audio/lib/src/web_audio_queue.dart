@@ -1,9 +1,5 @@
 /// Fill accounting for the web audio backend.
-class WebAudioQueue {
-  WebAudioQueue({required this.capacity});
-
-  final int capacity;
-
+class WebAudioQueue({required final int capacity}) {
   int _estimatedFill = 0;
   int _totalPushed = 0;
   int _underruns = 0;

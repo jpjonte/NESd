@@ -1,36 +1,20 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/ui/common/nesd_button.dart';
 import 'package:nesd/ui/emulator/input/intents.dart';
 
-class SettingsTile extends StatelessWidget {
-  const SettingsTile({
-    required this.child,
-    this.title,
-    this.subtitle,
-    this.enabled = true,
-    this.adaptive = false,
-    this.onTap,
-    this.onDecrease,
-    this.onIncrease,
-    this.onSecondary,
-    this.focusNode,
-    super.key,
-  });
-
-  final Widget? title;
-  final Widget? subtitle;
-  final Widget child;
-
-  final bool enabled;
-
-  final bool adaptive;
-
-  final GestureTapCallback? onTap;
-  final VoidCallback? onDecrease;
-  final VoidCallback? onIncrease;
-  final VoidCallback? onSecondary;
-  final FocusNode? focusNode;
-
+class const SettingsTile({
+  required final Widget child,
+  final Widget? title,
+  final Widget? subtitle,
+  final bool enabled = true,
+  final bool adaptive = false,
+  final GestureTapCallback? onTap,
+  final VoidCallback? onDecrease,
+  final VoidCallback? onIncrease,
+  final VoidCallback? onSecondary,
+  final FocusNode? focusNode,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -49,7 +33,7 @@ class SettingsTile extends StatelessWidget {
       style: defaultTextStyle.style.copyWith(
         color: titleColor,
         fontSize: 15,
-        fontVariations: const [FontVariation.weight(700)],
+        fontVariations: const [.weight(700)],
       ),
       child: title ?? const SizedBox(),
     );
@@ -100,8 +84,8 @@ class SettingsTile extends StatelessWidget {
                   maxWidth: constraints.maxWidth * 2 / 3,
                 ),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: .center,
+                  crossAxisAlignment: .start,
                   children: titles,
                 ),
               );
@@ -126,15 +110,15 @@ class SettingsTile extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: column
                       ? Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: .min,
+                          mainAxisAlignment: .spaceEvenly,
+                          crossAxisAlignment: .start,
                           children: children,
                         )
                       : Row(
                           mainAxisAlignment: title != null
-                              ? MainAxisAlignment.spaceBetween
-                              : MainAxisAlignment.center,
+                              ? .spaceBetween
+                              : .center,
                           children: children,
                         ),
                 ),
@@ -147,22 +131,14 @@ class SettingsTile extends StatelessWidget {
   }
 }
 
-class SwitchSettingsTile extends StatelessWidget {
-  const SwitchSettingsTile({
-    required this.title,
-    required this.value,
-    required this.onChanged,
-    this.subtitle,
-    this.enabled = true,
-    super.key,
-  });
-
-  final Widget title;
-  final Widget? subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-  final bool enabled;
-
+class const SwitchSettingsTile({
+  required final Widget title,
+  required final bool value,
+  required final ValueChanged<bool> onChanged,
+  final Widget? subtitle,
+  final bool enabled = true,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingsTile(
@@ -175,20 +151,13 @@ class SwitchSettingsTile extends StatelessWidget {
   }
 }
 
-class IconButtonSettingsTile extends StatelessWidget {
-  const IconButtonSettingsTile({
-    required this.title,
-    required this.icon,
-    required this.onPressed,
-    this.color,
-    super.key,
-  });
-
-  final Widget title;
-  final IconData icon;
-  final VoidCallback onPressed;
-  final Color? color;
-
+class const IconButtonSettingsTile({
+  required final Widget title,
+  required final IconData icon,
+  required final VoidCallback onPressed,
+  final Color? color,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingsTile(
@@ -202,16 +171,11 @@ class IconButtonSettingsTile extends StatelessWidget {
   }
 }
 
-class ButtonSettingsTile extends StatelessWidget {
-  const ButtonSettingsTile({
-    required this.title,
-    required this.onPressed,
-    super.key,
-  });
-
-  final Widget title;
-  final VoidCallback? onPressed;
-
+class const ButtonSettingsTile({
+  required final Widget title,
+  required final VoidCallback? onPressed,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingsTile(
@@ -224,35 +188,20 @@ class ButtonSettingsTile extends StatelessWidget {
   }
 }
 
-class SliderSettingsTile extends StatelessWidget {
-  const SliderSettingsTile({
-    required this.value,
-    required this.displayValue,
-    required this.step,
-    this.label,
-    this.onTap,
-    this.onChanged,
-    this.onChangeStart,
-    this.onChangeEnd,
-    this.min = 0.0,
-    this.max = 1.0,
-    this.enabled = true,
-    super.key,
-  });
-
-  final bool enabled;
-  final String? label;
-  final GestureTapCallback? onTap;
-  final ValueChanged<double>? onChanged;
-
-  final ValueChanged<double>? onChangeStart;
-  final ValueChanged<double>? onChangeEnd;
-  final double value;
-  final String displayValue;
-  final double min;
-  final double max;
-  final double step;
-
+class const SliderSettingsTile({
+  required final double value,
+  required final String displayValue,
+  required final double step,
+  final String? label,
+  final GestureTapCallback? onTap,
+  final ValueChanged<double>? onChanged,
+  final ValueChanged<double>? onChangeStart,
+  final ValueChanged<double>? onChangeEnd,
+  final double min = 0.0,
+  final double max = 1.0,
+  final bool enabled = true,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void stepBy(double delta) {

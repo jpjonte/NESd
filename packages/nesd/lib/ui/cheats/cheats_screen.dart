@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:nesd/nes/cheat/cheat.dart';
 import 'package:nesd/nes/cheat/game_genie_decoder.dart';
 import 'package:nesd/ui/cheats/cheat_manager.dart';
@@ -12,11 +12,8 @@ import 'package:nesd/ui/common/nesd_scaffold.dart';
 import 'package:nesd/ui/emulator/rom_manager.dart';
 
 @RoutePage()
-class CheatsScreen extends ConsumerWidget {
-  const CheatsScreen({required this.romInfo, super.key});
-
-  final RomInfo romInfo;
-
+class const CheatsScreen({required final RomInfo romInfo, super.key})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cheats = ref.watch(cheatManagerProvider(romInfo));
@@ -42,7 +39,7 @@ class CheatsScreen extends ConsumerWidget {
       body: cheats.isEmpty
           ? Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   Icon(
                     Icons.code_off,
@@ -143,19 +140,12 @@ class CheatsScreen extends ConsumerWidget {
       );
 }
 
-class _CheatListItem extends ConsumerWidget {
-  const _CheatListItem({
-    required this.cheat,
-    required this.romInfo,
-    required this.onEdit,
-    required this.onDelete,
-  });
-
-  final Cheat cheat;
-  final RomInfo romInfo;
-  final VoidCallback onEdit;
-  final VoidCallback onDelete;
-
+class const _CheatListItem({
+  required final Cheat cheat,
+  required final RomInfo romInfo,
+  required final VoidCallback onEdit,
+  required final VoidCallback onDelete,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final addressHex = cheat.address
@@ -187,7 +177,7 @@ class _CheatListItem extends ConsumerWidget {
             tileColor: focused ? colorScheme.primary : null,
             title: Text(cheat.name, style: TextStyle(color: textColor)),
             subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   'Code: ${cheat.code}',
@@ -218,7 +208,7 @@ class _CheatListItem extends ConsumerWidget {
             ),
             onTap: onEdit,
             trailing: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 Switch(
                   value: cheat.enabled,
@@ -244,12 +234,10 @@ class _CheatListItem extends ConsumerWidget {
   }
 }
 
-class _AddEditCheatDialog extends HookConsumerWidget {
-  const _AddEditCheatDialog({required this.romInfo, this.cheat});
-
-  final RomInfo romInfo;
-  final Cheat? cheat;
-
+class const _AddEditCheatDialog({
+  required final RomInfo romInfo,
+  final Cheat? cheat,
+}) extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nameController = useTextEditingController(text: cheat?.name ?? '');
@@ -293,7 +281,7 @@ class _AddEditCheatDialog extends HookConsumerWidget {
       title: Text(cheat == null ? 'Add Cheat' : 'Edit Cheat'),
       content: SingleChildScrollView(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             TextField(
               controller: nameController,
@@ -315,7 +303,7 @@ class _AddEditCheatDialog extends HookConsumerWidget {
                 FilteringTextInputFormatter.allow(
                   RegExp('[APZLGITYEOXUKSVNapzlgityeoxuksvn]'),
                 ),
-                TextInputFormatter.withFunction((oldValue, newValue) {
+                .withFunction((oldValue, newValue) {
                   return TextEditingValue(
                     text: newValue.text.toUpperCase(),
                     selection: newValue.selection,

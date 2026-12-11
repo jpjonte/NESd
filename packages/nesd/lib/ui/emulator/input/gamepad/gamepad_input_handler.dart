@@ -73,22 +73,19 @@ GamepadInputHandler gamepadInputHandler(Ref ref) {
   return input;
 }
 
-class GamepadInputHandler {
-  GamepadInputHandler(
-    Bindings bindings, {
-    required this.actionStream,
-    required GamepadInputMapper inputMapper,
-    required this.slotRegistry,
-  }) {
+class GamepadInputHandler(
+  Bindings bindings, {
+  required final ActionStream actionStream,
+  required GamepadInputMapper inputMapper,
+  required final GamepadSlotRegistry slotRegistry,
+}) {
+  this {
     _bindings = _buildBindings(bindings);
     _slots = _slotSnapshot();
     _subscription = inputMapper.stream.listen(_handleGamepadEvent);
 
     slotRegistry.addListener(_handleRegistryChange);
   }
-
-  final ActionStream actionStream;
-  final GamepadSlotRegistry slotRegistry;
 
   late final StreamSubscription<GamepadInputEvent> _subscription;
 
