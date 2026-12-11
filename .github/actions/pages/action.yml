@@ -6,7 +6,7 @@ description: >-
 outputs:
   page_url:
     description: URL of the deployed site
-    value: ${{ steps.deployment.outputs.page_url }}
+    value: ${{ steps.first-deployment.outputs.page_url || steps.retried-deployment.outputs.page_url }}
 runs:
   using: composite
   steps:
@@ -51,8 +51,24 @@ runs:
       shell: bash
       run: website/tool/stage.sh "$GITHUB_WORKSPACE/pages"
     - uses: actions/configure-pages@v6
+    # deploy-pages counts artifacts across all attempts of the run, so a
+    # shared name makes every re-run fail with "Multiple artifacts"
     - uses: actions/upload-pages-artifact@v5
       with:
         path: pages
-    - id: deployment
+        name: github-pages-${{ github.run_attempt }}
+    # deploy-pages lists artifacts once, without retrying, and a just-finalized
+    # upload can be missing from that list ("No artifacts named ... found")
+    - id: first-deployment
       uses: actions/deploy-pages@v5
+      continue-on-error: true
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}
+    - if: steps.first-deployment.outcome == 'failure'
+      shell: bash
+      run: sleep 30
+    - id: retried-deployment
+      if: steps.first-deployment.outcome == 'failure'
+      uses: actions/deploy-pages@v5
+      with:
+        artifact_name: github-pages-${{ github.run_attempt }}
