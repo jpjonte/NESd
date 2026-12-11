@@ -8,19 +8,25 @@ Results are stored in the local `perf-data` branch and are plotted by commit.
 
 Requirements: `fvm`, `jq`, `perl`. `adb` for Android.
 
+Linux also needs Flutter's Linux build dependencies (`clang`, `cmake`,
+`ninja-build`, `pkg-config`, `libgtk-3-dev`).
+
 ## ROMs
 
 `suite.json` lists ROM paths relative to the repository root. Only the two
 test ROMs are in the repository. To use your own ROMs, write a suite file in the
 same format (paths may be absolute) and set it with `NESD_PERF_SUITE`.
 
-## Benchmark a commit (macOS)
+## Benchmark a commit (macOS, Linux)
 
     bin/perf/benchmark_commit.sh [--force] [<rev>]
 
 Builds `<rev>` (default `origin/main`) in a temporary worktree, runs the suite, records
 the points, and then regenerates and opens the chart. A commit already recorded 
 for the machine is skipped unless `--force` is set.
+
+On Linux without a display, the app runs under `Xvfb`, recorded as
+`display=xvfb`.
 
 - `NESD_PERF_MACHINE`: machine name stored with the points (default: the CPU name)
 - `NESD_PERF_SUITE`: suite file (default: `bin/perf/suite.json`)
@@ -44,13 +50,12 @@ signature, uninstall it first.
 
 `NESD_PERF_SUITE`, `NESD_PERF_RUNS` and `NESD_PERF_TIMEOUT` apply.
 
-## Where the data lives
+## Results
 
 Results are stored in `results.jsonl` in the `perf-data` branch as one row per 
 ROM and launch. The branch is checked out as a worktree at 
-`bin/perf/results/perf-data` by default. The scripts commit there but never 
-push. If there is no local `perf-data` branch, it starts from `origin/perf-data`
-when that exists.
+`bin/perf/results/perf-data` by default. If there is no local `perf-data`
+branch, it starts from `origin/perf-data` when that exists.
 
 `prune.dart` lists or deletes a commit's rows in that file.
 
