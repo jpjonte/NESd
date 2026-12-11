@@ -72,6 +72,27 @@ when that exists.
 Writes `bin/perf/results/chart.html`. The benchmark scripts call it themselves.
 Clicking a point opens the commit on the `origin` remote's host.
 
-## Known limit
+## Backfill older commits
 
-For now, only commits that contain the benchmark code can be benchmarked.
+    bin/perf/backfill.sh [--force] (--tags | <rev>...)
+
+Benchmarks commits that predate the suite runner, oldest first, keeps going
+when one fails, and regenerates the chart once at the end. `--tags` takes every
+release tag on `origin/main`. Each commit goes through
+`benchmark_commit.sh --backfill --no-chart`, which:
+
+- builds the commit with an injected entry point
+  (`backfill_entry.dart.tmpl`), adapted to the commit's emulator core API. It
+  runs the same frame loop as the suite runner and skips ROMs that the commit
+  can't run, such as unsupported mappers;
+- uses the Flutter version in `.fvmrc`. Commits whose `.fvmrc` names a channel
+  get the stable release current at their commit time (needs `curl`);
+- rewrites the commit's git dependencies with `backfill_deps.dart`: those the
+  entry point never imports are removed, the others are checked out at their
+  locked commit (by SHA, since their branches may be gone) and used as path
+  dependencies.
+
+Backfilled points are recorded with `harness=backfill`. Old toolchains often
+no longer build on current macOS, Xcode or Android tooling; Linux (for
+example an Ubuntu 22.04 container) is the most reliable host. Commits without
+a runner for the host platform are skipped, e.g. 0.0.1 and 0.1.0 on Linux.

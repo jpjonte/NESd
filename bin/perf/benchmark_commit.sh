@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Usage: bin/perf/benchmark_commit.sh [--force] [<rev>]
-#   <rev>    commit to benchmark (default: origin/main, fetched first)
-#   --force  bench even if the commit is already recorded for this machine
+# Usage: bin/perf/benchmark_commit.sh [--force] [--backfill] [--no-chart] [<rev>]
+#   <rev>       commit to benchmark (default: origin/main, fetched first)
+#   --force     bench even if the commit is already recorded for this machine
+#   --backfill  bench a commit that predates the suite runner by building it
+#               with an injected entry point (bin/perf/backfill_entry.dart.tmpl)
+#   --no-chart  skip regenerating the chart
 #
 # Environment:
 #   NESD_PERF_SUITE    suite file (default: bin/perf/suite.json)
@@ -22,11 +25,15 @@ source "$script_dir/perf_data.sh"
 source "$script_dir/benchmark_lib.sh"
 
 force=0
+backfill=0
+chart=1
 rev=""
 
 for arg in "$@"; do
   case "$arg" in
     --force) force=1 ;;
+    --backfill) backfill=1 ;;
+    --no-chart) chart=0 ;;
     -*)
       echo "Unknown option: $arg" >&2
       exit 2
@@ -105,10 +112,20 @@ if [ "$force" -eq 0 ] && perf_data_has "$sha" "$machine"; then
   exit 0
 fi
 
-require_suite_mode "$sha" || exit 1
+mode=suite
+
+if ! require_suite_mode "$sha" 2>/dev/null; then
+  if [ "$backfill" -eq 0 ]; then
+    echo "$short predates benchmark suite mode; use --backfill" >&2
+    exit 1
+  fi
+
+  mode=backfill
+fi
+
 warn_if_off_main "$sha"
 
-if [ -e "$bench_dir/bench.json" ]; then
+if [ "$mode" = suite ] && [ -e "$bench_dir/bench.json" ]; then
   echo "$bench_dir/bench.json already exists" >&2
   exit 1
 fi
@@ -124,7 +141,9 @@ cleanup() {
     kill "$xvfb_pid" 2>/dev/null
   fi
 
-  rm -f "$bench_dir/bench.json"
+  if [ "$mode" = suite ]; then
+    rm -f "$bench_dir/bench.json"
+  fi
 
   if [ "$roms_copied" -eq 1 ]; then
     suite_remove_roms "$bench_dir"
@@ -142,7 +161,8 @@ trap cleanup EXIT
 suite_prepare "$tmp/suite.json"
 
 worktree="$(bench_worktree "$sha")"
-flutter_version="$(flutter_version_for "$worktree")"
+app="$(app_dir_for "$worktree")"
+flutter_version="$(pin_flutter_version "$worktree" "$commit_time")"
 
 start_xvfb() {
   if ! command -v Xvfb >/dev/null; then
@@ -170,23 +190,53 @@ start_xvfb() {
 }
 
 find_executable() {
-  local build="$worktree/packages/nesd/build" app exe_name
+  local build="$app/build" bundle binary exe_name
 
   if [ "$os" = linux ]; then
-    find "$build/linux" -path '*/release/bundle/nesd' -type f | head -n 1
+    binary="$(sed -n 's/^set(BINARY_NAME "\(.*\)")/\1/p' "$app/linux/CMakeLists.txt")"
+    find "$build/linux" -path "*/release/bundle/$binary" -type f | head -n 1
     return
   fi
 
-  app="$(find "$build/macos/Build/Products" -maxdepth 2 -name '*.app' -path '*Release*' | head -n 1)"
+  bundle="$(find "$build/macos/Build/Products" -maxdepth 2 -name '*.app' -path '*Release*' | head -n 1)"
 
-  if [ -n "$app" ]; then
-    exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
-    printf '%s\n' "$app/Contents/MacOS/$exe_name"
+  if [ -n "$bundle" ]; then
+    exe_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$bundle/Contents/Info.plist")"
+    printf '%s\n' "$bundle/Contents/MacOS/$exe_name"
   fi
 }
 
-echo "Building $short with Flutter $flutter_version"
-build_in_worktree "$worktree" "$os" --release --flavor dev
+build_args=(--release)
+flavor=dev
+
+if [ "$mode" = backfill ]; then
+  if [ ! -d "$app/$os" ]; then
+    echo "$short has no $os runner" >&2
+    exit 1
+  fi
+
+  flavor=none
+
+  if [ "$os" = macos ] && [ -f "$app/macos/Runner.xcodeproj/xcshareddata/xcschemes/dev.xcscheme" ]; then
+    flavor=dev
+  fi
+
+  write_backfill_entry "$app"
+  (
+    cd "$root"
+    fvm flutter pub get >/dev/null
+    fvm dart run bin/perf/backfill_deps.dart "$app" lib/bench_backfill.dart \
+      "${XDG_CACHE_HOME:-$HOME/.cache}/nesd-perf/git"
+  )
+  build_args+=(-t lib/bench_backfill.dart "--dart-define=NESD_BENCH_CONFIG=$(suite_backfill_config)")
+fi
+
+if [ "$flavor" != none ]; then
+  build_args+=(--flavor "$flavor")
+fi
+
+echo "Building $short with Flutter $flutter_version ($mode)"
+build_in_worktree "$worktree" "$os" "${build_args[@]}"
 
 exe="$(find_executable)"
 
@@ -199,16 +249,21 @@ if [ "$os" = linux ] && [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; 
   start_xvfb
 fi
 
-mkdir -p "$bench_dir"
-roms_copied=1
-suite_copy_roms "$bench_dir"
+if [ "$mode" = suite ]; then
+  mkdir -p "$bench_dir"
+  roms_copied=1
+  suite_copy_roms "$bench_dir"
+fi
 
 for i in $(seq 1 "$runs"); do
   log="$tmp/run-$i.log"
   status=0
 
   echo "Run $i of $runs"
-  suite_marker_json >"$bench_dir/bench.json"
+  if [ "$mode" = suite ]; then
+    suite_marker_json >"$bench_dir/bench.json"
+  fi
+
   run_with_timeout "$timeout_seconds" "$exe" >"$log" 2>&1 || status=$?
 
   if [ "$status" -ne 0 ] || ! grep -q 'NESD_BENCH_DONE count=' "$log"; then
@@ -225,27 +280,45 @@ for i in $(seq 1 "$runs"); do
   fi
 done
 
+expect="$(suite_size)"
+mode_params=()
+
+if [ "$mode" = backfill ]; then
+  expect="$(grep -c 'NESD_BENCH label=' "$tmp/run-1.log")" || true
+  mode_params=(--param harness=backfill)
+
+  grep -h 'NESD_BENCH_SKIP' "$tmp/run-1.log" | sed 's/^.*NESD_BENCH_SKIP /Skipped /' >&2 || true
+
+  if [ "$expect" -eq 0 ]; then
+    echo "No ROM in the suite ran on $short" >&2
+    exit 1
+  fi
+fi
+
 (
   cd "$root"
   fvm dart run bin/perf/record.dart \
     --results "$(perf_data_file)" \
     --commit "$sha" \
     --commit-time "$commit_time" \
-    --expect "$(suite_size)" \
+    --expect "$expect" \
     --param bench=suite \
     --param "machine=$machine" \
     --param "os=$os" \
     --param "os_version=$os_version" \
     --param build=aot-release \
-    --param flavor=dev \
+    --param "flavor=$flavor" \
     --param "flutter=$flutter_version" \
     ${display_params[@]+"${display_params[@]}"} \
+    ${mode_params[@]+"${mode_params[@]}"} \
     "$tmp"/run-*.log
 )
 
 perf_data_commit "Bench $short on $machine"
 
-(
-  cd "$root"
-  fvm dart run bin/perf/plot.dart && open_chart bin/perf/results/chart.html
-)
+if [ "$chart" -eq 1 ]; then
+  (
+    cd "$root"
+    fvm dart run bin/perf/plot.dart && open_chart bin/perf/results/chart.html
+  )
+fi
