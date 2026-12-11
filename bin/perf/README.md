@@ -8,7 +8,8 @@ Results are stored in the local `perf-data` branch and are plotted by commit.
 
 Requirements: `fvm`, `jq` and `perl`; `adb` for Android. Linux also needs
 Flutter's Linux build dependencies (`clang`, `cmake`, `ninja-build`,
-`pkg-config`, `libgtk-3-dev`).
+`pkg-config`, `libgtk-3-dev`), plus `lld` and `llvm` for the Flutter
+versions whose native-asset builds need them.
 
 ## ROMs
 
@@ -96,3 +97,5 @@ Backfilled points are recorded with `harness=backfill`. Old toolchains often
 no longer build on current macOS, Xcode or Android tooling; Linux (for
 example an Ubuntu 22.04 container) is the most reliable host. Commits without
 a runner for the host platform are skipped, e.g. 0.0.1 and 0.1.0 on Linux.
+Each Flutter version takes about 1 GB in fvm's cache, and a full `--tags` run
+uses around 20 of them; remove the ones you no longer need with `fvm remove`.
