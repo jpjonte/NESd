@@ -1,4 +1,4 @@
 {
-  "SM-T720": {"policy": "policy6", "freq": 1996800, "root": "adb-root"},
-  "Pixel 7 Pro": {"policy": "policy6", "freq": 1826000, "root": "su"}
+  "SM-T720": {"policy": "policy6", "freq": 1996800},
+  "Pixel 7 Pro": {"policy": "policy6", "freq": 1826000}
 }
