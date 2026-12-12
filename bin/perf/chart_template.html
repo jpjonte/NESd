@@ -189,7 +189,7 @@
 
   function hint() {
     $('g-hint').textContent = '· one panel per ROM · line = median of launches' +
-      (isMedian() ? ', band = median→p90' : '') + ' · dotted line = setup changed (hover for details) · click a panel';
+      (isMedian() ? ', band = median→p90' : '') + ' · line breaks where the setup changed · click a panel for releases and details';
   }
 
   const hasBand = pts => isMedian() && pts.every(p => p.p90 != null);
@@ -244,12 +244,7 @@
       lo -= pad; hi += pad;
       const sy = v => h - ((v - lo) / (hi - lo)) * h;
 
-      let svg = visibleReleases.map(r =>
-        `<line x1="${sx(r.i)}" x2="${sx(r.i)}" y1="0" y2="${h}" stroke="#e6a23c" stroke-width="0.6" opacity="0.2"/>`).join('');
-
-      for (const b of breaks(segs)) {
-        svg += `<line class="break" x1="${sx(b.i)}" x2="${sx(b.i)}" y1="0" y2="${h}" stroke="#aaa" stroke-width="0.8" stroke-dasharray="1 2" opacity="0.6"><title>${esc(b.label)}</title></line>`;
-      }
+      let svg = '';
 
       for (const seg of segs) svg += segmentSvg(seg, sx, sy, '#74b9ff', 1.2, 1.8);
 
