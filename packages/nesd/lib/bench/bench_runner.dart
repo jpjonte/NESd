@@ -25,10 +25,7 @@ class const BenchmarkConfig({
   required final int frames,
   required final int warmupFrames,
 }) {
-  factory fromJson(
-    Map<String, dynamic> json, {
-    required String benchDir,
-  }) {
+  factory fromJson(Map<String, dynamic> json, {required String benchDir}) {
     final entries = switch (json['suite']) {
       final List<dynamic> suite => [
         for (final entry in suite.cast<Map<String, dynamic>>())

@@ -89,9 +89,8 @@ void main() {
     final benchDir = Directory('${base.path}/bench')..createSync();
 
     for (final name in ['s1.nes', 's2.nes']) {
-      File(
-        '../../roms/test/scanline/scanline.nes',
-      ).copySync('${benchDir.path}/$name');
+      File('../../roms/test/scanline/scanline.nes')
+          .copySync('${benchDir.path}/$name');
     }
 
     final marker = BenchmarkConfig.fromJson({
