@@ -1,13 +1,10 @@
 #!/usr/bin/env bash
 # Unattended audio soak on the connected device.
 # Usage: bin/perf/audio_soak.sh <rom-file> [seconds] [pcm] [label]
-# Requires: dev-flavor profile build installed.
-# NOTE: if the app crashes before printing NESD_SOAK, the logcat wait
-# blocks forever — Ctrl-C and check `adb logcat -d | grep NESD`.
 set -euo pipefail
 
 ROM="$1"
-DURATION="${2:-600}"   # NOT named SECONDS: that is a bash builtin
+DURATION="${2:-600}"
 PCM="${3:-true}"
 LABEL="${4:-$(basename "$ROM" .nes)}"
 PKG=dev.jpj.nesd.dev
@@ -22,11 +19,15 @@ case "$ROM_NAME" in
     ;;
 esac
 
-FREQ=$(adb shell cat /sys/devices/system/cpu/cpufreq/policy6/scaling_cur_freq | tr -d '\r')
-echo "big-cluster cur_freq: $FREQ (expect 1996800 when pinned)"
+MODEL=$(adb shell getprop ro.product.model | tr -d '\r')
+POLICY=$(jq -r --arg m "$MODEL" '.[$m].policy // empty' bin/perf/devices.json)
+FREQ=unknown
 
-# PCM needs ~120 MB per 10 min; fall back to stats-only when tight.
-# Unparseable df output disables PCM too (fail closed).
+if [ -n "$POLICY" ]; then
+  FREQ=$(adb shell cat "/sys/devices/system/cpu/cpufreq/$POLICY/scaling_cur_freq" | tr -d '\r')
+  echo "$POLICY cur_freq: $FREQ (pinned: $(jq -r --arg m "$MODEL" '.[$m].freq' bin/perf/devices.json))"
+fi
+
 FREE_KB=$(adb shell df /sdcard | awk 'NR==2 {print $4}' | tr -d '\r')
 if [ "$PCM" = "true" ]; then
   case "$FREE_KB" in
@@ -62,7 +63,7 @@ done
 echo "$LINE"
 
 if echo "$LINE" | grep -q "NESD_SOAK_FAILED"; then
-  echo "soak failed on device; see adb logcat"
+  echo "soak failed on device. See adb logcat"
   exit 1
 fi
 
@@ -78,8 +79,7 @@ fi
 
 fvm dart run bin/perf/soak_report.dart "${REPORT_ARGS[@]}" | tee "$OUT/report.txt"
 
-# Append a summary record in the results ledger, tagged like bench runs.
 EXHAUST=$(echo "$LINE" | sed -n 's/.*exhaust_total=\([0-9]*\).*/\1/p')
 EPISODES=$(echo "$LINE" | sed -n 's/.*exhaust_episodes=\([0-9]*\).*/\1/p')
 FILLMIN=$(echo "$LINE" | sed -n 's/.*fill_min=\([0-9]*\).*/\1/p')
-echo "{\"label\": \"$LABEL\", \"kind\": \"audio-soak\", \"device\": \"$(adb shell getprop ro.product.model | tr -d '\r ')\", \"freq\": \"$FREQ\", \"rom\": \"$ROM_NAME\", \"seconds\": $DURATION, \"exhaust_total\": $EXHAUST, \"exhaust_episodes\": $EPISODES, \"fill_min\": $FILLMIN}" >> bin/perf/results/results.jsonl
+echo "{\"label\": \"$LABEL\", \"kind\": \"audio-soak\", \"device\": \"$(adb shell getprop ro.product.model | tr -d '\r ')\", \"freq\": \"$FREQ\", \"rom\": \"$ROM_NAME\", \"seconds\": $DURATION, \"exhaust_total\": $EXHAUST, \"exhaust_episodes\": $EPISODES, \"fill_min\": $FILLMIN}" >> bin/perf/results/soak/summary.jsonl

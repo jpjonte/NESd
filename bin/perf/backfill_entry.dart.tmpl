@@ -1,0 +1,74 @@
+// Benchmark entry point that benchmark_commit.sh --backfill copies into
+// commits that predate the suite runner. Keep it to Dart 3.4 syntax: it is
+// compiled with each commit's own Flutter version.
+
+import 'dart:convert';
+import 'dart:io';
+
+@@IMPORTS@@
+
+const _config = String.fromEnvironment('NESD_BENCH_CONFIG');
+
+Future<void> main() async {
+  final config =
+      jsonDecode(utf8.decode(base64Decode(_config))) as Map<String, dynamic>;
+  final frames = config['frames'] as int;
+  final warmup = config['warmup'] as int;
+  final items = (config['items'] as List).cast<Map<String, dynamic>>();
+  var count = 0;
+
+  for (final item in items) {
+    final label = item['label'] as String;
+    final path = item['rom'] as String;
+
+    try {
+      stdout.writeln(_run(label, path, frames, warmup));
+      count++;
+    } on Object catch (e) {
+      stdout.writeln('NESD_BENCH_SKIP label=$label error=${'$e'.split('\n').first}');
+    }
+  }
+
+  stdout.writeln('NESD_BENCH_DONE count=$count');
+  await stdout.flush();
+  exit(0);
+}
+
+String _run(String label, String path, int frames, int warmup) {
+  final nes = _createNes(path)..reset();
+
+  void runFrame() {
+    final target = nes.ppu.frames + 1;
+
+    while (nes.ppu.frames < target) {
+      nes.step();
+      nes.apu.sampleIndex = 0;
+    }
+  }
+
+  for (var i = 0; i < warmup; i++) {
+    runFrame();
+  }
+
+  final frameTimesUs = List<int>.filled(frames, 0);
+  final stopwatch = Stopwatch()..start();
+
+  for (var i = 0; i < frames; i++) {
+    final before = stopwatch.elapsedMicroseconds;
+
+    runFrame();
+
+    frameTimesUs[i] = stopwatch.elapsedMicroseconds - before;
+  }
+
+  final totalUs = stopwatch.elapsedMicroseconds;
+
+  frameTimesUs.sort();
+
+  return 'NESD_BENCH label=$label rom=${path.split('/').last} frames=$frames '
+      'median_us=${frameTimesUs[frames ~/ 2]} '
+      'p90_us=${frameTimesUs[(frames * 9) ~/ 10]} '
+      'flatout_fps=${(frames * 1e6 / totalUs).toStringAsFixed(1)}';
+}
+
+@@CREATE_NES@@

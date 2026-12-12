@@ -1,5 +1,5 @@
 {
-    "defaults": { "frames": 180, "warmup": 60, "runs": 6},
+    "defaults": { "frames": 1200, "warmup": 60, "runs": 3},
     "items": [
         {"label": "cpu_test5", "rom": "roms/test/blargg_nes_cpu_test5/cpu.nes"},
         {"label": "cpu_timing6", "rom": "roms/test/cpu_timing_test6/cpu_timing_test.nes"},
@@ -12,7 +12,7 @@
         {"label": "axrom_battletoads_u", "rom": "roms/all/B/Battletoads (U).nes"},
         {"label": "mmc2_punchout_u_prg1", "rom": "roms/all/M/Mike Tyson's Punch-Out!! (U) (PRG1).nes"},
         {"label": "n163_megami2_j", "rom": "roms/all/D/Digital Devil Monogatari - Megami Tensei II (J).nes"},
-        {"label": "gxrom_bomberman2_j", "rom": "roms/all/B/Bomberman II (J) [o1].nes"},
+        {"label": "gxrom_smb_duckhunt_u", "rom": "roms/all/S/Super Mario Bros. + Duck Hunt (U).nes"},
         {"label": "br909x_bee_52_u", "rom": "roms/all/B/Bee 52 (U).nes"},
         {"label": "txsrom_play_action_football_u", "rom": "roms/all/N/NES Play Action Football (U).nes"}
     ]
