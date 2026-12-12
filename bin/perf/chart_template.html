@@ -96,6 +96,10 @@
 
   const UNSPLIT = new Set(['bench', 'rom', 'machine']);
   const paramSet = params => Object.fromEntries(Object.keys(params).filter(k => !UNSPLIT.has(k)).sort().map(k => [k, params[k]]));
+  // Flutter patch releases don't start a new segment; minor ones do.
+  const splitParams = params => params.flutter
+    ? {...params, flutter: params.flutter.split('.').slice(0, 2).join('.')}
+    : params;
   const runs = new Map();
   const machineLabels = new Map();
 
@@ -103,7 +107,7 @@
     const {machine, rom, os} = s.params;
     const key = machine + '\u0000' + rom;
     const params = paramSet(s.params);
-    const setKey = JSON.stringify(params);
+    const setKey = JSON.stringify(splitParams(params));
     const firstI = Math.min(...s.points.map(p => p.i));
     machineLabels.set(machine, os ? `${machine} (${os})` : machine);
 
@@ -169,7 +173,7 @@
     const prev = segs[k];
     return {
       i: (prev.pts[prev.pts.length - 1].i + seg.pts[0].i) / 2,
-      label: paramDiff(prev.params, seg.params),
+      label: paramDiff(prev.pts[prev.pts.length - 1].params, seg.pts[0].params),
     };
   });
 
@@ -372,7 +376,7 @@
           const fps = p.fps != null ? `${p.fps.toFixed(1)} fps` : '';
           tips.push({
             sha: c.sha,
-            text: `${short(c.sha)}  ${c.subject}\n${l.rom} @ ${machineLabels.get(l.machine)}  ${[med, p90, fps].filter(Boolean).join('  ')}  (${p.n} launches)\n${paramText(seg.params)}`,
+            text: `${short(c.sha)}  ${c.subject}\n${l.rom} @ ${machineLabels.get(l.machine)}  ${[med, p90, fps].filter(Boolean).join('  ')}  (${p.n} launches)\n${paramText(p.params)}`,
           });
           out += `<circle cx="${x(p.i)}" cy="${sy(p.v)}" r="3.5" fill="#111318" stroke="${col}" data-k="${k}"/>`;
         }

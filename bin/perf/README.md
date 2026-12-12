@@ -72,6 +72,8 @@ when that exists.
 
 Writes `bin/perf/results/chart.html`. The benchmark scripts call it themselves.
 Clicking a point opens the commit on the `origin` remote's host.
+A change in the recorded setup (Flutter minor version, OS version, CPU pin,
+display, harness) starts a new line segment; Flutter patch releases don't.
 
 ## Backfill older commits
 
