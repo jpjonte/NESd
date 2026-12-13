@@ -5,6 +5,7 @@ import 'package:jaspr/server.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 import 'package:nesd_website/content.dart';
 import 'package:nesd_website/pages/landing_page.dart';
+import 'package:nesd_website/pages/performance_page.dart';
 import 'package:nesd_website/pages/privacy_page.dart';
 import 'package:nesd_website/release.dart';
 
@@ -69,6 +70,11 @@ class const App({required final SiteContent content, super.key})
             path: '/',
             title: siteTitle,
             builder: (context, state) => LandingPage(release: content.release),
+          ),
+          Route(
+            path: '/performance',
+            title: 'Performance - NESd',
+            builder: (context, state) => const PerformancePage(),
           ),
           Route(
             path: '/privacy',

@@ -33,7 +33,8 @@ void main() {
 
     final nav = navOf(html);
 
-    expect('<a '.allMatches(nav), hasLength(3));
+    expect(nav, contains('<a href="/performance">Performance</a>'));
+    expect('<a '.allMatches(nav), hasLength(4));
     expect(nav, isNot(contains('logo.svg')));
   });
 
@@ -43,7 +44,7 @@ void main() {
     );
 
     expect(nav, contains('<a class="site-brand" href="/">NESd</a>'));
-    expect('<a '.allMatches(nav), hasLength(4));
+    expect('<a '.allMatches(nav), hasLength(5));
   });
 
   test('leaves the landing page header without one', () async {

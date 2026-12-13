@@ -11,7 +11,7 @@ if [ $# -eq 0 ]; then
   rm -rf "$out"
 fi
 
-for page in index.html privacy/index.html; do
+for page in index.html performance/index.html privacy/index.html; do
   if [ ! -f "$src/$page" ]; then
     echo "stage: $src/$page missing. Run 'dart run jaspr_cli:jaspr build' first" >&2
     exit 1
