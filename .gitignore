@@ -18,6 +18,9 @@
 devtools_options.yaml
 build/
 
+# Local preview data for the website performance page
+website/web/performance/perf.json
+
 **/flutter/ephemeral/
 **/Flutter/ephemeral/
 
