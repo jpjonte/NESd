@@ -41,10 +41,12 @@ void main(List<String> args) {
 
   final template = File('$root/bin/perf/chart_template.html')
       .readAsStringSync();
+  final script = File('$root/website/web/js/perf-chart.js').readAsStringSync();
+  final html = embedChartData(embedChartScript(template, script), data);
 
   File(outPath)
     ..parent.createSync(recursive: true)
-    ..writeAsStringSync(embedChartData(template, data));
+    ..writeAsStringSync(html);
 
   stdout.writeln('Wrote $outPath');
 }
