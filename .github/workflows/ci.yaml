@@ -166,6 +166,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - id: pages
         uses: ./.github/actions/pages
 
@@ -185,6 +187,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - id: pages
         uses: ./.github/actions/pages
 

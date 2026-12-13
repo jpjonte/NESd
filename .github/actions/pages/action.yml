@@ -50,6 +50,12 @@ runs:
     - name: Stage the site next to the coverage badge
       shell: bash
       run: website/tool/stage.sh "$GITHUB_WORKSPACE/pages"
+    - name: Export the performance history
+      shell: bash
+      run: |
+        git fetch --no-tags origin main perf-data
+        dart bin/perf/export_chart.dart --ref origin/main \
+          --out "$GITHUB_WORKSPACE/pages/performance/perf.json" --require-data
     - uses: actions/configure-pages@v6
     # deploy-pages counts artifacts across all attempts of the run, so a
     # shared name makes every re-run fail with "Multiple artifacts"
