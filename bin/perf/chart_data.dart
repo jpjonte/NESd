@@ -18,6 +18,8 @@ final _versionTag = RegExp(r'^\d+\.\d+\.\d+$');
 
 const dataPlaceholder = '/*__DATA__*/';
 
+const scriptPlaceholder = '/*__CHART_JS__*/';
+
 Map<String, Object?> buildChartData({
   required List<BenchmarkPoint> points,
   required List<AxisCommit> axis,
@@ -161,4 +163,12 @@ String embedChartData(String template, Map<String, Object?> data) {
       .replaceAll('<!--', r'\u003c!--');
 
   return template.replaceFirst(dataPlaceholder, json);
+}
+
+String embedChartScript(String template, String script) {
+  if (!template.contains(scriptPlaceholder)) {
+    throw StateError('Template has no $scriptPlaceholder placeholder');
+  }
+
+  return template.replaceFirst(scriptPlaceholder, script);
 }

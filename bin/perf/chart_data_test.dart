@@ -130,6 +130,17 @@ void main() {
     expect(html, endsWith(';</script>'));
   });
 
+  test('embedChartScript replaces the script placeholder once', () {
+    expect(
+      embedChartScript('<script>/*__CHART_JS__*/</script>', 'x()'),
+      '<script>x()</script>',
+    );
+    expect(
+      () => embedChartScript('<script></script>', 'x()'),
+      throwsStateError,
+    );
+  });
+
   test('parses JSONL rows and skips blank lines', () {
     final points = parsePoints(
       '\n${_point(_c1).toJson()}\n\n${_point(_c2).toJson()}\n',
