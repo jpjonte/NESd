@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added support for Jaleco J87 (Mapper 87)
 - Settings export and import
 - Added support for CNROM with CHR-ROM copy protection (Mapper 185)
+- Added a performance graph page to the website
 
 ### Changed
 - The website moved to https://nesd.app, and the web app to https://nesd.app/play/

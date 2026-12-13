@@ -25,6 +25,9 @@ class const PageShell({
               a(href: '/#features', [.text('Features')]),
             ]),
             li([
+              a(href: '/performance', [.text('Performance')]),
+            ]),
+            li([
               a(href: repoUrl, [.text('GitHub')]),
             ]),
           ]),
