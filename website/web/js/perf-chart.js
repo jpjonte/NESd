@@ -1,7 +1,7 @@
 window.NesdPerfChart = (() => {
   const STYLE = `
 .perf-chart .perf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-.perf-chart .perf-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; color: var(--text-muted); }
+.perf-chart .perf-controls { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; color: var(--text-muted); }
 .perf-chart .perf-controls:last-child { margin-bottom: 0; }
 .perf-chart select, .perf-chart button { font: inherit; font-size: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
 .perf-chart button { cursor: pointer; }
@@ -18,12 +18,12 @@ window.NesdPerfChart = (() => {
 .perf-chart .perf-card + .perf-card { margin-top: 14px; }
 .perf-chart .perf-detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .perf-chart .perf-legend { display: flex; gap: 8px; flex-wrap: wrap; }
-.perf-chart .perf-chip { padding: 2px 8px; border: 1px solid; border-radius: 10px; font-size: 12px; }
+.perf-chart .perf-chip { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
 .perf-chart .perf-chip-x, .perf-chart .perf-close { cursor: pointer; color: var(--text-dim); margin-left: 4px; }
 .perf-chart .perf-big { display: block; }
 .perf-chart .perf-big circle { cursor: pointer; }
 .perf-chart .perf-tip { font: 12px ui-monospace, monospace; color: var(--text); min-height: 16px; margin-top: 4px; white-space: pre-wrap; }
-.perf-chart .perf-note { font-size: 12px; color: var(--text-dim); margin: -4px 0 10px; }
+.perf-chart .perf-note { font-size: 12px; color: var(--text-dim); }
 .perf-chart .perf-empty { padding: 40px; text-align: center; color: var(--text-dim); font-size: 15px; }
 `;
 
@@ -73,7 +73,6 @@ window.NesdPerfChart = (() => {
       addSeries: true,
       normalize: true,
       setupMarkers: true,
-      setupToggle: false,
       releaseMarkers: true,
       headline: false,
       romTitles: {},
@@ -101,12 +100,12 @@ window.NesdPerfChart = (() => {
       ${opts.headline ? '<div class="perf-headline"></div>' : ''}
       <div class="perf-card">
         <div class="perf-controls">
-          <label>machine <select class="perf-machine"></select></label>
-          <label>metric <select class="perf-metric">${METRICS.map(m => `<option value="${m}">${esc(METRIC_LABELS[m] || m)}</option>`).join('')}</select></label>
-          ${opts.setupToggle ? '<label><input type="checkbox" class="perf-setup"> Show setup changes</label>' : ''}
-          <span class="perf-hint"></span>
+          <span>
+            <label>machine <select class="perf-machine"></select></label>
+            <label>metric <select class="perf-metric">${METRICS.map(m => `<option value="${m}">${esc(METRIC_LABELS[m] || m)}</option>`).join('')}</select></label>
+          </span>
+          <div class="perf-note"></div>
         </div>
-        <div class="perf-note"></div>
         ${featured ? '' : '<div class="perf-grid"></div>'}
       </div>
       <div class="perf-card perf-detail"${featured ? '' : ' style="display:none"'}>
@@ -236,13 +235,6 @@ window.NesdPerfChart = (() => {
       fill($('a-rom'), allRoms.map(r => [r, r]));
     }
 
-    function hint() {
-      const band = isMedian() ? ', band = median→p90' : '';
-      $('hint').textContent = featured
-        ? `· line = median of launches${band} · click a panel to show it above`
-        : `· one panel per ROM · line = median of launches${band} · line breaks where the setup changed · click a panel for releases and details`;
-    }
-
     const hasBand = pts => isMedian() && pts.every(p => p.p90 != null);
 
     function segmentSvg(seg, sx, sy, col, width, dot) {
@@ -302,7 +294,6 @@ window.NesdPerfChart = (() => {
     }
 
     function drawGrid() {
-      hint();
       const grid = $('grid');
       grid.innerHTML = '';
       const w = 120, h = 60;
@@ -331,32 +322,12 @@ window.NesdPerfChart = (() => {
       }
     }
 
-    function drawHeadline() {
-      const el = $('headline');
-      if (!el) return;
-
-      const s = series[0];
-      const gain = s ? speedup(points(s.machine, s.rom, 'fps_flatout')) : null;
-
-      if (!gain) {
-        el.style.display = 'none';
-        return;
-      }
-
-      const factor = gain.factor >= 1
-        ? `${fmtFactor(gain.factor)}× faster`
-        : `${fmtFactor(1 / gain.factor)}× slower`;
-      el.style.display = '';
-      el.textContent = `${romTitle(s.rom)}: ${Math.round(gain.first)} fps → ${Math.round(gain.latest)} fps (${factor})`;
-    }
-
     const fmtFactor = f => f >= 10 ? f.toFixed(0) : f.toFixed(1);
 
     function showFeatured() {
       const machine = machineSel.value;
       const rom = featuredRomOn(machine);
       series = rom ? [{machine, rom}] : [];
-      drawHeadline();
       drawBig();
       drawGrid();
     }
@@ -510,7 +481,7 @@ window.NesdPerfChart = (() => {
 
       const removable = opts.addSeries && series.length > 1;
       $('legend').innerHTML = series.map((s, n) =>
-        `<span class="perf-chip" style="border-color:${seriesColor(n)}">${esc(romTitle(s.rom))} · ${esc(machineLabels.get(s.machine))}${removable ? `<span class="perf-chip-x" data-n="${n}" title="remove">✕</span>` : ''}</span>`).join('');
+        `<span class="perf-chip" style="background-color:${seriesColor(n)}">${esc(romTitle(s.rom))} · ${esc(machineLabels.get(s.machine))}${removable ? `<span class="perf-chip-x" data-n="${n}" title="remove">✕</span>` : ''}</span>`).join('');
       root.querySelectorAll('.perf-legend [data-n]').forEach(el => el.onclick = () => { series.splice(+el.dataset.n, 1); drawBig(); });
     }
 

@@ -12,12 +12,6 @@ class const PerformancePage() extends StatelessComponent {
       children: [
         div(classes: 'perf-page container', [
           h1([.text('Performance')]),
-          p(classes: 'perf-intro', [
-            .text(
-              'How fast NESd runs on a fixed benchmark machine, commit by '
-              'commit since mid-2024.',
-            ),
-          ]),
           div(id: 'perf-chart', classes: 'perf-chart', [
             Component.element(
               tag: 'noscript',
