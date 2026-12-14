@@ -126,25 +126,6 @@ void main() {
     }
   });
 
-  test('explains how to get past Gatekeeper and SmartScreen', () async {
-    final html = await renderHtml(
-      DownloadCards(release: _manifest(_singleAssets)),
-    );
-
-    expect(html, contains('scroll to "Security" and choose "Open Anyway"'));
-    expect(html, contains('choose "More info", then "Run anyway"'));
-    expect('card-warn'.allMatches(html), hasLength(4));
-  });
-
-  test('points Linux users on old distributions at the Flatpak', () async {
-    final html = await renderHtml(
-      DownloadCards(release: _manifest([..._singleAssets, ..._linuxAssets])),
-    );
-
-    expect(html, contains('glibc 2.39 or later'));
-    expect(html, contains('install the Flatpak instead'));
-  });
-
   test('links the Google Play badge on the Android card', () async {
     final html = await renderHtml(
       DownloadCards(release: _manifest(_singleAssets)),
@@ -152,13 +133,5 @@ void main() {
 
     expect(html, contains('href="$googlePlayUrl"'));
     expect(html, contains('alt="Get it on Google Play"'));
-  });
-
-  test('tells phone visitors the browser build needs no install', () async {
-    final html = await renderHtml(
-      DownloadCards(release: _manifest(_singleAssets)),
-    );
-
-    expect(html, contains('works offline, on iPhone and iPad too'));
   });
 }

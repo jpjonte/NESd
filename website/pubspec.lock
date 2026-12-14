@@ -417,6 +417,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.23.5"
+  jaspr_icons:
+    dependency: "direct main"
+    description:
+      name: jaspr_icons
+      sha256: "5074810a7a73ca6d031a2f6127620b6bfc151a691957f1fce43c82a4d09c1afb"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.2.1"
   jaspr_router:
     dependency: "direct main"
     description:

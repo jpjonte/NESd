@@ -13,16 +13,14 @@ class const DownloadCards({required final ReleaseManifest release, super.key})
     ]);
   }
 
-  Component _webCard() => const div(classes: 'download-card web-card', [
+  Component _webCard() => const div(classes: 'download-card', [
     h3([.text('Web')]),
     div(classes: 'download-links', [
       a(classes: 'dl primary', href: playUrl, [.text('Play in browser')]),
-    ]),
-    p(classes: 'card-note', [
-      .text(
-        'Nothing to download. Installs to the home screen and works '
-        'offline, on iPhone and iPad too.',
-      ),
+      div(classes: 'card-note', [
+        .text('Docker · '),
+        code([.text('ghcr.io/jpjonte/nesd:latest')]),
+      ]),
     ]),
   ]);
 
@@ -48,6 +46,7 @@ class const DownloadCards({required final ReleaseManifest release, super.key})
 
     return div(classes: 'download-card', [
       h3([.text(platform.label)]),
+      div(classes: 'download-links', [primary]),
       if (platform == DownloadPlatform.android)
         const a(classes: 'play-badge', href: googlePlayUrl, [
           img(
@@ -57,7 +56,6 @@ class const DownloadCards({required final ReleaseManifest release, super.key})
             height: 40,
           ),
         ]),
-      div(classes: 'download-links', [primary]),
       if (more.isNotEmpty)
         details(classes: 'download-more', [
           const summary([.text('All formats')]),
@@ -65,8 +63,6 @@ class const DownloadCards({required final ReleaseManifest release, super.key})
         ]),
       if (note != null) ...[
         p(classes: 'card-note', [.text(note.requirement)]),
-        if (note.firstLaunch case final firstLaunch?)
-          p(classes: 'card-note card-warn', [.text(firstLaunch)]),
       ],
     ]);
   }

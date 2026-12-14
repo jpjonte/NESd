@@ -66,30 +66,17 @@ const featureGroups = [
 ];
 
 @immutable
-class const RomSource({
-  required final String label,
-  required final String url,
-  required final String note,
-});
+class const RomSource({required final String label, required final String url});
 
 const romSources = [
-  RomSource(
-    label: 'itch.io homebrew',
-    url: 'https://itch.io/games/tag-nes',
-    note: 'New games, still being made today',
-  ),
+  RomSource(label: 'itch.io homebrew', url: 'https://itch.io/games/tag-nes'),
   RomSource(
     label: 'PDRoms',
     url:
         'https://pdroms.de/files/nintendo-nintendoentertainmentsystem-nes-'
         'famicom-fc',
-    note: 'A long-running homebrew archive',
   ),
-  RomSource(
-    label: 'NESdev',
-    url: 'https://www.nesdev.org/',
-    note: 'The community behind most of it',
-  ),
+  RomSource(label: 'NESdev', url: 'https://www.nesdev.org/'),
 ];
 
 @immutable
@@ -130,35 +117,19 @@ const screenshots = [
 ];
 
 @immutable
-class const PlatformNote({
-  required final String requirement,
-  required final String? firstLaunch,
-});
+class const PlatformNote({required final String requirement});
 
 const platformNotes = {
   DownloadPlatform.macos: PlatformNote(
     requirement: 'macOS 12 or later · Apple silicon and Intel',
-    firstLaunch:
-        'NESd is not signed by Apple, so macOS blocks the first launch. '
-        'Open System Settings, go to "Privacy & Security", scroll to "Security"'
-        ' and choose "Open Anyway".',
   ),
   DownloadPlatform.windows: PlatformNote(
     requirement: 'Windows 10 or later · 64-bit',
-    firstLaunch:
-        'Unzip anywhere and run NESd.exe. SmartScreen warns about unknown '
-        'publishers: choose "More info", then "Run anyway".',
   ),
   DownloadPlatform.linux: PlatformNote(
     requirement: 'glibc 2.39 or later (Ubuntu 24.04+, Fedora 40+)',
-    firstLaunch: 'On older distributions, install the Flatpak instead.',
   ),
-  DownloadPlatform.android: PlatformNote(
-    requirement: 'Android 7 or later',
-    firstLaunch:
-        'Or install the APK directly. Android asks you to allow installs '
-        'from your browser once.',
-  ),
+  DownloadPlatform.android: PlatformNote(requirement: 'Android 7 or later'),
 };
 
 @immutable

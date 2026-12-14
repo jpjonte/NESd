@@ -175,7 +175,7 @@ ul {
 
 .downloads {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.75rem;
 }
 
@@ -189,8 +189,7 @@ ul {
 
 .download-card {
   padding: 0.9rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--border);
   border-radius: 10px;
 }
 
@@ -239,13 +238,14 @@ ul {
 
 .dl {
   display: inline-block;
-  padding: 0.2rem 0.6rem;
+  padding: 0.4rem 1.2rem;
   background: #2a2a2a;
   color: #fff;
   border-radius: 5px;
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
+  width: 100%;
 }
 
 .dl:hover {
@@ -305,9 +305,9 @@ ul {
 
 .rom-note .container {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: 2.5rem;
-  align-items: start;
+  align-items: center;
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
@@ -323,7 +323,7 @@ ul {
   max-width: 60ch;
 }
 
-.rom-note code {
+code {
   padding: 0.1em 0.35em;
   background: var(--surface);
   border-radius: 4px;
@@ -338,16 +338,25 @@ ul {
 
 .rom-sources li {
   padding: 0.7rem 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--accent);
   border-radius: 10px;
+}
+
+.rom-sources li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  fill: var(--text);
+}
+
+.rom-sources li a:hover {
+  filter: brightness(1.15);
 }
 
 .rom-sources a {
   display: block;
   font-weight: 600;
-  text-decoration-color: var(--accent);
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .rom-source-note {
@@ -376,7 +385,8 @@ ul {
 .screenshot-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  align-items: start;
+  align-items: stretch;
+  justify-content: space-between;
   gap: 1rem;
 }
 
@@ -387,15 +397,21 @@ ul {
 .screenshot-grid img {
   width: 100%;
   height: auto;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
 }
 
 .screenshot-caption {
   display: block;
-  margin-top: 0.4rem;
+  /*margin: 0.4rem 0;*/
   color: var(--text-dim);
   font-size: 0.85rem;
+  text-align: center;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .shot-open {
@@ -422,8 +438,6 @@ ul {
   width: auto;
   max-width: 100%;
   max-height: 100%;
-  border: 1px solid #2a2a2a;
-  border-radius: 8px;
 }
 
 /* Covers the backdrop so a click anywhere outside the image closes it. */
@@ -559,14 +573,6 @@ ul {
   list-style: disc;
 }
 
-.prose code {
-  padding: 0.1em 0.35em;
-  background: var(--surface);
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-}
-
 .prose a {
   color: var(--text);
 }
@@ -686,7 +692,6 @@ summary:focus-visible {
 
 .perf-page .perf-empty {
   padding: 40px;
-  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
   text-align: center;
@@ -696,4 +701,8 @@ summary:focus-visible {
 
 .perf-page .perf-headline {
   scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.perf-panel.perf-selected {
+  --perf-panel-line: #dd2222;
 }

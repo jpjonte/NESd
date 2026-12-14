@@ -1,6 +1,6 @@
 window.NesdPerfChart = (() => {
   const STYLE = `
-.perf-chart .perf-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.perf-chart .perf-card { background: var(--surface); border-radius: 8px; padding: 12px; }
 .perf-chart .perf-controls { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; color: var(--text-muted); }
 .perf-chart .perf-controls:last-child { margin-bottom: 0; }
 .perf-chart select, .perf-chart button { font: inherit; font-size: 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 4px; padding: 2px 6px; }
@@ -16,7 +16,7 @@ window.NesdPerfChart = (() => {
 .perf-chart .perf-worse { color: var(--perf-worse, var(--accent)); }
 .perf-chart .perf-flat { color: var(--text-dim); }
 .perf-chart .perf-card + .perf-card { margin-top: 14px; }
-.perf-chart .perf-detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.perf-chart .perf-detail-head { display: flex; justify-content: center; align-items: center; margin-bottom: 6px; }
 .perf-chart .perf-legend { display: flex; gap: 8px; flex-wrap: wrap; }
 .perf-chart .perf-chip { padding: 2px 8px; border-radius: 10px; font-size: 12px; }
 .perf-chart .perf-chip-x, .perf-chart .perf-close { cursor: pointer; color: var(--text-dim); margin-left: 4px; }
@@ -32,6 +32,11 @@ window.NesdPerfChart = (() => {
     fps_flatout: 'Frames per second (unthrottled)',
     frame_us_median: 'Frame time, median (µs)',
     frame_us_p90: 'Frame time, 90th percentile (µs)',
+  };
+  const METRIC_LABELS_SHORT = {
+    fps_flatout: 'FPS',
+    frame_us_median: 'µs',
+    frame_us_p90: 'µs',
   };
   const UNSPLIT = new Set(['bench', 'rom', 'machine']);
 
@@ -96,12 +101,34 @@ window.NesdPerfChart = (() => {
       return false;
     }
 
+    const paramSet = params => Object.fromEntries(Object.keys(params).filter(k => !UNSPLIT.has(k)).sort().map(k => [k, params[k]]));
+    const splitParams = params => params.flutter
+        ? {...params, flutter: params.flutter.split('.').slice(0, 2).join('.')}
+        : params;
+    const runs = new Map();
+    const machineLabels = new Map();
+
+    for (const s of suite) {
+      const {machine, rom, os} = s.params;
+      const key = machine + '\u0000' + rom;
+      const params = paramSet(s.params);
+      const setKey = JSON.stringify(splitParams(params));
+      const firstI = Math.min(...s.points.map(p => p.i));
+      machineLabels.set(machine, os ? `${machine} (${os})` : machine);
+
+      if (!runs.has(key)) runs.set(key, []);
+
+      for (const p of s.points) runs.get(key).push({setKey, params, firstI, p});
+    }
+
+    const machines = [...machineLabels.keys()].sort();
+
     root.innerHTML = `
       ${opts.headline ? '<div class="perf-headline"></div>' : ''}
       <div class="perf-card">
         <div class="perf-controls">
           <span>
-            <label>machine <select class="perf-machine"></select></label>
+            <label ${machines.length < 2 ? 'style="display: none"' : ''}>machine <select class="perf-machine"></select></label>
             <label>metric <select class="perf-metric">${METRICS.map(m => `<option value="${m}">${esc(METRIC_LABELS[m] || m)}</option>`).join('')}</select></label>
           </span>
           <div class="perf-note"></div>
@@ -139,27 +166,6 @@ window.NesdPerfChart = (() => {
     const showSetup = () => setupBox ? setupBox.checked : opts.setupMarkers;
     const isNorm = () => normBox ? normBox.checked : false;
 
-    const paramSet = params => Object.fromEntries(Object.keys(params).filter(k => !UNSPLIT.has(k)).sort().map(k => [k, params[k]]));
-    const splitParams = params => params.flutter
-      ? {...params, flutter: params.flutter.split('.').slice(0, 2).join('.')}
-      : params;
-    const runs = new Map();
-    const machineLabels = new Map();
-
-    for (const s of suite) {
-      const {machine, rom, os} = s.params;
-      const key = machine + '\u0000' + rom;
-      const params = paramSet(s.params);
-      const setKey = JSON.stringify(splitParams(params));
-      const firstI = Math.min(...s.points.map(p => p.i));
-      machineLabels.set(machine, os ? `${machine} (${os})` : machine);
-
-      if (!runs.has(key)) runs.set(key, []);
-
-      for (const p of s.points) runs.get(key).push({setKey, params, firstI, p});
-    }
-
-    const machines = [...machineLabels.keys()].sort();
     const allRoms = [...new Set(suite.map(s => s.params.rom))].sort();
     const romsOn = m => allRoms.filter(r => runs.has(m + '\u0000' + r));
     const pointCount = (m, rom) => suite
@@ -396,7 +402,7 @@ window.NesdPerfChart = (() => {
 
     function drawBig() {
       const norm = isNorm();
-      const W = 900, H = 340, L = 52, R = 10, B = 24, T = 36;
+      const W = 900, H = 340, L = 52, R = 10, B = 24, T = 64;
       const lines = series.map(s => {
         const segs = segments(s.machine, s.rom);
         const base = segs.length ? segs[0].pts[0].v : 1;
@@ -410,9 +416,12 @@ window.NesdPerfChart = (() => {
 
       const x = i => L + ((i - xLo) / span) * (W - L - R);
       const y = v => (H - B) - ((v - lo) / (hi - lo)) * (H - B - T);
+      const bright = 'var(--text)';
       const dim = 'var(--text-dim)';
       const release = 'var(--perf-release, var(--text-dim))';
       let out = '';
+
+      out += `<text x="${L - 5}" y="${T - 22}" style="fill:var(--perf-release, var(--text))" font-size="11" text-anchor="end">${METRIC_LABELS_SHORT[metricSel.value]}</text>`;
 
       for (let k = 0; k <= 5; k++) {
         const t = lo + (hi - lo) * k / 5;
@@ -425,6 +434,8 @@ window.NesdPerfChart = (() => {
       for (const r of visibleReleases) {
         out += `<line x1="${x(r.i)}" x2="${x(r.i)}" y1="${T - 18}" y2="${H - B}" style="stroke:${release}" opacity="0.22"><title>${esc(r.tag)}</title></line>`;
       }
+
+      out += `<text x="${W / 2}" y="${T - 42}" style="fill:var(--perf-release, var(--text))" font-size="11" text-anchor="middle">Version</text>`;
 
       for (const r of shownTags) {
         out += `<text x="${r.x}" y="${T - 22}" style="fill:${release}" font-size="11" text-anchor="middle">${esc(r.tag)}</text>`;
@@ -442,6 +453,7 @@ window.NesdPerfChart = (() => {
 
       const first = commits[xLo], last = commits[xHi];
       out += `<text x="${L}" y="${H - 6}" style="fill:${dim}" font-size="11">← ${short(first.sha)} ${first.time.slice(0, 10)}</text>`;
+      out += `<text x="${W / 2}" y="${H - 6}" style="fill:${bright}" font-size="11" text-anchor="middle">Commit</text>`;
       out += `<text x="${W - R}" y="${H - 6}" style="fill:${dim}" font-size="11" text-anchor="end">${short(last.sha)} ${last.time.slice(0, 10)} · main →</text>`;
 
       tips = [];
@@ -463,7 +475,7 @@ window.NesdPerfChart = (() => {
               sha: c.sha,
               text: `${short(c.sha)}  ${c.subject}\n${l.rom} @ ${machineLabels.get(l.machine)}  ${[med, p90, fps].filter(Boolean).join('  ')}  (${p.n} launches)\n${paramText(p.params)}`,
             });
-            out += `<circle cx="${x(p.i)}" cy="${sy(p.v)}" r="3.5" style="fill:var(--bg);stroke:${col}" data-k="${k}"/>`;
+            out += `<circle cx="${x(p.i)}" cy="${sy(p.v)}" r="2" style="fill:${col};stroke:${col}" data-k="${k}"/>`;
           }
         }
       });
