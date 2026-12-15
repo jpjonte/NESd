@@ -8,7 +8,9 @@ class const SettingsBackupActions() {
       FilePicker.saveFile(
         bytes: utf8.encode(contents),
         fileName: fileName,
-        allowedExtensions: ['json'],
+        linuxOptions: const LinuxOptions(saveExtensions: ['json']),
+        darwinOptions: const DarwinOptions(saveExtensions: ['json']),
+        windowsOptions: const WindowsOptions(saveExtensions: ['json']),
       );
 
   Future<PlatformFile?> pickBackup() =>

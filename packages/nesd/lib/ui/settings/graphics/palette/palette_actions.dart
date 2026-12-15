@@ -6,7 +6,9 @@ class const PaletteActions() {
   Future<Uri?> exportPalette(String name, List<int> rgb) => FilePicker.saveFile(
     bytes: writePalFile(rgb),
     fileName: '$name.pal',
-    allowedExtensions: ['pal'],
+    linuxOptions: const LinuxOptions(saveExtensions: ['pal']),
+    darwinOptions: const DarwinOptions(saveExtensions: ['pal']),
+    windowsOptions: const WindowsOptions(saveExtensions: ['pal']),
   );
 }
 

@@ -12,7 +12,7 @@ dependencies:
   ffi: ^2.2.0
   flutter:
     sdk: flutter
-  web: ^1.1.1
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:

@@ -325,10 +325,10 @@ packages:
     dependency: transitive
     description:
       name: file_picker_darwin
-      sha256: "0a5cf2524770928655aa2156c2901d3eb6a61d146a821e434c24e72e2231a0b6"
+      sha256: aaba39cfab1d393faeb2ab1dd7acbf5e7e0ec72d5dda536fced126a3a34a4e18
       url: "https://pub.dev"
     source: hosted
-    version: "2.7.0"
+    version: "2.7.1"
   file_picker_linux:
     dependency: transitive
     description:
@@ -745,10 +745,10 @@ packages:
     dependency: transitive
     description:
       name: material_ui
-      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
+      sha256: "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626"
       url: "https://pub.dev"
     source: hosted
-    version: "1.13.0"
+    version: "1.14.0"
   meta:
     dependency: transitive
     description:
@@ -977,10 +977,10 @@ packages:
     dependency: transitive
     description:
       name: sembast
-      sha256: "6e2b492cf320e4115ed39a96097ed39bf137dc24b7653b2e99269c8a643fd50f"
+      sha256: "9fe1093a0116fb7e0d4dfe9c814890ecfe577f582d75830c6a8a2200a407f44c"
       url: "https://pub.dev"
     source: hosted
-    version: "3.10.2"
+    version: "3.10.3+1"
   shared_preferences:
     dependency: transitive
     description:

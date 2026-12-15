@@ -47,7 +47,9 @@ class const LogActions() {
       formatRecordsForExport(records, includeContext: includeContext),
     ),
     fileName: logExportFileName(.now()),
-    allowedExtensions: ['log', 'txt'],
+    linuxOptions: const LinuxOptions(saveExtensions: ['log', 'txt']),
+    darwinOptions: const DarwinOptions(saveExtensions: ['log', 'txt']),
+    windowsOptions: const WindowsOptions(saveExtensions: ['log', 'txt']),
   );
 }
 

@@ -44,7 +44,9 @@ class const WriteToFileButton({super.key}) extends ConsumerWidget {
         await FilePicker.saveFile(
           bytes: log.dumpAsBytes(),
           fileName: 'nesd.log',
-          allowedExtensions: ['log', 'txt'],
+          linuxOptions: const LinuxOptions(saveExtensions: ['log', 'txt']),
+          darwinOptions: const DarwinOptions(saveExtensions: ['log', 'txt']),
+          windowsOptions: const WindowsOptions(saveExtensions: ['log', 'txt']),
         );
       },
       icon: const Icon(MdiIcons.fileDownload),
